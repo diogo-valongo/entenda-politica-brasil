@@ -1,0 +1,31 @@
+# Plano do produto
+
+A versão completa e visual do plano está publicada em
+https://claude.ai/artifact/UqiexwdBVDdbWLcXLLEjxe (acesso privado do dono do projeto).
+Este arquivo resume as decisões que afetam o código.
+
+## Seções do site
+
+- `/aprenda`: os três poderes, órgãos de controle, caminho de uma lei, orçamento, e por que a transparência do Estado ainda é limitada.
+- `/mapa`: grafo hierárquico de cargos e pessoas, federal e estadual.
+- `/pessoa/[slug]`: trajetória, remuneração, gastos, atuação, patrimônio, processos e vínculos com fonte oficial.
+- `/projetos`: abas Constituição (PEC), Leis (PL, PLP, MP, PDL) e Estruturais e gastos (LOA, PPA, Novo PAC, emendas), com apoiadores e opositores derivados de dados.
+- `/estado/[uf]`: governo, assembleia e bancada federal de cada estado.
+- `/metodologia`: fontes, frequência, cálculo de apoio e oposição, canal de correção.
+
+## Decisões tomadas
+
+| Data | Decisão |
+|---|---|
+| 2026-10-26 | Relações amorosas ficam fora do escopo. Casamento ou união registrada só entra como vínculo familiar quando relevante para conflito de interesse. O banco recusa outros tipos (`vinculo.tipo`). |
+| 2026-10-26 | Incluir em `/aprenda` uma página sobre os motivos de a transparência estatal estar prejudicada (`content/aprenda/transparencia-prejudicada.md`). |
+| 2026-10-26 | MVP cobre o Congresso Nacional. Estados piloto sugeridos: MG, SP e PE. |
+
+## Fases
+
+0. Fundação: repositório, esquema, coletores da Câmara e do Senado, verificação das APIs. **(este PR)**
+1. MVP: site Next.js com Aprenda, perfis de deputados e senadores, projetos federais e grafo federal.
+2. TSE, Portal da Transparência, TCU, processos no STF com curadoria, orçamento.
+3. Estados piloto.
+4. Judiciário no grafo, vínculos familiares com fonte oficial, casos curados, alertas.
+5. Score por IA.

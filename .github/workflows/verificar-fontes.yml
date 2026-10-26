@@ -1,0 +1,25 @@
+# Confere ao vivo as limitações das APIs oficiais. O resultado aparece no
+# resumo do job. Não bloqueia PRs: uma API fora do ar não é culpa do código.
+name: Verificar fontes oficiais
+
+on:
+  pull_request:
+    paths: ["pipelines/**"]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 11 * * 1"  # segundas, 8h em Brasília
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: pipelines
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: epb verificar-fontes

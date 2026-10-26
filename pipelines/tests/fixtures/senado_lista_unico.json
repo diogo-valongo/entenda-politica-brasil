@@ -1,0 +1,4 @@
+{"ListaParlamentarEmExercicio": {"Parlamentares": {"Parlamentar":
+  {"IdentificacaoParlamentar": {"CodigoParlamentar": "990003", "NomeParlamentar": "Fábio Único", "UfParlamentar": "AM", "SiglaPartidoParlamentar": "EEE"},
+   "Mandato": {"CodigoMandato": "702", "PrimeiraLegislaturaDoMandato": {"NumeroLegislatura": "57", "DataInicio": "2023-02-01", "DataFim": "2027-01-31"}}}
+}}}

@@ -1,0 +1,37 @@
+# Coleta diária de deputados e senadores. Guarda o bruto e o normalizado como
+# artefatos do job e carrega no banco quando o segredo DATABASE_URL existir.
+name: Coleta diária
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * *"  # 6h em Brasília
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        fonte: [camara, senado]
+    defaults:
+      run:
+        working-directory: pipelines
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Aplicar migrações
+        if: env.DATABASE_URL != ''
+        run: epb migrar
+      - run: epb coletar ${{ matrix.fonte }} --bruto dados/bruto --saida dados/normalizado
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coleta-${{ matrix.fonte }}
+          path: pipelines/dados/
+          retention-days: 30
