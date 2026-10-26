@@ -1,0 +1,9 @@
+{"dados": [
+  {"id": 900001, "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/900001", "nome": "Ana Exemplo", "siglaPartido": "AAA", "siglaUf": "SP", "idLegislatura": 57, "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/900001.jpg", "email": "dep.anaexemplo@camara.leg.br"},
+  {"id": 900002, "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/900002", "nome": "Bruno Teste", "siglaPartido": "BBB", "siglaUf": "MG", "idLegislatura": 57, "urlFoto": null, "email": null}
+],
+"links": [
+  {"rel": "self", "href": "https://dadosabertos.camara.leg.br/api/v2/deputados?pagina=1&itens=2"},
+  {"rel": "next", "href": "https://dadosabertos.camara.leg.br/api/v2/deputados?pagina=2&itens=2"},
+  {"rel": "last", "href": "https://dadosabertos.camara.leg.br/api/v2/deputados?pagina=2&itens=2"}
+]}

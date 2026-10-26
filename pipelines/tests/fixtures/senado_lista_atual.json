@@ -1,0 +1,10 @@
+{"ListaParlamentarEmExercicio": {"Parlamentares": {"Parlamentar": [
+  {"IdentificacaoParlamentar": {"CodigoParlamentar": "990001", "NomeParlamentar": "Davi Fictício", "NomeCompletoParlamentar": "Davi Fictício da Silva", "SexoParlamentar": "Masculino", "UfParlamentar": "RJ", "SiglaPartidoParlamentar": "CCC", "UrlFotoParlamentar": "https://www.senado.leg.br/senadores/img/fotos-oficiais/senador990001.jpg", "EmailParlamentar": "sen.davi@senado.leg.br"},
+   "Mandato": {"CodigoMandato": "700", "UfParlamentar": "RJ", "DescricaoParticipacao": "Titular",
+     "PrimeiraLegislaturaDoMandato": {"NumeroLegislatura": "56", "DataInicio": "2019-02-01", "DataFim": "2023-01-31"},
+     "SegundaLegislaturaDoMandato": {"NumeroLegislatura": "57", "DataInicio": "2023-02-01", "DataFim": "2027-01-31"}}},
+  {"IdentificacaoParlamentar": {"CodigoParlamentar": "990002", "NomeParlamentar": "Elisa Amostra", "UfParlamentar": "BA", "SiglaPartidoParlamentar": "DDD"},
+   "Mandato": {"CodigoMandato": "701", "UfParlamentar": "BA", "DescricaoParticipacao": "1º Suplente",
+     "PrimeiraLegislaturaDoMandato": {"NumeroLegislatura": "57", "DataInicio": "2023-02-01", "DataFim": "2027-01-31"},
+     "SegundaLegislaturaDoMandato": {"NumeroLegislatura": "58", "DataInicio": "2027-02-01", "DataFim": "2031-01-31"}}}
+]}}}

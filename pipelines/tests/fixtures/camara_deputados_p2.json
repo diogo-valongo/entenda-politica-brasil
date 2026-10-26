@@ -1,0 +1,7 @@
+{"dados": [
+  {"id": 900003, "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/900003", "nome": "Célia Modelo", "siglaPartido": "", "siglaUf": "PE", "idLegislatura": 57, "urlFoto": null, "email": null}
+],
+"links": [
+  {"rel": "self", "href": "https://dadosabertos.camara.leg.br/api/v2/deputados?pagina=2&itens=2"},
+  {"rel": "first", "href": "https://dadosabertos.camara.leg.br/api/v2/deputados?pagina=1&itens=2"}
+]}
