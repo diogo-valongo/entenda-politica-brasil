@@ -28,7 +28,13 @@ CAMINHOS = (
     "pt-br/acesso-a-informacao/institucional/quem-e-quem",
     "pt-br/acesso-a-informacao/institucional/quem-e-quem-1",
 )
-_CARGO = re.compile(r"^\s*ministr[oa](?:\s*\(a\))?\s+de\s+estado\b", re.IGNORECASE)
+# "MINISTRO(A) DE ESTADO DA SAÚDE", "MINISTRO (A) DO DESENVOLVIMENTO...", "Ministra-Chefe da
+# Casa Civil", "Advogado-Geral da União". Linhas como "Gabinete do Ministro" não começam assim.
+_CARGO = re.compile(
+    r"^\s*(?:ministr[oa](?:\s*\(a\))?(?:\s*-\s*chefe)?\s+(?:de\s+estado\b|d[oa]s?\s)"
+    r"|advogad[oa](?:\s*\(a\))?\s*-\s*geral\s+da\s+uni)",
+    re.IGNORECASE,
+)
 _CARGO_INTERINO = re.compile(r"interin[oa]|substitut[oa]", re.IGNORECASE)
 _NOME = re.compile(r"^[A-ZÀ-Ý][A-Za-zÀ-ÿ'.\- ]{4,80}$")
 _NAO_NOME = re.compile(
@@ -150,18 +156,63 @@ def pagina_html(cliente: Cliente, url: str) -> httpx.Response:
     return cliente._http.get(url, headers={"Accept": "text/html,application/xhtml+xml"})
 
 
-def buscar_titular(cliente: Cliente, codigo: str, base: str) -> Titular | None:
-    for caminho in CAMINHOS:
-        url = base + caminho
+_HREF = re.compile(r'href="([^"#?]+)"')
+_SUBPAGINA = re.compile(r"ministr|quem-e-quem|composicao", re.IGNORECASE)
+# Galerias e históricos listam ex-ministros.
+_NAO_SUBPAGINA = re.compile(r"galeria|ex-ministr|historic|agenda-d[oa]-|noticia|assunto", re.I)
+MAX_PAGINAS = 12
+
+
+def subpaginas(html: str, base: str) -> list[str]:
+    """Links do mesmo site que levam à composição, com os que citam o ministro primeiro."""
+    vistos: dict[str, None] = {}
+    for href in _HREF.findall(html):
+        url = html_lib.unescape(href).replace("http://", "https://").rstrip("/")
+        url = url.replace("https://gov.br/", "https://www.gov.br/")
+        if not url.startswith(base) or not _SUBPAGINA.search(url[len(base) :]):
+            continue
+        if _NAO_SUBPAGINA.search(url) or re.search(r"\.(pdf|jpe?g|png|docx?)$", url, re.I):
+            continue
+        vistos.setdefault(url)
+    return sorted(vistos, key=lambda u: not _cita_ministro(u))
+
+
+def _cita_ministro(url: str) -> bool:
+    return "ministr" in url.rsplit("/", 1)[-1].lower()
+
+
+def _baixar(cliente: Cliente, url: str) -> httpx.Response | None:
+    # Alguns sites (MEC, MJ) demoram ou derrubam a conexão de vez em quando.
+    for _ in range(2):
         try:
-            r = pagina_html(cliente, url)
+            return pagina_html(cliente, url)
         except httpx.HTTPError:
             continue
+    return None
+
+
+def buscar_titular(cliente: Cliente, codigo: str, base: str) -> Titular | None:
+    """Tenta os caminhos de costume e segue os links de composição que eles trazem."""
+    fila = [base + c for c in CAMINHOS]
+    vistas: set[str] = set()
+    while fila and len(vistas) < MAX_PAGINAS:
+        url = fila.pop(0).rstrip("/")
+        if url in vistas:
+            continue
+        vistas.add(url)
+        r = _baixar(cliente, url)
         # Páginas que pedem login redirecionam para require_login.
-        if r.status_code != 200 or "require_login" in str(r.url):
+        if r is None or r.status_code != 200 or "require_login" in str(r.url):
             continue
         achado = extrair_titular(r.text)
         if achado:
             nome, cargo = achado
             return Titular(codigo_orgao=codigo, nome=nome, cargo=cargo, url=str(r.url))
+        novas = [u for u in subpaginas(r.text, base) if u not in vistas]
+        # As que citam o ministro passam na frente dos caminhos de costume.
+        fila = (
+            [u for u in novas if _cita_ministro(u)]
+            + fila
+            + [u for u in novas if not _cita_ministro(u)]
+        )
     return None

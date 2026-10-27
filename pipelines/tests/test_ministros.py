@@ -59,3 +59,44 @@ def test_casa_nomes_do_siorg_com_a_lista_do_govbr():
     ).endswith("/mdr/")
     assert ministros.casar("Casa Civil da Presidência da República", sites).endswith("/casacivil/")
     assert ministros.casar("Ministério dos Transportes", sites) is None
+
+
+def test_aceita_cargo_sem_de_estado_e_com_espaco_no_a():
+    mdic = (
+        "<p>Ministro</p><p>Márcio Fernando Elias Rosa</p>"
+        "<p>MINISTRO(A) DO DESENVOLVIMENTO, INDÚSTRIA, COMÉRCIO E SERVIÇOS</p>"
+    )
+    assert ministros.extrair_titular(mdic)[0] == "Márcio Fernando Elias Rosa"
+    mapa = (
+        "<p>MINISTRO</p><p>André Carlos Alves de Paula Filho</p>"
+        "<p>MINISTRO (A) DE ESTADO DO MINISTÉRIO DA AGRICULTURA E PECUÁRIA</p>"
+    )
+    assert ministros.extrair_titular(mapa)[0] == "André Carlos Alves de Paula Filho"
+    casa_civil = "<p>Maria Souza Lima</p><p>Ministra-Chefe da Casa Civil</p>"
+    assert ministros.extrair_titular(casa_civil)[0] == "Maria Souza Lima"
+    agu = "<p>Jorge Rodrigo Messias</p><p>Advogado-Geral da União</p>"
+    assert ministros.extrair_titular(agu)[0] == "Jorge Rodrigo Messias"
+
+
+def test_nao_confunde_gabinete_nem_assessor_do_ministro():
+    html = (
+        "<p>Pedro Augusto Machado</p>"
+        "<p>ASSESSOR (A) ESPECIAL DO GABINETE DO (A) MINISTRO (A)</p>"
+        "<p>Adriana Vilela Toledo</p><p>GABINETE DO MINISTRO</p>"
+    )
+    assert ministros.extrair_titular(html) is None
+
+
+def test_subpaginas_segue_links_do_ministro_e_ignora_galeria():
+    base = "https://www.gov.br/agricultura/"
+    html = """
+    <a href="https://www.gov.br/agricultura/pt-br/composicao/quem-e-quem-link">Quem é quem</a>
+    <a href="https://www.gov.br/agricultura/pt-br/composicao/agenda-de-autoridades/ministro-e-assessorias">M</a>
+    <a href="https://www.gov.br/agricultura/pt-br/composicao/galeria-de-ministros">G</a>
+    <a href="https://www.gov.br/saude/pt-br/composicao/ministro">Outro site</a>
+    <a href="https://www.gov.br/agricultura/pt-br/assuntos/noticias">N</a>
+    """
+    assert ministros.subpaginas(html, base) == [
+        base + "pt-br/composicao/agenda-de-autoridades/ministro-e-assessorias",
+        base + "pt-br/composicao/quem-e-quem-link",
+    ]
