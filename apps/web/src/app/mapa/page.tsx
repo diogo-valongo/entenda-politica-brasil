@@ -21,6 +21,7 @@ export default function Mapa() {
     partido: p.partido,
     uf: p.uf,
     slugSite: p.slugSite,
+    url_foto: p.url_foto,
   }));
 
   return (
@@ -37,7 +38,8 @@ export default function Mapa() {
 
       <h2 id="congresso">Congresso Nacional (Poder Legislativo)</h2>
       <p className="discreto">
-        Clique em um partido para ver seus parlamentares e em uma pessoa para abrir o perfil.
+        A barra mostra quantas cadeiras cada partido tem; clique numa fatia para filtrar. Abra um
+        partido para ver seus parlamentares e clique numa pessoa para ver o perfil.
       </p>
       <MapaPoder pessoas={pessoas} />
 

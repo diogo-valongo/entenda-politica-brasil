@@ -122,11 +122,55 @@ a.cartao:hover { border-color: var(--accent); }
 .botao-texto { font: inherit; font-size: 14px; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; justify-self: start; }
 .casas { display: flex; gap: 14px; flex-wrap: wrap; font-size: 15px; }
 
-.palco { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; min-height: 560px; position: relative; overflow: hidden; }
-.palco-dica { position: absolute; left: 12px; bottom: 10px; font-size: 13px; color: var(--muted); pointer-events: none; }
-.lista-pessoas { columns: 3 220px; column-gap: 24px; padding-left: 0; list-style: none; font-size: 15.5px; }
-.lista-pessoas li { break-inside: avoid; padding: 2px 0; }
-.lista-pessoas .meta { color: var(--muted); font-family: var(--mono); font-size: 12.5px; margin-left: 6px; }
+/* Congresso: barra de cadeiras por partido e partidos que abrem em cartões. */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.congresso { display: grid; gap: 28px; align-content: start; min-width: 0; }
+.casa { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+.casa-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.casa-topo h3 { margin: 0; }
+.plenario { display: flex; height: 34px; margin: 12px 0 6px; border-radius: 6px; overflow: hidden; gap: 2px; background: var(--surface); }
+.fatia {
+  flex-basis: 0; min-width: 3px; border: 0; cursor: pointer; overflow: hidden;
+  font: 600 12px var(--mono); color: var(--bg); background: var(--node-partido);
+  white-space: nowrap; text-overflow: ellipsis; padding-inline: 2px;
+}
+.fatia:nth-child(even) { background: var(--node-casa); }
+.fatia[data-apagado] { background: var(--line); color: var(--muted); }
+.fatia:hover { background: var(--ink); color: var(--bg); }
+.fatia[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+.partidos { list-style: none; padding: 0; margin: 10px 0 0; }
+.partidos li { max-width: none; }
+.partidos > li { border-top: 1px solid var(--line); }
+.partido {
+  width: 100%; display: grid; grid-template-columns: 9ch minmax(0, 1fr) 4ch; gap: 12px; align-items: center;
+  font: inherit; background: none; border: 0; color: var(--ink); padding: 9px 2px; cursor: pointer; text-align: left;
+}
+.partido:disabled { cursor: default; }
+.partido-sigla { font-weight: 700; overflow-wrap: anywhere; }
+.partido-sigla::before { content: "▸"; display: inline-block; width: 1.1em; color: var(--muted); transition: transform 0.15s; }
+.partido[aria-expanded="true"] .partido-sigla::before { transform: rotate(90deg); }
+.partido:disabled .partido-sigla::before { content: ""; width: 0; }
+.partido-barra { height: 8px; background: var(--accent-soft); border-radius: 4px; overflow: hidden; }
+.partido-barra span { display: block; height: 100%; background: var(--accent); }
+.partido .meta { text-align: right; font-variant-numeric: tabular-nums; }
+.partido:not(:disabled):hover .partido-sigla { color: var(--accent); }
+.pessoas {
+  list-style: none; padding: 4px 0 14px; margin: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px;
+}
+.pessoa {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  padding: 6px 10px 6px 6px; border: 1px solid var(--line); border-radius: 6px;
+  color: var(--ink); text-decoration: none; background: var(--bg);
+}
+.pessoa:hover { border-color: var(--accent); }
+.pessoa:hover .pessoa-nome { color: var(--accent); }
+.pessoa-foto {
+  width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: top;
+  background: var(--accent-soft); color: var(--accent); display: grid; place-items: center;
+  font: 600 13px var(--mono);
+}
+.pessoa-nome { font-weight: 600; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
 
 /* Perfil */
 .perfil-topo { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
@@ -171,7 +215,7 @@ a.cartao:hover { border-color: var(--accent); }
 
 @media (max-width: 820px) {
   .mapa { grid-template-columns: minmax(0, 1fr); }
-  .palco { min-height: 440px; }
+  .casa { padding: 14px 12px; }
 }
 
 /* Gastos da cota: barras mensais de uma série só, na cor de destaque. */
