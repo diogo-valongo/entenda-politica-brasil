@@ -1,172 +1,117 @@
 "use client";
 
-import type { Core, ElementDefinition } from "cytoscape";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 import {
   type Filtros,
   FILTROS_VAZIOS,
+  LIMITE_AUTO_EXPANDIR,
   NOME_CASA,
+  agruparPorCasa,
   alternarItem,
   contarPartidos,
+  estaAberto,
   filtrar,
-  montarGrafo,
-  partidoDe,
-} from "@/lib/grafo";
+} from "@/lib/congresso";
 import type { Casa, Parlamentar } from "@/lib/tipos";
 
 export type PessoaMapa = Pick<
   Parlamentar,
-  "fonte" | "id_externo" | "nome_publico" | "nome_civil" | "partido" | "uf" | "slugSite"
+  "fonte" | "id_externo" | "nome_publico" | "nome_civil" | "partido" | "uf" | "slugSite" | "url_foto"
 >;
 
-function cor(nome: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
+/** Abaixo desta fatia do plenário, a sigla não cabe na barra e fica só na dica. */
+const FATIA_COM_ROTULO = 0.045;
+
+function plural(n: number, um: string, varios: string): string {
+  return `${n} ${n === 1 ? um : varios}`;
 }
 
-function estilo() {
-  const tinta = cor("--ink");
-  const fundo = cor("--surface");
-  return [
-    {
-      selector: "node",
-      style: {
-        label: "data(rotulo)",
-        color: tinta,
-        "font-family": "Source Sans 3, system-ui, sans-serif",
-        "font-size": 13,
-        "text-valign": "bottom",
-        "text-margin-y": 6,
-        "text-outline-color": fundo,
-        "text-outline-width": 2,
-        "min-zoomed-font-size": 8,
-        width: 18,
-        height: 18,
-        "background-color": cor("--node-pessoa"),
-        "border-width": 2,
-        "border-color": cor("--muted"),
-      },
-    },
-    {
-      selector: 'node[tipo = "raiz"], node[tipo = "casa"]',
-      style: {
-        "background-color": cor("--node-casa"),
-        "border-width": 0,
-        width: 34,
-        height: 34,
-        "font-size": 15,
-        "font-weight": 700,
-      },
-    },
-    {
-      selector: 'node[tipo = "partido"]',
-      style: {
-        "background-color": cor("--node-partido"),
-        "border-width": 0,
-        width: "mapData(total, 1, 100, 20, 48)",
-        height: "mapData(total, 1, 100, 20, 48)",
-        "font-weight": 700,
-      },
-    },
-    { selector: 'node[tipo = "partido"][?expandido]', style: { "border-width": 3, "border-color": tinta } },
-    {
-      // Nomes na diagonal, para caberem lado a lado quando um partido tem muita gente.
-      selector: 'node[tipo = "pessoa"]',
-      style: {
-        "text-rotation": -Math.PI / 4,
-        "text-halign": "left",
-        "text-valign": "bottom",
-        "text-margin-x": 4,
-        "text-margin-y": 2,
-        "font-size": 12,
-      },
-    },
-    {
-      selector: "edge",
-      style: { width: 1.5, "line-color": cor("--line"), "curve-style": "bezier" },
-    },
-  ];
+function iniciais(nome: string): string {
+  const partes = nome.split(/\s+/).filter(Boolean);
+  return ((partes[0]?.[0] ?? "") + (partes.length > 1 ? partes[partes.length - 1][0] : "")).toUpperCase();
+}
+
+/**
+ * A composição da Casa numa barra só: cada partido ocupa a fatia das cadeiras que tem.
+ * Clicar numa fatia liga ou desliga o filtro daquele partido.
+ */
+function Plenario({
+  casa,
+  pessoas,
+  escolhidos,
+  alternar,
+}: {
+  casa: Casa;
+  pessoas: Parlamentar[];
+  escolhidos: string[];
+  alternar: (sigla: string) => void;
+}) {
+  const partidos = contarPartidos(pessoas);
+  return (
+    <div className="plenario" role="group" aria-label={`Cadeiras por partido: ${NOME_CASA[casa]}`}>
+      {partidos.map(({ sigla, total }) => {
+        const fatia = total / pessoas.length;
+        const ativo = escolhidos.length === 0 || escolhidos.includes(sigla);
+        return (
+          <button
+            key={sigla}
+            type="button"
+            className="fatia"
+            style={{ flexGrow: total }}
+            aria-pressed={escolhidos.includes(sigla)}
+            data-apagado={!ativo || undefined}
+            title={`${sigla}: ${plural(total, "cadeira", "cadeiras")} (${Math.round(fatia * 100)}%)`}
+            onClick={() => alternar(sigla)}
+          >
+            {fatia >= FATIA_COM_ROTULO ? sigla : <span className="so-leitor">{sigla}</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function CartaoPessoa({ p }: { p: Parlamentar }) {
+  return (
+    <li>
+      <Link className="pessoa" href={`/pessoa/${p.slugSite}/`}>
+        {p.url_foto ? (
+          <img className="pessoa-foto" src={p.url_foto} alt="" loading="lazy" />
+        ) : (
+          <span className="pessoa-foto" aria-hidden="true">
+            {iniciais(p.nome_publico)}
+          </span>
+        )}
+        <span className="pessoa-nome">{p.nome_publico}</span>
+        <span className="meta">{p.uf}</span>
+      </Link>
+    </li>
+  );
 }
 
 export default function MapaPoder({ pessoas }: { pessoas: PessoaMapa[] }) {
-  const router = useRouter();
-  const palco = useRef<HTMLDivElement>(null);
-  const cy = useRef<Core | null>(null);
   const [filtros, setFiltros] = useState<Filtros>(FILTROS_VAZIOS);
   const [abertos, setAbertos] = useState<Set<string>>(new Set());
 
   const lista = pessoas as Parlamentar[];
   const ufs = useMemo(() => [...new Set(lista.map((p) => p.uf))].sort(), [lista]);
-  // Os chips de partido respeitam os outros filtros, para mostrar só partidos com gente visível.
-  const partidos = useMemo(
-    () => contarPartidos(filtrar(lista, { ...filtros, partidos: [] })),
-    [lista, filtros],
-  );
+  // Chips e barras de cadeiras respeitam os outros filtros, para mostrar só partidos com gente visível.
+  const semPartido = useMemo(() => filtrar(lista, { ...filtros, partidos: [] }), [lista, filtros]);
+  const partidos = useMemo(() => contarPartidos(semPartido), [semPartido]);
   const visiveis = useMemo(() => filtrar(lista, filtros), [lista, filtros]);
-  const grafo = useMemo(() => montarGrafo(visiveis, abertos), [visiveis, abertos]);
+  const grupos = useMemo(() => agruparPorCasa(visiveis), [visiveis]);
+  // Com poucos resultados, tudo já vem aberto e o cabeçalho do partido deixa de ser botão.
+  const tudoAberto = visiveis.length <= LIMITE_AUTO_EXPANDIR;
 
-  // Os rótulos dos eventos do grafo precisam do router e do estado mais recentes.
-  const acoes = useRef({ abrirPessoa: (_slug: string) => {}, alternar: (_id: string) => {} });
-  acoes.current.abrirPessoa = (slug) => router.push(`/pessoa/${slug}/`);
-  acoes.current.alternar = (id) =>
+  const alternarAberto = (id: string) =>
     setAbertos((atual) => {
       const novo = new Set(atual);
       if (novo.has(id)) novo.delete(id);
       else novo.add(id);
       return novo;
     });
-
-  useEffect(() => {
-    let ativo = true;
-    import("cytoscape").then(({ default: cytoscape }) => {
-      if (!ativo || !palco.current) return;
-      const instancia = cytoscape({
-        container: palco.current,
-        style: estilo() as never,
-        minZoom: 0.15,
-        maxZoom: 3,
-        wheelSensitivity: 0.3,
-      });
-      instancia.on("tap", "node", (evento) => {
-        const dados = evento.target.data();
-        if (dados.tipo === "pessoa") acoes.current.abrirPessoa(dados.slug);
-        if (dados.tipo === "partido") acoes.current.alternar(dados.id);
-      });
-      cy.current = instancia;
-      setAbertos((a) => new Set(a)); // força o primeiro desenho
-    });
-    return () => {
-      ativo = false;
-      cy.current?.destroy();
-      cy.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    const instancia = cy.current;
-    if (!instancia) return;
-    const elementos: ElementDefinition[] = [
-      ...grafo.nos.map((n) => ({ data: { ...n } })),
-      ...grafo.arestas.map((a) => ({ data: { id: a.id, source: a.origem, target: a.destino } })),
-    ];
-    instancia.batch(() => {
-      instancia.elements().remove();
-      instancia.add(elementos);
-    });
-    instancia
-      .layout({
-        name: "breadthfirst",
-        directed: true,
-        roots: "#raiz",
-        spacingFactor: 1.1,
-        avoidOverlap: true,
-        animate: false,
-      } as never)
-      .run();
-    instancia.fit(undefined, 24);
-  }, [grafo]);
 
   const alternarPartido = (sigla: string) =>
     setFiltros((f) => ({
@@ -179,102 +124,137 @@ export default function MapaPoder({ pessoas }: { pessoas: PessoaMapa[] }) {
   const alternarCasa = (casa: Casa) => setFiltros((f) => ({ ...f, casas: alternarItem(f.casas, casa) }));
 
   return (
-    <>
-      <div className="mapa">
-        <div className="filtros">
-          <fieldset>
-            <legend>Buscar</legend>
-            <input
-              id="busca"
-              type="search"
-              placeholder="Nome do parlamentar"
-              value={filtros.busca}
-              onChange={(e) => setFiltros((f) => ({ ...f, busca: e.target.value }))}
-            />
-          </fieldset>
+    <div className="mapa">
+      <div className="filtros">
+        <fieldset>
+          <legend>Buscar</legend>
+          <input
+            id="busca"
+            type="search"
+            placeholder="Nome do parlamentar"
+            value={filtros.busca}
+            onChange={(e) => setFiltros((f) => ({ ...f, busca: e.target.value }))}
+          />
+        </fieldset>
 
-          <fieldset>
-            <legend>Partido</legend>
-            <div className="chips">
-              {partidos.map(({ sigla, total }) => (
-                <button
-                  key={sigla}
-                  type="button"
-                  className="chip"
-                  aria-pressed={filtros.partidos.includes(sigla)}
-                  onClick={() => alternarPartido(sigla)}
-                >
-                  {sigla}
-                  <small>{total}</small>
-                </button>
-              ))}
-            </div>
-            {filtros.partidos.length > 0 && (
+        <fieldset>
+          <legend>Partido</legend>
+          <div className="chips">
+            {partidos.map(({ sigla, total }) => (
               <button
+                key={sigla}
                 type="button"
-                className="botao-texto"
-                onClick={() => setFiltros((f) => ({ ...f, partidos: [] }))}
+                className="chip"
+                aria-pressed={filtros.partidos.includes(sigla)}
+                onClick={() => alternarPartido(sigla)}
               >
-                Mostrar todos os partidos
+                {sigla}
+                <small>{total}</small>
               </button>
-            )}
-          </fieldset>
-
-          <fieldset>
-            <legend>Estado</legend>
-            <select
-              id="uf"
-              value={filtros.uf ?? ""}
-              onChange={(e) => setFiltros((f) => ({ ...f, uf: e.target.value || null }))}
+            ))}
+          </div>
+          {filtros.partidos.length > 0 && (
+            <button
+              type="button"
+              className="botao-texto"
+              onClick={() => setFiltros((f) => ({ ...f, partidos: [] }))}
             >
-              <option value="">Todos os estados</option>
-              {ufs.map((uf) => (
-                <option key={uf} value={uf}>
-                  {uf}
-                </option>
-              ))}
-            </select>
-          </fieldset>
+              Mostrar todos os partidos
+            </button>
+          )}
+        </fieldset>
 
-          <fieldset>
-            <legend>Casa</legend>
-            <div className="casas">
-              {(["camara", "senado"] as Casa[]).map((casa) => (
-                <label key={casa}>
-                  <input
-                    id={`casa-${casa}`}
-                    type="checkbox"
-                    checked={filtros.casas.length === 0 || filtros.casas.includes(casa)}
-                    onChange={() => alternarCasa(casa)}
-                  />{" "}
-                  {casa === "camara" ? "Câmara" : "Senado"}
-                </label>
-              ))}
-            </div>
-          </fieldset>
+        <fieldset>
+          <legend>Estado</legend>
+          <select
+            id="uf"
+            value={filtros.uf ?? ""}
+            onChange={(e) => setFiltros((f) => ({ ...f, uf: e.target.value || null }))}
+          >
+            <option value="">Todos os estados</option>
+            {ufs.map((uf) => (
+              <option key={uf} value={uf}>
+                {uf}
+              </option>
+            ))}
+          </select>
+        </fieldset>
 
-          <p className="discreto">
-            {visiveis.length} {visiveis.length === 1 ? "parlamentar" : "parlamentares"} no mapa.
-          </p>
-        </div>
+        <fieldset>
+          <legend>Casa</legend>
+          <div className="casas">
+            {(["camara", "senado"] as Casa[]).map((casa) => (
+              <label key={casa}>
+                <input
+                  id={`casa-${casa}`}
+                  type="checkbox"
+                  checked={filtros.casas.length === 0 || filtros.casas.includes(casa)}
+                  onChange={() => alternarCasa(casa)}
+                />{" "}
+                {casa === "camara" ? "Câmara" : "Senado"}
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-        <div className="palco" ref={palco} aria-label="Grafo do Congresso Nacional por partido">
-          <span className="palco-dica">Arraste para mover, use a roda ou o gesto de pinça para zoom.</span>
-        </div>
+        <p className="discreto" aria-live="polite">
+          {plural(visiveis.length, "parlamentar encontrado", "parlamentares encontrados")}.
+        </p>
       </div>
 
-      <h2>Lista</h2>
-      <ul className="lista-pessoas">
-        {visiveis.map((p) => (
-          <li key={p.slugSite}>
-            <Link href={`/pessoa/${p.slugSite}/`}>{p.nome_publico}</Link>
-            <span className="meta">
-              {partidoDe(p)}-{p.uf} · {p.fonte === "camara" ? "Câmara" : "Senado"}
-            </span>
-          </li>
+      <div className="congresso">
+        {grupos.length === 0 && (
+          <p className="discreto">Ninguém com esses filtros. Tente outro nome, estado ou partido.</p>
+        )}
+        {grupos.map((g) => (
+          <section key={g.casa} className="casa" aria-labelledby={`titulo-${g.casa}`}>
+            <header className="casa-topo">
+              <h3 id={`titulo-${g.casa}`}>{g.nome}</h3>
+              <span className="meta">
+                {plural(g.total, g.casa === "camara" ? "deputado" : "senador", g.casa === "camara" ? "deputados" : "senadores")}
+              </span>
+            </header>
+            <Plenario
+              casa={g.casa}
+              pessoas={semPartido.filter((p) => p.fonte === g.casa)}
+              escolhidos={filtros.partidos}
+              alternar={alternarPartido}
+            />
+
+            <ul className="partidos">
+              {g.partidos.map((pt) => {
+                const aberto = estaAberto(pt.id, visiveis.length, abertos);
+                return (
+                  <li key={pt.id}>
+                    <button
+                      type="button"
+                      className="partido"
+                      aria-expanded={aberto}
+                      aria-controls={`lista-${pt.id}`}
+                      disabled={tudoAberto}
+                      onClick={() => alternarAberto(pt.id)}
+                    >
+                      <span className="partido-sigla">{pt.sigla}</span>
+                      <span className="partido-barra" aria-hidden="true">
+                        <span style={{ width: `${(pt.total / g.total) * 100}%` }} />
+                      </span>
+                      <span className="meta">{pt.total}</span>
+                    </button>
+                    {aberto && (
+                      <ul className="pessoas" id={`lista-${pt.id}`}>
+                        {pt.pessoas.map((p) => (
+                          <CartaoPessoa key={p.slugSite} p={p} />
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         ))}
-      </ul>
-      <p className="discreto">Fonte: {Object.values(NOME_CASA).join(" e ")}, dados abertos.</p>
-    </>
+        <p className="fonte">Fonte: {Object.values(NOME_CASA).join(" e ")}, dados abertos.</p>
+      </div>
+    </div>
   );
 }

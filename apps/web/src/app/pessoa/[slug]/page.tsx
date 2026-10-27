@@ -15,7 +15,7 @@ import EmendasParlamentar from "@/components/EmendasParlamentar";
 import GastosCota from "@/components/GastosCota";
 import { carregarDespesas, despesasDe } from "@/lib/despesas";
 import { carregarEmendas, emendasDe } from "@/lib/emendas";
-import { NOME_CASA, SEM_PARTIDO } from "@/lib/grafo";
+import { NOME_CASA, SEM_PARTIDO } from "@/lib/congresso";
 import { rotulo, slugProposicao, votosDaPessoa } from "@/lib/projetos";
 
 interface Props {
