@@ -206,19 +206,24 @@ def capturar_cotas(cliente: Cliente, saida: Path, indice: list[dict], ano: int) 
 def capturar_executivo(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
     """Candidatas a fonte oficial de presidente, vice e ministros."""
     candidatos = {
-        "siorg_resumida": "https://estruturaorganizacional.dados.gov.br/doc/estrutura-organizacional/resumida?codigoPoder=1&codigoEsfera=1",
+        "siorg_ministerios": "https://estruturaorganizacional.dados.gov.br/doc/estrutura-organizacional/resumida?codigoPoder=1&codigoEsfera=1&codigoNaturezaJuridica=1",
         "siorg_completa_pr": "https://estruturaorganizacional.dados.gov.br/doc/estrutura-organizacional/completa?codigoUnidade=26",
         "planalto_ministros": "https://www.gov.br/planalto/pt-br/conheca-a-presidencia/ministros",
         "planalto_composicao": "https://www.gov.br/planalto/pt-br/composicao",
         "govbr_orgaos": "https://www.gov.br/pt-br/orgaos-do-governo",
-        "eagendas_orgaos": "https://eagendas.cgu.gov.br/api/orgaos",
+        # "Quem é quem": página exigida pela LAI em todo órgão, no mesmo caminho.
+        **{
+            f"quem_{sigla}": f"https://www.gov.br/{sigla}/pt-br/acesso-a-informacao/institucional/quem-e-quem"
+            for sigla in ("saude", "fazenda", "mec", "casacivil", "mre", "planalto")
+        },
+        "quem_saude_api": "https://www.gov.br/saude/++api++/pt-br/acesso-a-informacao/institucional/quem-e-quem",
     }
     for nome, url in candidatos.items():
         try:
             r = cliente._http.get(url, headers={"Accept": "*/*"})
             tipo = r.headers.get("content-type", "")
             ext = "json" if "json" in tipo else "html"
-            (saida / f"executivo_{nome}.{ext}").write_bytes(r.content[:3_000_000])
+            (saida / f"executivo_{nome}.{ext}").write_bytes(r.content[:2_000_000])
             indice.append(
                 {
                     "nome": nome,
