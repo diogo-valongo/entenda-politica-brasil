@@ -96,4 +96,6 @@ export interface OrgaoExecutivo {
   nome: string;
   tipo: "presidencia" | "ministerio" | "orgao_presidencia";
   url: string;
+  /** Quem chefia o órgão, lido da página oficial dele; ausente quando não foi encontrado. */
+  titular?: { nome: string; cargo: string; url: string } | null;
 }

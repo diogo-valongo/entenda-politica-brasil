@@ -216,3 +216,20 @@ def buscar_titular(cliente: Cliente, codigo: str, base: str) -> Titular | None:
             + [u for u in novas if not _cita_ministro(u)]
         )
     return None
+
+
+def coletar_titulares(cliente: Cliente, orgaos: list) -> dict[str, Titular]:
+    """Titular de cada órgão (fora a Presidência) cujo site e página de composição se acham.
+
+    Um órgão sem titular encontrado fica de fora: o site mostra só o que leu na fonte.
+    """
+    sites = sites_govbr(pagina_html(cliente, URL_ORGAOS).text)
+    titulares = {}
+    for o in orgaos:
+        if o.tipo == "presidencia":
+            continue
+        base = casar(o.nome, sites)
+        t = buscar_titular(cliente, o.codigo, base) if base else None
+        if t:
+            titulares[o.codigo] = t
+    return titulares

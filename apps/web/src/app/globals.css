@@ -203,3 +203,7 @@ a.cartao:hover { border-color: var(--accent); }
 }
 .grade-orgaos .cartao { display: flex; flex-direction: column; gap: 0.2rem; height: 100%; padding: 0.7rem 0.85rem; }
 .governo .cartao strong { font-weight: 600; line-height: 1.25; }
+.governo .cartao a.meta { text-decoration: none; }
+.governo .cartao a.meta:hover { color: var(--accent); }
+.governo .titular { font-size: 15px; color: var(--ink); text-decoration-color: var(--line); }
+.governo .titular:hover { color: var(--accent); }

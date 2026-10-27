@@ -145,12 +145,22 @@ def _coletar_despesas(args: argparse.Namespace) -> int:
 def _coletar_executivo(args: argparse.Namespace) -> int:
     from datetime import UTC, datetime
 
-    from epb.fontes import siorg
+    import httpx
+
+    from epb.fontes import ministros, siorg
 
     with Cliente() as cliente:
         orgaos, brutos = siorg.coletar(cliente, Path(args.bruto))
+        # Os nomes vêm de páginas de cada ministério; se o gov.br falhar, a estrutura
+        # sai mesmo assim, sem os nomes.
+        try:
+            titulares = ministros.coletar_titulares(cliente, orgaos)
+        except httpx.HTTPError as erro:
+            print(f"  titulares: gov.br indisponível ({erro!r})", file=sys.stderr)
+            titulares = {}
     ministerios = sum(o.tipo == "ministerio" for o in orgaos)
     print(f"executivo: {len(orgaos)} órgãos, {ministerios} ministérios")
+    print(f"  titulares encontrados: {len(titulares)} de {len(orgaos) - 1}")
     problemas = siorg.verificar(orgaos)
     if problemas:
         for p in problemas:
@@ -161,7 +171,11 @@ def _coletar_executivo(args: argparse.Namespace) -> int:
     saida.mkdir(parents=True, exist_ok=True)
     with (saida / "executivo.jsonl").open("w", encoding="utf-8") as f:
         for o in orgaos:
-            f.write(json.dumps(o.como_dict(), ensure_ascii=False) + "\n")
+            t = titulares.get(o.codigo)
+            linha = o.como_dict() | {
+                "titular": {"nome": t.nome, "cargo": t.cargo, "url": t.url} if t else None
+            }
+            f.write(json.dumps(linha, ensure_ascii=False) + "\n")
     meta = {
         "fonte": "executivo",
         "coletado_em": datetime.now(UTC).isoformat(),
