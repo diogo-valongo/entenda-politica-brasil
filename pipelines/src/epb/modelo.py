@@ -40,3 +40,60 @@ class Parlamentar:
         d["fim_mandato"] = self.fim_mandato.isoformat() if self.fim_mandato else None
         d["slug"] = self.slug
         return d
+
+
+# Tipos que o site acompanha, por categoria (ver proposicao.categoria no banco).
+CATEGORIA_POR_TIPO = {
+    "PEC": "constitucional",
+    "PL": "legislativa",
+    "PLP": "legislativa",
+    "MPV": "legislativa",
+    "PLV": "legislativa",
+    "PDL": "legislativa",
+    "PLN": "estrutural",
+}
+
+
+def chave_proposicao(sigla: str, numero: int | str, ano: int | str) -> str:
+    """Desde 2019 a proposição mantém o mesmo número nas duas Casas."""
+    return f"{sigla.upper()}-{int(numero)}-{int(ano)}"
+
+
+@dataclass
+class Voto:
+    id_parlamentar: str
+    nome: str
+    partido: str | None
+    uf: str | None
+    voto: str  # como a Casa registra: Sim, Não, Abstenção, Obstrução, Artigo 17...
+
+
+@dataclass
+class Votacao:
+    casa: str  # 'camara' ou 'senado'
+    id_externo: str
+    data: str  # AAAA-MM-DD
+    descricao: str
+    aprovada: bool | None
+    proposicao: str  # chave_proposicao
+    merito: bool  # True quando a votação decide o texto da proposição (ver epb.merito)
+    votos: list[Voto] = field(default_factory=list)
+    orientacoes: dict[str, str] = field(default_factory=dict)  # bancada -> orientação
+
+    def como_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass
+class Proposicao:
+    chave: str
+    sigla: str
+    numero: int
+    ano: int
+    ementa: str
+    categoria: str
+    situacao: str | None = None
+    ids_externos: dict[str, str] = field(default_factory=dict)
+
+    def como_dict(self) -> dict:
+        return asdict(self)

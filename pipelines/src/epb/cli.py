@@ -3,6 +3,10 @@
 epb coletar camara --bruto dados/bruto --saida dados/normalizado
 epb coletar senado --db "$DATABASE_URL"
 epb migrar --db "$DATABASE_URL"
+epb coletar-votacoes --desde 2023-02-01
+epb coletar-despesas --desde 2023
+epb coletar-executivo
+epb coletar-emendas
 epb verificar-fontes
 """
 
@@ -47,6 +51,16 @@ def _coletar(args: argparse.Namespace) -> int:
         with arquivo.open("w", encoding="utf-8") as f:
             for p in parlamentares:
                 f.write(json.dumps(p.como_dict(), ensure_ascii=False) + "\n")
+        # O site mostra a data da coleta e o link de cada resposta original.
+        meta = {
+            "fonte": args.fonte,
+            "coletado_em": brutos[-1].coletado_em.isoformat() if brutos else None,
+            "urls": [b.url for b in brutos],
+            "sha256": [b.sha256 for b in brutos],
+        }
+        (saida / f"{args.fonte}.meta.json").write_text(
+            json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
         print(f"  normalizado em {arquivo}")
 
     if args.db:
@@ -68,6 +82,140 @@ def _migrar(args: argparse.Namespace) -> int:
     with psycopg.connect(args.db) as conn:
         aplicadas = aplicar_migracoes(conn, MIGRACOES)
     print(f"migrações aplicadas: {', '.join(aplicadas) or 'nenhuma pendente'}")
+    return 0
+
+
+def _coletar_votacoes(args: argparse.Namespace) -> int:
+    from datetime import date
+
+    from epb import votacoes
+    from epb.fontes import camara_votacoes, senado_votacoes
+
+    desde = date.fromisoformat(args.desde)
+    hoje = date.today()
+    bruto = Path(args.bruto)
+    with Cliente() as cliente:
+        v_cam, p_cam, b_cam = camara_votacoes.coletar(
+            cliente, list(range(desde.year, hoje.year + 1)), bruto
+        )
+        v_cam = [v for v in v_cam if v.data >= args.desde]
+        v_sen, p_sen, b_sen = senado_votacoes.coletar(cliente, desde, hoje, bruto)
+
+    todas = v_cam + v_sen
+    props = votacoes.juntar_proposicoes(p_cam, p_sen)
+    usadas = {v.proposicao for v in todas}
+    props = [p for p in props if p.chave in usadas]
+    print(
+        f"votações: {len(v_cam)} na Câmara, {len(v_sen)} no Senado; "
+        f"{len(props)} proposições; {sum(v.merito for v in todas)} de mérito"
+    )
+    problemas = votacoes.verificar(todas, props)
+    if problemas:
+        for p in problemas:
+            print(f"  sanidade: {p}", file=sys.stderr)
+        print("Votações não gravadas por falha nos testes de sanidade.", file=sys.stderr)
+        return 1
+    votacoes.gravar(Path(args.saida), todas, props, b_cam + b_sen, desde)
+    print(f"  gravado em {args.saida}")
+    return 0
+
+
+def _coletar_despesas(args: argparse.Namespace) -> int:
+    from datetime import date
+
+    from epb import despesas
+    from epb.fontes import cotas
+
+    ano_corrente = date.today().year
+    anos = list(range(args.desde, ano_corrente + 1))
+    with Cliente() as cliente:
+        lista, brutos = cotas.coletar(cliente, anos, Path(args.bruto))
+    por_casa = {c: sum(d.casa == c for d in lista) for c in ("camara", "senado")}
+    print(f"despesas {anos[0]}-{anos[-1]}: {por_casa}")
+    problemas = despesas.verificar(lista, anos, ano_corrente)
+    if problemas:
+        for p in problemas:
+            print(f"  sanidade: {p}", file=sys.stderr)
+        print("Despesas não gravadas por falha nos testes de sanidade.", file=sys.stderr)
+        return 1
+    despesas.gravar(Path(args.saida), despesas.resumir(lista), anos, brutos)
+    print(f"  gravado em {args.saida}")
+    return 0
+
+
+def _coletar_emendas(args: argparse.Namespace) -> int:
+    from epb import emendas
+    from epb.fontes import emendas as fonte
+
+    saida = Path(args.saida)
+    # Os parlamentares vêm da coleta da Câmara e do Senado, feita antes.
+    parlamentares = [
+        json.loads(linha)
+        for casa in ("camara", "senado")
+        if (saida / f"{casa}.jsonl").exists()
+        for linha in (saida / f"{casa}.jsonl").read_text(encoding="utf-8").splitlines()
+        if linha.strip()
+    ]
+    with Cliente() as cliente:
+        lista, brutos = fonte.coletar(cliente, Path(args.bruto))
+    resumo = emendas.resumir(lista, parlamentares)
+    print(f"emendas: {len(lista)} linhas; {len(resumo['pessoas'])} de {len(parlamentares)}")
+    print("  parlamentares em exercício com emendas")
+    problemas = emendas.verificar(lista, resumo, parlamentares)
+    if problemas:
+        for p in problemas:
+            print(f"  sanidade: {p}", file=sys.stderr)
+        print("Emendas não gravadas por falha nos testes de sanidade.", file=sys.stderr)
+        return 1
+    emendas.gravar(saida, resumo, brutos)
+    print(f"  gravado em {saida}")
+    return 0
+
+
+def _coletar_executivo(args: argparse.Namespace) -> int:
+    from datetime import UTC, datetime
+
+    import httpx
+
+    from epb.fontes import ministros, siorg
+
+    with Cliente() as cliente:
+        orgaos, brutos = siorg.coletar(cliente, Path(args.bruto))
+        # Os nomes vêm de páginas de cada ministério; se o gov.br falhar, a estrutura
+        # sai mesmo assim, sem os nomes.
+        try:
+            titulares = ministros.coletar_titulares(cliente, orgaos)
+        except httpx.HTTPError as erro:
+            print(f"  titulares: gov.br indisponível ({erro!r})", file=sys.stderr)
+            titulares = {}
+    ministerios = sum(o.tipo == "ministerio" for o in orgaos)
+    print(f"executivo: {len(orgaos)} órgãos, {ministerios} ministérios")
+    print(f"  titulares encontrados: {len(titulares)} de {len(orgaos) - 1}")
+    problemas = siorg.verificar(orgaos)
+    if problemas:
+        for p in problemas:
+            print(f"  sanidade: {p}", file=sys.stderr)
+        print("Executivo não gravado por falha nos testes de sanidade.", file=sys.stderr)
+        return 1
+    saida = Path(args.saida)
+    saida.mkdir(parents=True, exist_ok=True)
+    with (saida / "executivo.jsonl").open("w", encoding="utf-8") as f:
+        for o in orgaos:
+            t = titulares.get(o.codigo)
+            linha = o.como_dict() | {
+                "titular": {"nome": t.nome, "cargo": t.cargo, "url": t.url} if t else None
+            }
+            f.write(json.dumps(linha, ensure_ascii=False) + "\n")
+    meta = {
+        "fonte": "executivo",
+        "coletado_em": datetime.now(UTC).isoformat(),
+        "urls": [b.url for b in brutos],
+        "sha256": [b.sha256 for b in brutos],
+    }
+    (saida / "executivo.meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(f"  gravado em {saida}")
     return 0
 
 
@@ -94,6 +242,28 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--saida", help="pasta para o JSONL normalizado")
     c.add_argument("--db", default=os.environ.get("DATABASE_URL"))
     c.set_defaults(funcao=_coletar)
+
+    cv = sub.add_parser("coletar-votacoes", help="votações nominais do Plenário nas duas Casas")
+    cv.add_argument("--desde", default="2023-02-01", help="data inicial (AAAA-MM-DD)")
+    cv.add_argument("--bruto", default="dados/bruto")
+    cv.add_argument("--saida", default="dados/normalizado")
+    cv.set_defaults(funcao=_coletar_votacoes)
+
+    cd = sub.add_parser("coletar-despesas", help="cota parlamentar (CEAP) das duas Casas")
+    cd.add_argument("--desde", type=int, default=2023, help="primeiro ano")
+    cd.add_argument("--bruto", default="dados/bruto")
+    cd.add_argument("--saida", default="dados/normalizado")
+    cd.set_defaults(funcao=_coletar_despesas)
+
+    ce = sub.add_parser("coletar-executivo", help="Presidência e ministérios (SIORG)")
+    ce.add_argument("--bruto", default="dados/bruto")
+    ce.add_argument("--saida", default="dados/normalizado")
+    ce.set_defaults(funcao=_coletar_executivo)
+
+    cm = sub.add_parser("coletar-emendas", help="emendas parlamentares (Portal da Transparência)")
+    cm.add_argument("--bruto", default="dados/bruto")
+    cm.add_argument("--saida", default="dados/normalizado")
+    cm.set_defaults(funcao=_coletar_emendas)
 
     m = sub.add_parser("migrar", help="aplica db/migrations")
     m.add_argument("--db", default=os.environ.get("DATABASE_URL"), required=False)

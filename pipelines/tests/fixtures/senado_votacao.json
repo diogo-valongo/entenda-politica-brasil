@@ -1,0 +1,287 @@
+[
+ {
+  "ano": 2019,
+  "casaSessao": "SF",
+  "codigoMateria": 174386,
+  "codigoSessao": 591267,
+  "codigoSessaoLegislativa": 874,
+  "codigoSessaoVotacao": 7106,
+  "dataApresentacao": "2026-05-28",
+  "dataSessao": "2026-10-14",
+  "descricaoVotacao": "Votação nominal da Proposta de Emenda à Constituição nº 221, de 2019, em primeiro turno.",
+  "ementa": "Altera o art. 7º da Constituição Federal para reduzir a duração máxima semanal do trabalho e prever 2 (dois) dias de repouso semanal remunerado, sem qualquer redução salarial; e dá outras providências.",
+  "idProcesso": 9056435,
+  "identificacao": "PEC 221/2019",
+  "informeLegislativo": {
+   "casaColegiado": "SF",
+   "casaEnteAdm": "SF",
+   "codigoColegiado": 1998,
+   "data": "2026-10-14",
+   "id": 2319636,
+   "idEnteAdm": 13594,
+   "idEvento": 11392905,
+   "nomeColegiado": "Plenário do Senado Federal",
+   "nomeEnteAdm": "Secretaria de Atas e Diários",
+   "numeroAutuacao": 1,
+   "siglaColegiado": "PLEN",
+   "siglaEnteAdm": "SEADI"
+  },
+  "numero": "221",
+  "numeroSessao": 134,
+  "resultadoVotacao": "A",
+  "sequencialSessao": 1,
+  "sequencialVotacao": 4420,
+  "sigla": "PEC",
+  "siglaTipoSessao": "DOR",
+  "totalVotosAbstencao": null,
+  "totalVotosNao": null,
+  "totalVotosSim": null,
+  "votacaoSecreta": "N",
+  "votos": [
+   {
+    "codigoParlamentar": 5672,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Alan Rick",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "REPUBLICANOS",
+    "siglaUFParlamentar": "AC",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 5982,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Alessandro Vieira",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "MDB",
+    "siglaUFParlamentar": "SE",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 6358,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Ana Paula Lobato",
+    "sexoParlamentar": "F",
+    "siglaPartidoParlamentar": "PSB",
+    "siglaUFParlamentar": "MA",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 5967,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Angelo Coronel",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "REPUBLICANOS",
+    "siglaUFParlamentar": "BA",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 6009,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Astronauta Marcos Pontes",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "PL",
+    "siglaUFParlamentar": "SP",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 4639,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Beto Faro",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "PT",
+    "siglaUFParlamentar": "PA",
+    "siglaVotoParlamentar": "Sim"
+   }
+  ]
+ },
+ {
+  "ano": 2019,
+  "casaSessao": "SF",
+  "codigoMateria": 174386,
+  "codigoSessao": 591267,
+  "codigoSessaoLegislativa": 874,
+  "codigoSessaoVotacao": 7107,
+  "dataApresentacao": "2026-05-28",
+  "dataSessao": "2026-10-14",
+  "descricaoVotacao": "Votação nominal da Proposta de Emenda à Constituição nº 221, de 2019, em segundo turno.",
+  "ementa": "Altera o art. 7º da Constituição Federal para reduzir a duração máxima semanal do trabalho e prever 2 (dois) dias de repouso semanal remunerado, sem qualquer redução salarial; e dá outras providências.",
+  "idProcesso": 9056435,
+  "identificacao": "PEC 221/2019",
+  "informeLegislativo": {
+   "casaColegiado": "SF",
+   "casaEnteAdm": "SF",
+   "codigoColegiado": 1998,
+   "data": "2026-10-14",
+   "id": 2319636,
+   "idEnteAdm": 13594,
+   "idEvento": 11392905,
+   "nomeColegiado": "Plenário do Senado Federal",
+   "nomeEnteAdm": "Secretaria de Atas e Diários",
+   "numeroAutuacao": 1,
+   "siglaColegiado": "PLEN",
+   "siglaEnteAdm": "SEADI"
+  },
+  "numero": "221",
+  "numeroSessao": 134,
+  "resultadoVotacao": "A",
+  "sequencialSessao": 2,
+  "sequencialVotacao": 4421,
+  "sigla": "PEC",
+  "siglaTipoSessao": "DOR",
+  "totalVotosAbstencao": null,
+  "totalVotosNao": null,
+  "totalVotosSim": null,
+  "votacaoSecreta": "N",
+  "votos": [
+   {
+    "codigoParlamentar": 5672,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Alan Rick",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "REPUBLICANOS",
+    "siglaUFParlamentar": "AC",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 5982,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Alessandro Vieira",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "MDB",
+    "siglaUFParlamentar": "SE",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 6358,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Ana Paula Lobato",
+    "sexoParlamentar": "F",
+    "siglaPartidoParlamentar": "PSB",
+    "siglaUFParlamentar": "MA",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 5967,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Angelo Coronel",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "REPUBLICANOS",
+    "siglaUFParlamentar": "BA",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 6009,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Astronauta Marcos Pontes",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "PL",
+    "siglaUFParlamentar": "SP",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 4639,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Beto Faro",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "PT",
+    "siglaUFParlamentar": "PA",
+    "siglaVotoParlamentar": "Sim"
+   }
+  ]
+ },
+ {
+  "ano": 2026,
+  "casaSessao": "SF",
+  "codigoMateria": 175969,
+  "codigoSessao": 591273,
+  "codigoSessaoLegislativa": 874,
+  "codigoSessaoVotacao": 7108,
+  "dataApresentacao": "2026-10-14",
+  "dataSessao": "2026-10-15",
+  "descricaoVotacao": "Votação nominal do Projeto de Lei Complementar nº 186, de 2026, nos termos do parecer.",
+  "ementa": "Altera a Lei Complementar nº 123, de 14 de dezembro de 2006, para atualizar o limite de receita bruta anual e o número de empregados do Microempreendedor Individual (MEI), conceder remissão de créditos de titularidade da União de sua responsabilidade e dispor sobre a aplicação da medida.",
+  "idProcesso": 9114338,
+  "identificacao": "PLP 186/2026",
+  "informeLegislativo": {
+   "casaColegiado": "SF",
+   "casaEnteAdm": "SF",
+   "codigoColegiado": 1998,
+   "data": "2026-10-15",
+   "id": 2319848,
+   "idEnteAdm": 13594,
+   "idEvento": 11393353,
+   "nomeColegiado": "Plenário do Senado Federal",
+   "nomeEnteAdm": "Secretaria de Atas e Diários",
+   "numeroAutuacao": 1,
+   "siglaColegiado": "PLEN",
+   "siglaEnteAdm": "SEADI"
+  },
+  "numero": "186",
+  "numeroSessao": 135,
+  "resultadoVotacao": "A",
+  "sequencialSessao": 1,
+  "sequencialVotacao": 4422,
+  "sigla": "PLP",
+  "siglaTipoSessao": "DOR",
+  "totalVotosAbstencao": null,
+  "totalVotosNao": null,
+  "totalVotosSim": null,
+  "votacaoSecreta": "N",
+  "votos": [
+   {
+    "codigoParlamentar": 5672,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Alan Rick",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "REPUBLICANOS",
+    "siglaUFParlamentar": "AC",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 5982,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Alessandro Vieira",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "MDB",
+    "siglaUFParlamentar": "SE",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 6358,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Ana Paula Lobato",
+    "sexoParlamentar": "F",
+    "siglaPartidoParlamentar": "PSB",
+    "siglaUFParlamentar": "MA",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 5967,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Angelo Coronel",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "REPUBLICANOS",
+    "siglaUFParlamentar": "BA",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 6009,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Astronauta Marcos Pontes",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "PL",
+    "siglaUFParlamentar": "SP",
+    "siglaVotoParlamentar": "Sim"
+   },
+   {
+    "codigoParlamentar": 4639,
+    "descricaoVotoParlamentar": null,
+    "nomeParlamentar": "Beto Faro",
+    "sexoParlamentar": "M",
+    "siglaPartidoParlamentar": "PT",
+    "siglaUFParlamentar": "PA",
+    "siglaVotoParlamentar": "Sim"
+   }
+  ]
+ }
+]

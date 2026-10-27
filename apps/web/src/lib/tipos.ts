@@ -1,0 +1,123 @@
+export type Casa = "camara" | "senado";
+
+/** Um registro de pipelines/dados/normalizado/<fonte>.jsonl (ver epb.modelo.Parlamentar). */
+export interface ParlamentarBruto {
+  fonte: Casa;
+  id_externo: string;
+  nome_publico: string;
+  nome_civil: string | null;
+  partido: string | null;
+  uf: string;
+  cargo: string;
+  inicio_mandato: string;
+  fim_mandato: string | null;
+  url_foto: string | null;
+  email: string | null;
+  extras: Record<string, unknown>;
+  slug: string;
+}
+
+export interface Parlamentar extends ParlamentarBruto {
+  /** Slug único no site; difere de `slug` só quando dois nomes colidem. */
+  slugSite: string;
+}
+
+export interface MetaFonte {
+  fonte: Casa;
+  coletado_em: string | null;
+  urls: string[];
+}
+
+export interface BaseDados {
+  parlamentares: Parlamentar[];
+  meta: Partial<Record<Casa, MetaFonte>>;
+  /** true quando o build não encontrou a coleta real e usou os dados de exemplo. */
+  exemplo: boolean;
+}
+
+export interface Voto {
+  id_parlamentar: string;
+  nome: string;
+  partido: string | null;
+  uf: string | null;
+  voto: string;
+}
+
+/** Uma linha de votacoes.jsonl (ver epb.modelo.Votacao). */
+export interface Votacao {
+  casa: Casa;
+  id_externo: string;
+  data: string;
+  descricao: string;
+  aprovada: boolean | null;
+  proposicao: string;
+  merito: boolean;
+  votos: Voto[];
+  orientacoes: Record<string, string>;
+}
+
+export type Categoria = "constitucional" | "legislativa" | "estrutural";
+export type Status = "em_andamento" | "concluido";
+
+/** Uma linha de proposicoes.jsonl (ver epb.modelo.Proposicao). */
+export interface Proposicao {
+  chave: string;
+  sigla: string;
+  numero: number;
+  ano: number;
+  ementa: string;
+  categoria: Categoria;
+  situacao: string | null;
+  ids_externos: Partial<Record<Casa, string>>;
+}
+
+/** Resumo da cota parlamentar de uma pessoa (ver epb.despesas.resumir_pessoa). */
+export interface ResumoDespesas {
+  total: number;
+  notas: number;
+  por_ano: Record<string, number>;
+  por_mes: Record<string, number>;
+  por_tipo: { tipo: string; total: number }[];
+  fornecedores: { nome: string; cnpj_cpf: string; total: number; notas: number }[];
+  maiores: {
+    data: string | null;
+    tipo: string;
+    fornecedor: string;
+    cnpj_cpf: string;
+    valor: number;
+    url: string | null;
+  }[];
+}
+
+interface ValoresEmenda {
+  empenhado: number;
+  pago: number;
+}
+
+/** Resumo das emendas de um parlamentar (ver epb.emendas.resumir_pessoa). */
+export interface ResumoEmendas extends ValoresEmenda {
+  emendas: number;
+  por_ano: Record<string, ValoresEmenda>;
+  por_tipo: ({ tipo: string } & ValoresEmenda)[];
+  por_funcao: ({ funcao: string } & ValoresEmenda)[];
+  localidades: ({ localidade: string } & ValoresEmenda)[];
+  maiores: ({
+    codigo: string | null;
+    ano: number;
+    tipo: string;
+    funcao: string;
+    localidade: string;
+    url: string | null;
+  } & ValoresEmenda)[];
+}
+
+/** Uma linha de executivo.jsonl (ver epb.fontes.siorg.Orgao). */
+export interface OrgaoExecutivo {
+  codigo: string;
+  sigla: string;
+  nome: string;
+  tipo: "presidencia" | "ministerio" | "orgao_presidencia";
+  url: string;
+  /** Quem chefia o órgão, lido da página oficial dele; ausente quando não foi encontrado. */
+  titular?: { nome: string; cargo: string; url: string } | null;
+}

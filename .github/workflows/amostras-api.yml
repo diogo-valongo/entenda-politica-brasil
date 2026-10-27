@@ -1,0 +1,39 @@
+# Ferramenta de desenvolvimento: captura respostas reais das APIs e publica no
+# ramo "amostras-api", para escrever coletores e testes com o formato real.
+name: Amostras das APIs
+
+on:
+  pull_request:
+    paths: ["pipelines/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capturar:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e pipelines
+      - run: python pipelines/scripts/capturar_amostras.py "$RUNNER_TEMP/amostras"
+        env:
+          PORTAL_TRANSPARENCIA_CHAVE: ${{ secrets.PORTAL_TRANSPARENCIA_CHAVE }}
+      - name: Resumo das votações coletadas
+        working-directory: pipelines
+        run: |
+          epb coletar-votacoes --saida "$RUNNER_TEMP/votacoes"
+          python scripts/resumir_votacoes.py "$RUNNER_TEMP/votacoes/votacoes.jsonl" "$RUNNER_TEMP/amostras/votacoes_resumo.jsonl"
+      - name: Publicar no ramo amostras-api
+        run: |
+          cd "$RUNNER_TEMP/amostras"
+          git init -q -b amostras-api
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Amostras capturadas em $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" amostras-api

@@ -1,0 +1,191 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { formatarData } from "@/lib/fontes";
+import {
+  carregarProjetos,
+  indicePerfis,
+  placar,
+  porPartido,
+  rotulo,
+  slugProposicao,
+  statusDe,
+  urlOficial,
+  votacoesDa,
+  votacoesDecisivas,
+} from "@/lib/projetos";
+import type { Casa, Proposicao, Votacao, Voto } from "@/lib/tipos";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+const NOME_CASA: Record<Casa, string> = { camara: "Câmara dos Deputados", senado: "Senado Federal" };
+const CATEGORIA = {
+  constitucional: "Mudança na Constituição",
+  legislativa: "Lei",
+  estrutural: "Orçamento e gastos",
+};
+
+function buscar(slug: string): Proposicao | undefined {
+  return carregarProjetos().proposicoes.find((p) => slugProposicao(p.chave) === slug);
+}
+
+export function generateStaticParams() {
+  return carregarProjetos().proposicoes.map((p) => ({ slug: slugProposicao(p.chave) }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const p = buscar((await params).slug);
+  return p ? { title: rotulo(p), description: p.ementa } : {};
+}
+
+function ListaVotos({ casa, votos }: { casa: Casa; votos: Voto[] }) {
+  const perfis = indicePerfis();
+  return (
+    <div className="grupos-partido">
+      {porPartido(votos).map(({ partido, votos: lista }) => (
+        <details key={partido}>
+          <summary>
+            <strong>{partido}</strong> <span className="meta">{lista.length}</span>
+          </summary>
+          <ul>
+            {lista.map((v) => {
+              const perfil = perfis.get(`${casa}:${v.id_parlamentar}`);
+              return (
+                <li key={v.id_parlamentar}>
+                  {perfil ? <Link href={`/pessoa/${perfil.slugSite}/`}>{v.nome}</Link> : v.nome}
+                  {v.uf && <span className="meta"> {v.uf}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+function Decisiva({ v }: { v: Votacao }) {
+  const sim = v.votos.filter((x) => x.voto === "Sim");
+  const nao = v.votos.filter((x) => x.voto === "Não");
+  const p = placar(v);
+  return (
+    <section className="decisiva">
+      <h3>
+        {NOME_CASA[v.casa]}, {formatarData(v.data)}
+      </h3>
+      <p className="discreto">
+        {v.descricao} Resultado:{" "}
+        {v.aprovada === null ? "não informado" : v.aprovada ? "aprovado" : "rejeitado"}. Placar: {p.sim}{" "}
+        Sim, {p.nao} Não, {p.outros} outros votos.
+      </p>
+      <div className="lados">
+        <div>
+          <h4>Apoiaram (votaram Sim): {sim.length}</h4>
+          <ListaVotos casa={v.casa} votos={sim} />
+        </div>
+        <div>
+          <h4>Se opuseram (votaram Não): {nao.length}</h4>
+          <ListaVotos casa={v.casa} votos={nao} />
+        </div>
+      </div>
+      {Object.keys(v.orientacoes).length > 0 && (
+        <p className="fonte">
+          Orientação das bancadas:{" "}
+          {Object.entries(v.orientacoes)
+            .map(([b, o]) => `${b}: ${o}`)
+            .join(" · ")}
+        </p>
+      )}
+    </section>
+  );
+}
+
+export default async function Projeto({ params }: Props) {
+  const p = buscar((await params).slug);
+  if (!p) notFound();
+  const todas = votacoesDa(p.chave);
+  const decisivas = votacoesDecisivas(p.chave);
+  const status = statusDe(p);
+
+  return (
+    <article>
+      <p className="rotulo">
+        <Link href="/projetos/">Projetos</Link> · {CATEGORIA[p.categoria]}
+      </p>
+      <h1>{rotulo(p)}</h1>
+      <p className="lede">{p.ementa}</p>
+      <p>
+        <span className={`selo ${status === "concluido" ? "" : "rascunho"}`}>
+          {status === "concluido" ? "concluído" : "em andamento"}
+        </span>{" "}
+        {p.situacao && <span className="discreto">Situação na Câmara: {p.situacao}</span>}
+      </p>
+
+      <h2>Quem apoiou e quem se opôs</h2>
+      {decisivas.length === 0 ? (
+        <p className="discreto">
+          Nenhuma votação nominal sobre o texto da proposta ainda. As votações abaixo são sobre
+          procedimentos (urgência, requerimentos, destaques) e não mostram apoio ao conteúdo.
+        </p>
+      ) : (
+        <>
+          <p className="discreto">
+            Com base na votação mais recente sobre o texto da proposta em cada Casa. Clique em um
+            partido para ver os nomes.{" "}
+            <Link href="/metodologia/#apoio">Como escolhemos essa votação</Link>.
+          </p>
+          {decisivas.map((v) => (
+            <Decisiva key={`${v.casa}-${v.id_externo}`} v={v} />
+          ))}
+        </>
+      )}
+
+      <h2>Todas as votações nominais</h2>
+      <div className="rolagem">
+        <table className="tabela">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Casa</th>
+              <th>O que foi votado</th>
+              <th>Sim</th>
+              <th>Não</th>
+            </tr>
+          </thead>
+          <tbody>
+            {todas.map((v) => {
+              const pl = placar(v);
+              return (
+                <tr key={`${v.casa}-${v.id_externo}`}>
+                  <td>{v.data.split("-").reverse().join("/")}</td>
+                  <td>{v.casa === "camara" ? "Câmara" : "Senado"}</td>
+                  <td>
+                    {v.descricao}
+                    {!v.merito && <span className="meta"> (procedimento)</span>}
+                  </td>
+                  <td>{pl.sim}</td>
+                  <td>{pl.nao}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Fontes</h2>
+      <ul className="fonte">
+        {(["camara", "senado"] as Casa[]).map((casa) => {
+          const url = urlOficial(p, casa);
+          return url ? (
+            <li key={casa}>
+              Ficha no {casa === "camara" ? "site da Câmara" : "site do Senado"}: <a href={url}>{url}</a>
+            </li>
+          ) : null;
+        })}
+      </ul>
+    </article>
+  );
+}
