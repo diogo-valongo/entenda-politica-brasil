@@ -173,3 +173,19 @@ a.cartao:hover { border-color: var(--accent); }
   .mapa { grid-template-columns: minmax(0, 1fr); }
   .palco { min-height: 440px; }
 }
+
+/* Gastos da cota: barras mensais de uma série só, na cor de destaque. */
+.gastos h3 { margin-top: 1.6rem; }
+.barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 140px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--line);
+}
+.barra { flex: 1; height: 100%; display: flex; align-items: flex-end; min-width: 2px; }
+.barra span { display: block; width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; }
+.barra:hover span { background: var(--ink); }
+.barras-eixo { display: flex; justify-content: space-between; font: 0.8rem var(--mono); color: var(--muted); }
+.tabela .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }

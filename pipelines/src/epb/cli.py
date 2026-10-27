@@ -3,6 +3,8 @@
 epb coletar camara --bruto dados/bruto --saida dados/normalizado
 epb coletar senado --db "$DATABASE_URL"
 epb migrar --db "$DATABASE_URL"
+epb coletar-votacoes --desde 2023-02-01
+epb coletar-despesas --desde 2023
 epb verificar-fontes
 """
 
@@ -116,6 +118,29 @@ def _coletar_votacoes(args: argparse.Namespace) -> int:
     return 0
 
 
+def _coletar_despesas(args: argparse.Namespace) -> int:
+    from datetime import date
+
+    from epb import despesas
+    from epb.fontes import cotas
+
+    ano_corrente = date.today().year
+    anos = list(range(args.desde, ano_corrente + 1))
+    with Cliente() as cliente:
+        lista, brutos = cotas.coletar(cliente, anos, Path(args.bruto))
+    por_casa = {c: sum(d.casa == c for d in lista) for c in ("camara", "senado")}
+    print(f"despesas {anos[0]}-{anos[-1]}: {por_casa}")
+    problemas = despesas.verificar(lista, anos, ano_corrente)
+    if problemas:
+        for p in problemas:
+            print(f"  sanidade: {p}", file=sys.stderr)
+        print("Despesas não gravadas por falha nos testes de sanidade.", file=sys.stderr)
+        return 1
+    despesas.gravar(Path(args.saida), despesas.resumir(lista), anos, brutos)
+    print(f"  gravado em {args.saida}")
+    return 0
+
+
 def _verificar(args: argparse.Namespace) -> int:
     from epb.verificar_fontes import relatorio
 
@@ -145,6 +170,12 @@ def main(argv: list[str] | None = None) -> int:
     cv.add_argument("--bruto", default="dados/bruto")
     cv.add_argument("--saida", default="dados/normalizado")
     cv.set_defaults(funcao=_coletar_votacoes)
+
+    cd = sub.add_parser("coletar-despesas", help="cota parlamentar (CEAP) das duas Casas")
+    cd.add_argument("--desde", type=int, default=2023, help="primeiro ano")
+    cd.add_argument("--bruto", default="dados/bruto")
+    cd.add_argument("--saida", default="dados/normalizado")
+    cd.set_defaults(funcao=_coletar_despesas)
 
     m = sub.add_parser("migrar", help="aplica db/migrations")
     m.add_argument("--db", default=os.environ.get("DATABASE_URL"), required=False)

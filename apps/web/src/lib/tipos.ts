@@ -70,3 +70,21 @@ export interface Proposicao {
   situacao: string | null;
   ids_externos: Partial<Record<Casa, string>>;
 }
+
+/** Resumo da cota parlamentar de uma pessoa (ver epb.despesas.resumir_pessoa). */
+export interface ResumoDespesas {
+  total: number;
+  notas: number;
+  por_ano: Record<string, number>;
+  por_mes: Record<string, number>;
+  por_tipo: { tipo: string; total: number }[];
+  fornecedores: { nome: string; cnpj_cpf: string; total: number; notas: number }[];
+  maiores: {
+    data: string | null;
+    tipo: string;
+    fornecedor: string;
+    cnpj_cpf: string;
+    valor: number;
+    url: string | null;
+  }[];
+}

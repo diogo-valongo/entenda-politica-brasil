@@ -58,6 +58,12 @@ export function carregarBase(): BaseDados {
   return cache;
 }
 
+/** A pasta de onde os outros conjuntos (votações, despesas) são lidos: a mesma dos parlamentares. */
+export function pastaDados(): string {
+  if (carregarBase().exemplo) return EXEMPLO;
+  return process.env.EPB_DADOS ? path.resolve(process.env.EPB_DADOS) : PADRAO_COLETA;
+}
+
 export function buscarPorSlug(slug: string): Parlamentar | undefined {
   return carregarBase().parlamentares.find((p) => p.slugSite === slug);
 }

@@ -1,11 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-import { carregarBase } from "./dados";
+import { carregarBase, pastaDados } from "./dados";
 import type { Casa, Parlamentar, Proposicao, Status, Votacao, Voto } from "./tipos";
-
-const PADRAO_COLETA = path.resolve(process.cwd(), "../../pipelines/dados/normalizado");
-const EXEMPLO = path.resolve(process.cwd(), "dados-exemplo");
 
 export interface BaseProjetos {
   proposicoes: Proposicao[];
@@ -26,11 +23,7 @@ let cache: BaseProjetos | null = null;
 /** Usa a mesma pasta que os parlamentares: coleta real ou dados de exemplo. */
 export function carregarProjetos(): BaseProjetos {
   if (cache) return cache;
-  const pasta = carregarBase().exemplo
-    ? EXEMPLO
-    : process.env.EPB_DADOS
-      ? path.resolve(process.env.EPB_DADOS)
-      : PADRAO_COLETA;
+  const pasta = pastaDados();
   const metaArq = path.join(pasta, "votacoes.meta.json");
   cache = {
     proposicoes: lerLinhas<Proposicao>(path.join(pasta, "proposicoes.jsonl")),

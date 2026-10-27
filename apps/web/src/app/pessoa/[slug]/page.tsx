@@ -11,6 +11,8 @@ import {
   urlApi,
   urlPerfilOficial,
 } from "@/lib/fontes";
+import GastosCota from "@/components/GastosCota";
+import { carregarDespesas, despesasDe } from "@/lib/despesas";
 import { NOME_CASA, SEM_PARTIDO } from "@/lib/grafo";
 import { rotulo, slugProposicao, votosDaPessoa } from "@/lib/projetos";
 
@@ -32,6 +34,7 @@ export default async function Perfil({ params }: Props) {
   if (!p) notFound();
   const meta = carregarBase().meta[p.fonte];
   const votos = votosDaPessoa(p.fonte, p.id_externo);
+  const cota = carregarDespesas();
   const participacao = typeof p.extras.participacao === "string" ? p.extras.participacao : null;
 
   return (
@@ -83,8 +86,7 @@ export default async function Perfil({ params }: Props) {
       <p className="fonte">
         O subsídio é o mesmo para todos os deputados e senadores desde{" "}
         {formatarData(SUBSIDIO.vigenteDesde)}. Fonte: <a href={SUBSIDIO.fonte}>{SUBSIDIO.rotuloFonte}</a>.
-        A cota para despesas do mandato e a verba de gabinete não são salário e aparecerão
-        separadas quando a coleta de gastos estiver pronta.
+        A cota para despesas do mandato não é salário e aparece separada, abaixo.
       </p>
 
       <h2>Fontes deste perfil</h2>
@@ -127,9 +129,17 @@ export default async function Perfil({ params }: Props) {
         </div>
       )}
 
+      <h2>Gastos da cota parlamentar</h2>
+      <GastosCota
+        casa={p.fonte}
+        resumo={despesasDe(p.fonte, p.id_externo)}
+        medianas={cota.medianas[p.fonte] ?? {}}
+        anos={cota.anos}
+      />
+
       <h2>Em breve neste perfil</h2>
       <p className="discreto">
-        Projetos apresentados, gastos da cota parlamentar, histórico de candidaturas e bens
+        Projetos apresentados, histórico de candidaturas e bens
         declarados (TSE), emendas indicadas e sanções registradas.
       </p>
     </article>
