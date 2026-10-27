@@ -168,6 +168,20 @@ def capturar_cotas(cliente: Cliente, saida: Path, indice: list[dict], ano: int) 
         except (zipfile.BadZipFile, ValueError, IndexError) as erro:
             indice.append({"nome": "camara_ceap", "erro": repr(erro)})
 
+    # O CSV traz ideCadastro, o mesmo id da API de deputados (o JSON não traz).
+    url = f"https://www.camara.leg.br/cotas/Ano-{ano}.csv.zip"
+    conteudo = baixar("camara_ceap_csv_zip", url)
+    if conteudo:
+        try:
+            with zipfile.ZipFile(io.BytesIO(conteudo)) as z:
+                texto = z.read(z.namelist()[0]).decode("utf-8-sig")
+            leitor = csv.DictReader(io.StringIO(texto), delimiter=";")
+            linhas = list(leitor)
+            deputados = [linha for linha in linhas if linha.get("cpf")]
+            resumir("camara_ceap_csv", url, deputados[:5] + linhas[:2])
+        except (zipfile.BadZipFile, ValueError, IndexError) as erro:
+            indice.append({"nome": "camara_ceap_csv", "erro": repr(erro)})
+
     candidatos = {
         "senado_ceaps_api": f"https://adm.senado.gov.br/adm-dadosabertos/api/v1/senadores/despesas_ceaps/{ano}",
         "senado_ceaps_csv": f"https://www.senado.leg.br/transparencia/LAI/verba/despesa_ceaps_{ano}.csv",
