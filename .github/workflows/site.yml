@@ -41,6 +41,9 @@ jobs:
           rodar epb coletar camara --bruto dados/bruto --saida dados/normalizado
           rodar epb coletar senado --bruto dados/bruto --saida dados/normalizado
           rodar epb coletar-votacoes --bruto dados/bruto --saida dados/normalizado
+          cd dados/normalizado
+          echo "::notice title=Coleta::$(for f in *.jsonl; do printf '%s: %s linhas. ' "$f" "$(wc -l < "$f")"; done)"
+          python -c "import json,collections; c=collections.Counter((v['casa'],v['merito']) for v in map(json.loads,open('votacoes.jsonl'))); p=collections.Counter(json.loads(l)['categoria'] for l in open('proposicoes.jsonl')); print('::notice title=Votações::', dict(c), dict(p))"
       - name: Gerar site
         working-directory: apps/web
         env:
