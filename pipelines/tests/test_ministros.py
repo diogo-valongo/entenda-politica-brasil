@@ -110,3 +110,27 @@ def test_capitaliza_nomes_em_maiusculas():
         "Marcos Antonio Amaro dos Santos"
     )
     assert ministros.capitalizar("Luiz Marinho") == "Luiz Marinho"
+
+
+def test_subpaginas_poe_gabinete_do_ministro_antes_das_secretarias():
+    base = "https://www.gov.br/mma/"
+    html = """
+    <a href="https://www.gov.br/mma/pt-br/composicao/secex/quem-e-quem">S</a>
+    <a href="https://www.gov.br/mma/pt-br/composicao/gm/quem-e-quem">GM</a>
+    <a href="https://www.gov.br/mma/pt-br/composicao/secretaria-executiva">SE</a>
+    <a href="https://www.gov.br/fazenda/pt-br/central-de-conteudo/discursos-do-ministro">D</a>
+    """
+    assert ministros.subpaginas(html, base) == [
+        base + "pt-br/composicao/gm/quem-e-quem",
+        base + "pt-br/composicao/secex/quem-e-quem",
+        base + "pt-br/composicao/secretaria-executiva",
+    ]
+
+
+def test_descarta_rotulos_e_tratamentos():
+    perfil = "<p>Ministro da Defesa</p><p>Perfil Profissional</p>"
+    assert ministros.extrair_titular(perfil) is None
+    pdf = "<p>Visualizar PDF</p><p>Ministro da Fazenda, Fulano participa de reunião</p>"
+    assert ministros.extrair_titular(pdf) is None
+    mre = "<p>Embaixador Mauro Vieira</p><p>Ministro de Estado das Relações Exteriores</p>"
+    assert ministros.extrair_titular(mre)[0] == "Mauro Vieira"

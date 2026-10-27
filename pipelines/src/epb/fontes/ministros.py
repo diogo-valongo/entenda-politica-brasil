@@ -38,7 +38,8 @@ _CARGO = re.compile(
 _CARGO_INTERINO = re.compile(r"interin[oa]|substitut[oa]", re.IGNORECASE)
 _NOME = re.compile(r"^[A-ZÀ-Ý][A-Za-zÀ-ÿ'.\- ]{4,80}$")
 _NAO_NOME = re.compile(
-    r"minist|secretari|gabinete|assessor|chefe|diretor|composi|quem|agenda|currículo|biografia",
+    r"minist|secretari|gabinete|assessor|chefe|diretor|composi|quem|agenda|currículo|biografia"
+    r"|perfil|profissional|visualizar|\bpdf\b|acesse|saiba|leia",
     re.IGNORECASE,
 )
 
@@ -92,8 +93,12 @@ def _e_nome(linha: str) -> bool:
 _PARTICULAS = {"da", "de", "do", "das", "dos", "e"}
 
 
+_TRATAMENTO = re.compile(r"^(?:embaixador|embaixadora|general|almirante|dr|dra)\.?\s+", re.I)
+
+
 def capitalizar(nome: str) -> str:
     """'MARGARETH MENEZES DA PURIFICAÇÃO' vira 'Margareth Menezes da Purificação'."""
+    nome = _TRATAMENTO.sub("", nome)
     palavras = nome.title().split() if nome.isupper() else nome.split()
     return " ".join(
         p.lower() if i and p.lower() in _PARTICULAS else p for i, p in enumerate(palavras)
@@ -170,7 +175,9 @@ def pagina_html(cliente: Cliente, url: str) -> httpx.Response:
 _HREF = re.compile(r'href="([^"#?]+)"')
 _SUBPAGINA = re.compile(r"ministr|quem-e-quem|composicao", re.IGNORECASE)
 # Galerias e históricos listam ex-ministros.
-_NAO_SUBPAGINA = re.compile(r"galeria|ex-ministr|historic|agenda-d[oa]-|noticia|assunto", re.I)
+_NAO_SUBPAGINA = re.compile(
+    r"galeria|ex-ministr|historic|agenda-d[oa]-|noticia|assunto|discurso|central-de-conteudo", re.I
+)
 MAX_PAGINAS = 12
 
 
@@ -185,11 +192,16 @@ def subpaginas(html: str, base: str) -> list[str]:
         if _NAO_SUBPAGINA.search(url) or re.search(r"\.(pdf|jpe?g|png|docx?)$", url, re.I):
             continue
         vistos.setdefault(url)
-    return sorted(vistos, key=lambda u: not _cita_ministro(u))
+    return sorted(vistos, key=_prioridade)
 
 
 def _cita_ministro(url: str) -> bool:
-    return "ministr" in url.rsplit("/", 1)[-1].lower()
+    """Página do ministro ou do gabinete dele ("/gm/", "gabinete-do-ministro")."""
+    return bool(re.search(r"ministr|/gm(?:/|$)", url.split("/pt-br/", 1)[-1], re.IGNORECASE))
+
+
+def _prioridade(url: str) -> int:
+    return 0 if _cita_ministro(url) else 1 if "quem" in url.lower() else 2
 
 
 def _baixar(cliente: Cliente, url: str) -> httpx.Response | None:
@@ -222,9 +234,9 @@ def buscar_titular(cliente: Cliente, codigo: str, base: str) -> Titular | None:
         novas = [u for u in subpaginas(r.text, base) if u not in vistas]
         # As que citam o ministro passam na frente dos caminhos de costume.
         fila = (
-            [u for u in novas if _cita_ministro(u)]
+            [u for u in novas if _prioridade(u) == 0]
             + fila
-            + [u for u in novas if not _cita_ministro(u)]
+            + sorted((u for u in novas if _prioridade(u) > 0), key=_prioridade)
         )
     return None
 
