@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import ResumoSimples from "@/components/ResumoSimples";
 import { formatarData } from "@/lib/fontes";
 import {
+  autoria,
   carregarProjetos,
   indicePerfis,
   placar,
@@ -69,6 +70,29 @@ function ListaVotos({ casa, votos }: { casa: Casa; votos: Voto[] }) {
   );
 }
 
+function Autoria({ p }: { p: Proposicao }) {
+  const { principais, outros } = autoria(p);
+  if (principais.length === 0) return null;
+  return (
+    <p className="autoria">
+      <span className="autoria-rotulo">{principais.length > 1 ? "Autores" : "Autoria"}</span>{" "}
+      {principais.map((a, i) => (
+        <span key={`${a.nome}-${i}`}>
+          {i > 0 && (i === principais.length - 1 ? " e " : ", ")}
+          {a.href ? <Link href={a.href}>{a.nome}</Link> : <strong>{a.nome}</strong>}
+          {a.detalhe && <span className="meta"> ({a.detalhe})</span>}
+        </span>
+      ))}
+      {outros > 0 && (
+        <span className="meta">
+          {" "}
+          · mais {outros} {outros === 1 ? "parlamentar assinou" : "parlamentares assinaram"} em apoio
+        </span>
+      )}
+    </p>
+  );
+}
+
 function Decisiva({ v }: { v: Votacao }) {
   const sim = v.votos.filter((x) => x.voto === "Sim");
   const nao = v.votos.filter((x) => x.voto === "Não");
@@ -123,15 +147,9 @@ export default async function Projeto({ params }: Props) {
         <Link href="/projetos/">Projetos</Link> · {CATEGORIA[p.categoria]}
       </p>
       <h1>{rotulo(p)}</h1>
-      {resumo ? (
-        <>
-          <ResumoSimples resumo={resumo} fichaOficial={fichas[0]?.url ?? null} />
-          <h2 className="titulo-oficial">Texto oficial (ementa)</h2>
-          <p className="ementa-oficial">{p.ementa}</p>
-        </>
-      ) : (
-        <p className="lede">{p.ementa}</p>
-      )}
+      <Autoria p={p} />
+      <p className="lede">{p.ementa}</p>
+      {resumo && <ResumoSimples resumo={resumo} fichaOficial={fichas[0]?.url ?? null} />}
       <p>
         <span className={`selo ${status === "concluido" ? "" : "rascunho"}`}>
           {status === "concluido" ? "concluído" : "em andamento"}

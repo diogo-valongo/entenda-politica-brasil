@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import IconeResumo from "@/components/IconeResumo";
 import type { Casa, Categoria, Status } from "@/lib/tipos";
 
 export interface ItemProjeto {
@@ -11,6 +12,8 @@ export interface ItemProjeto {
   ementa: string;
   /** Resumo em linguagem simples, quando existe; a lista mostra ele no lugar da ementa. */
   resumo: string | null;
+  /** "Fulano (PT-SP)" ou "Fulano (PT-SP) e mais 2". */
+  autoria: string | null;
   categoria: Categoria;
   status: Status;
   situacao: string | null;
@@ -61,7 +64,8 @@ export default function ListaProjetos({ itens }: { itens: ItemProjeto[] }) {
         (termo === "" ||
           i.rotulo.toLowerCase().includes(termo) ||
           i.ementa.toLowerCase().includes(termo) ||
-          (i.resumo ?? "").toLowerCase().includes(termo)),
+          (i.resumo ?? "").toLowerCase().includes(termo) ||
+          (i.autoria ?? "").toLowerCase().includes(termo)),
     );
   }, [itens, aba, status, busca]);
 
@@ -102,7 +106,7 @@ export default function ListaProjetos({ itens }: { itens: ItemProjeto[] }) {
         <input
           id="busca-projetos"
           type="search"
-          placeholder="Buscar por número ou tema"
+          placeholder="Buscar por número, tema ou autor"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
         />
@@ -117,10 +121,19 @@ export default function ListaProjetos({ itens }: { itens: ItemProjeto[] }) {
               <Link href={`/projetos/${i.slug}/`} className="cartao">
                 <span className="linha-topo">
                   <strong>{i.rotulo}</strong>
-                  <span className={`selo ${i.status === "concluido" ? "" : "rascunho"}`}>
-                    {i.status === "concluido" ? "concluído" : "em andamento"}
+                  <span className="selos">
+                    {i.resumo && (
+                      <span className="selo selo-resumo" title="Tem resumo em palavras simples">
+                        <IconeResumo />
+                        <span className="sr-only">Tem resumo em palavras simples</span>
+                      </span>
+                    )}
+                    <span className={`selo ${i.status === "concluido" ? "" : "rascunho"}`}>
+                      {i.status === "concluido" ? "concluído" : "em andamento"}
+                    </span>
                   </span>
                 </span>
+                {i.autoria && <span className="autoria-card">Autoria: {i.autoria}</span>}
                 <p>{i.resumo ?? i.ementa}</p>
                 <span className="meta">
                   {i.ultimaVotacao && `Última votação em ${i.ultimaVotacao.split("-").reverse().join("/")}`}

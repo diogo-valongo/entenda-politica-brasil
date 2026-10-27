@@ -69,6 +69,19 @@ export interface Proposicao {
   categoria: Categoria;
   situacao: string | null;
   ids_externos: Partial<Record<Casa, string>>;
+  /** Autores principais, na ordem de assinatura (coletas antigas não têm). */
+  autores?: AutorProposicao[];
+  /** Quem só assinou em apoio, como nas PECs. */
+  outros_signatarios?: number;
+}
+
+export interface AutorProposicao {
+  nome: string;
+  tipo: string;
+  casa: Casa | null;
+  id: string | null;
+  partido: string | null;
+  uf: string | null;
 }
 
 /** Resumo da cota parlamentar de uma pessoa (ver epb.despesas.resumir_pessoa). */

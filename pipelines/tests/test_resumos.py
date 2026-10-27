@@ -164,3 +164,21 @@ def test_claude_code_com_erro():
     executar = Execucao({"is_error": True, "result": "limite atingido"})
     with pytest.raises(ValueError, match="limite atingido"):
         resumos.resumir_com_claude_code(prop(), resumos.TextoOficial(), executar)
+
+
+def test_pendentes_comeca_pelas_votadas_mais_recentemente():
+    antiga, nova, sem_votacao = (
+        prop(chave="PL-1-2020"),
+        prop(chave="PL-2-2020"),
+        prop(chave="PL-3-2020"),
+    )
+    linhas = [
+        json.dumps({"proposicao": "PL-1-2020", "data": "2025-03-01"}),
+        json.dumps({"proposicao": "PL-2-2020", "data": "2024-01-01"}),
+        json.dumps({"proposicao": "PL-2-2020", "data": "2026-10-20"}),
+        "",
+    ]
+    datas = resumos.ultimas_votacoes(linhas)
+    assert datas == {"PL-1-2020": "2025-03-01", "PL-2-2020": "2026-10-20"}
+    fila = resumos.pendentes([antiga, sem_votacao, nova], {}, datas)
+    assert [p.chave for p in fila] == ["PL-2-2020", "PL-1-2020", "PL-3-2020"]

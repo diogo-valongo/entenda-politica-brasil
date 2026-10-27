@@ -242,7 +242,13 @@ def _resumir_projetos(args: argparse.Namespace) -> int:
     props = [Proposicao(**json.loads(linha)) for linha in linhas if linha.strip()]
     arquivo = Path(args.arquivo)
     atuais = resumos.ler(arquivo)
-    fila = resumos.pendentes(props, atuais)
+    arquivo_votacoes = Path(args.proposicoes).with_name("votacoes.jsonl")
+    datas = (
+        resumos.ultimas_votacoes(arquivo_votacoes.read_text(encoding="utf-8").splitlines())
+        if arquivo_votacoes.exists()
+        else {}
+    )
+    fila = resumos.pendentes(props, atuais, datas)
     print(f"resumos: {len(atuais)} prontos, {len(fila)} pendentes; gerando até {args.maximo}")
     feitos = falhas = 0
     ia = anthropic.Anthropic() if usar_api else None

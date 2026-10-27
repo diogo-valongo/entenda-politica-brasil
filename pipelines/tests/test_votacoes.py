@@ -168,3 +168,43 @@ def test_verificar_detecta_votos_demais_e_casa_sem_dados():
     assert any("mais votos que cadeiras" in p for p in problemas)
     assert any("camara" in p for p in problemas)
     assert any("sem proposição" in p for p in problemas)
+
+
+def test_camara_autores_separa_proponentes_de_quem_so_assinou():
+    def autor(nome, ordem, proponente, uri="https://dadosabertos.camara.leg.br/api/v2/deputados/"):
+        return {
+            "uri": f"{uri}{ordem}",
+            "nome": nome,
+            "tipo": "Deputado(a)",
+            "ordemAssinatura": ordem,
+            "proponente": proponente,
+        }
+
+    corpo = {"dados": [autor("C", 3, 0), autor("B", 2, 1), autor("A", 1, 1), autor("D", 4, 0)]}
+    principais, outros = camara_votacoes.autores(corpo)
+    assert [a["nome"] for a in principais] == ["A", "B"]
+    assert principais[0] == {
+        "nome": "A",
+        "tipo": "Deputado(a)",
+        "casa": "camara",
+        "id": "1",
+        "partido": None,
+        "uf": None,
+    }
+    assert outros == 2
+
+
+def test_camara_autor_orgao():
+    corpo = {
+        "dados": [
+            {
+                "uri": "https://dadosabertos.camara.leg.br/api/v2/orgaos/253",
+                "nome": "Poder Executivo",
+                "tipo": "Órgão do Poder Executivo",
+                "ordemAssinatura": 1,
+                "proponente": 1,
+            }
+        ]
+    }
+    (autor,), outros = camara_votacoes.autores(corpo)
+    assert (autor["nome"], autor["casa"], autor["id"], outros) == ("Poder Executivo", None, None, 0)
