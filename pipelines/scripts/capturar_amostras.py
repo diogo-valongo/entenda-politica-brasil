@@ -301,23 +301,50 @@ def capturar_portal(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
             indice.append({"nome": f"portal_{nome}", "erro": f"{type(erro).__name__}: {erro}"})
             return None
 
-    # Lista de funções e cargos: procura o código de "Ministro de Estado".
-    achados = []
-    for pagina in range(1, 40):
-        lista = pegar_portal(
-            f"funcoes_{pagina}", "/servidores/funcoes-e-cargos", {"pagina": pagina}
-        )
+    # Lista de funções e cargos: resume as famílias de códigos (CA, DAS, NE...).
+    todas = []
+    for pagina in range(1, 60):
+        try:
+            r = cliente._http.get(
+                f"{base}/servidores/funcoes-e-cargos", params={"pagina": pagina}, headers=cabecalho
+            )
+            lista = r.json() if r.status_code == 200 else []
+        except (httpx.HTTPError, ValueError):
+            lista = []
         if not lista:
             break
-        achados += [f for f in lista if "MINISTR" in json.dumps(f, ensure_ascii=False).upper()]
-        if pagina > 1:
-            (saida / f"portal_funcoes_{pagina}.json").unlink(missing_ok=True)
-    (saida / "portal_funcoes_ministro.json").write_text(
-        json.dumps(achados, ensure_ascii=False, indent=1), encoding="utf-8"
+        todas += lista
+    familias: dict[str, list] = {}
+    for f in todas:
+        prefixo = "".join(c for c in f.get("codigoFuncaoCargo", "") if c.isalpha())
+        familias.setdefault(prefixo, []).append(f)
+    resumo = {p: {"total": len(v), "exemplos": v[:3]} for p, v in sorted(familias.items())}
+    (saida / "portal_funcoes_familias.json").write_text(
+        json.dumps({"total": len(todas), "familias": resumo}, ensure_ascii=False, indent=1),
+        encoding="utf-8",
     )
+    indice.append({"nome": "portal_funcoes", "total": len(todas), "familias": len(familias)})
+
     pegar_portal("orgaos_siape", "/orgaos-siape", {"pagina": 1})
-    # Servidores do Ministério da Saúde (SIAPE 36000), para ver o formato.
-    pegar_portal("servidores_ms", "/servidores", {"orgaoServidorExercicio": "36000", "pagina": 1})
+    # Formas de achar servidores de um ministério (Saúde = 36000 no SIAPE).
+    tentativas = {
+        "servidores_exercicio": {"orgaoServidorExercicio": "36000", "pagina": 1},
+        "servidores_lotacao": {"orgaoServidorLotacao": "36000", "pagina": 1},
+        "servidores_lotacao_ativos": {
+            "orgaoServidorLotacao": "36000",
+            "situacaoServidor": 1,
+            "tipoServidor": 1,
+            "pagina": 1,
+        },
+    }
+    for nome, params in tentativas.items():
+        pegar_portal(nome, "/servidores", params)
+    for prefixo in ("NE", "NES", "CNE"):
+        codigos = [f["codigoFuncaoCargo"] for f in familias.get(prefixo, [])][:2]
+        for codigo in codigos:
+            pegar_portal(
+                f"servidores_{codigo}", "/servidores", {"codigoFuncaoCargo": codigo, "pagina": 1}
+            )
 
 
 if __name__ == "__main__":
