@@ -127,6 +127,7 @@ def main(saida: Path) -> None:
         capturar_cotas(cliente, saida, indice, hoje.year)
         capturar_executivo(cliente, saida, indice)
         capturar_portal(cliente, saida, indice)
+        capturar_ministros(cliente, saida, indice)
 
     (saida / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1))
     for item in indice:
@@ -345,6 +346,44 @@ def capturar_portal(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
             pegar_portal(
                 f"servidores_{codigo}", "/servidores", {"codigoFuncaoCargo": codigo, "pagina": 1}
             )
+
+
+def capturar_ministros(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
+    """Testa a leitura dos titulares nas páginas oficiais de todos os ministérios."""
+    from epb.fontes import ministros, siorg
+
+    try:
+        orgaos, _ = siorg.coletar(cliente)
+    except (httpx.HTTPError, ValueError, KeyError) as erro:
+        indice.append({"nome": "ministros", "erro": repr(erro)})
+        return
+    resultado = []
+    for o in orgaos:
+        if o.tipo == "presidencia":
+            continue
+        linha: dict = {"sigla": o.sigla, "nome": o.nome}
+        try:
+            site = ministros.site_do_orgao(cliente, o.codigo)
+            linha["site"] = site
+            base = ministros.base_govbr(site or "")
+            if base:
+                t = ministros.buscar_titular(cliente, o.codigo, base)
+                linha["titular"] = t.como_dict() if t else None
+                if not t:
+                    # Guarda o começo do texto da página de composição para ajustar a regra.
+                    r = cliente._http.get(base + "pt-br/composicao")
+                    linha["status_composicao"] = r.status_code
+                    linhas = ministros.linhas_de(r.text) if r.status_code == 200 else []
+                    perto = [i for i, x in enumerate(linhas) if "inistr" in x]
+                    linha["trechos"] = [linhas[max(0, i - 2) : i + 3] for i in perto[:4]]
+        except (httpx.HTTPError, ValueError, KeyError) as erro:
+            linha["erro"] = repr(erro)
+        resultado.append(linha)
+    achados = sum(1 for x in resultado if x.get("titular"))
+    (saida / "executivo_titulares.json").write_text(
+        json.dumps(resultado, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    indice.append({"nome": "ministros", "orgaos": len(resultado), "com_titular": achados})
 
 
 if __name__ == "__main__":
