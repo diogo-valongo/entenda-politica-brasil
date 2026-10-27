@@ -2,7 +2,7 @@
 titulo: Por que a transparência do Estado ainda é limitada
 secao: aprenda
 cor: controle
-ordem: 4
+ordem: 5
 resumo: Sete motivos que deixam dados públicos difíceis de achar, de entender ou fora do ar, e como o site lida com cada um.
 status: rascunho
 revisado_em: 2026-10-26

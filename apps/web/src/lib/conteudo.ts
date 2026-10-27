@@ -8,7 +8,7 @@ import { classeDoTermo, marcarEntidades, type ClasseEntidade } from "@/lib/entid
 const PASTA = path.resolve(process.cwd(), "../../content/aprenda");
 
 /** Componentes interativos que o Markdown pode chamar com `<!-- componente:nome -->`. */
-export const COMPONENTES = ["fluxo-tramitacao", "freios-contrapesos"] as const;
+export const COMPONENTES = ["fluxo-tramitacao", "freios-contrapesos", "modelo-mensagem", "calendario-politico"] as const;
 
 /** Um pedaço do corpo: HTML vindo do Markdown ou um componente interativo marcado no texto. */
 export type Parte = { html: string } | { componente: string };
@@ -33,6 +33,8 @@ export interface Pagina {
   revisadoEm?: string;
   /** Cor do cartão no índice: uma classe de entidade ou "poderes" (as três). */
   cor: string;
+  /** Página em destaque no índice, num cartão maior. */
+  destaque: boolean;
   minutos: number;
   html: string;
   introducao: Parte[];
@@ -110,6 +112,7 @@ export function listarPaginas(): Pagina[] {
         status: dados.status ?? "publicado",
         revisadoEm: dados.revisado_em,
         cor: dados.cor ?? "legislativo",
+        destaque: dados.destaque === "sim",
         minutos: Math.max(1, Math.round(semH1.split(/\s+/).length / 200)),
         html,
         ...separarSecoes(html),

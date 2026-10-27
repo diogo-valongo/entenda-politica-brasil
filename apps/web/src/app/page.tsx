@@ -20,7 +20,7 @@ export default function Inicio() {
       <div className="grade">
         <Link href="/aprenda/" className="cartao">
           <h2>Aprenda</h2>
-          <p>Os três poderes, o caminho de uma lei e por que a transparência ainda é limitada.</p>
+          <p>Os três poderes, o caminho de uma lei, como cobrar seus representantes e o calendário das decisões públicas.</p>
         </Link>
         <Link href="/mapa/" className="cartao">
           <h2>Mapa do poder</h2>
