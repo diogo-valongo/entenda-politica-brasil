@@ -124,6 +124,7 @@ def main(saida: Path) -> None:
         )
 
         capturar_cotas(cliente, saida, indice, hoje.year)
+        capturar_executivo(cliente, saida, indice)
 
     (saida / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1))
     for item in indice:
@@ -200,6 +201,35 @@ def capturar_cotas(cliente: Cliente, saida: Path, indice: list[dict], ano: int) 
             inicio = 1 if linhas and "ULTIMA ATUALIZACAO" in linhas[0].upper() else 0
             leitor = csv.DictReader(io.StringIO("\n".join(linhas[inicio:])), delimiter=";")
             resumir(nome, url, [{"_titulo": linhas[0][:200]}] + list(leitor))
+
+
+def capturar_executivo(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
+    """Candidatas a fonte oficial de presidente, vice e ministros."""
+    candidatos = {
+        "siorg_resumida": "https://estruturaorganizacional.dados.gov.br/doc/estrutura-organizacional/resumida?codigoPoder=1&codigoEsfera=1",
+        "siorg_completa_pr": "https://estruturaorganizacional.dados.gov.br/doc/estrutura-organizacional/completa?codigoUnidade=26",
+        "planalto_ministros": "https://www.gov.br/planalto/pt-br/conheca-a-presidencia/ministros",
+        "planalto_composicao": "https://www.gov.br/planalto/pt-br/composicao",
+        "govbr_orgaos": "https://www.gov.br/pt-br/orgaos-do-governo",
+        "eagendas_orgaos": "https://eagendas.cgu.gov.br/api/orgaos",
+    }
+    for nome, url in candidatos.items():
+        try:
+            r = cliente._http.get(url, headers={"Accept": "*/*"})
+            tipo = r.headers.get("content-type", "")
+            ext = "json" if "json" in tipo else "html"
+            (saida / f"executivo_{nome}.{ext}").write_bytes(r.content[:3_000_000])
+            indice.append(
+                {
+                    "nome": nome,
+                    "url": str(r.url),
+                    "status": r.status_code,
+                    "tipo": tipo,
+                    "bytes": len(r.content),
+                }
+            )
+        except httpx.HTTPError as erro:
+            indice.append({"nome": nome, "url": url, "erro": f"{type(erro).__name__}: {erro}"})
 
 
 if __name__ == "__main__":
