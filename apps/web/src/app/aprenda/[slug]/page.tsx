@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
+import CalendarioPolitico from "@/components/CalendarioPolitico";
 import FluxoTramitacao from "@/components/FluxoTramitacao";
 import FreiosContrapesos from "@/components/FreiosContrapesos";
 import LegendaCores from "@/components/LegendaCores";
+import ModeloMensagem from "@/components/ModeloMensagem";
 import { buscarPagina, listarPaginas, type Parte } from "@/lib/conteudo";
 import { formatarData } from "@/lib/fontes";
 
@@ -16,6 +18,8 @@ interface Props {
 const COMPONENTES: Record<string, () => ReactNode> = {
   "fluxo-tramitacao": () => <FluxoTramitacao />,
   "freios-contrapesos": () => <FreiosContrapesos />,
+  "modelo-mensagem": () => <ModeloMensagem />,
+  "calendario-politico": () => <CalendarioPolitico hojeBuild={new Date().toISOString().slice(0, 10)} />,
 };
 
 export function generateStaticParams() {

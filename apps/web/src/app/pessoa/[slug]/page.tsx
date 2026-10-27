@@ -13,6 +13,7 @@ import {
 } from "@/lib/fontes";
 import EmendasParlamentar from "@/components/EmendasParlamentar";
 import GastosCota from "@/components/GastosCota";
+import ModeloMensagem from "@/components/ModeloMensagem";
 import { carregarDespesas, despesasDe } from "@/lib/despesas";
 import { carregarEmendas, emendasDe } from "@/lib/emendas";
 import { NOME_CASA, SEM_PARTIDO } from "@/lib/congresso";
@@ -81,7 +82,9 @@ export default async function Perfil({ params }: Props) {
         {p.email && (
           <div>
             <dt>Contato oficial</dt>
-            <dd>{p.email}</dd>
+            <dd>
+              <a href={`mailto:${p.email}`}>{p.email}</a>
+            </dd>
           </div>
         )}
       </dl>
@@ -90,6 +93,17 @@ export default async function Perfil({ params }: Props) {
         {formatarData(SUBSIDIO.vigenteDesde)}. Fonte: <a href={SUBSIDIO.fonte}>{SUBSIDIO.rotuloFonte}</a>.
         A cota para despesas do mandato não é salário e aparece separada, abaixo.
       </p>
+
+      <details className="cobrar">
+        <summary>
+          <strong>Escreva para {p.nome_publico}</strong>
+          <span className="discreto"> · monte uma mensagem curta sobre uma proposta</span>
+        </summary>
+        <ModeloMensagem email={p.email} destinatario={p.nome_publico} />
+        <p className="discreto">
+          Outros canais e dicas em <Link href="/aprenda/seu-papel/#como-cobrar-os-politicos">Seu papel como cidadão</Link>.
+        </p>
+      </details>
 
       <h2>Fontes deste perfil</h2>
       <ul className="fonte">
