@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import ResumoSimples from "@/components/ResumoSimples";
 import { formatarData } from "@/lib/fontes";
 import {
   carregarProjetos,
@@ -15,6 +16,7 @@ import {
   votacoesDa,
   votacoesDecisivas,
 } from "@/lib/projetos";
+import { resumoDe } from "@/lib/resumos";
 import type { Casa, Proposicao, Votacao, Voto } from "@/lib/tipos";
 
 interface Props {
@@ -38,7 +40,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = buscar((await params).slug);
-  return p ? { title: rotulo(p), description: p.ementa } : {};
+  return p ? { title: rotulo(p), description: resumoDe(p)?.em_uma_frase ?? p.ementa } : {};
 }
 
 function ListaVotos({ casa, votos }: { casa: Casa; votos: Voto[] }) {
@@ -109,6 +111,11 @@ export default async function Projeto({ params }: Props) {
   const todas = votacoesDa(p.chave);
   const decisivas = votacoesDecisivas(p.chave);
   const status = statusDe(p);
+  const resumo = resumoDe(p);
+  const fichas = (["camara", "senado"] as Casa[]).flatMap((casa) => {
+    const url = urlOficial(p, casa);
+    return url ? [{ casa, url }] : [];
+  });
 
   return (
     <article>
@@ -116,7 +123,15 @@ export default async function Projeto({ params }: Props) {
         <Link href="/projetos/">Projetos</Link> · {CATEGORIA[p.categoria]}
       </p>
       <h1>{rotulo(p)}</h1>
-      <p className="lede">{p.ementa}</p>
+      {resumo ? (
+        <>
+          <ResumoSimples resumo={resumo} fichaOficial={fichas[0]?.url ?? null} />
+          <h2 className="titulo-oficial">Texto oficial (ementa)</h2>
+          <p className="ementa-oficial">{p.ementa}</p>
+        </>
+      ) : (
+        <p className="lede">{p.ementa}</p>
+      )}
       <p>
         <span className={`selo ${status === "concluido" ? "" : "rascunho"}`}>
           {status === "concluido" ? "concluído" : "em andamento"}
@@ -177,14 +192,16 @@ export default async function Projeto({ params }: Props) {
 
       <h2>Fontes</h2>
       <ul className="fonte">
-        {(["camara", "senado"] as Casa[]).map((casa) => {
-          const url = urlOficial(p, casa);
-          return url ? (
-            <li key={casa}>
-              Ficha no {casa === "camara" ? "site da Câmara" : "site do Senado"}: <a href={url}>{url}</a>
-            </li>
-          ) : null;
-        })}
+        {fichas.map(({ casa, url }) => (
+          <li key={casa}>
+            Ficha no {casa === "camara" ? "site da Câmara" : "site do Senado"}: <a href={url}>{url}</a>
+          </li>
+        ))}
+        {resumo?.url_texto && (
+          <li>
+            Texto integral usado no resumo: <a href={resumo.url_texto}>{resumo.url_texto}</a>
+          </li>
+        )}
       </ul>
     </article>
   );

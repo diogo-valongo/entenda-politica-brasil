@@ -75,6 +75,22 @@ export default function Metodologia() {
         registro individual, e votações secretas não permitem saber como cada um votou.
       </p>
 
+      <h2 id="resumos">Como fazemos os resumos em palavras simples</h2>
+      <p>
+        O texto oficial de uma lei é escrito em linguagem jurídica. Para cada proposta, um programa
+        envia ao Claude, um modelo de inteligência artificial da Anthropic, a ementa oficial e, quando
+        a Câmara publica, o texto integral como foi apresentado. O pedido é que ele explique o que a
+        proposta faz em palavras do dia a dia, sem opinar se é boa ou ruim e sem acrescentar nada
+        que não esteja no texto.
+      </p>
+      <p>
+        O resumo é gerado uma vez e guardado no repositório público do site, onde qualquer pessoa
+        pode ver o histórico e propor correções. Quando a ementa oficial muda, o resumo antigo sai do
+        ar até ser refeito. Resumos feitos por IA podem errar: o texto oficial aparece sempre logo
+        abaixo, com o link para a ficha na Câmara ou no Senado, e é ele que vale. Mudanças feitas
+        durante a tramitação, como substitutivos, podem não estar no resumo.
+      </p>
+
       <h2>O que o site não publica</h2>
       <ul>
         <li>Relações amorosas e outros aspectos da vida privada.</li>

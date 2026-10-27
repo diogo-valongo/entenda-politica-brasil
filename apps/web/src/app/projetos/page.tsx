@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import ListaProjetos, { type ItemProjeto } from "@/components/ListaProjetos";
 import { formatarDataHora } from "@/lib/fontes";
 import { carregarProjetos, rotulo, slugProposicao, statusDe, votacoesDa } from "@/lib/projetos";
+import { resumoDe } from "@/lib/resumos";
 
 export const metadata: Metadata = {
   title: "Projetos",
@@ -17,6 +18,7 @@ export default function Projetos() {
       slug: slugProposicao(p.chave),
       rotulo: rotulo(p),
       ementa: p.ementa,
+      resumo: resumoDe(p)?.em_uma_frase ?? null,
       categoria: p.categoria,
       status: statusDe(p),
       situacao: p.situacao,
@@ -32,7 +34,8 @@ export default function Projetos() {
       <h1>O que o Congresso votou</h1>
       <p className="lede">
         Propostas que passaram por votação nominal no Plenário da Câmara ou do Senado desde fevereiro
-        de 2023. Em cada uma, você vê como cada parlamentar votou.
+        de 2023. Em cada uma, você vê um resumo em palavras simples, o texto oficial e como cada
+        parlamentar votou.
       </p>
       <ListaProjetos itens={itens} />
       <p className="discreto">
