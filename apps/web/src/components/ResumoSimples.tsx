@@ -1,9 +1,10 @@
 import Link from "next/link";
 
+import IconeResumo from "@/components/IconeResumo";
 import { formatarData } from "@/lib/fontes";
 import type { ResumoProjeto } from "@/lib/tipos";
 
-/** O resumo em linguagem simples, sempre com o aviso de que foi gerado por IA. */
+/** O resumo em linguagem simples, recolhido por padrão e sempre com o aviso de que foi gerado por IA. */
 export default function ResumoSimples({
   resumo,
   fichaOficial,
@@ -12,8 +13,12 @@ export default function ResumoSimples({
   fichaOficial: string | null;
 }) {
   return (
-    <section className="resumo-simples" aria-labelledby="resumo-titulo">
-      <h2 id="resumo-titulo">Em palavras simples</h2>
+    <details className="resumo-simples">
+      <summary>
+        <IconeResumo />
+        <span>Entender em palavras simples</span>
+        <span className="meta">resumo feito por IA</span>
+      </summary>
       <p className="resumo-frase">{resumo.em_uma_frase}</p>
 
       <h3>O que muda</h3>
@@ -54,6 +59,6 @@ export default function ResumoSimples({
         ) : null}
         . <Link href="/metodologia/#resumos">Como fazemos os resumos</Link>.
       </p>
-    </section>
+    </details>
   );
 }

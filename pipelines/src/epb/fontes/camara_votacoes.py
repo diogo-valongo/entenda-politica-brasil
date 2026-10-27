@@ -117,6 +117,27 @@ def situacao(cliente: Cliente, id_proposicao: str) -> str | None:
     return (dados.get("statusProposicao") or {}).get("descricaoSituacao")
 
 
+def autores(corpo: dict) -> tuple[list[dict], int]:
+    """Proponentes em ordem de assinatura; os demais só apoiaram com a assinatura."""
+    lista = sorted(_lista(corpo), key=lambda a: a.get("ordemAssinatura") or 0)
+    principais = [a for a in lista if a.get("proponente") == 1] or lista[:1]
+    saida = []
+    for a in principais:
+        uri = a.get("uri") or ""
+        e_deputado = "/deputados/" in uri
+        saida.append(
+            {
+                "nome": a.get("nome") or "",
+                "tipo": a.get("tipo") or "",
+                "casa": "camara" if e_deputado else None,
+                "id": uri.rsplit("/", 1)[-1] if e_deputado else None,
+                "partido": None,
+                "uf": None,
+            }
+        )
+    return saida, len(lista) - len(principais)
+
+
 def coletar(
     cliente: Cliente, anos: list[int], pasta_bruto: Path | None = None, com_situacao: bool = True
 ) -> tuple[list[Votacao], list[Proposicao], list[RegistroBruto]]:
@@ -140,5 +161,8 @@ def coletar(
             props.setdefault(item.chave, item)
     if com_situacao:
         for p in props.values():
-            p.situacao = situacao(cliente, p.ids_externos["camara"])
+            id_camara = p.ids_externos["camara"]
+            p.situacao = situacao(cliente, id_camara)
+            corpo = cliente.get(f"{API}/proposicoes/{id_camara}/autores").json()
+            p.autores, p.outros_signatarios = autores(corpo)
     return votacoes, list(props.values()), brutos

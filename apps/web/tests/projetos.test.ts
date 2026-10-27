@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  autoria,
+  autoriaCurta,
   carregarProjetos,
   placar,
   porPartido,
@@ -75,5 +77,23 @@ describe("projetos", () => {
     const lista = votosDaPessoa("camara", id);
     expect(lista.length).toBeGreaterThan(0);
     expect(lista.every((x) => x.votacao.merito)).toBe(true);
+  });
+});
+
+describe("autoria", () => {
+  const pec = () => carregarProjetos().proposicoes.find((p) => p.chave === "PEC-1-2025")!;
+
+  it("liga autores em exercício ao perfil, com partido e UF", () => {
+    const { principais, outros } = autoria(pec());
+    expect(principais[0]).toMatchObject({ nome: "Ana Exemplo", detalhe: "AAA-RJ" });
+    expect(principais[0].href).toMatch(/^\/pessoa\/ana-exemplo/);
+    expect(outros).toBe(169);
+    expect(autoriaCurta(pec())).toBe("Ana Exemplo (AAA-RJ) e mais 1");
+  });
+
+  it("mostra o tipo quando o autor é um órgão e nada quando não há autor", () => {
+    const plp = carregarProjetos().proposicoes.find((p) => p.chave === "PLP-5-2025")!;
+    expect(autoriaCurta(plp)).toBe("Poder Executivo (Órgão do Poder Executivo)");
+    expect(autoriaCurta(prop(null))).toBeNull();
   });
 });

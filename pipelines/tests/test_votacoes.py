@@ -102,10 +102,19 @@ def test_senado_janelas_cobrem_o_periodo_sem_buracos():
 
 def test_senado_coleta_agrupa_proposicoes():
     itens = fixture("senado_votacao.json")
-    with cliente_falso(lambda r: httpx.Response(200, json=itens)) as cliente:
+    processo = fixture("senado_processo.json")
+
+    def responder(r: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=processo if "/processo/" in r.url.path else itens)
+
+    with cliente_falso(responder) as cliente:
         votacoes, props, _ = senado_votacoes.coletar(cliente, date(2026, 10, 1), date(2026, 10, 20))
     assert len(votacoes) == 3
     assert sorted(p.chave for p in props) == ["PEC-221-2019", "PLP-186-2026"]
+    # PEC 221/2019 veio da Câmara: o autor é deputado, sem ligação com o código do Senado.
+    assert props[0].autores[0]["nome"] == "Reginaldo Lopes"
+    assert props[0].autores[0]["partido"] == "PT"
+    assert props[0].autores[0]["casa"] is None
 
 
 def test_camara_monta_votacao_do_plenario():
@@ -168,3 +177,68 @@ def test_verificar_detecta_votos_demais_e_casa_sem_dados():
     assert any("mais votos que cadeiras" in p for p in problemas)
     assert any("camara" in p for p in problemas)
     assert any("sem proposição" in p for p in problemas)
+
+
+def test_camara_autores_separa_proponentes_de_quem_so_assinou():
+    def autor(nome, ordem, proponente, uri="https://dadosabertos.camara.leg.br/api/v2/deputados/"):
+        return {
+            "uri": f"{uri}{ordem}",
+            "nome": nome,
+            "tipo": "Deputado(a)",
+            "ordemAssinatura": ordem,
+            "proponente": proponente,
+        }
+
+    corpo = {"dados": [autor("C", 3, 0), autor("B", 2, 1), autor("A", 1, 1), autor("D", 4, 0)]}
+    principais, outros = camara_votacoes.autores(corpo)
+    assert [a["nome"] for a in principais] == ["A", "B"]
+    assert principais[0] == {
+        "nome": "A",
+        "tipo": "Deputado(a)",
+        "casa": "camara",
+        "id": "1",
+        "partido": None,
+        "uf": None,
+    }
+    assert outros == 2
+
+
+def test_camara_autor_orgao():
+    corpo = {
+        "dados": [
+            {
+                "uri": "https://dadosabertos.camara.leg.br/api/v2/orgaos/253",
+                "nome": "Poder Executivo",
+                "tipo": "Órgão do Poder Executivo",
+                "ordemAssinatura": 1,
+                "proponente": 1,
+            }
+        ]
+    }
+    (autor,), outros = camara_votacoes.autores(corpo)
+    assert (autor["nome"], autor["casa"], autor["id"], outros) == ("Poder Executivo", None, None, 0)
+
+
+def test_senado_autor_senador():
+    processo = {
+        "autoriaIniciativa": [
+            {"autor": "B", "siglaTipo": "SENADOR", "ordem": 2, "codigoParlamentar": 2},
+            {
+                "autor": "A",
+                "siglaTipo": "SENADOR",
+                "cargo": "Senador",
+                "ordem": 1,
+                "codigoParlamentar": 5,
+                "siglaPartido": "MDB",
+            },
+        ]
+    }
+    a, b = senado_votacoes.autores(processo)
+    assert (a["nome"], a["casa"], a["id"], a["partido"], a["tipo"]) == (
+        "A",
+        "senado",
+        "5",
+        "MDB",
+        "Senador",
+    )
+    assert b["nome"] == "B"

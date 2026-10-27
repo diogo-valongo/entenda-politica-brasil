@@ -28,6 +28,8 @@ def juntar_proposicoes(*listas: list[Proposicao]) -> list[Proposicao]:
             atual.ids_externos.update(p.ids_externos)
             atual.situacao = atual.situacao or p.situacao
             atual.ementa = atual.ementa or p.ementa
+            if not atual.autores:
+                atual.autores, atual.outros_signatarios = p.autores, p.outros_signatarios
     return sorted(juntas.values(), key=lambda p: (-p.ano, p.sigla, -p.numero))
 
 

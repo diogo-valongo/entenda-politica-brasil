@@ -107,11 +107,23 @@ def main(saida: Path) -> None:
         d1 = (hoje - timedelta(days=45)).strftime("%Y%m%d")
         d2 = hoje.strftime("%Y%m%d")
         pegar("senado_plenario_votacoes", f"{SENADO}/plenario/lista/votacao/{d1}/{d2}.json")
-        pegar(
+        periodo = pegar(
             "senado_votacao_periodo",
             f"{SENADO}/votacao.json",
             {"dataInicio": (hoje - timedelta(days=45)).isoformat(), "dataFim": hoje.isoformat()},
         )
+        # Autoria das matérias do Senado: pelo processo (id da votação) e pela identificação.
+        for item in (periodo or [])[:2]:
+            if item.get("idProcesso"):
+                pegar(
+                    f"senado_processo_{item['idProcesso']}",
+                    f"{SENADO}/processo/{item['idProcesso']}.json",
+                )
+            pegar(
+                f"senado_processo_busca_{item.get('sigla')}_{item.get('numero')}_{item.get('ano')}",
+                f"{SENADO}/processo.json",
+                {"sigla": item.get("sigla"), "numero": item.get("numero"), "ano": item.get("ano")},
+            )
         # Testa se o serviço aceita janelas maiores que a usada na coleta (60 dias).
         pegar(
             "senado_votacao_180dias",

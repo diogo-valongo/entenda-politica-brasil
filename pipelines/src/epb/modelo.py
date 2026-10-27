@@ -94,6 +94,10 @@ class Proposicao:
     categoria: str
     situacao: str | None = None
     ids_externos: dict[str, str] = field(default_factory=dict)
+    # Autores principais, na ordem de assinatura: {nome, tipo, casa, id, partido, uf}.
+    autores: list[dict] = field(default_factory=list)
+    # Quem só assinou para apoiar (PECs pedem 171 assinaturas na Câmara).
+    outros_signatarios: int = 0
 
     def como_dict(self) -> dict:
         return asdict(self)

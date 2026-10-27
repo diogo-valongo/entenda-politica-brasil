@@ -107,14 +107,31 @@ def gravar(arquivo: Path, resumos: dict) -> None:
     arquivo.write_text(json.dumps(corpo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def pendentes(proposicoes: list[Proposicao], resumos: dict) -> list[Proposicao]:
-    """Sem resumo, ou com resumo de outra ementa. Mudança só no texto integral é vista depois."""
-    return [
+def pendentes(
+    proposicoes: list[Proposicao], resumos: dict, ultima_votacao: dict[str, str] | None = None
+) -> list[Proposicao]:
+    """Sem resumo, ou com resumo de outra ementa; as votadas mais recentemente primeiro.
+
+    Mudança só no texto integral é vista depois.
+    """
+    fila = [
         p
         for p in proposicoes
         if p.ementa.strip()
         and (p.chave not in resumos or resumos[p.chave].get("ementa") != p.ementa.strip())
     ]
+    datas = ultima_votacao or {}
+    return sorted(fila, key=lambda p: (datas.get(p.chave, ""), p.ano, p.numero), reverse=True)
+
+
+def ultimas_votacoes(linhas: list[str]) -> dict[str, str]:
+    """Data da votação mais recente de cada proposição, a partir de votacoes.jsonl."""
+    datas: dict[str, str] = {}
+    for linha in linhas:
+        if linha.strip():
+            v = json.loads(linha)
+            datas[v["proposicao"]] = max(datas.get(v["proposicao"], ""), v["data"])
+    return datas
 
 
 def montar_conteudo(p: Proposicao, texto: TextoOficial) -> list[dict]:

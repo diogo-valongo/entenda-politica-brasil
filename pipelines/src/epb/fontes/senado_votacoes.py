@@ -8,12 +8,15 @@ from collections.abc import Iterator
 from datetime import date, timedelta
 from pathlib import Path
 
+import httpx
+
 from epb.bruto import RegistroBruto, guardar
 from epb.http import Cliente
 from epb.merito import e_merito
 from epb.modelo import CATEGORIA_POR_TIPO, Proposicao, Votacao, Voto, chave_proposicao
 
 URL = "https://legis.senado.leg.br/dadosabertos/votacao.json"
+PROCESSO = "https://legis.senado.leg.br/dadosabertos/processo/{id}.json"
 JANELA = timedelta(days=60)
 
 
@@ -64,11 +67,37 @@ def normalizar(item: dict) -> tuple[Votacao, Proposicao] | None:
     return votacao, proposicao
 
 
+def autores(processo: dict) -> list[dict]:
+    """Autores da iniciativa no /processo do Senado (formato conferido em outubro de 2026)."""
+    saida = []
+    for a in sorted(processo.get("autoriaIniciativa") or [], key=lambda a: a.get("ordem") or 0):
+        tipo = (a.get("siglaTipo") or "").upper()
+        senador = tipo == "SENADOR"
+        saida.append(
+            {
+                "nome": a.get("autor") or "",
+                "tipo": a.get("cargo") or a.get("descricaoTipo") or "",
+                "casa": "senado" if senador else None,
+                "id": str(a["codigoParlamentar"])
+                if senador and a.get("codigoParlamentar")
+                else None,
+                "partido": a.get("siglaPartido") or None,
+                "uf": a.get("siglaUf") or None,
+            }
+        )
+    return saida
+
+
 def coletar(
-    cliente: Cliente, inicio: date, fim: date, pasta_bruto: Path | None = None
+    cliente: Cliente,
+    inicio: date,
+    fim: date,
+    pasta_bruto: Path | None = None,
+    com_autores: bool = True,
 ) -> tuple[list[Votacao], list[Proposicao], list[RegistroBruto]]:
     votacoes: list[Votacao] = []
     proposicoes: dict[str, Proposicao] = {}
+    processos: dict[str, int] = {}
     brutos: list[RegistroBruto] = []
     for de, ate in janelas(inicio, fim):
         resposta = cliente.get(
@@ -81,4 +110,13 @@ def coletar(
             if par:
                 votacoes.append(par[0])
                 proposicoes.setdefault(par[1].chave, par[1])
+                if item.get("idProcesso"):
+                    processos.setdefault(par[1].chave, item["idProcesso"])
+    if com_autores:
+        for chave, id_processo in processos.items():
+            try:
+                processo = cliente.get(PROCESSO.format(id=id_processo)).json()
+            except (httpx.HTTPError, ValueError):
+                continue  # autoria é complemento: a falha não derruba a coleta de votos
+            proposicoes[chave].autores = autores(processo)
     return votacoes, list(proposicoes.values()), brutos
