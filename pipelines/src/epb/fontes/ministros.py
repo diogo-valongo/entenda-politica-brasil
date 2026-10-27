@@ -89,6 +89,17 @@ def _e_nome(linha: str) -> bool:
     return bool(_NOME.match(linha)) and not _NAO_NOME.search(linha) and len(linha.split()) >= 2
 
 
+_PARTICULAS = {"da", "de", "do", "das", "dos", "e"}
+
+
+def capitalizar(nome: str) -> str:
+    """'MARGARETH MENEZES DA PURIFICAÇÃO' vira 'Margareth Menezes da Purificação'."""
+    palavras = nome.title().split() if nome.isupper() else nome.split()
+    return " ".join(
+        p.lower() if i and p.lower() in _PARTICULAS else p for i, p in enumerate(palavras)
+    )
+
+
 def extrair_titular(html: str) -> tuple[str, str] | None:
     """Acha o cargo de ministro de Estado e o nome logo antes ou logo depois dele."""
     linhas = linhas_de(html)
@@ -99,13 +110,13 @@ def extrair_titular(html: str) -> tuple[str, str] | None:
         if ":" in linha:
             depois = linha.split(":", 1)[1].strip()
             if _e_nome(depois):
-                return depois, linha.split(":", 1)[0].strip()
+                return capitalizar(depois), linha.split(":", 1)[0].strip()
         for vizinha in (
             linhas[i - 1] if i > 0 else "",
             linhas[i + 1] if i + 1 < len(linhas) else "",
         ):
             if _e_nome(vizinha):
-                return vizinha, linha
+                return capitalizar(vizinha), linha
     return None
 
 

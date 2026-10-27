@@ -100,3 +100,13 @@ def test_subpaginas_segue_links_do_ministro_e_ignora_galeria():
         base + "pt-br/composicao/agenda-de-autoridades/ministro-e-assessorias",
         base + "pt-br/composicao/quem-e-quem-link",
     ]
+
+
+def test_capitaliza_nomes_em_maiusculas():
+    assert ministros.capitalizar("MARGARETH MENEZES DA PURIFICAÇÃO") == (
+        "Margareth Menezes da Purificação"
+    )
+    assert ministros.capitalizar("Marcos Antonio Amaro Dos Santos") == (
+        "Marcos Antonio Amaro dos Santos"
+    )
+    assert ministros.capitalizar("Luiz Marinho") == "Luiz Marinho"
