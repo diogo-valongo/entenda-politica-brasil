@@ -1,6 +1,8 @@
 # Gera os resumos em linguagem simples das proposições que ainda não têm um
 # (ou cuja ementa mudou) e grava em content/resumos/projetos.json no main.
-# Roda antes do workflow Site, que usa o arquivo. Precisa do segredo ANTHROPIC_API_KEY.
+# Roda antes do workflow Site, que usa o arquivo. Usa o segredo ANTHROPIC_API_KEY
+# (API, cobrada por uso) ou CLAUDE_CODE_OAUTH_TOKEN (assinatura Claude, gerado com
+# `claude setup-token`; gasta o limite de uso do plano e tem prioridade se existir).
 name: Resumos dos projetos
 
 on:
@@ -8,7 +10,7 @@ on:
     inputs:
       maximo:
         description: "Quantos resumos novos gerar nesta execução"
-        default: "40"
+        default: "15"
   schedule:
     - cron: "0 8 * * *"  # 5h em Brasília, antes do Site
 
@@ -24,27 +26,32 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TEM_CREDENCIAL: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
-      - if: env.ANTHROPIC_API_KEY == ''
-        run: echo "::warning title=Resumos::Segredo ANTHROPIC_API_KEY não configurado; nada a fazer."
+      - if: env.TEM_CREDENCIAL != 'true'
+        run: echo "::warning title=Resumos::Sem ANTHROPIC_API_KEY nem CLAUDE_CODE_OAUTH_TOKEN; nada a fazer."
       - uses: actions/checkout@v4
-        if: env.ANTHROPIC_API_KEY != ''
+        if: env.TEM_CREDENCIAL == 'true'
         with:
           ref: main
       - uses: actions/setup-python@v5
-        if: env.ANTHROPIC_API_KEY != ''
+        if: env.TEM_CREDENCIAL == 'true'
         with:
           python-version: "3.12"
+      - name: Instalar o Claude Code (para usar a assinatura)
+        if: env.CLAUDE_CODE_OAUTH_TOKEN != ''
+        run: npm install -g @anthropic-ai/claude-code
       - name: Coletar proposições e gerar resumos
-        if: env.ANTHROPIC_API_KEY != ''
+        if: env.TEM_CREDENCIAL == 'true'
         working-directory: pipelines
         run: |
           pip install -e .
           epb coletar-votacoes --bruto dados/bruto --saida dados/normalizado
-          epb resumir-projetos --maximo "${{ inputs.maximo || 40 }}" | tee saida.log
+          epb resumir-projetos --maximo "${{ inputs.maximo || 15 }}" | tee saida.log
           echo "::notice title=Resumos::$(tail -n 1 saida.log)"
       - name: Gravar no main
-        if: env.ANTHROPIC_API_KEY != ''
+        if: env.TEM_CREDENCIAL == 'true'
         run: |
           git add content/resumos/projetos.json
           if git diff --cached --quiet; then

@@ -220,9 +220,17 @@ def _coletar_executivo(args: argparse.Namespace) -> int:
 
 
 def _resumir_projetos(args: argparse.Namespace) -> int:
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("Defina ANTHROPIC_API_KEY para gerar resumos.", file=sys.stderr)
+    # A assinatura tem prioridade: não gasta créditos da API.
+    usar_api = not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")
+    if usar_api and not os.environ.get("ANTHROPIC_API_KEY"):
+        print(
+            "Defina ANTHROPIC_API_KEY (API, cobrada por uso) ou CLAUDE_CODE_OAUTH_TOKEN "
+            "(assinatura Claude, via `claude setup-token`) para gerar resumos.",
+            file=sys.stderr,
+        )
         return 1
+    import subprocess
+
     import anthropic
     import httpx
 
@@ -237,7 +245,7 @@ def _resumir_projetos(args: argparse.Namespace) -> int:
     fila = resumos.pendentes(props, atuais)
     print(f"resumos: {len(atuais)} prontos, {len(fila)} pendentes; gerando até {args.maximo}")
     feitos = falhas = 0
-    ia = anthropic.Anthropic()
+    ia = anthropic.Anthropic() if usar_api else None
     with Cliente() as cliente:
         for p in fila[: args.maximo]:
             id_camara = p.ids_externos.get("camara")
@@ -247,8 +255,17 @@ def _resumir_projetos(args: argparse.Namespace) -> int:
                     if id_camara
                     else resumos.TextoOficial()
                 )
-                atuais[p.chave] = resumos.resumir(ia, p, texto)
-            except (ValueError, httpx.HTTPError, anthropic.APIError) as erro:
+                atuais[p.chave] = (
+                    resumos.resumir(ia, p, texto)
+                    if ia
+                    else resumos.resumir_com_claude_code(p, texto)
+                )
+            except (
+                ValueError,
+                httpx.HTTPError,
+                anthropic.APIError,
+                subprocess.TimeoutExpired,
+            ) as erro:
                 falhas += 1
                 print(f"  {p.chave}: {erro}", file=sys.stderr)
                 continue
@@ -308,7 +325,7 @@ def main(argv: list[str] | None = None) -> int:
     rp = sub.add_parser("resumir-projetos", help="resumos em linguagem simples (API do Claude)")
     rp.add_argument("--proposicoes", default="dados/normalizado/proposicoes.jsonl")
     rp.add_argument("--arquivo", default="../content/resumos/projetos.json")
-    rp.add_argument("--maximo", type=int, default=40, help="resumos novos por execução")
+    rp.add_argument("--maximo", type=int, default=15, help="resumos novos por execução")
     rp.set_defaults(funcao=_resumir_projetos)
 
     m = sub.add_parser("migrar", help="aplica db/migrations")

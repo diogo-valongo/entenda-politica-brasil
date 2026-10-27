@@ -1,4 +1,8 @@
-"""Resumos em linguagem simples das proposições, gerados com a API do Claude.
+"""Resumos em linguagem simples das proposições, gerados com o Claude.
+
+Dois caminhos: a API (ANTHROPIC_API_KEY, cobrada por uso) ou o Claude Code em
+modo não interativo com o token de uma assinatura Claude (CLAUDE_CODE_OAUTH_TOKEN,
+gerado por `claude setup-token`), que gasta o limite do plano e tem prioridade.
 
 Os resumos ficam em content/resumos/projetos.json, no repositório: cada um é
 gerado uma vez, revisável no histórico do git, e só é refeito quando a ementa
@@ -11,6 +15,9 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import os
+import subprocess
+import tempfile
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -151,6 +158,24 @@ def validar(dados: dict) -> list[str]:
     return problemas
 
 
+def _registro(p: Proposicao, texto: TextoOficial, dados: dict, modelo: str) -> dict:
+    problemas = validar(dados)
+    if problemas:
+        raise ValueError("; ".join(problemas))
+    return {
+        "em_uma_frase": dados["em_uma_frase"].strip(),
+        "o_que_muda": [x.strip() for x in dados["o_que_muda"] if x.strip()],
+        "quem_e_afetado": dados["quem_e_afetado"].strip(),
+        "termos": dados["termos"],
+        "ementa": p.ementa.strip(),
+        "base": "texto_integral" if texto.pdf else "ementa",
+        "url_texto": texto.url_texto,
+        "modelo": modelo,
+        "gerado_em": datetime.now(UTC).date().isoformat(),
+        "impressao": impressao(p, texto),
+    }
+
+
 def resumir(cliente_ia, p: Proposicao, texto: TextoOficial) -> dict:
     """Uma chamada à API. Levanta ValueError quando a resposta não serve."""
     resposta = cliente_ia.beta.messages.create(
@@ -166,19 +191,40 @@ def resumir(cliente_ia, p: Proposicao, texto: TextoOficial) -> dict:
     if resposta.stop_reason != "end_turn":
         raise ValueError(f"resposta interrompida ({resposta.stop_reason})")
     texto_json = next(b.text for b in resposta.content if b.type == "text")
-    dados = json.loads(texto_json)
-    problemas = validar(dados)
-    if problemas:
-        raise ValueError("; ".join(problemas))
-    return {
-        "em_uma_frase": dados["em_uma_frase"].strip(),
-        "o_que_muda": [x.strip() for x in dados["o_que_muda"] if x.strip()],
-        "quem_e_afetado": dados["quem_e_afetado"].strip(),
-        "termos": dados["termos"],
-        "ementa": p.ementa.strip(),
-        "base": "texto_integral" if texto.pdf else "ementa",
-        "url_texto": texto.url_texto,
-        "modelo": resposta.model,
-        "gerado_em": datetime.now(UTC).date().isoformat(),
-        "impressao": impressao(p, texto),
-    }
+    return _registro(p, texto, json.loads(texto_json), resposta.model)
+
+
+def resumir_com_claude_code(p: Proposicao, texto: TextoOficial, executar=subprocess.run) -> dict:
+    """Uma execução de `claude -p` numa pasta temporária, só com a ferramenta Read para o PDF."""
+    with tempfile.TemporaryDirectory() as pasta:
+        conteudo = montar_conteudo(p, TextoOficial(**{**texto.__dict__, "pdf": None}))
+        pedido = conteudo[-1]["text"]
+        if texto.pdf:
+            (Path(pasta) / "texto.pdf").write_bytes(texto.pdf)
+            pedido = pedido.replace(
+                "Resuma esta proposição",
+                "O texto integral, como apresentado, está em texto.pdf nesta pasta: leia-o "
+                "com a ferramenta Read antes de resumir.\n\nResuma esta proposição",
+            )
+        comando = [
+            "claude", "-p", pedido,
+            "--model", MODELO,
+            "--system-prompt", SISTEMA,
+            "--output-format", "json",
+            "--json-schema", json.dumps(ESQUEMA),
+            "--tools", "Read",
+            "--allowedTools", "Read",
+            "--no-session-persistence",
+        ]  # fmt: skip
+        # Sem a chave da API no ambiente, o Claude Code usa o token da assinatura.
+        ambiente = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+        saida = executar(
+            comando, cwd=pasta, env=ambiente, capture_output=True, text=True, timeout=600
+        )
+    try:
+        resultado = json.loads(saida.stdout)
+    except json.JSONDecodeError as erro:
+        raise ValueError(f"saída inesperada do Claude Code: {saida.stderr[-300:]}") from erro
+    if resultado.get("is_error") or not resultado.get("structured_output"):
+        raise ValueError(f"Claude Code falhou: {str(resultado.get('result'))[:300]}")
+    return _registro(p, texto, resultado["structured_output"], MODELO)

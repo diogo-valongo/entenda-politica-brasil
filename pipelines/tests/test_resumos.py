@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import httpx
@@ -131,3 +132,35 @@ def test_texto_oficial_sem_pdf_valido():
     texto = camara_textos.texto_oficial(cliente_falso(responder), "123")
     assert texto.url_texto == "https://x/teor"
     assert texto.pdf is None
+
+
+class Execucao:
+    """Imita subprocess.run para `claude -p` e guarda o comando."""
+
+    def __init__(self, saida: dict):
+        self.saida = saida
+        self.chamadas = []
+
+    def __call__(self, comando, cwd, **_kw):
+        self.chamadas.append((comando, sorted(p.name for p in Path(cwd).iterdir())))
+        return SimpleNamespace(stdout=json.dumps(self.saida), stderr="")
+
+
+def test_claude_code_le_o_pdf_e_usa_a_saida_estruturada():
+    executar = Execucao({"is_error": False, "structured_output": RESPOSTA_OK})
+    texto = resumos.TextoOficial(url_texto="https://x/teor.pdf", pdf=b"%PDF-1.4 x")
+    r = resumos.resumir_com_claude_code(prop(), texto, executar)
+
+    comando, arquivos = executar.chamadas[0]
+    assert arquivos == ["texto.pdf"]
+    assert "texto.pdf" in comando[2]
+    assert json.loads(comando[comando.index("--json-schema") + 1]) == resumos.ESQUEMA
+    assert comando[comando.index("--tools") + 1] == "Read"
+    assert r["base"] == "texto_integral"
+    assert r["modelo"] == resumos.MODELO
+
+
+def test_claude_code_com_erro():
+    executar = Execucao({"is_error": True, "result": "limite atingido"})
+    with pytest.raises(ValueError, match="limite atingido"):
+        resumos.resumir_com_claude_code(prop(), resumos.TextoOficial(), executar)

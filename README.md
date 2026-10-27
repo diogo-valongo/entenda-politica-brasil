@@ -28,10 +28,10 @@ epb coletar-votacoes --saida dados/normalizado  # votações nominais do Plenár
 epb coletar-despesas --saida dados/normalizado  # cota parlamentar (CEAP) desde 2023
 epb coletar-executivo --saida dados/normalizado  # Presidência e ministérios (SIORG)
 epb verificar-fontes                           # confere limitações das APIs ao vivo
-epb resumir-projetos --maximo 10               # resumos em linguagem simples (precisa de ANTHROPIC_API_KEY)
+epb resumir-projetos --maximo 10               # resumos em linguagem simples (ANTHROPIC_API_KEY ou CLAUDE_CODE_OAUTH_TOKEN)
 ```
 
-Os resumos ficam em `content/resumos/projetos.json`, versionados no git. Cada um só é refeito quando a ementa oficial muda; um resumo errado pode ser corrigido à mão no arquivo. O workflow "Resumos dos projetos" gera os que faltam todo dia e grava no `main`.
+Os resumos ficam em `content/resumos/projetos.json`, versionados no git. Cada um só é refeito quando a ementa oficial muda; um resumo errado pode ser corrigido à mão no arquivo. O workflow "Resumos dos projetos" gera os que faltam todo dia (15 por padrão) e grava no `main`. Ele usa o Claude Code com o token de uma assinatura Claude quando o segredo `CLAUDE_CODE_OAUTH_TOKEN` existe (gerado com `claude setup-token`; gasta o limite de uso do plano); senão, a API com `ANTHROPIC_API_KEY`, cobrada por uso.
 
 Para gravar no banco, defina `DATABASE_URL` e rode `epb migrar` antes da primeira coleta.
 
