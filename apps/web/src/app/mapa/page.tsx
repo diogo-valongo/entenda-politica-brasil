@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 
+import GovernoFederal from "@/components/GovernoFederal";
 import MapaPoder from "@/components/MapaPoder";
 import { carregarBase } from "@/lib/dados";
+import { carregarExecutivo } from "@/lib/executivo";
 
 export const metadata: Metadata = {
   title: "Mapa do poder",
-  description: "Deputados federais e senadores organizados por Casa e partido, com filtros.",
+  description:
+    "Deputados federais e senadores por Casa e partido, e a estrutura do governo federal.",
 };
 
 export default function Mapa() {
@@ -23,12 +26,23 @@ export default function Mapa() {
   return (
     <>
       <p className="rotulo">Mapa do poder</p>
-      <h1>Quem está no Congresso</h1>
+      <h1>Quem está no poder</h1>
       <p className="lede">
-        Clique em um partido para ver seus parlamentares e em uma pessoa para abrir o perfil. O
-        governo federal, o Judiciário e os estados entram nas próximas etapas.
+        O Congresso Nacional, com cada deputado e senador, e a estrutura do governo federal. O
+        Judiciário e os estados entram nas próximas etapas.
+      </p>
+      <nav className="indice" aria-label="Nesta página">
+        <a href="#congresso">Congresso Nacional</a> · <a href="#governo">Governo federal</a>
+      </nav>
+
+      <h2 id="congresso">Congresso Nacional (Poder Legislativo)</h2>
+      <p className="discreto">
+        Clique em um partido para ver seus parlamentares e em uma pessoa para abrir o perfil.
       </p>
       <MapaPoder pessoas={pessoas} />
+
+      <h2 id="governo">Governo federal (Poder Executivo)</h2>
+      <GovernoFederal base={carregarExecutivo()} />
     </>
   );
 }

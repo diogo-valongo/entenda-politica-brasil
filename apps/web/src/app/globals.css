@@ -189,3 +189,17 @@ a.cartao:hover { border-color: var(--accent); }
 .barra:hover span { background: var(--ink); }
 .barras-eixo { display: flex; justify-content: space-between; font: 0.8rem var(--mono); color: var(--muted); }
 .tabela .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Governo federal: Presidência no topo e grade de órgãos abaixo. */
+.indice { font-size: 0.95rem; margin: 0.5rem 0 1.5rem; }
+.governo-topo { display: flex; justify-content: center; margin: 1rem 0; }
+.cartao.destaque { border-color: var(--node-casa); min-width: min(100%, 320px); text-align: center; display: flex; flex-direction: column; gap: 0.2rem; }
+.grade-orgaos {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.6rem;
+}
+.grade-orgaos .cartao { display: flex; flex-direction: column; gap: 0.2rem; height: 100%; padding: 0.7rem 0.85rem; }
+.governo .cartao strong { font-weight: 600; line-height: 1.25; }

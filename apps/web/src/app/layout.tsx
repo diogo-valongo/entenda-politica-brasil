@@ -55,7 +55,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <footer className="rodape">
           <div className="container">
             <span>
-              Dados abertos da Câmara dos Deputados e do Senado Federal.
+              Dados abertos oficiais do Congresso Nacional e do governo federal.
               {datas.length > 0 && ` Última coleta: ${formatarDataHora(datas[datas.length - 1])}.`}
             </span>
             <span>

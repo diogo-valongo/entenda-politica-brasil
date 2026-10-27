@@ -1,0 +1,63 @@
+{
+ "servico": {
+  "codigoErro": 0
+ },
+ "unidades": [
+  {
+   "codigoUnidade": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/26",
+   "codigoUnidadePai": null,
+   "codigoTipoUnidade": "https://estruturaorganizacional.dados.gov.br/id/tipo-unidade/orgao",
+   "sigla": "PR",
+   "nome": "Presidência da República"
+  },
+  {
+   "codigoUnidade": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/1408",
+   "codigoUnidadePai": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/26",
+   "codigoTipoUnidade": "https://estruturaorganizacional.dados.gov.br/id/tipo-unidade/orgao",
+   "sigla": "VPR",
+   "nome": "Vice-Presidência da República"
+  },
+  {
+   "codigoUnidade": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/2837",
+   "codigoUnidadePai": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/26",
+   "codigoTipoUnidade": "https://estruturaorganizacional.dados.gov.br/id/tipo-unidade/orgao",
+   "sigla": "CC-PR",
+   "nome": "Casa Civil da Presidência da República"
+  },
+  {
+   "codigoUnidade": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/304",
+   "codigoUnidadePai": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/26",
+   "codigoTipoUnidade": "https://estruturaorganizacional.dados.gov.br/id/tipo-unidade/orgao",
+   "sigla": "MS",
+   "nome": "Ministério da Saúde"
+  },
+  {
+   "codigoUnidade": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/308800",
+   "codigoUnidadePai": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/26",
+   "codigoTipoUnidade": "https://estruturaorganizacional.dados.gov.br/id/tipo-unidade/orgao",
+   "sigla": "MF",
+   "nome": "Ministério da Fazenda"
+  },
+  {
+   "codigoUnidade": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/1",
+   "codigoUnidadePai": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/267175",
+   "codigoTipoUnidade": "https://estruturaorganizacional.dados.gov.br/id/tipo-unidade/entidade",
+   "sigla": "FINEP",
+   "nome": "Financiadora de Estudos e Projetos"
+  },
+  {
+   "codigoUnidade": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/1931",
+   "codigoUnidadePai": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/26",
+   "codigoTipoUnidade": "https://estruturaorganizacional.dados.gov.br/id/tipo-unidade/unidade-colegiada",
+   "sigla": "CR",
+   "nome": "Conselho da República"
+  },
+  {
+   "codigoUnidade": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/5000",
+   "codigoUnidadePai": "https://estruturaorganizacional.dados.gov.br/id/unidade-organizacional/304",
+   "codigoTipoUnidade": "https://estruturaorganizacional.dados.gov.br/id/tipo-unidade/unidade-administrativa",
+   "sigla": "SE",
+   "nome": "Secretaria-Executiva"
+  }
+ ]
+}

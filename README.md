@@ -25,6 +25,7 @@ epb coletar camara --saida dados/normalizado   # deputados em exercício
 epb coletar senado --saida dados/normalizado   # senadores em exercício
 epb coletar-votacoes --saida dados/normalizado  # votações nominais do Plenário desde 2023
 epb coletar-despesas --saida dados/normalizado  # cota parlamentar (CEAP) desde 2023
+epb coletar-executivo --saida dados/normalizado  # Presidência e ministérios (SIORG)
 epb verificar-fontes                           # confere limitações das APIs ao vivo
 ```
 

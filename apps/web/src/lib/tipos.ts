@@ -88,3 +88,12 @@ export interface ResumoDespesas {
     url: string | null;
   }[];
 }
+
+/** Uma linha de executivo.jsonl (ver epb.fontes.siorg.Orgao). */
+export interface OrgaoExecutivo {
+  codigo: string;
+  sigla: string;
+  nome: string;
+  tipo: "presidencia" | "ministerio" | "orgao_presidencia";
+  url: string;
+}

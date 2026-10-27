@@ -24,7 +24,7 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
-      - name: Coletar Câmara, Senado, votações e despesas
+      - name: Coletar Congresso, votações, despesas e Executivo
         working-directory: pipelines
         # Os logs completos nem sempre ficam acessíveis; o fim da saída de um
         # comando que falhar vira uma anotação no resumo do job.
@@ -42,6 +42,7 @@ jobs:
           rodar epb coletar senado --bruto dados/bruto --saida dados/normalizado
           rodar epb coletar-votacoes --bruto dados/bruto --saida dados/normalizado
           rodar epb coletar-despesas --bruto dados/bruto --saida dados/normalizado
+          rodar epb coletar-executivo --bruto dados/bruto --saida dados/normalizado
           cd dados/normalizado
           echo "::notice title=Coleta::$(for f in *.jsonl; do printf '%s: %s linhas. ' "$f" "$(wc -l < "$f")"; done)"
           python -c "import json,collections; c=collections.Counter((v['casa'],v['merito']) for v in map(json.loads,open('votacoes.jsonl'))); p=collections.Counter(json.loads(l)['categoria'] for l in open('proposicoes.jsonl')); print('::notice title=Votações::', dict(c), dict(p))"

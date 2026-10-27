@@ -5,6 +5,7 @@ epb coletar senado --db "$DATABASE_URL"
 epb migrar --db "$DATABASE_URL"
 epb coletar-votacoes --desde 2023-02-01
 epb coletar-despesas --desde 2023
+epb coletar-executivo
 epb verificar-fontes
 """
 
@@ -141,6 +142,39 @@ def _coletar_despesas(args: argparse.Namespace) -> int:
     return 0
 
 
+def _coletar_executivo(args: argparse.Namespace) -> int:
+    from datetime import UTC, datetime
+
+    from epb.fontes import siorg
+
+    with Cliente() as cliente:
+        orgaos, brutos = siorg.coletar(cliente, Path(args.bruto))
+    ministerios = sum(o.tipo == "ministerio" for o in orgaos)
+    print(f"executivo: {len(orgaos)} órgãos, {ministerios} ministérios")
+    problemas = siorg.verificar(orgaos)
+    if problemas:
+        for p in problemas:
+            print(f"  sanidade: {p}", file=sys.stderr)
+        print("Executivo não gravado por falha nos testes de sanidade.", file=sys.stderr)
+        return 1
+    saida = Path(args.saida)
+    saida.mkdir(parents=True, exist_ok=True)
+    with (saida / "executivo.jsonl").open("w", encoding="utf-8") as f:
+        for o in orgaos:
+            f.write(json.dumps(o.como_dict(), ensure_ascii=False) + "\n")
+    meta = {
+        "fonte": "executivo",
+        "coletado_em": datetime.now(UTC).isoformat(),
+        "urls": [b.url for b in brutos],
+        "sha256": [b.sha256 for b in brutos],
+    }
+    (saida / "executivo.meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(f"  gravado em {saida}")
+    return 0
+
+
 def _verificar(args: argparse.Namespace) -> int:
     from epb.verificar_fontes import relatorio
 
@@ -176,6 +210,11 @@ def main(argv: list[str] | None = None) -> int:
     cd.add_argument("--bruto", default="dados/bruto")
     cd.add_argument("--saida", default="dados/normalizado")
     cd.set_defaults(funcao=_coletar_despesas)
+
+    ce = sub.add_parser("coletar-executivo", help="Presidência e ministérios (SIORG)")
+    ce.add_argument("--bruto", default="dados/bruto")
+    ce.add_argument("--saida", default="dados/normalizado")
+    ce.set_defaults(funcao=_coletar_executivo)
 
     m = sub.add_parser("migrar", help="aplica db/migrations")
     m.add_argument("--db", default=os.environ.get("DATABASE_URL"), required=False)
