@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { listarPaginas, separarFrontmatter } from "@/lib/conteudo";
+import { COMPONENTES, listarPaginas, separarFrontmatter, separarSecoes } from "@/lib/conteudo";
 
 describe("conteúdo de Aprenda", () => {
   it("lê o frontmatter", () => {
@@ -18,5 +18,23 @@ describe("conteúdo de Aprenda", () => {
       expect(p.html).not.toMatch(/^<h1/);
     }
     expect(paginas.map((p) => p.ordem)).toEqual([...paginas.map((p) => p.ordem)].sort((a, b) => a - b));
+  });
+
+  it("separa seções numeradas e componentes", () => {
+    const { introducao, secoes } = separarSecoes(
+      "<p>Oi</p><h2>1. Sigilo além do necessário</h2><p>a</p><!-- componente:fluxo-tramitacao --><p>b</p><h2>Legislativo</h2>",
+    );
+    expect(introducao).toEqual([{ html: "<p>Oi</p>" }]);
+    expect(secoes[0]).toMatchObject({ id: "sigilo-alem-do-necessario", numero: "1", titulo: "Sigilo além do necessário" });
+    expect(secoes[0].partes).toEqual([{ html: "<p>a</p>" }, { componente: "fluxo-tramitacao" }, { html: "<p>b</p>" }]);
+    expect(secoes[1]).toMatchObject({ classe: "legislativo", partes: [] });
+  });
+
+  it("os marcadores do Markdown só chamam componentes que existem", () => {
+    const usados = listarPaginas().flatMap((p) =>
+      [p.introducao, ...p.secoes.map((s) => s.partes)].flat().flatMap((parte) => ("componente" in parte ? [parte.componente] : [])),
+    );
+    expect(usados).toEqual(expect.arrayContaining(["fluxo-tramitacao", "freios-contrapesos"]));
+    for (const nome of usados) expect(COMPONENTES).toContain(nome);
   });
 });

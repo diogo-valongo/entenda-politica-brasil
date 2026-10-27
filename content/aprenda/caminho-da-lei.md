@@ -1,6 +1,7 @@
 ---
 titulo: O caminho de uma lei
 secao: aprenda
+cor: legislativo
 ordem: 2
 resumo: Da apresentação de um projeto até a publicação no Diário Oficial, com a diferença entre PL, PLP, PEC e medida provisória.
 status: rascunho
@@ -18,6 +19,12 @@ revisado_em: 2026-10-27
 | **PEC** | Proposta de emenda à Constituição | Três quintos em dois turnos em cada Casa: 308 deputados e 49 senadores |
 | **MPV** | Medida provisória, editada pelo presidente | Vale na hora; precisa ser aprovada pelo Congresso por maioria simples |
 | **PLN** | Projeto de lei do Congresso sobre orçamento | Votado em sessão conjunta, depois da Comissão Mista de Orçamento |
+
+## O caminho de cada tipo, etapa por etapa
+
+Escolha o tipo de proposta e acompanhe por onde ela passa. As cores mostram onde cada etapa acontece. Ao lado de cada etapa estão os desvios: quando a proposta é arquivada, perde a validade ou volta para a outra Casa.
+
+<!-- componente:fluxo-tramitacao -->
 
 ## Passo a passo de um projeto de lei
 

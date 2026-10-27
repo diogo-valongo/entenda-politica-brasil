@@ -1,6 +1,7 @@
 ---
 titulo: Os três poderes
 secao: aprenda
+cor: poderes
 ordem: 1
 resumo: Quem faz as leis, quem governa e quem julga, nos níveis federal, estadual e municipal, e como um poder controla o outro.
 status: rascunho
@@ -54,7 +55,6 @@ Alguns órgãos não pertencem a um único poder, ou existem para controlar os o
 
 ## Como um poder controla o outro
 
-- O presidente pode **vetar** uma lei. O Congresso pode **derrubar o veto** com a maioria absoluta dos deputados e dos senadores.
-- O Congresso pode afastar o presidente por **impeachment**. A Câmara autoriza o processo por dois terços dos votos e o Senado julga.
-- O STF pode declarar uma lei **inconstitucional** e anulá-la.
-- O Senado aprova os nomes indicados pelo presidente para o STF, os tribunais superiores, a Procuradoria-Geral da República e as agências reguladoras.
+Nenhum poder manda sozinho: cada um tem formas de frear os outros. É o que se chama de sistema de freios e contrapesos. Escolha um controle para ver quem age sobre quem.
+
+<!-- componente:freios-contrapesos -->
