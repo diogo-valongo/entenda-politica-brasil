@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import sys
 import zipfile
 from datetime import date, timedelta
@@ -125,6 +126,7 @@ def main(saida: Path) -> None:
 
         capturar_cotas(cliente, saida, indice, hoje.year)
         capturar_executivo(cliente, saida, indice)
+        capturar_portal(cliente, saida, indice)
 
     (saida / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1))
     for item in indice:
@@ -264,6 +266,48 @@ def capturar_executivo(cliente: Cliente, saida: Path, indice: list[dict]) -> Non
             )
         except httpx.HTTPError as erro:
             indice.append({"nome": nome, "url": url, "erro": f"{type(erro).__name__}: {erro}"})
+
+
+def capturar_portal(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
+    """API do Portal da Transparência: procura onde aparecem os ministros de Estado."""
+    chave = os.environ.get("PORTAL_TRANSPARENCIA_CHAVE")
+    if not chave:
+        indice.append({"nome": "portal", "erro": "sem PORTAL_TRANSPARENCIA_CHAVE"})
+        return
+    base = "https://api.portaldatransparencia.gov.br/api-de-dados"
+    cabecalho = {"chave-api-dados": chave, "Accept": "application/json"}
+
+    def pegar_portal(nome: str, caminho: str, params: dict | None = None):
+        try:
+            r = cliente._http.get(f"{base}{caminho}", params=params, headers=cabecalho)
+            corpo = r.json() if "json" in r.headers.get("content-type", "") else r.text[:2000]
+            (saida / f"portal_{nome}.json").write_text(
+                json.dumps(corpo, ensure_ascii=False, indent=1), encoding="utf-8"
+            )
+            # A URL vai sem a chave, que segue só no cabeçalho.
+            indice.append({"nome": f"portal_{nome}", "url": str(r.url), "status": r.status_code})
+            return corpo if r.status_code == 200 else None
+        except (httpx.HTTPError, ValueError) as erro:
+            indice.append({"nome": f"portal_{nome}", "erro": f"{type(erro).__name__}: {erro}"})
+            return None
+
+    # Lista de funções e cargos: procura o código de "Ministro de Estado".
+    achados = []
+    for pagina in range(1, 40):
+        lista = pegar_portal(
+            f"funcoes_{pagina}", "/servidores/funcoes-e-cargos", {"pagina": pagina}
+        )
+        if not lista:
+            break
+        achados += [f for f in lista if "MINISTR" in json.dumps(f, ensure_ascii=False).upper()]
+        if pagina > 1:
+            (saida / f"portal_funcoes_{pagina}.json").unlink(missing_ok=True)
+    (saida / "portal_funcoes_ministro.json").write_text(
+        json.dumps(achados, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    pegar_portal("orgaos_siape", "/orgaos-siape", {"pagina": 1})
+    # Servidores do Ministério da Saúde (SIAPE 36000), para ver o formato.
+    pegar_portal("servidores_ms", "/servidores", {"orgaoServidorExercicio": "36000", "pagina": 1})
 
 
 if __name__ == "__main__":

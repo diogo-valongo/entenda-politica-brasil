@@ -21,6 +21,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -e pipelines
       - run: python pipelines/scripts/capturar_amostras.py "$RUNNER_TEMP/amostras"
+        env:
+          PORTAL_TRANSPARENCIA_CHAVE: ${{ secrets.PORTAL_TRANSPARENCIA_CHAVE }}
       - name: Resumo das votações coletadas
         working-directory: pipelines
         run: |
