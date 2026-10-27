@@ -11,8 +11,10 @@ import {
   urlApi,
   urlPerfilOficial,
 } from "@/lib/fontes";
+import EmendasParlamentar from "@/components/EmendasParlamentar";
 import GastosCota from "@/components/GastosCota";
 import { carregarDespesas, despesasDe } from "@/lib/despesas";
+import { carregarEmendas, emendasDe } from "@/lib/emendas";
 import { NOME_CASA, SEM_PARTIDO } from "@/lib/grafo";
 import { rotulo, slugProposicao, votosDaPessoa } from "@/lib/projetos";
 
@@ -137,10 +139,16 @@ export default async function Perfil({ params }: Props) {
         anos={cota.anos}
       />
 
+      <h2>Emendas ao Orçamento</h2>
+      <EmendasParlamentar
+        resumo={emendasDe(p.fonte, p.id_externo)}
+        coletadoEm={carregarEmendas().coletadoEm}
+      />
+
       <h2>Em breve neste perfil</h2>
       <p className="discreto">
         Projetos apresentados, histórico de candidaturas e bens
-        declarados (TSE), emendas indicadas e sanções registradas.
+        declarados (TSE) e sanções registradas.
       </p>
     </article>
   );

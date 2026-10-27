@@ -34,7 +34,7 @@ Uma parte crescente do orçamento federal é decidida por emendas parlamentares.
 - **Emendas de relator ("orçamento secreto"):** não mostravam qual parlamentar tinha indicado o dinheiro. O STF declarou esse modelo inconstitucional em dezembro de 2022 (ADPFs 850, 851, 854 e 1014).
 - **Transferências especiais ("emendas Pix"):** criadas pela EC 105/2019, mandam dinheiro direto para estados e municípios sem um projeto definido na origem. Em 2024 o STF passou a exigir que esses repasses sejam rastreáveis, e em 2026 determinou investigação da Polícia Federal sobre indícios de crimes na destinação.
 
-**Como o site lida:** cada parlamentar terá a lista de emendas que indicou, com destino e valor, a partir do Portal da Transparência.
+**Como o site lida:** o perfil de cada parlamentar mostra as emendas individuais que ele indicou, com destino, área e valores empenhado e pago, a partir do Portal da Transparência. Emendas de bancada e de comissão aparecem só no Portal, porque não têm um autor individual.
 
 ## 4. Cada órgão publica de um jeito
 

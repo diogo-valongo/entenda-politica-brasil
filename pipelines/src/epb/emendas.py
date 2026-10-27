@@ -49,9 +49,11 @@ def resumir_pessoa(emendas: list[Emenda]) -> dict:
     por_ano: dict[int, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     por_funcao: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     locais: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    por_tipo: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     codigos: dict[str, dict] = {}
     for e in emendas:
-        for grupo in (por_ano[e.ano], por_funcao[e.funcao or "Sem área"], locais[e.localidade]):
+        grupos = (por_ano[e.ano], por_funcao[e.funcao or "Sem área"], locais[e.localidade])
+        for grupo in (*grupos, por_tipo[e.tipo]):
             grupo["empenhado"] += e.empenhado
             grupo["pago"] += e.pago
         # Uma emenda pode aparecer em várias linhas (uma por localidade).
@@ -87,6 +89,7 @@ def resumir_pessoa(emendas: list[Emenda]) -> dict:
             str(a): {"empenhado": _r(v["empenhado"]), "pago": _r(v["pago"])}
             for a, v in sorted(por_ano.items())
         },
+        "por_tipo": lista(por_tipo, "tipo"),
         "por_funcao": lista(por_funcao, "funcao"),
         "localidades": lista(locais, "localidade"),
         "maiores": [{**c, "empenhado": _r(c["empenhado"]), "pago": _r(c["pago"])} for c in maiores],

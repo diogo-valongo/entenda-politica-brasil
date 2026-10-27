@@ -69,6 +69,7 @@ def test_casa_por_nome_e_ignora_homonimos_e_bancadas():
     assert p["pago"] == 150000.5
     assert p["por_ano"]["2022"] == {"empenhado": 109783.0, "pago": 50000.5}
     assert p["por_funcao"][0] == {"funcao": "Saúde", "empenhado": 109783.0, "pago": 50000.5}
+    assert p["por_tipo"][0]["tipo"] == "Emenda Individual - Transferências Especiais"
     assert p["maiores"][0]["codigo"] == "202241320015"
     assert [x["localidade"] for x in p["localidades"]][:2] == [
         "SÃO PAULO - SP",

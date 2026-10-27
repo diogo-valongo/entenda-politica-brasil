@@ -89,6 +89,28 @@ export interface ResumoDespesas {
   }[];
 }
 
+interface ValoresEmenda {
+  empenhado: number;
+  pago: number;
+}
+
+/** Resumo das emendas de um parlamentar (ver epb.emendas.resumir_pessoa). */
+export interface ResumoEmendas extends ValoresEmenda {
+  emendas: number;
+  por_ano: Record<string, ValoresEmenda>;
+  por_tipo: ({ tipo: string } & ValoresEmenda)[];
+  por_funcao: ({ funcao: string } & ValoresEmenda)[];
+  localidades: ({ localidade: string } & ValoresEmenda)[];
+  maiores: ({
+    codigo: string | null;
+    ano: number;
+    tipo: string;
+    funcao: string;
+    localidade: string;
+    url: string | null;
+  } & ValoresEmenda)[];
+}
+
 /** Uma linha de executivo.jsonl (ver epb.fontes.siorg.Orgao). */
 export interface OrgaoExecutivo {
   codigo: string;
