@@ -1,4 +1,107 @@
 {
   "aviso": "Resumos gerados automaticamente pela API do Claude a partir dos textos oficiais. Gerados por epb resumir-projetos; corrija à mão quando preciso e mantenha o campo impressao.",
-  "resumos": {}
+  "resumos": {
+    "MPV-1343-2026": {
+      "em_uma_frase": "A medida obriga registrar todo frete de carga feito por rodovia em um código da ANTT. Também cria punições mais duras para quem paga menos que o frete mínimo.",
+      "o_que_muda": [
+        "Todo transporte de carga por rodovia precisa ter um CIOT antes da viagem. Quem não fizer o registro paga multa de R$ 10.500.",
+        "A ANTT deve impedir a emissão do CIOT quando o valor do frete for menor que o piso mínimo.",
+        "Transportadoras que contratam frete abaixo do piso várias vezes podem ter o registro suspenso por 5 a 45 dias ou cancelado por até dois anos.",
+        "Quem contrata frete abaixo do piso de novo pode pagar de R$ 1 milhão a R$ 10 milhões por viagem e ser proibido de contratar fretes.",
+        "Anúncios de frete abaixo do piso recebem as mesmas punições. A suspensão do registro não vale para caminhoneiros autônomos."
+      ],
+      "quem_e_afetado": "Empresas que contratam frete de carga, transportadoras, quem anuncia fretes e os caminhoneiros, que devem receber pelo menos o valor mínimo do frete.",
+      "termos": [
+        {
+          "termo": "Medida provisória",
+          "explicacao": "Regra feita pelo presidente que já vale como lei, mas precisa ser aprovada pelo Congresso depois."
+        },
+        {
+          "termo": "CIOT",
+          "explicacao": "Código que registra cada viagem de carga, com quem contratou, a carga, o trajeto e o valor pago."
+        },
+        {
+          "termo": "Piso mínimo de frete",
+          "explicacao": "Menor valor que a lei permite pagar pelo transporte de uma carga por rodovia."
+        },
+        {
+          "termo": "RNTRC",
+          "explicacao": "Cadastro nacional que o transportador precisa ter para poder trabalhar levando cargas por dinheiro."
+        }
+      ],
+      "ementa": "Altera a Lei nº 13.703, de 8 de agosto de 2018, para criar a obrigatoriedade de cadastramento da operação de transporte e a geração do Código Identificador da Operação de Transporte - CIOT, e para dispor sobre medidas administrativas para o cumprimento da Política Nacional de Pisos Mínimos do Transporte Rodoviário de Cargas.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102087",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "d8e3a2f2ca61b0f3"
+    },
+    "PDL-171-2026": {
+      "em_uma_frase": "O projeto cancela os efeitos do decreto de março de 2026 que aumentou a Estação Ecológica de Taiamã, em Cáceres e Poconé, no Mato Grosso.",
+      "o_que_muda": [
+        "Suspende o Decreto nº 12.887, de 23 de março de 2026, que aumentou o tamanho da Estação Ecológica de Taiamã.",
+        "Desfaz o aumento de 56.959 hectares. Segundo a justificativa, a área total passaria a ser de cerca de 68.502 hectares.",
+        "Se for aprovado, passa a valer no mesmo dia em que for publicado.",
+        "A autora diz que a consulta pública foi desrespeitada e que o aumento atinge fazendas, pecuaristas e pescadores da região."
+      ],
+      "quem_e_afetado": "Segundo a justificativa da autora, são afetados os produtores rurais, os pecuaristas e os pescadores de Cáceres e Poconé (MT), na área da estação ecológica.",
+      "termos": [
+        {
+          "termo": "Projeto de Decreto Legislativo (PDL)",
+          "explicacao": "Proposta que o Congresso usa para, entre outras coisas, cancelar decretos do governo."
+        },
+        {
+          "termo": "Sustar",
+          "explicacao": "Suspender, fazer uma regra deixar de valer."
+        },
+        {
+          "termo": "Estação Ecológica",
+          "explicacao": "Tipo de área protegida voltada à preservação da natureza e à pesquisa científica."
+        },
+        {
+          "termo": "Consulta pública",
+          "explicacao": "Momento em que a população é ouvida antes de o governo tomar uma decisão."
+        }
+      ],
+      "ementa": "Susta os efeitos do Decreto nº 12.887, de 23 de março de 2026, que Amplia a Estação Ecológica de Taiamã, localizada nos Municípios de Cáceres e Poconé, Estado de Mato Grosso.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107168",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "eb5194a3c042d9c6"
+    },
+    "PDL-995-2026": {
+      "em_uma_frase": "O Congresso Nacional escolhe Rodrigo Otávio Soares Pacheco para ser ministro do Tribunal de Contas da União, na vaga que era do ministro Bruno Dantas.",
+      "o_que_muda": [
+        "Rodrigo Otávio Soares Pacheco é escolhido para o cargo de ministro do Tribunal de Contas da União.",
+        "Ele fica com a vaga aberta no cargo que era ocupado pelo ministro Bruno Dantas.",
+        "A escolha passa a valer no dia em que o decreto for publicado."
+      ],
+      "quem_e_afetado": "Rodrigo Otávio Soares Pacheco, escolhido para o cargo, e o Tribunal de Contas da União, que recebe um novo ministro.",
+      "termos": [
+        {
+          "termo": "Tribunal de Contas da União (TCU)",
+          "explicacao": "Órgão que ajuda o Congresso a fiscalizar como o governo federal usa o dinheiro público."
+        },
+        {
+          "termo": "Vacância",
+          "explicacao": "Quando um cargo fica vago, sem ninguém ocupando."
+        },
+        {
+          "termo": "Decreto legislativo",
+          "explicacao": "Tipo de norma aprovada pelo Congresso sobre assuntos que só ele pode decidir."
+        },
+        {
+          "termo": "PDL",
+          "explicacao": "Sigla de Projeto de Decreto Legislativo, a proposta antes de ser aprovada."
+        }
+      ],
+      "ementa": "Escolhe o Senhor Rodrigo Otávio Soares Pacheco para o cargo de Ministro do Tribunal de Contas da União, nos termos do inciso II do § 2º do art. 73 da Constituição Federal, do inciso II do art. 105 da Lei nº 8.443, de 16 de julho de 1992, e do art. 2º do Decreto Legislativo nº 6, de 1993.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176595",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "a1446341bc4f769f"
+    }
+  }
 }
