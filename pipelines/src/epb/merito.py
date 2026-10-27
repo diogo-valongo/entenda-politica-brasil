@@ -17,7 +17,8 @@ _TEXTO = re.compile(
 )
 _PROCEDIMENTO = re.compile(
     r"requerimento|destaque|destacad[oa]|emenda de plenário|emendas? n[ºo°]|redação final"
-    r"|preliminar|admissibilidade|pressupostos constitucionais|adiamento|urgência|retirada de pauta",
+    r"|preliminar|admissibilidade|pressupostos constitucionais|adiamento|urgência"
+    r"|retirada de pauta",
     re.IGNORECASE,
 )
 
