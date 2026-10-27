@@ -6,6 +6,7 @@ epb migrar --db "$DATABASE_URL"
 epb coletar-votacoes --desde 2023-02-01
 epb coletar-despesas --desde 2023
 epb coletar-executivo
+epb coletar-emendas
 epb verificar-fontes
 """
 
@@ -142,6 +143,35 @@ def _coletar_despesas(args: argparse.Namespace) -> int:
     return 0
 
 
+def _coletar_emendas(args: argparse.Namespace) -> int:
+    from epb import emendas
+    from epb.fontes import emendas as fonte
+
+    saida = Path(args.saida)
+    # Os parlamentares vêm da coleta da Câmara e do Senado, feita antes.
+    parlamentares = [
+        json.loads(linha)
+        for casa in ("camara", "senado")
+        if (saida / f"{casa}.jsonl").exists()
+        for linha in (saida / f"{casa}.jsonl").read_text(encoding="utf-8").splitlines()
+        if linha.strip()
+    ]
+    with Cliente() as cliente:
+        lista, brutos = fonte.coletar(cliente, Path(args.bruto))
+    resumo = emendas.resumir(lista, parlamentares)
+    print(f"emendas: {len(lista)} linhas; {len(resumo['pessoas'])} de {len(parlamentares)}")
+    print("  parlamentares em exercício com emendas")
+    problemas = emendas.verificar(lista, resumo, parlamentares)
+    if problemas:
+        for p in problemas:
+            print(f"  sanidade: {p}", file=sys.stderr)
+        print("Emendas não gravadas por falha nos testes de sanidade.", file=sys.stderr)
+        return 1
+    emendas.gravar(saida, resumo, brutos)
+    print(f"  gravado em {saida}")
+    return 0
+
+
 def _coletar_executivo(args: argparse.Namespace) -> int:
     from datetime import UTC, datetime
 
@@ -229,6 +259,11 @@ def main(argv: list[str] | None = None) -> int:
     ce.add_argument("--bruto", default="dados/bruto")
     ce.add_argument("--saida", default="dados/normalizado")
     ce.set_defaults(funcao=_coletar_executivo)
+
+    cm = sub.add_parser("coletar-emendas", help="emendas parlamentares (Portal da Transparência)")
+    cm.add_argument("--bruto", default="dados/bruto")
+    cm.add_argument("--saida", default="dados/normalizado")
+    cm.set_defaults(funcao=_coletar_emendas)
 
     m = sub.add_parser("migrar", help="aplica db/migrations")
     m.add_argument("--db", default=os.environ.get("DATABASE_URL"), required=False)

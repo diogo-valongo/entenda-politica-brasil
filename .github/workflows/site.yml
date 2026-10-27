@@ -42,11 +42,13 @@ jobs:
           rodar epb coletar senado --bruto dados/bruto --saida dados/normalizado
           rodar epb coletar-votacoes --bruto dados/bruto --saida dados/normalizado
           rodar epb coletar-despesas --bruto dados/bruto --saida dados/normalizado
+          rodar epb coletar-emendas --bruto dados/bruto --saida dados/normalizado
           rodar epb coletar-executivo --bruto dados/bruto --saida dados/normalizado
           cd dados/normalizado
           echo "::notice title=Coleta::$(for f in *.jsonl; do printf '%s: %s linhas. ' "$f" "$(wc -l < "$f")"; done)"
           python -c "import json,collections; c=collections.Counter((v['casa'],v['merito']) for v in map(json.loads,open('votacoes.jsonl'))); p=collections.Counter(json.loads(l)['categoria'] for l in open('proposicoes.jsonl')); print('::notice title=Votações::', dict(c), dict(p))"
           python -c "import json; p=json.load(open('despesas.json'))['pessoas']; em=[(c, json.loads(l)['id_externo']) for c in ('camara','senado') for l in open(c+'.jsonl')]; sem=[f'{c}:{i}' for c,i in em if f'{c}:{i}' not in p]; print('::notice title=Despesas::', len(em)-len(sem), 'de', len(em), 'parlamentares em exercício têm despesas; sem despesas:', sem[:15])"
+          python -c "import json; p=json.load(open('emendas.json'))['pessoas']; em=[(c, json.loads(l)) for c in ('camara','senado') for l in open(c+'.jsonl')]; sem=[x['nome_publico'] for c,x in em if f\"{c}:{x['id_externo']}\" not in p]; print('::notice title=Emendas::', len(em)-len(sem), 'de', len(em), 'parlamentares em exercício com emendas; sem emendas:', sem[:40])"
           python -c "import json; o=[json.loads(l) for l in open('executivo.jsonl') if json.loads(l)['tipo']!='presidencia']; sem=[x['sigla'] for x in o if not x.get('titular')]; print('::notice title=Titulares::', len(o)-len(sem), 'de', len(o), 'órgãos com nome do titular; sem nome:', sem)"
       - name: Gerar site
         working-directory: apps/web
