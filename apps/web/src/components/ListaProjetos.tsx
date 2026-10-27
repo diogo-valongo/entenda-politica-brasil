@@ -26,7 +26,8 @@ const ABAS: { id: Categoria; nome: string; explicacao: string }[] = [
   {
     id: "estrutural",
     nome: "Orçamento e gastos",
-    explicacao: "Projetos de lei do Congresso sobre o orçamento (PLN).",
+    explicacao:
+      "Projetos de lei do Congresso sobre o orçamento (PLN). Eles são votados em sessão conjunta do Congresso, cujos votos ainda não coletamos; aparecem aqui quando passam por votação nominal na Câmara ou no Senado.",
   },
 ];
 

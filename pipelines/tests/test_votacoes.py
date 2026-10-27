@@ -35,6 +35,36 @@ from epb.merito import e_merito
             "Votação nominal da Emenda nº 2 ao Projeto de Lei Complementar nº 18, destacada.",
             False,
         ),
+        (
+            "Emenda nº 8 (Substitutivo) ao PL nº 896/2023, nos termos do parecer.",
+            True,
+        ),
+        (
+            "Votação nominal da PEC nº 66/2023, nos termos do parecer, ressalvados os destaques.",
+            True,
+        ),
+        (
+            "Votação do PLV nº 12/2023 e Pressupostos Constitucionais da MPV nº 1.154/2023.",
+            True,
+        ),
+        (
+            "Projeto de Lei nº 2.384/2023 e das Emendas nºs 23 e 26, de redação.",
+            True,
+        ),
+        (
+            "Emenda Aglutinativa Substitutiva à Proposta de Emenda à Constituição nº 31.",
+            True,
+        ),
+        (
+            "Emenda nº 2.223 ao Substitutivo do Relator ao PLP nº 68/2024, destacada.",
+            False,
+        ),
+        (
+            "Dispositivos do art. 12 do Substitutivo ao PLP nº 175/2024, destacados.",
+            False,
+        ),
+        ("Rejeitada a Emenda de Plenário ao Substitutivo. Sim: 194; Não: 207.", False),
+        ("Votação nominal da Mensagem nº 25, de 2026 - Fulano (ONU).", False),
         ("Rejeitado o Requerimento. Sim: 11; Não: 387; Total: 398.", False),
         ("Aprovada a Redação Final assinada pelo relator.", False),
         ("Aprovado, em apreciação preliminar, o Parecer da Comissão Mista.", False),
