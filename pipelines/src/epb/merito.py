@@ -16,11 +16,19 @@ _TEXTO = re.compile(
     re.IGNORECASE,
 )
 _PROCEDIMENTO = re.compile(
-    r"requerimento|destaque|emenda de plenário|emendas? n[ºo°]|redação final|preliminar"
-    r"|admissibilidade|pressupostos constitucionais|adiamento|urgência|retirada de pauta",
+    r"requerimento|destaque|destacad[oa]|emenda de plenário|emendas? n[ºo°]|redação final"
+    r"|preliminar|admissibilidade|pressupostos constitucionais|adiamento|urgência|retirada de pauta",
     re.IGNORECASE,
 )
 
 
+# "Aprovado o projeto, ressalvados os destaques" é a votação do texto: os
+# destaques vêm depois, em votações próprias.
+_RESSALVA = re.compile(
+    r"ressalvad[oa]s?\s+(?:os|o|as|a)?\s*(?:destaques?|emendas?)[^,.;]*", re.IGNORECASE
+)
+
+
 def e_merito(descricao: str) -> bool:
-    return bool(_TEXTO.search(descricao)) and not _PROCEDIMENTO.search(descricao)
+    texto = _RESSALVA.sub("", descricao)
+    return bool(_TEXTO.search(texto)) and not _PROCEDIMENTO.search(texto)

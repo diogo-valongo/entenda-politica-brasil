@@ -24,6 +24,17 @@ from epb.merito import e_merito
             True,
         ),
         ("Aprovado o Substitutivo do Senado Federal ao Projeto de Lei nº 1.435, de 2023.", True),
+        (
+            "Votação nominal do Projeto de Lei Complementar nº 18, de 2021, nos termos dos "
+            "pareceres, ressalvados os destaques.",
+            True,
+        ),
+        ("Aprovado o Projeto de Lei nº 2.338, de 2023, ressalvados os destaques.", True),
+        ("Votação nominal do Art. 13 do Projeto de Lei Complementar nº 114, destacado.", False),
+        (
+            "Votação nominal da Emenda nº 2 ao Projeto de Lei Complementar nº 18, destacada.",
+            False,
+        ),
         ("Rejeitado o Requerimento. Sim: 11; Não: 387; Total: 398.", False),
         ("Aprovada a Redação Final assinada pelo relator.", False),
         ("Aprovado, em apreciação preliminar, o Parecer da Comissão Mista.", False),

@@ -21,6 +21,11 @@ jobs:
           python-version: "3.12"
       - run: pip install -e pipelines
       - run: python pipelines/scripts/capturar_amostras.py "$RUNNER_TEMP/amostras"
+      - name: Resumo das votações coletadas
+        working-directory: pipelines
+        run: |
+          epb coletar-votacoes --saida "$RUNNER_TEMP/votacoes"
+          python scripts/resumir_votacoes.py "$RUNNER_TEMP/votacoes/votacoes.jsonl" "$RUNNER_TEMP/amostras/votacoes_resumo.jsonl"
       - name: Publicar no ramo amostras-api
         run: |
           cd "$RUNNER_TEMP/amostras"
