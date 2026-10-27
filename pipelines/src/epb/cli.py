@@ -219,6 +219,46 @@ def _coletar_executivo(args: argparse.Namespace) -> int:
     return 0
 
 
+def _resumir_projetos(args: argparse.Namespace) -> int:
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print("Defina ANTHROPIC_API_KEY para gerar resumos.", file=sys.stderr)
+        return 1
+    import anthropic
+    import httpx
+
+    from epb import resumos
+    from epb.fontes import camara_textos
+    from epb.modelo import Proposicao
+
+    linhas = Path(args.proposicoes).read_text(encoding="utf-8").splitlines()
+    props = [Proposicao(**json.loads(linha)) for linha in linhas if linha.strip()]
+    arquivo = Path(args.arquivo)
+    atuais = resumos.ler(arquivo)
+    fila = resumos.pendentes(props, atuais)
+    print(f"resumos: {len(atuais)} prontos, {len(fila)} pendentes; gerando até {args.maximo}")
+    feitos = falhas = 0
+    ia = anthropic.Anthropic()
+    with Cliente() as cliente:
+        for p in fila[: args.maximo]:
+            id_camara = p.ids_externos.get("camara")
+            try:
+                texto = (
+                    camara_textos.texto_oficial(cliente, id_camara)
+                    if id_camara
+                    else resumos.TextoOficial()
+                )
+                atuais[p.chave] = resumos.resumir(ia, p, texto)
+            except (ValueError, httpx.HTTPError, anthropic.APIError) as erro:
+                falhas += 1
+                print(f"  {p.chave}: {erro}", file=sys.stderr)
+                continue
+            feitos += 1
+            # Grava a cada resumo: uma falha no meio não perde o que já foi pago.
+            resumos.gravar(arquivo, atuais)
+    print(f"  {feitos} gerados, {falhas} com falha, gravados em {arquivo}")
+    return 1 if falhas and not feitos else 0
+
+
 def _verificar(args: argparse.Namespace) -> int:
     from epb.verificar_fontes import relatorio
 
@@ -264,6 +304,12 @@ def main(argv: list[str] | None = None) -> int:
     cm.add_argument("--bruto", default="dados/bruto")
     cm.add_argument("--saida", default="dados/normalizado")
     cm.set_defaults(funcao=_coletar_emendas)
+
+    rp = sub.add_parser("resumir-projetos", help="resumos em linguagem simples (API do Claude)")
+    rp.add_argument("--proposicoes", default="dados/normalizado/proposicoes.jsonl")
+    rp.add_argument("--arquivo", default="../content/resumos/projetos.json")
+    rp.add_argument("--maximo", type=int, default=40, help="resumos novos por execução")
+    rp.set_defaults(funcao=_resumir_projetos)
 
     m = sub.add_parser("migrar", help="aplica db/migrations")
     m.add_argument("--db", default=os.environ.get("DATABASE_URL"), required=False)

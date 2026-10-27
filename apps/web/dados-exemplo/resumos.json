@@ -1,0 +1,33 @@
+{
+  "aviso": "Resumos fictícios, no mesmo formato de content/resumos/projetos.json.",
+  "resumos": {
+    "PEC-1-2025": {
+      "em_uma_frase": "Muda a Constituição para que todo gasto do governo seja publicado na internet de um jeito que qualquer pessoa consiga baixar e conferir.",
+      "o_que_muda": [
+        "Todos os gastos públicos passam a ser publicados em formato aberto.",
+        "A regra vale para governo federal, estados e municípios."
+      ],
+      "quem_e_afetado": "Governos, que precisam publicar os dados, e qualquer pessoa que queira acompanhar como o dinheiro público é gasto.",
+      "termos": [
+        { "termo": "Formato aberto", "explicacao": "Arquivo que qualquer programa lê, como uma planilha, e não só uma imagem ou PDF." },
+        { "termo": "PEC", "explicacao": "Proposta de Emenda à Constituição: muda a lei mais importante do país." }
+      ],
+      "ementa": "Proposta fictícia que altera a Constituição para exigir publicação em formato aberto de todos os gastos públicos.",
+      "base": "ementa",
+      "url_texto": null,
+      "modelo": "exemplo",
+      "gerado_em": "2026-10-27"
+    },
+    "PL-10-2025": {
+      "em_uma_frase": "Cria regras para que autoridades mostrem ao público com quem se reúnem e o que fazem no dia a dia de trabalho.",
+      "o_que_muda": ["Autoridades passam a ter que divulgar suas agendas de trabalho."],
+      "quem_e_afetado": "Ministros e outras autoridades, e quem quer saber com quem eles se encontram.",
+      "termos": [],
+      "ementa": "Projeto fictício que cria regras para a divulgação de agendas de autoridades.",
+      "base": "ementa",
+      "url_texto": null,
+      "modelo": "exemplo",
+      "gerado_em": "2026-10-27"
+    }
+  }
+}

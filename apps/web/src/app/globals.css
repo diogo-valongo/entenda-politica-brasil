@@ -207,3 +207,25 @@ a.cartao:hover { border-color: var(--accent); }
 .governo .cartao a.meta:hover { color: var(--accent); }
 .governo .titular { font-size: 15px; color: var(--ink); text-decoration-color: var(--line); }
 .governo .titular:hover { color: var(--accent); }
+
+/* Projeto: resumo em linguagem simples acima do texto oficial. */
+.resumo-simples {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin: 16px 0 8px;
+  max-width: 72ch;
+}
+.resumo-simples h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--accent); }
+.resumo-simples h3 { margin: 16px 0 4px; font-size: 1rem; }
+.resumo-simples p, .resumo-simples ul { margin: 0; }
+.resumo-simples ul { padding-left: 1.2rem; }
+.resumo-frase { font-size: 1.2rem; line-height: 1.45; }
+.termos { margin: 0; display: grid; gap: 6px; }
+.termos dt { font-weight: 700; display: inline; }
+.termos dt::after { content: ": "; }
+.termos dd { display: inline; margin: 0; }
+.resumo-aviso { margin-top: 16px !important; font-size: 14px; color: var(--muted); }
+.titulo-oficial { font-size: 1rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 20px 0 4px; }
+.ementa-oficial { color: var(--muted); max-width: 72ch; margin: 0; }

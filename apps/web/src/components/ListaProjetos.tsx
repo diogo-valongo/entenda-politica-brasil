@@ -9,6 +9,8 @@ export interface ItemProjeto {
   slug: string;
   rotulo: string;
   ementa: string;
+  /** Resumo em linguagem simples, quando existe; a lista mostra ele no lugar da ementa. */
+  resumo: string | null;
   categoria: Categoria;
   status: Status;
   situacao: string | null;
@@ -58,7 +60,8 @@ export default function ListaProjetos({ itens }: { itens: ItemProjeto[] }) {
         (status === "todos" || i.status === status) &&
         (termo === "" ||
           i.rotulo.toLowerCase().includes(termo) ||
-          i.ementa.toLowerCase().includes(termo)),
+          i.ementa.toLowerCase().includes(termo) ||
+          (i.resumo ?? "").toLowerCase().includes(termo)),
     );
   }, [itens, aba, status, busca]);
 
@@ -118,7 +121,7 @@ export default function ListaProjetos({ itens }: { itens: ItemProjeto[] }) {
                     {i.status === "concluido" ? "concluído" : "em andamento"}
                   </span>
                 </span>
-                <p>{i.ementa}</p>
+                <p>{i.resumo ?? i.ementa}</p>
                 <span className="meta">
                   {i.ultimaVotacao && `Última votação em ${i.ultimaVotacao.split("-").reverse().join("/")}`}
                   {i.casas.length > 0 && ` · ${i.casas.map((c) => NOME_CASA[c]).join(" e ")}`}

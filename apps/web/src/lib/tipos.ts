@@ -121,3 +121,17 @@ export interface OrgaoExecutivo {
   /** Quem chefia o órgão, lido da página oficial dele; ausente quando não foi encontrado. */
   titular?: { nome: string; cargo: string; url: string } | null;
 }
+
+/** Resumo em linguagem simples de uma proposição (ver epb.resumos). */
+export interface ResumoProjeto {
+  em_uma_frase: string;
+  o_que_muda: string[];
+  quem_e_afetado: string;
+  termos: { termo: string; explicacao: string }[];
+  /** A ementa que foi resumida: se a oficial mudou, o resumo não aparece. */
+  ementa: string;
+  base: "texto_integral" | "ementa";
+  url_texto: string | null;
+  modelo: string;
+  gerado_em: string;
+}

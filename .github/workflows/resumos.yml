@@ -1,0 +1,58 @@
+# Gera os resumos em linguagem simples das proposições que ainda não têm um
+# (ou cuja ementa mudou) e grava em content/resumos/projetos.json no main.
+# Roda antes do workflow Site, que usa o arquivo. Precisa do segredo ANTHROPIC_API_KEY.
+name: Resumos dos projetos
+
+on:
+  workflow_dispatch:
+    inputs:
+      maximo:
+        description: "Quantos resumos novos gerar nesta execução"
+        default: "40"
+  schedule:
+    - cron: "0 8 * * *"  # 5h em Brasília, antes do Site
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resumos
+  cancel-in-progress: false
+
+jobs:
+  resumir:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - if: env.ANTHROPIC_API_KEY == ''
+        run: echo "::warning title=Resumos::Segredo ANTHROPIC_API_KEY não configurado; nada a fazer."
+      - uses: actions/checkout@v4
+        if: env.ANTHROPIC_API_KEY != ''
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        if: env.ANTHROPIC_API_KEY != ''
+        with:
+          python-version: "3.12"
+      - name: Coletar proposições e gerar resumos
+        if: env.ANTHROPIC_API_KEY != ''
+        working-directory: pipelines
+        run: |
+          pip install -e .
+          epb coletar-votacoes --bruto dados/bruto --saida dados/normalizado
+          epb resumir-projetos --maximo "${{ inputs.maximo || 40 }}" | tee saida.log
+          echo "::notice title=Resumos::$(tail -n 1 saida.log)"
+      - name: Gravar no main
+        if: env.ANTHROPIC_API_KEY != ''
+        run: |
+          git add content/resumos/projetos.json
+          if git diff --cached --quiet; then
+            echo "Nenhum resumo novo."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Resumos em linguagem simples: novas proposições"
+          git pull --rebase origin main
+          git push origin HEAD:main

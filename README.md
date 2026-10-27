@@ -12,6 +12,7 @@ O plano completo do produto está em [docs/plano.md](docs/plano.md).
 | `apps/web/` | Site em Next.js, gerado como páginas estáticas |
 | `pipelines/` | Coletores em Python das fontes oficiais (Câmara e Senado por enquanto) |
 | `content/aprenda/` | Textos didáticos do site, em Markdown |
+| `content/resumos/` | Resumos em linguagem simples das proposições, gerados com a API do Claude |
 | `.github/workflows/` | CI, coleta diária, geração do site e verificação semanal das APIs |
 
 ## Rodando os coletores
@@ -27,7 +28,10 @@ epb coletar-votacoes --saida dados/normalizado  # votações nominais do Plenár
 epb coletar-despesas --saida dados/normalizado  # cota parlamentar (CEAP) desde 2023
 epb coletar-executivo --saida dados/normalizado  # Presidência e ministérios (SIORG)
 epb verificar-fontes                           # confere limitações das APIs ao vivo
+epb resumir-projetos --maximo 10               # resumos em linguagem simples (precisa de ANTHROPIC_API_KEY)
 ```
+
+Os resumos ficam em `content/resumos/projetos.json`, versionados no git. Cada um só é refeito quando a ementa oficial muda; um resumo errado pode ser corrigido à mão no arquivo. O workflow "Resumos dos projetos" gera os que faltam todo dia e grava no `main`.
 
 Para gravar no banco, defina `DATABASE_URL` e rode `epb migrar` antes da primeira coleta.
 
