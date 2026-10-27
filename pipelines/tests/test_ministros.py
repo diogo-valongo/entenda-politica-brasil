@@ -37,3 +37,25 @@ def test_base_govbr():
     assert ministros.base_govbr("https://www.gov.br/saude/pt-br") == "https://www.gov.br/saude/"
     assert ministros.base_govbr("https://gov.br/mec") == "https://www.gov.br/mec/"
     assert ministros.base_govbr("https://www2.planalto.gov.br") is None
+
+
+LISTA = """
+<a href="https://www.gov.br/saude/pt-br/">Ministério da Saúde</a>
+<a href="http://www.gov.br/mdh/pt-br/">Ministério dos Direitos Humanos e Cidadania</a>
+<a href="https://www.gov.br/mdr/pt-br/">Ministério da Integração e Desenvolvimento Regional</a>
+<a href="http://www.gov.br/casacivil/pt-br/">Casa Civil</a>
+<a href="https://www.gov.br/pt-br/servicos">Serviços</a>
+"""
+
+
+def test_casa_nomes_do_siorg_com_a_lista_do_govbr():
+    sites = ministros.sites_govbr(LISTA)
+    assert sites["Ministério da Saúde"] == "https://www.gov.br/saude/"
+    assert ministros.casar("Ministério dos Direitos Humanos e da Cidadania", sites).endswith(
+        "/mdh/"
+    )
+    assert ministros.casar(
+        "Ministério da Integração e do Desenvolvimento Regional", sites
+    ).endswith("/mdr/")
+    assert ministros.casar("Casa Civil da Presidência da República", sites).endswith("/casacivil/")
+    assert ministros.casar("Ministério dos Transportes", sites) is None

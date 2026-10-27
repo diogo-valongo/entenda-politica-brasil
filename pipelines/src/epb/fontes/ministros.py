@@ -2,13 +2,16 @@
 
 Não há cadastro aberto de quem ocupa cada cargo. Cada ministério publica a sua
 "Composição" ou "Quem é quem", com o nome do titular seguido do cargo
-("MINISTRO(A) DE ESTADO DA SAÚDE"). O endereço do site vem do SIORG. Só entra o
-nome encontrado junto do cargo, com o link da página de onde foi lido.
+("MINISTRO(A) DE ESTADO DA SAÚDE"). O endereço de cada site vem da lista oficial
+de órgãos do gov.br. Só entra o nome encontrado junto do cargo, com o link da
+página de onde foi lido.
 """
 
 from __future__ import annotations
 
+import html as html_lib
 import re
+import unicodedata
 from dataclasses import asdict, dataclass
 from html.parser import HTMLParser
 
@@ -16,10 +19,7 @@ import httpx
 
 from epb.http import Cliente
 
-URL_COMPLETA = (
-    "https://estruturaorganizacional.dados.gov.br/doc/estrutura-organizacional/completa"
-    "?codigoUnidade={codigo}"
-)
+URL_ORGAOS = "https://www.gov.br/pt-br/orgaos-do-governo"
 CAMINHOS = (
     "pt-br/composicao",
     "pt-br/composicao/quem-e-quem",
@@ -103,17 +103,40 @@ def extrair_titular(html: str) -> tuple[str, str] | None:
     return None
 
 
-def site_do_orgao(cliente: Cliente, codigo: str) -> str | None:
-    """Endereço do site institucional, conforme o cadastro do órgão no SIORG."""
-    r = cliente.get(URL_COMPLETA.format(codigo=codigo))
-    for unidade in r.json().get("unidades", []):
-        if unidade.get("codigoUnidade", "").rstrip("/").endswith(f"/{codigo}"):
-            for contato in unidade.get("contato") or []:
-                for site in contato.get("site") or []:
-                    endereco = (site.get("site") or "").strip()
-                    if endereco:
-                        return endereco if endereco.startswith("http") else f"https://{endereco}"
-    return None
+_LINK = re.compile(
+    r'<a[^>]+href="(https?://(?:www\.)?gov\.br/[^"]+)"[^>]*>\s*([^<]{3,150}?)\s*</a>'
+)
+_VAZIAS = {"a", "o", "e", "da", "do", "das", "dos", "de", "republica", "presidencia"}
+
+
+def _palavras(nome: str) -> frozenset[str]:
+    sem_acento = unicodedata.normalize("NFD", nome.lower())
+    sem_acento = "".join(c for c in sem_acento if unicodedata.category(c) != "Mn")
+    return frozenset(re.findall(r"[a-z]+", sem_acento)) - _VAZIAS
+
+
+def sites_govbr(pagina: str) -> dict[str, str]:
+    """Nome do órgão -> endereço base no gov.br, a partir da lista oficial de órgãos."""
+    sites = {}
+    for url, nome in _LINK.findall(pagina):
+        base = base_govbr(url)
+        if base:
+            sites[html_lib.unescape(nome).strip()] = base
+    return sites
+
+
+def casar(nome: str, sites: dict[str, str]) -> str | None:
+    """Endereço do órgão cujo nome tem mais palavras em comum (pelo menos 80%)."""
+    alvo = _palavras(nome)
+    melhor, nota = None, 0.0
+    for candidato, base in sites.items():
+        outras = _palavras(candidato)
+        if not alvo or not outras:
+            continue
+        jaccard = len(alvo & outras) / len(alvo | outras)
+        if jaccard > nota:
+            melhor, nota = base, jaccard
+    return melhor if nota >= 0.8 else None
 
 
 def base_govbr(site: str) -> str | None:

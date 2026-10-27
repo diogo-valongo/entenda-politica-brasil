@@ -357,15 +357,15 @@ def capturar_ministros(cliente: Cliente, saida: Path, indice: list[dict]) -> Non
     except (httpx.HTTPError, ValueError, KeyError) as erro:
         indice.append({"nome": "ministros", "erro": repr(erro)})
         return
+    sites = ministros.sites_govbr(cliente._http.get(ministros.URL_ORGAOS).text)
     resultado = []
     for o in orgaos:
         if o.tipo == "presidencia":
             continue
         linha: dict = {"sigla": o.sigla, "nome": o.nome}
         try:
-            site = ministros.site_do_orgao(cliente, o.codigo)
-            linha["site"] = site
-            base = ministros.base_govbr(site or "")
+            base = ministros.casar(o.nome, sites)
+            linha["site"] = base
             if base:
                 t = ministros.buscar_titular(cliente, o.codigo, base)
                 linha["titular"] = t.como_dict() if t else None
