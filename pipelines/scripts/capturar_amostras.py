@@ -270,7 +270,7 @@ def capturar_executivo(cliente: Cliente, saida: Path, indice: list[dict]) -> Non
 
 
 def capturar_portal(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
-    """API do Portal da Transparência: procura onde aparecem os ministros de Estado."""
+    """API do Portal da Transparência: emendas parlamentares e sanções."""
     bruta = os.environ.get("PORTAL_TRANSPARENCIA_CHAVE") or ""
     chave = bruta.strip()
     if not chave:
@@ -302,50 +302,57 @@ def capturar_portal(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
             indice.append({"nome": f"portal_{nome}", "erro": f"{type(erro).__name__}: {erro}"})
             return None
 
-    # Lista de funções e cargos: resume as famílias de códigos (CA, DAS, NE...).
-    todas = []
-    for pagina in range(1, 60):
-        try:
-            r = cliente._http.get(
-                f"{base}/servidores/funcoes-e-cargos", params={"pagina": pagina}, headers=cabecalho
-            )
-            lista = r.json() if r.status_code == 200 else []
-        except (httpx.HTTPError, ValueError):
-            lista = []
-        if not lista:
-            break
-        todas += lista
-    familias: dict[str, list] = {}
-    for f in todas:
-        prefixo = "".join(c for c in f.get("codigoFuncaoCargo", "") if c.isalpha())
-        familias.setdefault(prefixo, []).append(f)
-    resumo = {p: {"total": len(v), "exemplos": v[:3]} for p, v in sorted(familias.items())}
-    (saida / "portal_funcoes_familias.json").write_text(
-        json.dumps({"total": len(todas), "familias": resumo}, ensure_ascii=False, indent=1),
-        encoding="utf-8",
-    )
-    indice.append({"nome": "portal_funcoes", "total": len(todas), "familias": len(familias)})
+    # Emendas parlamentares: formato da API e do arquivo de download, para escolher a fonte.
+    for ano in (2025, 2024):
+        lista = pegar_portal(f"emendas_{ano}_p1", "/emendas", {"ano": ano, "pagina": 1})
+        if lista:
+            indice.append({"nome": f"portal_emendas_{ano}", "itens_pagina": len(lista)})
+    pegar_portal("emendas_autor", "/emendas", {"nomeAutor": "TABATA AMARAL", "pagina": 1})
+    # Sanções: formato do CEIS e do CNEP, para ver como achar uma pessoa.
+    pegar_portal("ceis_p1", "/ceis", {"pagina": 1})
+    pegar_portal("cnep_p1", "/cnep", {"pagina": 1})
+    capturar_download_emendas(cliente, saida, indice)
 
-    pegar_portal("orgaos_siape", "/orgaos-siape", {"pagina": 1})
-    # Formas de achar servidores de um ministério (Saúde = 36000 no SIAPE).
-    tentativas = {
-        "servidores_exercicio": {"orgaoServidorExercicio": "36000", "pagina": 1},
-        "servidores_lotacao": {"orgaoServidorLotacao": "36000", "pagina": 1},
-        "servidores_lotacao_ativos": {
-            "orgaoServidorLotacao": "36000",
-            "situacaoServidor": 1,
-            "tipoServidor": 1,
-            "pagina": 1,
-        },
+
+DOWNLOAD_EMENDAS = (
+    "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares/UNICO"
+)
+
+
+def capturar_download_emendas(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
+    """Arquivo completo de emendas: guarda tamanho, colunas e algumas linhas de cada CSV."""
+    try:
+        r = cliente._http.get(DOWNLOAD_EMENDAS, follow_redirects=True, timeout=300)
+    except httpx.HTTPError as erro:
+        indice.append({"nome": "emendas_download", "erro": f"{type(erro).__name__}: {erro}"})
+        return
+    info: dict = {
+        "url": str(r.url),
+        "status": r.status_code,
+        "tipo": r.headers.get("content-type"),
+        "bytes": len(r.content),
     }
-    for nome, params in tentativas.items():
-        pegar_portal(nome, "/servidores", params)
-    for prefixo in ("NE", "NES", "CNE"):
-        codigos = [f["codigoFuncaoCargo"] for f in familias.get(prefixo, [])][:2]
-        for codigo in codigos:
-            pegar_portal(
-                f"servidores_{codigo}", "/servidores", {"codigoFuncaoCargo": codigo, "pagina": 1}
-            )
+    if r.status_code == 200 and r.content[:2] == b"PK":
+        arquivos = {}
+        with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+            for nome in z.namelist():
+                with z.open(nome) as f:
+                    texto = io.TextIOWrapper(f, encoding="latin-1", newline="")
+                    leitor = csv.reader(texto, delimiter=";")
+                    linhas = [next(leitor, None) for _ in range(6)]
+                    total = 6 + sum(1 for _ in leitor)
+                arquivos[nome] = {
+                    "bytes": z.getinfo(nome).file_size,
+                    "linhas": total,
+                    "amostra": linhas,
+                }
+        info["arquivos"] = arquivos
+    else:
+        info["inicio"] = r.text[:500]
+    (saida / "emendas_download.json").write_text(
+        json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    indice.append({"nome": "emendas_download"} | {k: info[k] for k in ("status", "bytes")})
 
 
 def capturar_ministros(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
