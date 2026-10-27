@@ -51,7 +51,10 @@ def main(saida: Path) -> None:
                 "itens": 30,
             },
         )
-        for v in (vot or {}).get("dados", [])[:4]:
+        dados_vot = (vot or {}).get("dados", [])
+        # Votações nominais trazem o placar na descrição ("Sim: 11; Não: 387").
+        nominais = [v for v in dados_vot if "Sim:" in (v.get("descricao") or "")]
+        for v in nominais[:3] + dados_vot[:1]:
             vid = v["id"]
             pegar(f"camara_votacao_{vid}", f"{CAMARA}/votacoes/{vid}")
             pegar(f"camara_votacao_{vid}_votos", f"{CAMARA}/votacoes/{vid}/votos")
@@ -82,6 +85,20 @@ def main(saida: Path) -> None:
                 f"{CAMARA}/deputados/{d['id']}/despesas",
                 {"ano": hoje.year, "itens": 5},
             )
+
+        # Arquivos anuais em lote: guardam só o começo, para ver o formato.
+        for arquivo in ("votacoesVotos", "votacoesOrientacoes", "votacoesProposicoes"):
+            url = (
+                "https://dadosabertos.camara.leg.br/arquivos/"
+                f"{arquivo}/json/{arquivo}-{hoje.year}.json"
+            )
+            corpo = pegar(f"camara_lote_{arquivo}", url)
+            if corpo is not None:
+                lista = corpo.get("dados", corpo) if isinstance(corpo, dict) else corpo
+                resumo = {"total": len(lista), "primeiros": lista[:5], "ultimos": lista[-3:]}
+                (saida / f"camara_lote_{arquivo}.json").write_text(
+                    json.dumps(resumo, ensure_ascii=False, indent=1), encoding="utf-8"
+                )
 
         d1 = (hoje - timedelta(days=45)).strftime("%Y%m%d")
         d2 = hoje.strftime("%Y%m%d")
