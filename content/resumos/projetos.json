@@ -102,6 +102,530 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
       "impressao": "a1446341bc4f769f"
+    },
+    "PL-1448-2026": {
+      "em_uma_frase": "Cria um programa nacional para assentar famílias em terras rurais perto das cidades. Lá elas vão produzir alimentos e vender em feiras e mercados locais.",
+      "o_que_muda": [
+        "Antes de criar cada assentamento, o governo deve estudar a área, a produção possível e o meio ambiente. Quando for o caso, deve ouvir a prefeitura.",
+        "Os lotes podem ter menos de 1 hectare, se um estudo técnico mostrar que a família consegue produzir e se manter neles.",
+        "Podem participar agricultores sem terra, famílias pobres, trabalhadores rurais, mulheres chefes de família e jovens, escolhidos por critérios objetivos.",
+        "Se houver dinheiro, o governo pode dar assistência técnica, crédito e ajuda para vender em feiras e para a merenda escolar.",
+        "O contrato de cada família terá prazo mínimo no lote e proibirá a venda irregular. O lote pode voltar ao governo se não for usado para produzir."
+      ],
+      "quem_e_afetado": "Agricultores sem terra, famílias pobres, trabalhadores rurais, mulheres chefes de família e jovens que querem produzir alimentos perto das cidades. As prefeituras envolvidas também são afetadas.",
+      "termos": [
+        {
+          "termo": "Assentamento",
+          "explicacao": "Área de terra que o governo divide em lotes e entrega a famílias para morar e produzir."
+        },
+        {
+          "termo": "Hectare",
+          "explicacao": "Medida de terra igual a 10 mil metros quadrados, mais ou menos o tamanho de um campo de futebol."
+        },
+        {
+          "termo": "Agroecologia",
+          "explicacao": "Jeito de plantar e criar animais que cuida da natureza e evita agrotóxicos e o desgaste do solo."
+        },
+        {
+          "termo": "Especulação fundiária",
+          "explicacao": "Comprar ou guardar terra só para vender mais caro depois, sem usá-la para produzir."
+        }
+      ],
+      "ementa": "Institui o Programa Nacional de Assentamentos Periurbanos e Semirrurais (PNPAS), e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3105707",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "2205f52bd5a93ee5"
+    },
+    "PL-1625-2026": {
+      "em_uma_frase": "Torna crime aumentar sem motivo justo o preço de bens de utilidade pública, como os combustíveis, com o objetivo de lucrar de forma abusiva.",
+      "o_que_muda": [
+        "Aumentar sem motivo justo o preço desses bens para lucrar de forma abusiva passa a ser crime.",
+        "A pena é de 2 a 5 anos de detenção, mais multa de 100 a 500 dias-multa.",
+        "O aumento é considerado sem motivo justo quando razões econômicas reais, como a alta do custo de produção, não o explicam.",
+        "A pena sobe de um terço até a metade em calamidade pública, falta de produtos ou forte instabilidade no mercado fornecedor.",
+        "A pena também sobe se o crime for cometido por empresa com posição dominante no mercado."
+      ],
+      "quem_e_afetado": "Empresas que produzem e vendem bens de utilidade pública, como os combustíveis, e os consumidores que compram esses produtos.",
+      "termos": [
+        {
+          "termo": "Bens de utilidade pública",
+          "explicacao": "Bens essenciais definidos na Lei nº 9.847, de 1999. A justificativa do projeto cita os combustíveis como exemplo."
+        },
+        {
+          "termo": "Detenção",
+          "explicacao": "Tipo de pena de prisão mais leve, que normalmente começa em regime semiaberto ou aberto."
+        },
+        {
+          "termo": "Dias-multa",
+          "explicacao": "Forma de calcular a multa: o juiz define um número de dias e o valor de cada dia."
+        },
+        {
+          "termo": "Posição dominante",
+          "explicacao": "Quando uma empresa ou grupo controla grande parte de um mercado e consegue mudar as condições dele sozinho."
+        }
+      ],
+      "ementa": "Altera a Lei nº 8.137, de 27 de dezembro de 1990, para tipificar a conduta de elevar, sem justa causa, o preço dos bens de utilidade pública de que trata o art. 1º, § 1º, da Lei nº 9.847, de 26 de outubro de 1999, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3109125",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "40a0b418605dfcb4"
+    },
+    "PL-1944-2026": {
+      "em_uma_frase": "Coloca de volta na Lei de Execução Penal as regras da Lei Raul Jungmann sobre quanto da pena o preso precisa cumprir antes de mudar de regime.",
+      "o_que_muda": [
+        "Quem é condenado pela primeira vez por crime hediondo precisa cumprir pelo menos 70% da pena antes de ir para um regime mais leve.",
+        "Se o crime hediondo causou morte, quem é condenado pela primeira vez cumpre pelo menos 75% da pena e não tem direito a livramento condicional.",
+        "Chefes de organização criminosa ultraviolenta, condenados por milícia e condenados pela primeira vez por feminicídio cumprem pelo menos 75% da pena.",
+        "Quem volta a ser condenado por crime hediondo cumpre pelo menos 80% da pena. Se o crime causou morte, 85%, sem livramento condicional.",
+        "Segundo o autor, o objetivo é evitar que esses percentuais diminuam caso o Congresso derrube o veto ao Projeto de Lei da Dosimetria."
+      ],
+      "quem_e_afetado": "Pessoas condenadas por crimes hediondos, feminicídio ou milícia, ou por comandar organização criminosa ultraviolenta. A mudança mexe no tempo que elas ficam presas antes de mudar de regime.",
+      "termos": [
+        {
+          "termo": "Progressão de regime",
+          "explicacao": "Passagem do preso para uma forma de cumprir a pena com menos restrições, como do regime fechado para o semiaberto."
+        },
+        {
+          "termo": "Crime hediondo",
+          "explicacao": "Crime que a lei considera muito grave, como estupro e homicídio qualificado. Tem regras mais duras."
+        },
+        {
+          "termo": "Livramento condicional",
+          "explicacao": "Saída do preso antes do fim da pena, desde que ele cumpra certas condições."
+        },
+        {
+          "termo": "Repristinar",
+          "explicacao": "Fazer valer de novo um texto de lei que já tinha valido antes."
+        }
+      ],
+      "ementa": "Altera o artigo 112 da Lei de Execução Penal para repristinar as alterações que lhe haviam sido feitas pela Lei n.º 15.358, de 24 de março de 2026 – Lei Raul Jungmann.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117308",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "0c4d9286bfa27888"
+    },
+    "PL-278-2026": {
+      "em_uma_frase": "Cria o REDATA, que tira impostos da compra de equipamentos para datacenters em troca de contrapartidas. Também manda as multas do Estatuto Digital da Criança para um fundo.",
+      "o_que_muda": [
+        "Empresas que montam ou ampliam datacenters no Brasil deixam de pagar alguns impostos federais na compra de equipamentos de tecnologia, por até cinco anos.",
+        "Em troca, essas empresas devem oferecer pelo menos 10% da capacidade ao mercado brasileiro e investir 2% do valor dos equipamentos em pesquisa e inovação.",
+        "Também precisam usar só energia limpa ou renovável e gastar pouca água, com medição todo ano.",
+        "No Norte, Nordeste e Centro-Oeste, as exigências caem 20%. Quem não cumpre paga os impostos com juros e multa.",
+        "As multas do Estatuto Digital da Criança e do Adolescente vão para o Fundo Nacional para a Criança e o Adolescente por cinco anos."
+      ],
+      "quem_e_afetado": "Empresas que instalam ou ampliam datacenters e fábricas que vendem equipamentos para elas. Empresas do Simples ficam de fora. O fundo nacional de proteção às crianças também é afetado.",
+      "termos": [
+        {
+          "termo": "Datacenter",
+          "explicacao": "Prédio com muitos computadores que guardam e processam dados, como serviços na nuvem e inteligência artificial."
+        },
+        {
+          "termo": "Regime especial de tributação",
+          "explicacao": "Conjunto de regras que faz certas empresas pagarem menos impostos se cumprirem condições."
+        },
+        {
+          "termo": "Suspensão de tributos",
+          "explicacao": "O imposto não é cobrado na hora. Se a empresa cumprir as regras, ele vira zero."
+        },
+        {
+          "termo": "Coabilitada",
+          "explicacao": "Empresa que fabrica equipamentos sob contrato para um datacenter do regime e também recebe o benefício."
+        }
+      ],
+      "ementa": "Altera a Lei nº 11.196, de 21 de novembro de 2005, para instituir o Regime Especial de Tributação para Serviços de Datacenter – REDATA, e a Lei nº 15.211, de 17 de setembro de 2025.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078531",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "1870eee3ebcbad4c"
+    },
+    "PL-3085-2026": {
+      "em_uma_frase": "Cria regras para que o Superior Tribunal de Justiça (STJ) só julgue recursos especiais sobre leis federais quando o assunto for relevante para além das partes do processo.",
+      "o_que_muda": [
+        "Quem recorre ao STJ precisa explicar, numa parte própria do recurso, por que o assunto é relevante. Sem isso, o recurso é recusado.",
+        "O recurso só é rejeitado por falta de relevância se dois terços dos ministros do grupo que julga votarem assim. Dessa decisão não cabe recurso.",
+        "Se o assunto for considerado relevante, o relator pode parar processos sobre o mesmo tema em todo o país por 6 meses, prorrogáveis por mais 6.",
+        "As decisões do STJ nesses casos servem de modelo obrigatório para juízes e tribunais e valem também para processos que já estão em andamento.",
+        "A explicação sobre a relevância será exigida em recursos contra decisões publicadas depois que a lei entrar em vigor, 30 dias após sua publicação."
+      ],
+      "quem_e_afetado": "Pessoas, empresas e órgãos públicos com processos na Justiça que queiram recorrer ao STJ, além de seus advogados, juízes e tribunais.",
+      "termos": [
+        {
+          "termo": "Recurso especial",
+          "explicacao": "Pedido feito ao STJ para rever uma decisão de outro tribunal que teria aplicado mal uma lei federal."
+        },
+        {
+          "termo": "Relevância",
+          "explicacao": "Importância econômica, política, social ou jurídica do assunto, que vai além do interesse de quem está no processo."
+        },
+        {
+          "termo": "Direito federal infraconstitucional",
+          "explicacao": "Leis federais comuns, que ficam abaixo da Constituição, como o Código Civil ou o Código de Processo Civil."
+        },
+        {
+          "termo": "Relator",
+          "explicacao": "Ministro responsável por estudar o processo e apresentar o primeiro voto aos colegas."
+        }
+      ],
+      "ementa": "Regulamenta o regime de relevância das questões de direito federal infraconstitucional para admissão dos recursos especiais no Superior Tribunal de Justiça e altera a Lei nº 13.105, de 16 de março de 2015 (Código de Processo Civil).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3159931",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "866b2f697f8aa2a7"
+    },
+    "PL-4921-2026": {
+      "em_uma_frase": "O projeto aumenta de 14 para 18 o número de desembargadores do tribunal trabalhista de Goiás. Para isso, usa vagas de juiz que estão sem ocupante.",
+      "o_que_muda": [
+        "O Tribunal Regional do Trabalho de Goiás, com sede em Goiânia, passa a ter 18 desembargadores.",
+        "Sete vagas de juiz do trabalho substituto, sem ocupante desde 2018, viram quatro vagas de desembargador.",
+        "O dinheiro que sobrar com essa troca paga cinco cargos em comissão e três funções comissionadas para os novos gabinetes.",
+        "Segundo o texto, a mudança não aumenta os gastos. As despesas saem do orçamento que o tribunal já recebe da União."
+      ],
+      "quem_e_afetado": "Afeta o tribunal trabalhista de Goiás, seus juízes e servidores. Segundo o tribunal, quem tem recurso em ação trabalhista no estado pode ter o processo julgado mais rápido.",
+      "termos": [
+        {
+          "termo": "Desembargador do Trabalho",
+          "explicacao": "Juiz do tribunal trabalhista que julga recursos contra decisões tomadas na primeira instância."
+        },
+        {
+          "termo": "Juiz do Trabalho Substituto",
+          "explicacao": "Juiz em início de carreira que trabalha nas varas e ajuda ou substitui outros juízes."
+        },
+        {
+          "termo": "Cargo em comissão",
+          "explicacao": "Cargo de confiança, como o de assessor. A pessoa é nomeada sem concurso e pode ser demitida a qualquer momento."
+        },
+        {
+          "termo": "Função comissionada",
+          "explicacao": "Valor extra pago a um servidor concursado que assume uma tarefa de chefia ou assessoria."
+        }
+      ],
+      "ementa": "Dispõe sobre a transformação de cargos vagos no quadro permanente do Tribunal Regional do Trabalho da 18 Região, sem aumento de despesas.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169104",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "1f15154d8a18243a"
+    },
+    "PL-68-2026": {
+      "em_uma_frase": "Declara de interesse público os remédios Mounjaro e Zepbound, usados contra diabetes tipo 2 e obesidade, para permitir a quebra de patente prevista na Lei de Propriedade Industrial.",
+      "o_que_muda": [
+        "Os remédios Mounjaro e Zepbound, feitos com a substância tirzepatida, passam a ser declarados de interesse público.",
+        "A declaração vale para o controle e o tratamento do diabetes tipo 2 e da obesidade na população em geral.",
+        "Segundo o autor, a medida permite usar a regra da Lei de Propriedade Industrial que autoriza a quebra de patente.",
+        "Uma regra futura vai definir o uso dos remédios por pessoas com sobrepeso, sem obesidade, mas com risco comprovado à saúde.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Pessoas com diabetes tipo 2, obesidade ou sobrepeso com risco à saúde. Também afeta a empresa dona da patente desses remédios.",
+      "termos": [
+        {
+          "termo": "Patente",
+          "explicacao": "Direito que dá a uma empresa a exclusividade para fabricar e vender um produto que ela inventou, por um tempo."
+        },
+        {
+          "termo": "Quebra de patente",
+          "explicacao": "Quando o governo autoriza outros a fabricar um produto patenteado, mesmo sem a permissão do dono da patente."
+        },
+        {
+          "termo": "Interesse público",
+          "explicacao": "Quando algo é considerado importante para toda a população, e não só para pessoas ou empresas."
+        },
+        {
+          "termo": "Tirzepatida",
+          "explicacao": "Substância usada no Mounjaro e no Zepbound para tratar diabetes tipo 2 e obesidade."
+        }
+      ],
+      "ementa": "Declara de interesse público os medicamentos Mounjaro e Zepbound, para fins do disposto no art. 71 da Lei n° 9.279, de 14 de maio de 1996, alterado pela Lei nº 14.200, de 2 de setembro de 2021.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3076002",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "b0dbc7f875cecf3a"
+    },
+    "PL-727-2026": {
+      "em_uma_frase": "Permite que mulheres a partir de 16 anos comprem e andem com spray de pimenta para se defender, com regras de venda e punições para quem usar errado.",
+      "o_que_muda": [
+        "Mulheres com 18 anos ou mais podem comprar e carregar o spray. As de 16 e 17 anos precisam da autorização do responsável.",
+        "Para comprar, é preciso mostrar documento com foto e comprovante de residência e declarar que não tem condenação por crime violento.",
+        "O spray só pode ser usado contra um ataque que está acontecendo ou prestes a acontecer, sem exagero, e o uso deve parar quando o perigo acabar.",
+        "Quem usar o spray de forma errada pode receber advertência, multa de 1 a 10 salários mínimos, perder o spray e ficar até 5 anos sem poder comprar outro.",
+        "As lojas devem guardar o registro das vendas por 5 anos e explicar como usar o spray. O Estatuto do Desarmamento deixa de valer para esse spray."
+      ],
+      "quem_e_afetado": "Mulheres a partir de 16 anos que queiram se defender, os pais ou responsáveis das adolescentes e as lojas que vendem spray de pimenta.",
+      "termos": [
+        {
+          "termo": "Estatuto do Desarmamento",
+          "explicacao": "Lei de 2003 com as regras para comprar, ter e carregar armas no Brasil."
+        },
+        {
+          "termo": "Legítima defesa",
+          "explicacao": "Direito de se proteger de um ataque injusto usando só a força necessária."
+        },
+        {
+          "termo": "Não letal",
+          "explicacao": "Que não mata. Serve só para parar o agressor por um tempo."
+        },
+        {
+          "termo": "ANVISA",
+          "explicacao": "Órgão do governo que fiscaliza a segurança de produtos ligados à saúde."
+        }
+      ],
+      "ementa": "Dispõe sobre a comercialização, a aquisição, a posse e o porte de aerossol de extratos vegetais por mulheres para fins de defesa pessoal, estabelece penalidades pelo uso indevido e altera a Lei nº 10.826, de 22 de dezembro de 2003 (Estatuto do Desarmamento).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087302",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "5ff62cc6a20f549c"
+    },
+    "PL-759-2026": {
+      "em_uma_frase": "O projeto manda as escolas ensinarem, em todas as matérias e níveis, como prevenir a violência contra crianças, adolescentes e mulheres, com foco no combate ao machismo.",
+      "o_que_muda": [
+        "Os currículos escolares passam a incluir, como tema transversal, o combate ao sexismo e à misoginia em qualquer idade.",
+        "Continua valendo o ensino de direitos humanos e da prevenção da violência contra crianças, adolescentes e mulheres.",
+        "As escolas devem produzir e distribuir material didático sobre esses temas, adequado a cada nível de ensino.",
+        "A Lei Maria da Penha ganha uma nova medida: ensinar nas escolas como prevenir e combater comportamentos machistas e misóginos.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Alunos e professores de todos os níveis de ensino, além das escolas e redes de ensino, que deverão incluir esses conteúdos e materiais didáticos.",
+      "termos": [
+        {
+          "termo": "Tema transversal",
+          "explicacao": "Assunto que não é uma matéria separada, mas é tratado dentro de várias matérias da escola."
+        },
+        {
+          "termo": "Misoginia",
+          "explicacao": "Ódio, desprezo ou preconceito contra mulheres."
+        },
+        {
+          "termo": "Sexismo",
+          "explicacao": "Tratar uma pessoa como inferior ou de forma diferente por ser homem ou mulher."
+        },
+        {
+          "termo": "Currículo escolar",
+          "explicacao": "Lista do que as escolas devem ensinar aos alunos em cada etapa."
+        }
+      ],
+      "ementa": "Altera a redação do § 9º do artigo 26 da Lei n° 9.394 de 20 de dezembro de 1996, que Estabelece a Lei de Diretrizes e Bases da Educação Nacional.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3088116",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "d6384b8912062ac6"
+    },
+    "PLP-114-2026": {
+      "em_uma_frase": "Em 2026, permite que o governo federal baixe impostos sobre combustíveis por causa da guerra no Oriente Médio e cubra essa perda com dinheiro extra do petróleo.",
+      "o_que_muda": [
+        "Em 2026, o governo federal pode reduzir impostos federais sobre a importação e a venda de diesel, biodiesel, gasolina e etanol.",
+        "A perda de dinheiro pode ser coberta pela arrecadação extra da União com petróleo e gás, que não estava prevista no Orçamento de 2026.",
+        "Esse dinheiro extra pode vir de royalties, impostos de empresas de petróleo, lucros pagos por elas à União e imposto sobre exportação de petróleo.",
+        "O governo deve mostrar quanto cada corte de imposto custa e como será coberto. O relatório das contas, feito a cada dois meses, deve incluir esses cortes.",
+        "Algumas regras de controle das contas públicas, da Lei de Responsabilidade Fiscal e da lei do orçamento de 2026, deixam de valer para esses cortes."
+      ],
+      "quem_e_afetado": "O governo federal e as empresas que importam ou vendem diesel, biodiesel, gasolina e etanol, que podem passar a pagar menos impostos federais.",
+      "termos": [
+        {
+          "termo": "Renúncia de receita",
+          "explicacao": "Quando o governo abre mão de cobrar impostos, por exemplo, ao baixar ou zerar um tributo."
+        },
+        {
+          "termo": "Royalties",
+          "explicacao": "Valor que as empresas pagam ao governo para tirar petróleo e gás do território brasileiro."
+        },
+        {
+          "termo": "Lei de Responsabilidade Fiscal",
+          "explicacao": "Lei que define regras para o governo controlar seus gastos e não gastar mais do que arrecada."
+        },
+        {
+          "termo": "Dividendos",
+          "explicacao": "Parte do lucro que uma empresa paga aos seus donos. Aqui, o dono é a União."
+        }
+      ],
+      "ementa": "Dispõe sobre regras para renúncias de receita com o objetivo de mitigar os impactos econômicos causados pelo choque no mercado internacional de energia decorrente do conflito no Oriente Médio.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117630",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "54804af73e608ec7"
+    },
+    "PLP-186-2026": {
+      "em_uma_frase": "O projeto aumenta o limite de faturamento anual do MEI de R$ 81 mil para R$ 110 mil em 2027 e R$ 140 mil a partir de 2028. Também permite até dois empregados.",
+      "o_que_muda": [
+        "O MEI poderá faturar até R$ 110 mil por ano em 2027. A partir de 2028, o limite passa a R$ 140 mil.",
+        "Quem abrir um MEI no meio do ano terá limite proporcional: R$ 9.166,67 por mês em 2027 e R$ 11.666,67 a partir de 2028.",
+        "O MEI que trabalha na indústria, no comércio ou em serviços no meio rural poderá ter até dois empregados que ganhem um salário mínimo ou o piso da categoria.",
+        "Se um empregado do MEI se afastar por motivo previsto em lei, o MEI poderá contratar outra pessoa até ele voltar.",
+        "O aumento do limite só vale se a perda de impostos estiver prevista no orçamento federal de 2027 a 2029."
+      ],
+      "quem_e_afetado": "Microempreendedores individuais, quem pensa em virar MEI e quem trabalha como empregado de MEI. Segundo o governo, o Brasil tem cerca de 17 milhões de MEIs ativos.",
+      "termos": [
+        {
+          "termo": "MEI (Microempreendedor Individual)",
+          "explicacao": "Pequeno empresário que trabalha por conta própria e paga um valor fixo por mês em impostos."
+        },
+        {
+          "termo": "Receita bruta",
+          "explicacao": "Todo o dinheiro que o negócio recebe com as vendas e os serviços, antes de pagar as despesas."
+        },
+        {
+          "termo": "Simples Nacional",
+          "explicacao": "Sistema que junta vários impostos em um só pagamento para facilitar a vida de pequenas empresas."
+        },
+        {
+          "termo": "Renúncia de receita",
+          "explicacao": "Dinheiro de impostos que o governo deixa de arrecadar por causa de um benefício."
+        }
+      ],
+      "ementa": "Altera a Lei Complementar nº 123, de 14 de dezembro de 2006, para dispor sobre o limite de receita bruta anual e o número de empregados do Microempreendedor Individual.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3153934",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "e38b414a02bd243d"
+    },
+    "PLP-55-2026": {
+      "em_uma_frase": "Permite que cidades e o Distrito Federal deixem de cobrar o ISS de empresas ligadas à organização ou realização da Copa do Mundo Feminina de 2027.",
+      "o_que_muda": [
+        "Cidades e o Distrito Federal passam a poder dar isenção do ISS em serviços ligados à Copa do Mundo Feminina de 2027.",
+        "Só podem receber essa isenção as empresas que já tenham isenção de impostos federais por lei própria da Copa.",
+        "A isenção do ISS vale pelo mesmo tempo que os benefícios dos impostos federais.",
+        "A isenção não é automática: cada cidade ou o Distrito Federal decide se vai dá-la, por lei própria.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Empresas que trabalham na organização ou realização da Copa do Mundo Feminina de 2027, e as prefeituras e o Distrito Federal, que cobram o ISS.",
+      "termos": [
+        {
+          "termo": "ISS",
+          "explicacao": "Imposto sobre serviços cobrado pelas prefeituras e pelo Distrito Federal, como em consertos, eventos e consultorias."
+        },
+        {
+          "termo": "Isenção",
+          "explicacao": "Quando a lei libera alguém de pagar um imposto que normalmente teria de pagar."
+        },
+        {
+          "termo": "Lei complementar",
+          "explicacao": "Tipo de lei exigida pela Constituição para certos temas. Precisa de mais votos para ser aprovada."
+        },
+        {
+          "termo": "Fato gerador",
+          "explicacao": "A situação que faz surgir a obrigação de pagar um imposto, como prestar um serviço."
+        }
+      ],
+      "ementa": "Estabelece condições para a concessão de isenção do Imposto sobre Serviços de Qualquer Natureza – ISS para fatos geradores relacionados à organização ou à realização da Copa do Mundo Feminina da FIFA 2027.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3096551",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "94b1985176713957"
+    },
+    "PLP-74-2026": {
+      "em_uma_frase": "Cria exceções, só para 2026, a regras que limitam novos descontos em impostos e novos gastos obrigatórios do governo federal.",
+      "o_que_muda": [
+        "Projetos que reduzem impostos escapam de uma proibição da LDO 2026, se a perda já estava no Orçamento ou se for compensada.",
+        "Descontos em impostos para áreas de livre comércio e para máquinas e equipamentos, nessas condições, escapam de uma exigência da Lei de Responsabilidade Fiscal.",
+        "Projetos sobre licença-paternidade e salário-paternidade, com fonte de dinheiro indicada, escapam da proibição da LDO 2026 sobre novos gastos obrigatórios.",
+        "Também escapam dessa proibição os gastos para devolver impostos que o Brasil se comprometeu em contrato a não cobrar.",
+        "Nesses dois casos, o pagamento dos gastos não precisa seguir uma regra do novo arcabouço fiscal."
+      ],
+      "quem_e_afetado": "Governo federal e Congresso, ao aprovar descontos em impostos e novos gastos em 2026. Empresas de áreas de livre comércio e pais, se avançarem projetos sobre licença-paternidade.",
+      "termos": [
+        {
+          "termo": "LDO (Lei de Diretrizes Orçamentárias)",
+          "explicacao": "Lei que define as regras para montar e gastar o Orçamento do governo em cada ano."
+        },
+        {
+          "termo": "Lei de Responsabilidade Fiscal",
+          "explicacao": "Lei que obriga o governo a controlar gastos e dívidas e a não abrir mão de dinheiro sem compensar."
+        },
+        {
+          "termo": "Despesa obrigatória",
+          "explicacao": "Gasto que o governo é obrigado por lei a pagar, como salários e benefícios."
+        },
+        {
+          "termo": "Arcabouço fiscal",
+          "explicacao": "Conjunto de regras criado em 2023 para limitar o crescimento dos gastos do governo federal."
+        }
+      ],
+      "ementa": "Dispõe sobre regras relativas a benefícios tributários e despesas obrigatórias no exercício de 2026.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102864",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "f4d8b61c5d6deb0b"
+    },
+    "PLP-77-2026": {
+      "em_uma_frase": "O projeto libera, só em 2026, três tipos de propostas de lei de algumas regras que limitam cortes de impostos e novos gastos do governo.",
+      "o_que_muda": [
+        "Propostas que dão benefício de imposto às áreas de livre comércio ficam fora de algumas travas, se a perda de dinheiro estiver prevista ou compensada.",
+        "Propostas que deixam empresas descontarem PIS/Cofins na compra de certos materiais ficam fora de algumas travas da Lei de Responsabilidade Fiscal.",
+        "Também ficam fora dessas travas as propostas que tiram PIS/Cofins da venda de sobras, restos e aparas de materiais.",
+        "Propostas sobre licença-paternidade e salário-paternidade ficam fora de uma trava a novos gastos, desde que digam de onde sai o dinheiro.",
+        "Os gastos com a licença-paternidade não precisarão seguir uma regra da lei de controle de gastos de 2023."
+      ],
+      "quem_e_afetado": "O projeto atinge direto o Congresso e o governo. Se outras leis forem aprovadas, podem sentir a mudança empresas de áreas de livre comércio, quem negocia sobras de materiais e pais trabalhadores.",
+      "termos": [
+        {
+          "termo": "Benefício tributário",
+          "explicacao": "Redução ou dispensa de imposto que o governo dá a certas pessoas, empresas ou atividades."
+        },
+        {
+          "termo": "Renúncia de receita",
+          "explicacao": "Dinheiro de impostos que o governo deixa de arrecadar por causa de um benefício."
+        },
+        {
+          "termo": "PIS/Cofins",
+          "explicacao": "Dois impostos federais pagos pelas empresas que ajudam a pagar a seguridade social e outros programas."
+        },
+        {
+          "termo": "Área de livre comércio",
+          "explicacao": "Região com regras especiais de impostos para estimular o comércio e a economia local."
+        }
+      ],
+      "ementa": "Dispõe sobre regras relativas a benefícios tributários e despesas obrigatórias no exercício de 2026.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104102",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "45f437c35c018d5f"
+    },
+    "PLP-80-2026": {
+      "em_uma_frase": "O projeto mantém até 8 de janeiro de 2032 a regra que dispensa uma taxa sobre o frete de barcos e navios com cargas que saem ou chegam a portos do Norte e Nordeste.",
+      "o_que_muda": [
+        "Estende até 8 de janeiro de 2032 a dispensa da cobrança do AFRMM, uma taxa sobre o frete do transporte por água.",
+        "Vale para o transporte pela costa do Brasil, por rios e por lagos.",
+        "A dispensa só vale quando a carga sai de um porto do Norte ou Nordeste, ou chega a um deles.",
+        "Diz que esta lei não precisa seguir certas regras da Lei de Responsabilidade Fiscal e de uma lei de 2025.",
+        "A mudança passa a valer no dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Empresas que transportam ou enviam cargas por barco ou navio pela costa, rios ou lagos, saindo de portos do Norte ou Nordeste ou chegando a eles.",
+      "termos": [
+        {
+          "termo": "AFRMM",
+          "explicacao": "Taxa cobrada sobre o frete do transporte por água. O dinheiro vai para um fundo que apoia a construção de navios."
+        },
+        {
+          "termo": "Navegação de cabotagem",
+          "explicacao": "Transporte de cargas por navio entre portos do próprio Brasil, seguindo pela costa."
+        },
+        {
+          "termo": "Não incidência",
+          "explicacao": "Quando uma taxa ou imposto deixa de ser cobrado em certas situações."
+        },
+        {
+          "termo": "Lei de Responsabilidade Fiscal",
+          "explicacao": "Lei que define regras para o governo controlar seus gastos e o dinheiro que deixa de arrecadar."
+        }
+      ],
+      "ementa": "Altera a Lei nº 14.301, de 7 de janeiro de 2022, para prorrogar o prazo de vigência da não incidência do Adicional ao Frete para Renovação da Marinha Mercante (AFRMM) prevista no art. 17 da Lei nº 9.432, de 8 de janeiro de 1997, nas navegações de cabotagem, interior fluvial e lacustre, desde que a origem ou o destino seja porto localizado na Região Norte ou Nordeste do País.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104722",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-27",
+      "impressao": "7b08b73ef68e979b"
     }
   }
 }
