@@ -6,8 +6,11 @@ em uma pasta, com um índice de status. Uso: python capturar_amostras.py SAIDA
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import sys
+import zipfile
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -120,9 +123,69 @@ def main(saida: Path) -> None:
             {"sigla": "PEC", "ano": hoje.year},
         )
 
+        capturar_cotas(cliente, saida, indice, hoje.year)
+
     (saida / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1))
     for item in indice:
         print(item)
+
+
+def capturar_cotas(cliente: Cliente, saida: Path, indice: list[dict], ano: int) -> None:
+    """Cota parlamentar (CEAP/CEAPS): arquivos grandes, guarda só formato e contagem."""
+
+    def resumir(nome: str, url: str, registros: list) -> None:
+        resumo = {"url": url, "total": len(registros), "primeiros": registros[:5]}
+        (saida / f"{nome}.json").write_text(
+            json.dumps(resumo, ensure_ascii=False, indent=1), encoding="utf-8"
+        )
+
+    def baixar(nome: str, url: str) -> bytes | None:
+        try:
+            r = cliente.get(url)
+            indice.append(
+                {
+                    "nome": nome,
+                    "url": url,
+                    "status": r.status_code,
+                    "bytes": len(r.content),
+                    "tipo": r.headers.get("content-type"),
+                }
+            )
+            return r.content
+        except httpx.HTTPError as erro:
+            indice.append({"nome": nome, "url": url, "erro": f"{type(erro).__name__}: {erro}"})
+            return None
+
+    url = f"https://www.camara.leg.br/cotas/Ano-{ano}.json.zip"
+    conteudo = baixar("camara_ceap_zip", url)
+    if conteudo:
+        try:
+            with zipfile.ZipFile(io.BytesIO(conteudo)) as z:
+                nome = z.namelist()[0]
+                dados = json.loads(z.read(nome))
+            lista = dados.get("dados", dados) if isinstance(dados, dict) else dados
+            resumir("camara_ceap", url, lista)
+        except (zipfile.BadZipFile, ValueError, IndexError) as erro:
+            indice.append({"nome": "camara_ceap", "erro": repr(erro)})
+
+    candidatos = {
+        "senado_ceaps_api": f"https://adm.senado.gov.br/adm-dadosabertos/api/v1/senadores/despesas_ceaps/{ano}",
+        "senado_ceaps_csv": f"https://www.senado.leg.br/transparencia/LAI/verba/despesa_ceaps_{ano}.csv",
+        "senado_ceaps_csv_gov": f"https://www.senado.gov.br/transparencia/LAI/verba/despesa_ceaps_{ano}.csv",
+    }
+    for nome, url in candidatos.items():
+        conteudo = baixar(nome, url)
+        if not conteudo:
+            continue
+        try:
+            resumir(nome, url, json.loads(conteudo))
+        except ValueError:
+            texto = conteudo.decode("latin-1")
+            linhas = texto.splitlines()
+            # O CSV do Senado tem uma linha de título antes do cabeçalho.
+            inicio = 1 if linhas and "ULTIMA ATUALIZACAO" in linhas[0].upper() else 0
+            leitor = csv.DictReader(io.StringIO("\n".join(linhas[inicio:])), delimiter=";")
+            resumir(nome, url, [{"_titulo": linhas[0][:200]}] + list(leitor))
 
 
 if __name__ == "__main__":
