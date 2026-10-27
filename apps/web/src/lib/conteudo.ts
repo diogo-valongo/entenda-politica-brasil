@@ -3,7 +3,26 @@ import path from "node:path";
 
 import { marked } from "marked";
 
+import { classeDoTermo, marcarEntidades, type ClasseEntidade } from "@/lib/entidades";
+
 const PASTA = path.resolve(process.cwd(), "../../content/aprenda");
+
+/** Componentes interativos que o Markdown pode chamar com `<!-- componente:nome -->`. */
+export const COMPONENTES = ["fluxo-tramitacao", "freios-contrapesos"] as const;
+
+/** Um pedaço do corpo: HTML vindo do Markdown ou um componente interativo marcado no texto. */
+export type Parte = { html: string } | { componente: string };
+
+export interface Secao {
+  id: string;
+  /** HTML do título, sem o número inicial. */
+  titulo: string;
+  /** Número do título "1. Sigilo..." quando o texto é uma lista numerada de seções. */
+  numero?: string;
+  /** Classe de cor quando o título é uma entidade, como "Legislativo". */
+  classe?: ClasseEntidade;
+  partes: Parte[];
+}
 
 export interface Pagina {
   slug: string;
@@ -11,7 +30,14 @@ export interface Pagina {
   resumo: string;
   ordem: number;
   status: string;
+  revisadoEm?: string;
+  /** Cor do cartão no índice: uma classe de entidade ou "poderes" (as três). */
+  cor: string;
+  minutos: number;
   html: string;
+  introducao: Parte[];
+  secoes: Secao[];
+  classes: ClasseEntidade[];
 }
 
 /** Lê o bloco `---` do início do Markdown (só pares chave: valor, sem aninhamento). */
@@ -26,6 +52,48 @@ export function separarFrontmatter(texto: string): { dados: Record<string, strin
   return { dados, corpo: texto.slice(m[0].length) };
 }
 
+const semTags = (html: string) => html.replace(/<[^>]*>/g, "");
+
+export function ancora(texto: string): string {
+  return texto
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** Separa o HTML nos marcadores `<!-- componente:nome -->`. */
+export function separarPartes(html: string): Parte[] {
+  const pedacos = html.split(/<!--\s*componente:([a-z0-9-]+)\s*-->/);
+  return pedacos
+    .map((p, i): Parte => (i % 2 ? { componente: p } : { html: p }))
+    .filter((p) => !("html" in p) || p.html.trim() !== "");
+}
+
+/** Parágrafos que começam com "Como o site lida:" viram uma nota destacada. */
+function destacarNotas(html: string): string {
+  return html.replace(/<p><strong>(Como o site lida:)<\/strong>/g, '<p class="nota-site"><strong>$1</strong>');
+}
+
+/** Divide o HTML nos títulos de nível 2, que viram seções com âncora. */
+export function separarSecoes(html: string): { introducao: Parte[]; secoes: Secao[] } {
+  const pedacos = html.split(/<h2>([\s\S]*?)<\/h2>/);
+  const secoes: Secao[] = [];
+  for (let i = 1; i < pedacos.length; i += 2) {
+    const numerado = pedacos[i].match(/^(\d+)\.\s+([\s\S]*)$/);
+    const titulo = numerado ? numerado[2] : pedacos[i];
+    secoes.push({
+      id: ancora(semTags(titulo)),
+      titulo,
+      numero: numerado?.[1],
+      classe: classeDoTermo(semTags(titulo)),
+      partes: separarPartes(pedacos[i + 1]),
+    });
+  }
+  return { introducao: separarPartes(pedacos[0]), secoes };
+}
+
 export function listarPaginas(): Pagina[] {
   return readdirSync(PASTA)
     .filter((f) => f.endsWith(".md"))
@@ -33,13 +101,19 @@ export function listarPaginas(): Pagina[] {
       const { dados, corpo } = separarFrontmatter(readFileSync(path.join(PASTA, arquivo), "utf-8"));
       // O título já aparece no cabeçalho da página, então o H1 do Markdown sai do corpo.
       const semH1 = corpo.replace(/^\s*# .*\n/, "");
+      const { html, classes } = marcarEntidades(destacarNotas(marked.parse(semH1, { async: false })));
       return {
         slug: arquivo.replace(/\.md$/, ""),
         titulo: dados.titulo ?? arquivo,
         resumo: dados.resumo ?? "",
         ordem: Number(dados.ordem ?? 99),
         status: dados.status ?? "publicado",
-        html: marked.parse(semH1, { async: false }),
+        revisadoEm: dados.revisado_em,
+        cor: dados.cor ?? "legislativo",
+        minutos: Math.max(1, Math.round(semH1.split(/\s+/).length / 200)),
+        html,
+        ...separarSecoes(html),
+        classes,
       };
     })
     .sort((a, b) => a.ordem - b.ordem);
