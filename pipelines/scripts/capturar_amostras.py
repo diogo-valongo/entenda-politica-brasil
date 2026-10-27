@@ -87,7 +87,7 @@ def main(saida: Path) -> None:
             )
 
         # Arquivos anuais em lote: guardam só o começo, para ver o formato.
-        for arquivo in ("votacoesVotos", "votacoesOrientacoes", "votacoesProposicoes"):
+        for arquivo in ("votacoes", "votacoesVotos", "votacoesOrientacoes", "votacoesProposicoes"):
             url = (
                 "https://dadosabertos.camara.leg.br/arquivos/"
                 f"{arquivo}/json/{arquivo}-{hoje.year}.json"
