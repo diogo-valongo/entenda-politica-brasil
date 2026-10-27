@@ -205,8 +205,37 @@ def capturar_cotas(cliente: Cliente, saida: Path, indice: list[dict], ano: int) 
 
 def capturar_executivo(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
     """Candidatas a fonte oficial de presidente, vice e ministros."""
+    url = (
+        "https://estruturaorganizacional.dados.gov.br/doc/estrutura-organizacional/resumida"
+        "?codigoPoder=1&codigoEsfera=1"
+    )
+    try:
+        unidades = cliente.get(url).json()["unidades"]
+        cauda = lambda v: (v or "").rsplit("/", 1)[-1]  # noqa: E731
+        orgaos = [
+            {
+                "codigo": cauda(u["codigoUnidade"]),
+                "pai": cauda(u["codigoUnidadePai"]),
+                "tipo": cauda(u["codigoTipoUnidade"]),
+                "natureza": cauda(u["codigoNaturezaJuridica"]),
+                "categoria": cauda(u.get("codigoCategoriaUnidade")),
+                "sigla": u.get("sigla"),
+                "nome": u.get("nome"),
+            }
+            for u in unidades
+            if cauda(u["codigoTipoUnidade"]) in ("orgao", "entidade")
+        ]
+        (saida / "executivo_siorg_orgaos.json").write_text(
+            json.dumps(
+                {"total_unidades": len(unidades), "orgaos": orgaos}, ensure_ascii=False, indent=0
+            ),
+            encoding="utf-8",
+        )
+        indice.append({"nome": "siorg_orgaos", "url": url, "orgaos": len(orgaos)})
+    except (httpx.HTTPError, ValueError, KeyError) as erro:
+        indice.append({"nome": "siorg_orgaos", "url": url, "erro": repr(erro)})
+
     candidatos = {
-        "siorg_ministerios": "https://estruturaorganizacional.dados.gov.br/doc/estrutura-organizacional/resumida?codigoPoder=1&codigoEsfera=1&codigoNaturezaJuridica=1",
         "siorg_completa_pr": "https://estruturaorganizacional.dados.gov.br/doc/estrutura-organizacional/completa?codigoUnidade=26",
         "planalto_ministros": "https://www.gov.br/planalto/pt-br/conheca-a-presidencia/ministros",
         "planalto_composicao": "https://www.gov.br/planalto/pt-br/composicao",
