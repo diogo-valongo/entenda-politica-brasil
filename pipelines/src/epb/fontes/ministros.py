@@ -145,11 +145,16 @@ def base_govbr(site: str) -> str | None:
     return f"https://www.gov.br/{m.group(1)}/" if m else None
 
 
+def pagina_html(cliente: Cliente, url: str) -> httpx.Response:
+    # O gov.br responde 404 em JSON quando o pedido aceita só JSON (padrão do Cliente).
+    return cliente._http.get(url, headers={"Accept": "text/html,application/xhtml+xml"})
+
+
 def buscar_titular(cliente: Cliente, codigo: str, base: str) -> Titular | None:
     for caminho in CAMINHOS:
         url = base + caminho
         try:
-            r = cliente._http.get(url, headers={"Accept": "text/html"})
+            r = pagina_html(cliente, url)
         except httpx.HTTPError:
             continue
         # Páginas que pedem login redirecionam para require_login.

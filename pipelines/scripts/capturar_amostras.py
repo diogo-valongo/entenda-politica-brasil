@@ -357,7 +357,7 @@ def capturar_ministros(cliente: Cliente, saida: Path, indice: list[dict]) -> Non
     except (httpx.HTTPError, ValueError, KeyError) as erro:
         indice.append({"nome": "ministros", "erro": repr(erro)})
         return
-    sites = ministros.sites_govbr(cliente._http.get(ministros.URL_ORGAOS).text)
+    sites = ministros.sites_govbr(ministros.pagina_html(cliente, ministros.URL_ORGAOS).text)
     resultado = []
     for o in orgaos:
         if o.tipo == "presidencia":
@@ -371,7 +371,7 @@ def capturar_ministros(cliente: Cliente, saida: Path, indice: list[dict]) -> Non
                 linha["titular"] = t.como_dict() if t else None
                 if not t:
                     # Guarda o começo do texto da página de composição para ajustar a regra.
-                    r = cliente._http.get(base + "pt-br/composicao")
+                    r = ministros.pagina_html(cliente, base + "pt-br/composicao")
                     linha["status_composicao"] = r.status_code
                     linhas = ministros.linhas_de(r.text) if r.status_code == 200 else []
                     perto = [i for i, x in enumerate(linhas) if "inistr" in x]
