@@ -19,6 +19,8 @@ const FONTES: { casa: Casa; nome: string; doc: string }[] = [
   },
 ];
 
+const ARQUIVOS_CAMARA = "https://dadosabertos.camara.leg.br/swagger/api.html#staticfile";
+
 export default function Metodologia() {
   const { meta } = carregarBase();
   return (
@@ -40,6 +42,10 @@ export default function Metodologia() {
               : ": ainda sem coleta nesta versão do site."}
           </li>
         ))}
+        <li>
+          Votações: <a href={ARQUIVOS_CAMARA}>arquivos anuais de votações da Câmara</a> e o serviço
+          de votações nominais do Senado.
+        </li>
       </ul>
 
       <h2>Como os dados chegam aqui</h2>
@@ -53,6 +59,21 @@ export default function Metodologia() {
         </li>
         <li>O site é gerado de novo a partir dos dados aprovados.</li>
       </ol>
+
+      <h2 id="apoio">Como mostramos quem apoiou e quem se opôs</h2>
+      <p>
+        Uma proposta passa por várias votações: urgência, requerimentos, destaques, emendas e a
+        votação do texto. Só a votação do texto mostra apoio ou oposição ao conteúdo. Por isso, em
+        cada Casa, usamos a votação nominal mais recente cuja descrição oficial fala do projeto, da
+        proposta de emenda, da medida provisória ou de um substitutivo, e que não seja de
+        requerimento, destaque, emenda avulsa, redação final ou apreciação preliminar.
+      </p>
+      <p>
+        Quem votou Sim aparece como apoiador e quem votou Não, como opositor. A descrição oficial da
+        votação aparece sempre ao lado do resultado, para que você possa conferir. Abstenções,
+        obstruções e ausências não entram em nenhum dos dois lados. Votações simbólicas, sem
+        registro individual, e votações secretas não permitem saber como cada um votou.
+      </p>
 
       <h2>O que o site não publica</h2>
       <ul>

@@ -38,6 +38,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <nav className="nav" aria-label="Seções">
               <Link href="/aprenda/">Aprenda</Link>
               <Link href="/mapa/">Mapa do poder</Link>
+              <Link href="/projetos/">Projetos</Link>
               <Link href="/metodologia/">Metodologia</Link>
             </nav>
           </div>
@@ -54,7 +55,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <footer className="rodape">
           <div className="container">
             <span>
-              Dados das APIs abertas da Câmara dos Deputados e do Senado Federal.
+              Dados abertos da Câmara dos Deputados e do Senado Federal.
               {datas.length > 0 && ` Última coleta: ${formatarDataHora(datas[datas.length - 1])}.`}
             </span>
             <span>

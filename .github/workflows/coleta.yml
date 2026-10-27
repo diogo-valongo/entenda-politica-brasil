@@ -1,4 +1,4 @@
-# Coleta diária de deputados e senadores. Guarda o bruto e o normalizado como
+# Coleta diária de deputados, senadores e votações nominais. Guarda o bruto e o normalizado como
 # artefatos do job e carrega no banco quando o segredo DATABASE_URL existir.
 name: Coleta diária
 
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fonte: [camara, senado]
+        fonte: [camara, senado, votacoes]
     defaults:
       run:
         working-directory: pipelines
@@ -28,7 +28,10 @@ jobs:
       - name: Aplicar migrações
         if: env.DATABASE_URL != ''
         run: epb migrar
-      - run: epb coletar ${{ matrix.fonte }} --bruto dados/bruto --saida dados/normalizado
+      - if: matrix.fonte != 'votacoes'
+        run: epb coletar ${{ matrix.fonte }} --bruto dados/bruto --saida dados/normalizado
+      - if: matrix.fonte == 'votacoes'
+        run: epb coletar-votacoes --bruto dados/bruto --saida dados/normalizado
       - uses: actions/upload-artifact@v4
         if: always()
         with:

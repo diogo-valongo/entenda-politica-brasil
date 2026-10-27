@@ -12,6 +12,7 @@ import {
   urlPerfilOficial,
 } from "@/lib/fontes";
 import { NOME_CASA, SEM_PARTIDO } from "@/lib/grafo";
+import { rotulo, slugProposicao, votosDaPessoa } from "@/lib/projetos";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -30,6 +31,7 @@ export default async function Perfil({ params }: Props) {
   const p = buscarPorSlug((await params).slug);
   if (!p) notFound();
   const meta = carregarBase().meta[p.fonte];
+  const votos = votosDaPessoa(p.fonte, p.id_externo);
   const participacao = typeof p.extras.participacao === "string" ? p.extras.participacao : null;
 
   return (
@@ -96,10 +98,39 @@ export default async function Perfil({ params }: Props) {
         </li>
       </ul>
 
+      <h2>Votos recentes em Plenário</h2>
+      {votos.length === 0 ? (
+        <p className="discreto">Nenhum voto nominal sobre o texto de uma proposta no período coletado.</p>
+      ) : (
+        <div className="rolagem">
+          <table className="tabela">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Proposta</th>
+                <th>Voto</th>
+              </tr>
+            </thead>
+            <tbody>
+              {votos.map(({ votacao, voto, proposicao }) => (
+                <tr key={votacao.id_externo}>
+                  <td>{votacao.data.split("-").reverse().join("/")}</td>
+                  <td>
+                    <Link href={`/projetos/${slugProposicao(proposicao.chave)}/`}>{rotulo(proposicao)}</Link>
+                    <span className="meta"> {proposicao.ementa.slice(0, 110)}{proposicao.ementa.length > 110 ? "…" : ""}</span>
+                  </td>
+                  <td>{voto}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
       <h2>Em breve neste perfil</h2>
       <p className="discreto">
-        Projetos apresentados, votos em plenário, gastos da cota parlamentar, histórico de
-        candidaturas e bens declarados (TSE), emendas indicadas e sanções registradas.
+        Projetos apresentados, gastos da cota parlamentar, histórico de candidaturas e bens
+        declarados (TSE), emendas indicadas e sanções registradas.
       </p>
     </article>
   );

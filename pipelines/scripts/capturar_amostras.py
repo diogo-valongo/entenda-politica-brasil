@@ -108,6 +108,12 @@ def main(saida: Path) -> None:
             f"{SENADO}/votacao.json",
             {"dataInicio": (hoje - timedelta(days=45)).isoformat(), "dataFim": hoje.isoformat()},
         )
+        # Testa se o serviço aceita janelas maiores que a usada na coleta (60 dias).
+        pegar(
+            "senado_votacao_180dias",
+            f"{SENADO}/votacao.json",
+            {"dataInicio": (hoje - timedelta(days=180)).isoformat(), "dataFim": hoje.isoformat()},
+        )
         pegar(
             "senado_pecs",
             f"{SENADO}/materia/pesquisa/lista.json",

@@ -81,6 +81,41 @@ def _migrar(args: argparse.Namespace) -> int:
     return 0
 
 
+def _coletar_votacoes(args: argparse.Namespace) -> int:
+    from datetime import date
+
+    from epb import votacoes
+    from epb.fontes import camara_votacoes, senado_votacoes
+
+    desde = date.fromisoformat(args.desde)
+    hoje = date.today()
+    bruto = Path(args.bruto)
+    with Cliente() as cliente:
+        v_cam, p_cam, b_cam = camara_votacoes.coletar(
+            cliente, list(range(desde.year, hoje.year + 1)), bruto
+        )
+        v_cam = [v for v in v_cam if v.data >= args.desde]
+        v_sen, p_sen, b_sen = senado_votacoes.coletar(cliente, desde, hoje, bruto)
+
+    todas = v_cam + v_sen
+    props = votacoes.juntar_proposicoes(p_cam, p_sen)
+    usadas = {v.proposicao for v in todas}
+    props = [p for p in props if p.chave in usadas]
+    print(
+        f"votações: {len(v_cam)} na Câmara, {len(v_sen)} no Senado; "
+        f"{len(props)} proposições; {sum(v.merito for v in todas)} de mérito"
+    )
+    problemas = votacoes.verificar(todas, props)
+    if problemas:
+        for p in problemas:
+            print(f"  sanidade: {p}", file=sys.stderr)
+        print("Votações não gravadas por falha nos testes de sanidade.", file=sys.stderr)
+        return 1
+    votacoes.gravar(Path(args.saida), todas, props, b_cam + b_sen, desde)
+    print(f"  gravado em {args.saida}")
+    return 0
+
+
 def _verificar(args: argparse.Namespace) -> int:
     from epb.verificar_fontes import relatorio
 
@@ -104,6 +139,12 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--saida", help="pasta para o JSONL normalizado")
     c.add_argument("--db", default=os.environ.get("DATABASE_URL"))
     c.set_defaults(funcao=_coletar)
+
+    cv = sub.add_parser("coletar-votacoes", help="votações nominais do Plenário nas duas Casas")
+    cv.add_argument("--desde", default="2023-02-01", help="data inicial (AAAA-MM-DD)")
+    cv.add_argument("--bruto", default="dados/bruto")
+    cv.add_argument("--saida", default="dados/normalizado")
+    cv.set_defaults(funcao=_coletar_votacoes)
 
     m = sub.add_parser("migrar", help="aplica db/migrations")
     m.add_argument("--db", default=os.environ.get("DATABASE_URL"), required=False)

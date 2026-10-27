@@ -29,6 +29,10 @@ export default function Inicio() {
             Casa e partido. Filtre por partido, estado ou nome.
           </p>
         </Link>
+        <Link href="/projetos/" className="cartao">
+          <h2>Projetos</h2>
+          <p>PECs, leis e orçamento votados no Congresso, com quem apoiou e quem se opôs.</p>
+        </Link>
         <Link href="/metodologia/" className="cartao">
           <h2>Metodologia</h2>
           <p>De onde vêm os dados, com que frequência são atualizados e como pedir correção.</p>
@@ -37,8 +41,7 @@ export default function Inicio() {
 
       <h2>Em construção</h2>
       <p className="discreto">
-        Próximas etapas: projetos de lei e PECs com quem apoia e quem se opõe, gastos da cota
-        parlamentar, histórico de candidaturas e patrimônio (TSE), governo federal e estados.
+        Próximas etapas: propostas ainda não votadas, gastos da cota parlamentar, histórico de candidaturas e patrimônio (TSE), governo federal e estados.
       </p>
     </>
   );

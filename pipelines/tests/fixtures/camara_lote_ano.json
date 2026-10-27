@@ -1,0 +1,218 @@
+{
+ "votacoes": [
+  {
+   "id": "2236186-60",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2585316-23",
+   "data": "2026-10-14",
+   "dataHoraRegistro": "2026-02-02T14:38:11",
+   "idOrgao": 180,
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/186",
+   "siglaOrgao": "PLEN",
+   "idEvento": 0,
+   "uriEvento": "",
+   "aprovacao": 0,
+   "votosSim": 252,
+   "votosNao": 176,
+   "votosOutros": 0,
+   "descricao": "Rejeitada a Subemenda Substitutiva ao Projeto de Lei Complementar nº 281, de 2019, adotada pelo relator da Comissão Especial. Sim: 252; Não: 176; Total: 428.",
+   "ultimaAberturaVotacao": {
+    "dataHoraRegistro": "",
+    "descricao": ""
+   },
+   "ultimaApresentacaoProposicao": {
+    "dataHoraRegistro": "",
+    "descricao": "",
+    "idProposicao": 0,
+    "uriProposicao": ""
+   }
+  },
+  {
+   "id": "2585316-23",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2585316-23",
+   "data": "2026-02-02",
+   "dataHoraRegistro": "2026-02-02T14:38:11",
+   "idOrgao": 186,
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/186",
+   "siglaOrgao": "CCP",
+   "idEvento": 0,
+   "uriEvento": "",
+   "aprovacao": 1,
+   "votosSim": 0,
+   "votosNao": 0,
+   "votosOutros": 0,
+   "descricao": "Realizar o encaminhamento do PL-5874/2025 à CCJC (tramitação simultânea), em razão da aprovação de requerimento de urgência.",
+   "ultimaAberturaVotacao": {
+    "dataHoraRegistro": "",
+    "descricao": ""
+   },
+   "ultimaApresentacaoProposicao": {
+    "dataHoraRegistro": "",
+    "descricao": "",
+    "idProposicao": 0,
+    "uriProposicao": ""
+   }
+  },
+  {
+   "id": "2236186-52",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2585316-23",
+   "data": "2026-10-14",
+   "dataHoraRegistro": "2026-02-02T14:38:11",
+   "idOrgao": 180,
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/186",
+   "siglaOrgao": "PLEN",
+   "idEvento": 0,
+   "uriEvento": "",
+   "aprovacao": 0,
+   "votosSim": 252,
+   "votosNao": 176,
+   "votosOutros": 0,
+   "descricao": "Rejeitado o Requerimento.",
+   "ultimaAberturaVotacao": {
+    "dataHoraRegistro": "",
+    "descricao": ""
+   },
+   "ultimaApresentacaoProposicao": {
+    "dataHoraRegistro": "",
+    "descricao": "",
+    "idProposicao": 0,
+    "uriProposicao": ""
+   }
+  }
+ ],
+ "votacoesVotos": [
+  {
+   "idVotacao": "2236186-60",
+   "uriVotacao": "https://dadosabertos.camara.leg.br/api/v2/votacoes/1228863-102",
+   "dataHoraVoto": "2026-06-10T14:46:15",
+   "voto": "Não",
+   "deputado_": {
+    "id": "204501",
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/204501",
+    "nome": "Alencar Santana",
+    "siglaPartido": "PT",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/36844",
+    "siglaUf": "SP",
+    "idLegislatura": "57",
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/204501.jpg"
+   }
+  },
+  {
+   "idVotacao": "2236186-60",
+   "uriVotacao": "https://dadosabertos.camara.leg.br/api/v2/votacoes/1228863-102",
+   "dataHoraVoto": "2026-06-10T14:46:15",
+   "voto": "Sim",
+   "deputado_": {
+    "id": "178972",
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/178972",
+    "nome": "Alex Manente",
+    "siglaPartido": "CIDADANIA",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/37905",
+    "siglaUf": "SP",
+    "idLegislatura": "57",
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/178972.jpg"
+   }
+  },
+  {
+   "idVotacao": "2236186-60",
+   "uriVotacao": "https://dadosabertos.camara.leg.br/api/v2/votacoes/1228863-102",
+   "dataHoraVoto": "2026-06-10T14:46:15",
+   "voto": "Sim",
+   "deputado_": {
+    "id": "220576",
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/220576",
+    "nome": "Alfredo Gaspar",
+    "siglaPartido": "PL",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/37906",
+    "siglaUf": "AL",
+    "idLegislatura": "57",
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/220576.jpg"
+   }
+  },
+  {
+   "idVotacao": "2236186-52",
+   "uriVotacao": "https://dadosabertos.camara.leg.br/api/v2/votacoes/1228863-102",
+   "dataHoraVoto": "2026-06-10T14:46:15",
+   "voto": "Não",
+   "deputado_": {
+    "id": "204501",
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/204501",
+    "nome": "Alencar Santana",
+    "siglaPartido": "PT",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/36844",
+    "siglaUf": "SP",
+    "idLegislatura": "57",
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/204501.jpg"
+   }
+  }
+ ],
+ "votacoesProposicoes": [
+  {
+   "idVotacao": "2236186-60",
+   "uriVotacao": "https://dadosabertos.camara.leg.br/api/v2/votacoes/104333-87",
+   "data": "2026-05-13",
+   "descricao": "Aprovado o Parecer.",
+   "proposicao_": {
+    "id": 2236186,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/104333",
+    "titulo": "PLP 281/2019",
+    "ementa": "Ementa da proposição de teste.",
+    "codTipo": 141,
+    "siglaTipo": "PLP",
+    "numero": 281,
+    "ano": 2019
+   }
+  },
+  {
+   "idVotacao": "2236186-60",
+   "uriVotacao": "https://dadosabertos.camara.leg.br/api/v2/votacoes/104333-87",
+   "data": "2026-05-13",
+   "descricao": "Aprovado o Parecer.",
+   "proposicao_": {
+    "id": 999,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/104333",
+    "titulo": "REQ 1/2026",
+    "ementa": "Proíbe a veiculação de peças publicitárias, em qualquer meio de comunicação, que utilizem imagens sexuais como atrativo.",
+    "codTipo": 139,
+    "siglaTipo": "REQ",
+    "numero": 1,
+    "ano": 2026
+   }
+  },
+  {
+   "idVotacao": "2236186-52",
+   "uriVotacao": "https://dadosabertos.camara.leg.br/api/v2/votacoes/104333-87",
+   "data": "2026-05-13",
+   "descricao": "Aprovado o Parecer.",
+   "proposicao_": {
+    "id": 2236186,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/104333",
+    "titulo": "PLP 281/2019",
+    "ementa": "Ementa da proposição de teste.",
+    "codTipo": 141,
+    "siglaTipo": "PLP",
+    "numero": 281,
+    "ano": 2019
+   }
+  }
+ ],
+ "votacoesOrientacoes": [
+  {
+   "idVotacao": "2236186-60",
+   "uriVotacao": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2236186-60",
+   "siglaOrgao": "PLEN",
+   "descricao": "Rejeitada a Subemenda Substitutiva ao Projeto de Lei Complementar nº 281, de 2019, adotada pelo relator da Comissão Especial. Sim: 252; Não: 176; Total: 428.",
+   "siglaBancada": "Oposição",
+   "uriBancada": "",
+   "orientacao": ""
+  },
+  {
+   "idVotacao": "2236186-60",
+   "uriVotacao": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2236186-60",
+   "siglaOrgao": "PLEN",
+   "descricao": "Rejeitada a Subemenda Substitutiva ao Projeto de Lei Complementar nº 281, de 2019, adotada pelo relator da Comissão Especial. Sim: 252; Não: 176; Total: 428.",
+   "siglaBancada": "Missão",
+   "uriBancada": "https://dadosabertos.camara.leg.br/api/v2/partidos/38011",
+   "orientacao": "Não"
+  }
+ ]
+}

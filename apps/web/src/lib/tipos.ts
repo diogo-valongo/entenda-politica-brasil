@@ -34,3 +34,39 @@ export interface BaseDados {
   /** true quando o build não encontrou a coleta real e usou os dados de exemplo. */
   exemplo: boolean;
 }
+
+export interface Voto {
+  id_parlamentar: string;
+  nome: string;
+  partido: string | null;
+  uf: string | null;
+  voto: string;
+}
+
+/** Uma linha de votacoes.jsonl (ver epb.modelo.Votacao). */
+export interface Votacao {
+  casa: Casa;
+  id_externo: string;
+  data: string;
+  descricao: string;
+  aprovada: boolean | null;
+  proposicao: string;
+  merito: boolean;
+  votos: Voto[];
+  orientacoes: Record<string, string>;
+}
+
+export type Categoria = "constitucional" | "legislativa" | "estrutural";
+export type Status = "em_andamento" | "concluido";
+
+/** Uma linha de proposicoes.jsonl (ver epb.modelo.Proposicao). */
+export interface Proposicao {
+  chave: string;
+  sigla: string;
+  numero: number;
+  ano: number;
+  ementa: string;
+  categoria: Categoria;
+  situacao: string | null;
+  ids_externos: Partial<Record<Casa, string>>;
+}

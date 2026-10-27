@@ -24,12 +24,23 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
-      - name: Coletar Câmara e Senado
+      - name: Coletar Câmara, Senado e votações
         working-directory: pipelines
+        # Os logs completos nem sempre ficam acessíveis; o fim da saída de um
+        # comando que falhar vira uma anotação no resumo do job.
         run: |
           pip install -e .
-          epb coletar camara --bruto dados/bruto --saida dados/normalizado
-          epb coletar senado --bruto dados/bruto --saida dados/normalizado
+          rodar() {
+            "$@" > saida.log 2>&1 || {
+              cat saida.log
+              echo "::error title=$*::$(tail -n 15 saida.log | tr '\n' ' ' | cut -c1-1500)"
+              exit 1
+            }
+            cat saida.log
+          }
+          rodar epb coletar camara --bruto dados/bruto --saida dados/normalizado
+          rodar epb coletar senado --bruto dados/bruto --saida dados/normalizado
+          rodar epb coletar-votacoes --bruto dados/bruto --saida dados/normalizado
       - name: Gerar site
         working-directory: apps/web
         env:
