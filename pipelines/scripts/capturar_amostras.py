@@ -270,10 +270,20 @@ def capturar_executivo(cliente: Cliente, saida: Path, indice: list[dict]) -> Non
 
 def capturar_portal(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
     """API do Portal da Transparência: procura onde aparecem os ministros de Estado."""
-    chave = os.environ.get("PORTAL_TRANSPARENCIA_CHAVE")
+    bruta = os.environ.get("PORTAL_TRANSPARENCIA_CHAVE") or ""
+    chave = bruta.strip()
     if not chave:
         indice.append({"nome": "portal", "erro": "sem PORTAL_TRANSPARENCIA_CHAVE"})
         return
+    # Diagnóstico sem expor a chave: tamanho e se havia espaço ou quebra de linha.
+    indice.append(
+        {
+            "nome": "portal_chave",
+            "tamanho": len(chave),
+            "tinha_espacos": bruta != chave,
+            "so_hex": all(c in "0123456789abcdefABCDEF" for c in chave),
+        }
+    )
     base = "https://api.portaldatransparencia.gov.br/api-de-dados"
     cabecalho = {"chave-api-dados": chave, "Accept": "application/json"}
 
