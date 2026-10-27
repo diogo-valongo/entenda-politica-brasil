@@ -20,11 +20,13 @@ Este arquivo resume as decisões que afetam o código.
 | 2026-10-26 | Relações amorosas ficam fora do escopo. Casamento ou união registrada só entra como vínculo familiar quando relevante para conflito de interesse. O banco recusa outros tipos (`vinculo.tipo`). |
 | 2026-10-26 | Incluir em `/aprenda` uma página sobre os motivos de a transparência estatal estar prejudicada (`content/aprenda/transparencia-prejudicada.md`). |
 | 2026-10-26 | MVP cobre o Congresso Nacional. Estados piloto sugeridos: MG, SP e PE. |
+| 2026-10-27 | O grafo tem filtro por partido (vários ao mesmo tempo), além de estado, Casa e busca por nome. |
+| 2026-10-27 | Site estático (Next.js `output: export`), gerado a cada coleta. Hospedagem ainda a decidir. |
 
 ## Fases
 
-0. Fundação: repositório, esquema, coletores da Câmara e do Senado, verificação das APIs. **(este PR)**
-1. MVP: site Next.js com Aprenda, perfis de deputados e senadores, projetos federais e grafo federal.
+0. Fundação: repositório, esquema, coletores da Câmara e do Senado, verificação das APIs. (feito)
+1. MVP (em andamento): site Next.js com Aprenda, perfis de deputados e senadores, projetos federais e grafo federal.
 2. TSE, Portal da Transparência, TCU, processos no STF com curadoria, orçamento.
 3. Estados piloto.
 4. Judiciário no grafo, vínculos familiares com fonte oficial, casos curados, alertas.

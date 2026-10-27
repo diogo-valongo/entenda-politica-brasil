@@ -47,6 +47,16 @@ def _coletar(args: argparse.Namespace) -> int:
         with arquivo.open("w", encoding="utf-8") as f:
             for p in parlamentares:
                 f.write(json.dumps(p.como_dict(), ensure_ascii=False) + "\n")
+        # O site mostra a data da coleta e o link de cada resposta original.
+        meta = {
+            "fonte": args.fonte,
+            "coletado_em": brutos[-1].coletado_em.isoformat() if brutos else None,
+            "urls": [b.url for b in brutos],
+            "sha256": [b.sha256 for b in brutos],
+        }
+        (saida / f"{args.fonte}.meta.json").write_text(
+            json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
         print(f"  normalizado em {arquivo}")
 
     if args.db:

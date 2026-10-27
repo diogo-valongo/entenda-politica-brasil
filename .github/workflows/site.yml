@@ -1,0 +1,50 @@
+# Gera o site com a coleta oficial do dia. O resultado fica como artefato
+# "site" (pasta estática) até decidirmos onde hospedar.
+name: Site
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["apps/web/**", "pipelines/**", "content/**"]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 9 * * *"  # 6h30 em Brasília, depois da coleta
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Coletar Câmara e Senado
+        working-directory: pipelines
+        run: |
+          pip install -e .
+          epb coletar camara --bruto dados/bruto --saida dados/normalizado
+          epb coletar senado --bruto dados/bruto --saida dados/normalizado
+      - name: Gerar site
+        working-directory: apps/web
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          npm ci
+          npm run build
+      - name: Conferir que o site usou dados reais
+        run: |
+          if grep -q "Dados de exemplo" apps/web/out/index.html; then
+            echo "O build caiu nos dados de exemplo." >&2
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: apps/web/out/
+          retention-days: 14

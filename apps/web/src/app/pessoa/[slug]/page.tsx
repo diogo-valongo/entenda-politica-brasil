@@ -1,0 +1,106 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { buscarPorSlug, carregarBase } from "@/lib/dados";
+import {
+  SUBSIDIO,
+  formatarData,
+  formatarDataHora,
+  formatarReal,
+  urlApi,
+  urlPerfilOficial,
+} from "@/lib/fontes";
+import { NOME_CASA, SEM_PARTIDO } from "@/lib/grafo";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  return carregarBase().parlamentares.map((p) => ({ slug: p.slugSite }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const p = buscarPorSlug((await params).slug);
+  return { title: p ? `${p.nome_publico} (${p.partido ?? SEM_PARTIDO}-${p.uf})` : undefined };
+}
+
+export default async function Perfil({ params }: Props) {
+  const p = buscarPorSlug((await params).slug);
+  if (!p) notFound();
+  const meta = carregarBase().meta[p.fonte];
+  const participacao = typeof p.extras.participacao === "string" ? p.extras.participacao : null;
+
+  return (
+    <article>
+      <p className="rotulo">
+        <Link href="/mapa/">Mapa do poder</Link> · {NOME_CASA[p.fonte]}
+      </p>
+      <div className="perfil-topo">
+        {p.url_foto && (
+          // Foto oficial servida pela própria Casa; o site não guarda cópia.
+          <img className="foto" src={p.url_foto} alt={`Foto oficial de ${p.nome_publico}`} />
+        )}
+        <div>
+          <h1>{p.nome_publico}</h1>
+          <p className="lede">
+            {p.cargo} · {p.partido ?? SEM_PARTIDO} · {p.uf}
+          </p>
+          {p.nome_civil && p.nome_civil !== p.nome_publico && (
+            <p className="discreto">Nome civil: {p.nome_civil}</p>
+          )}
+        </div>
+      </div>
+
+      <dl className="dados">
+        <div>
+          <dt>Mandato</dt>
+          <dd>
+            {formatarData(p.inicio_mandato)}
+            {p.fim_mandato ? ` a ${formatarData(p.fim_mandato)}` : ""}
+          </dd>
+        </div>
+        {participacao && (
+          <div>
+            <dt>Condição</dt>
+            <dd>{participacao}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Subsídio mensal bruto</dt>
+          <dd>{formatarReal(SUBSIDIO.valor)}</dd>
+        </div>
+        {p.email && (
+          <div>
+            <dt>Contato oficial</dt>
+            <dd>{p.email}</dd>
+          </div>
+        )}
+      </dl>
+      <p className="fonte">
+        O subsídio é o mesmo para todos os deputados e senadores desde{" "}
+        {formatarData(SUBSIDIO.vigenteDesde)}. Fonte: <a href={SUBSIDIO.fonte}>{SUBSIDIO.rotuloFonte}</a>.
+        A cota para despesas do mandato e a verba de gabinete não são salário e aparecerão
+        separadas quando a coleta de gastos estiver pronta.
+      </p>
+
+      <h2>Fontes deste perfil</h2>
+      <ul className="fonte">
+        <li>
+          Registro na API oficial: <a href={urlApi(p)}>{urlApi(p)}</a>
+          {meta?.coletado_em && `, coletado em ${formatarDataHora(meta.coletado_em)}`}.
+        </li>
+        <li>
+          Página oficial: <a href={urlPerfilOficial(p)}>{urlPerfilOficial(p)}</a>
+        </li>
+      </ul>
+
+      <h2>Em breve neste perfil</h2>
+      <p className="discreto">
+        Projetos apresentados, votos em plenário, gastos da cota parlamentar, histórico de
+        candidaturas e bens declarados (TSE), emendas indicadas e sanções registradas.
+      </p>
+    </article>
+  );
+}

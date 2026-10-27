@@ -1,0 +1,45 @@
+import Link from "next/link";
+
+import { carregarBase } from "@/lib/dados";
+
+export default function Inicio() {
+  const { parlamentares } = carregarBase();
+  const deputados = parlamentares.filter((p) => p.fonte === "camara").length;
+  const senadores = parlamentares.filter((p) => p.fonte === "senado").length;
+  const partidos = new Set(parlamentares.map((p) => p.partido ?? "")).size;
+
+  return (
+    <>
+      <p className="rotulo">Política com fonte oficial</p>
+      <h1>Entenda quem decide e como</h1>
+      <p className="lede">
+        Como funciona a máquina política brasileira, quem ocupa cada cargo e o que está sendo
+        decidido. Todo dado aqui leva o link para a fonte oficial e a data em que foi coletado.
+      </p>
+
+      <div className="grade">
+        <Link href="/aprenda/" className="cartao">
+          <h2>Aprenda</h2>
+          <p>Os três poderes, o caminho de uma lei e por que a transparência ainda é limitada.</p>
+        </Link>
+        <Link href="/mapa/" className="cartao">
+          <h2>Mapa do poder</h2>
+          <p>
+            {deputados} deputados e {senadores} senadores de {partidos} partidos, organizados por
+            Casa e partido. Filtre por partido, estado ou nome.
+          </p>
+        </Link>
+        <Link href="/metodologia/" className="cartao">
+          <h2>Metodologia</h2>
+          <p>De onde vêm os dados, com que frequência são atualizados e como pedir correção.</p>
+        </Link>
+      </div>
+
+      <h2>Em construção</h2>
+      <p className="discreto">
+        Próximas etapas: projetos de lei e PECs com quem apoia e quem se opõe, gastos da cota
+        parlamentar, histórico de candidaturas e patrimônio (TSE), governo federal e estados.
+      </p>
+    </>
+  );
+}
