@@ -47,6 +47,7 @@ jobs:
           echo "::notice title=Coleta::$(for f in *.jsonl; do printf '%s: %s linhas. ' "$f" "$(wc -l < "$f")"; done)"
           python -c "import json,collections; c=collections.Counter((v['casa'],v['merito']) for v in map(json.loads,open('votacoes.jsonl'))); p=collections.Counter(json.loads(l)['categoria'] for l in open('proposicoes.jsonl')); print('::notice title=Votações::', dict(c), dict(p))"
           python -c "import json; p=json.load(open('despesas.json'))['pessoas']; em=[(c, json.loads(l)['id_externo']) for c in ('camara','senado') for l in open(c+'.jsonl')]; sem=[f'{c}:{i}' for c,i in em if f'{c}:{i}' not in p]; print('::notice title=Despesas::', len(em)-len(sem), 'de', len(em), 'parlamentares em exercício têm despesas; sem despesas:', sem[:15])"
+          python -c "import json; o=[json.loads(l) for l in open('executivo.jsonl') if json.loads(l)['tipo']!='presidencia']; sem=[x['sigla'] for x in o if not x.get('titular')]; print('::notice title=Titulares::', len(o)-len(sem), 'de', len(o), 'órgãos com nome do titular; sem nome:', sem)"
       - name: Gerar site
         working-directory: apps/web
         env:
