@@ -1,0 +1,106 @@
+"""Captura respostas reais das APIs para desenvolver e testar os coletores.
+
+Roda no GitHub Actions (que alcança os domínios .leg.br) e grava cada resposta
+em uma pasta, com um índice de status. Uso: python capturar_amostras.py SAIDA
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+import httpx
+
+from epb.http import Cliente
+
+CAMARA = "https://dadosabertos.camara.leg.br/api/v2"
+SENADO = "https://legis.senado.leg.br/dadosabertos"
+
+
+def main(saida: Path) -> None:
+    saida.mkdir(parents=True, exist_ok=True)
+    indice: list[dict] = []
+    hoje = date.today()
+
+    def pegar(nome: str, url: str, params: dict | None = None):
+        try:
+            r = cliente.get(url, params=params)
+            corpo = r.json()
+            (saida / f"{nome}.json").write_text(
+                json.dumps(corpo, ensure_ascii=False, indent=1), encoding="utf-8"
+            )
+            indice.append({"nome": nome, "url": str(r.url), "status": r.status_code})
+            return corpo
+        except (httpx.HTTPError, ValueError) as erro:
+            indice.append({"nome": nome, "url": url, "erro": f"{type(erro).__name__}: {erro}"})
+            return None
+
+    with Cliente(tentativas=2) as cliente:
+        inicio = (hoje - timedelta(days=45)).isoformat()
+        vot = pegar(
+            "camara_votacoes_plenario",
+            f"{CAMARA}/votacoes",
+            {
+                "dataInicio": inicio,
+                "dataFim": hoje.isoformat(),
+                "idOrgao": 180,
+                "ordem": "DESC",
+                "ordenarPor": "dataHoraRegistro",
+                "itens": 30,
+            },
+        )
+        for v in (vot or {}).get("dados", [])[:4]:
+            vid = v["id"]
+            pegar(f"camara_votacao_{vid}", f"{CAMARA}/votacoes/{vid}")
+            pegar(f"camara_votacao_{vid}_votos", f"{CAMARA}/votacoes/{vid}/votos")
+            pegar(f"camara_votacao_{vid}_orientacoes", f"{CAMARA}/votacoes/{vid}/orientacoes")
+
+        pecs = pegar(
+            "camara_pecs",
+            f"{CAMARA}/proposicoes",
+            {
+                "siglaTipo": "PEC",
+                "dataApresentacaoInicio": "2023-02-01",
+                "itens": 5,
+                "ordem": "DESC",
+                "ordenarPor": "id",
+            },
+        )
+        for p in (pecs or {}).get("dados", [])[:2]:
+            pid = p["id"]
+            pegar(f"camara_proposicao_{pid}", f"{CAMARA}/proposicoes/{pid}")
+            pegar(f"camara_proposicao_{pid}_autores", f"{CAMARA}/proposicoes/{pid}/autores")
+            pegar(f"camara_proposicao_{pid}_tramitacoes", f"{CAMARA}/proposicoes/{pid}/tramitacoes")
+            pegar(f"camara_proposicao_{pid}_votacoes", f"{CAMARA}/proposicoes/{pid}/votacoes")
+
+        deps = pegar("camara_deputados_amostra", f"{CAMARA}/deputados", {"itens": 2})
+        for d in (deps or {}).get("dados", [])[:1]:
+            pegar(
+                "camara_despesas_amostra",
+                f"{CAMARA}/deputados/{d['id']}/despesas",
+                {"ano": hoje.year, "itens": 5},
+            )
+
+        d1 = (hoje - timedelta(days=45)).strftime("%Y%m%d")
+        d2 = hoje.strftime("%Y%m%d")
+        pegar("senado_plenario_votacoes", f"{SENADO}/plenario/lista/votacao/{d1}/{d2}.json")
+        pegar(
+            "senado_votacao_periodo",
+            f"{SENADO}/votacao.json",
+            {"dataInicio": (hoje - timedelta(days=45)).isoformat(), "dataFim": hoje.isoformat()},
+        )
+        pegar(
+            "senado_pecs",
+            f"{SENADO}/materia/pesquisa/lista.json",
+            {"sigla": "PEC", "ano": hoje.year},
+        )
+
+    (saida / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1))
+    for item in indice:
+        print(item)
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))
