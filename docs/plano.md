@@ -7,7 +7,7 @@ Este arquivo resume as decisões que afetam o código.
 ## Seções do site
 
 - `/aprenda`: os três poderes, órgãos de controle, caminho de uma lei, orçamento, e por que a transparência do Estado ainda é limitada.
-- `/mapa`: grafo hierárquico de cargos e pessoas, federal e estadual.
+- `/mapa`: quem ocupa cada cargo, federal e estadual, organizado por hierarquia (Casa > partido > pessoa no Congresso).
 - `/pessoa/[slug]`: trajetória, remuneração, gastos, atuação, patrimônio, processos e vínculos com fonte oficial.
 - `/projetos`: abas Constituição (PEC), Leis (PL, PLP, MP, PDL) e Estruturais e gastos (LOA, PPA, Novo PAC, emendas), com apoiadores e opositores derivados de dados.
 - `/estado/[uf]`: governo, assembleia e bancada federal de cada estado.
@@ -20,14 +20,15 @@ Este arquivo resume as decisões que afetam o código.
 | 2026-10-26 | Relações amorosas ficam fora do escopo. Casamento ou união registrada só entra como vínculo familiar quando relevante para conflito de interesse. O banco recusa outros tipos (`vinculo.tipo`). |
 | 2026-10-26 | Incluir em `/aprenda` uma página sobre os motivos de a transparência estatal estar prejudicada (`content/aprenda/transparencia-prejudicada.md`). |
 | 2026-10-26 | MVP cobre o Congresso Nacional. Estados piloto sugeridos: MG, SP e PE. |
-| 2026-10-27 | O grafo tem filtro por partido (vários ao mesmo tempo), além de estado, Casa e busca por nome. |
+| 2026-10-27 | O mapa tem filtro por partido (vários ao mesmo tempo), além de estado, Casa e busca por nome. |
+| 2026-10-27 | O mapa do Congresso deixa de ser um grafo (Cytoscape): com 594 pessoas ficava lento e ilegível. Agora cada Casa tem uma barra de cadeiras por partido e uma lista de partidos que abrem em cartões com foto; com 40 resultados ou menos, tudo já vem aberto. |
 | 2026-10-27 | Site estático (Next.js `output: export`), gerado a cada coleta. Hospedagem ainda a decidir. |
 
 ## Fases
 
 0. Fundação: repositório, esquema, coletores da Câmara e do Senado, verificação das APIs. (feito)
-1. MVP (em andamento): site Next.js com Aprenda, perfis de deputados e senadores, projetos federais e grafo federal.
+1. MVP (em andamento): site Next.js com Aprenda, perfis de deputados e senadores, projetos federais e mapa do poder federal.
 2. TSE, Portal da Transparência, TCU, processos no STF com curadoria, orçamento.
 3. Estados piloto.
-4. Judiciário no grafo, vínculos familiares com fonte oficial, casos curados, alertas.
+4. Judiciário no mapa, vínculos familiares com fonte oficial, casos curados, alertas.
 5. Score por IA.

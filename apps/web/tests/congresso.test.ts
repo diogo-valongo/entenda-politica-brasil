@@ -5,12 +5,13 @@ import {
   FILTROS_VAZIOS,
   LIMITE_AUTO_EXPANDIR,
   SEM_PARTIDO,
+  agruparPorCasa,
   alternarItem,
   contarPartidos,
+  estaAberto,
   filtrar,
   idPartido,
-  montarGrafo,
-} from "@/lib/grafo";
+} from "@/lib/congresso";
 import type { Casa, ParlamentarBruto } from "@/lib/tipos";
 
 function bruto(i: number, fonte: Casa, partido: string | null, uf = "SP", nome = `Pessoa ${i}`) {
@@ -70,29 +71,33 @@ describe("filtro por partido", () => {
   });
 });
 
-describe("grafo", () => {
-  it("com muita gente, mostra partidos fechados até o clique", () => {
-    const { nos } = montarGrafo(base, new Set());
+describe("agrupamento por Casa e partido", () => {
+  it("separa as Casas e ordena os partidos do maior para o menor", () => {
+    const grupos = agruparPorCasa(base);
+    expect(grupos.map((g) => [g.casa, g.total])).toEqual([
+      ["camara", 51],
+      ["senado", 2],
+    ]);
+    expect(grupos[0].partidos.map((p) => p.sigla)).toEqual(["AAA", "BBB", SEM_PARTIDO]);
+    expect(grupos[0].partidos[1].pessoas).toHaveLength(20);
+    expect(grupos[1].partidos.map((p) => p.id)).toContain(idPartido("senado", "CCC"));
+  });
+
+  it("deixa de fora a Casa sem ninguém visível", () => {
+    const visiveis = filtrar(base, { ...FILTROS_VAZIOS, partidos: ["BBB"] });
+    expect(agruparPorCasa(visiveis).map((g) => g.casa)).toEqual(["camara"]);
+  });
+
+  it("com muita gente, abre só o partido clicado", () => {
     expect(base.length).toBeGreaterThan(LIMITE_AUTO_EXPANDIR);
-    expect(nos.filter((n) => n.tipo === "pessoa")).toHaveLength(0);
-    expect(nos.filter((n) => n.tipo === "partido").map((n) => n.id)).toContain(
-      idPartido("senado", "CCC"),
-    );
+    const abertos = new Set([idPartido("camara", "BBB")]);
+    expect(estaAberto(idPartido("camara", "BBB"), base.length, abertos)).toBe(true);
+    expect(estaAberto(idPartido("senado", "BBB"), base.length, abertos)).toBe(false);
   });
 
-  it("abre só o partido clicado, na Casa certa", () => {
-    const { nos, arestas } = montarGrafo(base, new Set([idPartido("camara", "BBB")]));
-    const pessoas = nos.filter((n) => n.tipo === "pessoa");
-    expect(pessoas).toHaveLength(20);
-    expect(pessoas.every((n) => n.pai === idPartido("camara", "BBB"))).toBe(true);
-    expect(arestas).toHaveLength(nos.length - 1); // é uma árvore
-  });
-
-  it("depois de filtrar por partido, abre tudo sozinho quando cabe na tela", () => {
-    const visiveis = filtrar(base, { ...FILTROS_VAZIOS, partidos: ["BBB", "CCC"] });
-    const { nos } = montarGrafo(visiveis, new Set());
-    expect(nos.filter((n) => n.tipo === "pessoa")).toHaveLength(21);
-    expect(nos.some((n) => n.rotulo === "AAA")).toBe(false);
+  it("depois de filtrar, abre tudo sozinho quando cabe na tela", () => {
+    const visiveis = filtrar(base, { ...FILTROS_VAZIOS, busca: "jose" });
+    expect(estaAberto(idPartido("camara", SEM_PARTIDO), visiveis.length, new Set())).toBe(true);
   });
 });
 
