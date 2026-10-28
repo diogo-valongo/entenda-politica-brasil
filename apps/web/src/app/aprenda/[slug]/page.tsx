@@ -8,8 +8,10 @@ import FluxoTramitacao from "@/components/FluxoTramitacao";
 import FreiosContrapesos from "@/components/FreiosContrapesos";
 import LegendaCores from "@/components/LegendaCores";
 import ModeloMensagem from "@/components/ModeloMensagem";
+import PautaPlenario from "@/components/PautaPlenario";
 import { buscarPagina, listarPaginas, type Parte } from "@/lib/conteudo";
 import { formatarData } from "@/lib/fontes";
+import { carregarPauta } from "@/lib/pauta";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -20,6 +22,10 @@ const COMPONENTES: Record<string, () => ReactNode> = {
   "freios-contrapesos": () => <FreiosContrapesos />,
   "modelo-mensagem": () => <ModeloMensagem />,
   "calendario-politico": () => <CalendarioPolitico hojeBuild={new Date().toISOString().slice(0, 10)} />,
+  "pauta-plenario": () => {
+    const { sessoes, coletadoEm } = carregarPauta();
+    return <PautaPlenario sessoes={sessoes} coletadoEm={coletadoEm} hojeBuild={new Date().toISOString().slice(0, 10)} />;
+  },
 };
 
 export function generateStaticParams() {
