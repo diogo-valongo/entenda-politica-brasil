@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { carregarBase } from "@/lib/dados";
 import { formatarDataHora } from "@/lib/fontes";
+import { FONTES_TSE } from "@/lib/tse";
 import type { Casa } from "@/lib/tipos";
 
 export const metadata: Metadata = { title: "Metodologia" };
@@ -45,6 +46,11 @@ export default function Metodologia() {
         <li>
           Votações: <a href={ARQUIVOS_CAMARA}>arquivos anuais de votações da Câmara</a> e o serviço
           de votações nominais do Senado.
+        </li>
+        <li>
+          Candidaturas e bens declarados:{" "}
+          <a href={FONTES_TSE.candidaturas.url}>Portal de Dados Abertos do TSE</a>. Sanções:{" "}
+          <a href={FONTES_TSE.sancoes.url}>CEIS e CNEP, no Portal da Transparência</a>.
         </li>
       </ul>
 
@@ -91,9 +97,29 @@ export default function Metodologia() {
         durante a tramitação, como substitutivos, podem não estar no resumo.
       </p>
 
+      <h2 id="tse">Como ligamos cada parlamentar ao TSE e às sanções</h2>
+      <p>
+        O TSE identifica cada candidato pelo CPF. O CPF dos deputados vem da própria Câmara; o
+        dos senadores, que o Senado não publica, vem da candidatura de 2018 ou 2022 com o mesmo
+        nome civil, o mesmo estado e o cargo de senador ou suplente. Quando um nome leva a mais
+        de uma pessoa, o perfil fica sem esses dados, em vez de arriscar um erro.
+      </p>
+      <p>
+        Com o CPF, juntamos todas as candidaturas desde 1994, em qualquer cargo. O TSE não
+        publica o CPF de 1994 nem das eleições de 2024 em diante; nesses anos a pessoa é achada
+        pelo título de eleitor ou pelo nome completo com a data de nascimento. Candidaturas
+        anteriores a 1994 não estão nos arquivos abertos, então &quot;primeira candidatura&quot;
+        quer dizer a primeira desde 1994.
+      </p>
+      <p>
+        O mesmo CPF é procurado nos cadastros de sanções da CGU (CEIS e CNEP). O CPF serve só
+        para cruzar as fontes e não aparece no site.
+      </p>
+
       <h2>O que o site não publica</h2>
       <ul>
         <li>Relações amorosas e outros aspectos da vida privada.</li>
+        <li>CPF, cor ou raça, estado civil e outros dados pessoais que o TSE recebe dos candidatos.</li>
         <li>Acusações sem documento oficial. Processos só entram com revisão humana e com o status exato.</li>
         <li>Opiniões apresentadas como fato. Avaliações, quando existirem, terão metodologia própria.</li>
       </ul>

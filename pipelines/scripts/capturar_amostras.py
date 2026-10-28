@@ -184,6 +184,9 @@ def main(saida: Path) -> None:
         capturar_executivo(cliente, saida, indice)
         capturar_portal(cliente, saida, indice)
         capturar_ministros(cliente, saida, indice)
+        capturar_tse(cliente, saida, indice)
+        capturar_sancoes(cliente, saida, indice)
+        pegar("camara_deputado_detalhe", f"{CAMARA}/deputados/204379")
 
     (saida / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1))
     for item in indice:
@@ -447,6 +450,98 @@ def capturar_ministros(cliente: Cliente, saida: Path, indice: list[dict]) -> Non
         json.dumps(resultado, ensure_ascii=False, indent=1), encoding="utf-8"
     )
     indice.append({"nome": "ministros", "orgaos": len(resultado), "com_titular": achados})
+
+
+TSE = "https://cdn.tse.jus.br/estatistica/sead/odsele"
+
+
+def _amostra_zip(conteudo: bytes, preferir: str = "BRASIL", filtro=None) -> dict:
+    """Arquivos de um zip de CSVs e, do principal, cabeçalho, linhas e contagens."""
+    info: dict = {"bytes": len(conteudo)}
+    with zipfile.ZipFile(io.BytesIO(conteudo)) as z:
+        nomes = z.namelist()
+        info["arquivos"] = {n: z.getinfo(n).file_size for n in nomes}
+        csvs = [n for n in nomes if n.lower().endswith((".csv", ".txt"))]
+        if not csvs:
+            return info
+        principal = next((n for n in csvs if preferir in n.upper()), csvs[0])
+        info["principal"] = principal
+        with z.open(principal) as f:
+            texto = io.TextIOWrapper(f, encoding="latin-1", newline="")
+            leitor = csv.DictReader(texto, delimiter=";")
+            info["colunas"] = leitor.fieldnames
+            linhas, filtradas, contagens, total = [], [], {}, 0
+            for linha in leitor:
+                total += 1
+                if len(linhas) < 3:
+                    linhas.append(linha)
+                if filtro and len(filtradas) < 6 and filtro(linha):
+                    filtradas.append(linha)
+                for col in ("DS_CARGO", "DS_SIT_TOT_TURNO", "ANO_ELEICAO", "NR_TURNO"):
+                    if col in linha:
+                        c = contagens.setdefault(col, {})
+                        c[linha[col]] = c.get(linha[col], 0) + 1
+                cpf = linha.get("NR_CPF_CANDIDATO")
+                if cpf is not None:
+                    tipo = "11 digitos" if len(cpf) == 11 and cpf.isdigit() else cpf[:6]
+                    c = contagens.setdefault("cpf", {})
+                    c[tipo] = c.get(tipo, 0) + 1
+            info.update(total=total, primeiras=linhas, filtradas=filtradas, contagens=contagens)
+    return info
+
+
+def capturar_tse(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
+    """Candidaturas e bens declarados (TSE): formato, colunas e cobertura do CPF por ano."""
+
+    def tabata(linha: dict) -> bool:
+        return "TABATA" in (linha.get("NM_URNA_CANDIDATO") or linha.get("NM_CANDIDATO") or "")
+
+    arquivos = {
+        "consulta_cand_2022": (f"{TSE}/consulta_cand/consulta_cand_2022.zip", tabata),
+        "consulta_cand_2024": (f"{TSE}/consulta_cand/consulta_cand_2024.zip", None),
+        "consulta_cand_2018": (f"{TSE}/consulta_cand/consulta_cand_2018.zip", tabata),
+        "consulta_cand_1998": (f"{TSE}/consulta_cand/consulta_cand_1998.zip", None),
+        "consulta_cand_1994": (f"{TSE}/consulta_cand/consulta_cand_1994.zip", None),
+        "bem_candidato_2022": (f"{TSE}/bem_candidato/bem_candidato_2022.zip", None),
+        "bem_candidato_2006": (f"{TSE}/bem_candidato/bem_candidato_2006.zip", None),
+    }
+    for nome, (url, filtro) in arquivos.items():
+        try:
+            r = cliente._http.get(url, timeout=600, headers={"Accept": "*/*"})
+            item = {"nome": f"tse_{nome}", "url": url, "status": r.status_code}
+            if r.status_code == 200 and r.content[:2] == b"PK":
+                info = _amostra_zip(r.content, filtro=filtro)
+                (saida / f"tse_{nome}.json").write_text(
+                    json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8"
+                )
+                item["bytes"] = len(r.content)
+            else:
+                item["inicio"] = r.text[:300]
+            indice.append(item)
+        except (httpx.HTTPError, zipfile.BadZipFile, ValueError) as erro:
+            indice.append({"nome": f"tse_{nome}", "url": url, "erro": repr(erro)})
+
+
+def capturar_sancoes(cliente: Cliente, saida: Path, indice: list[dict]) -> None:
+    """Arquivos completos do CEIS e do CNEP, publicados por data no Portal da Transparência."""
+    hoje = date.today()
+    for lista in ("ceis", "cnep"):
+        for dias in range(0, 6):
+            dia = (hoje - timedelta(days=dias)).strftime("%Y%m%d")
+            url = f"https://portaldatransparencia.gov.br/download-de-dados/{lista}/{dia}"
+            try:
+                r = cliente._http.get(url, timeout=300, headers={"Accept": "*/*"})
+            except httpx.HTTPError as erro:
+                indice.append({"nome": f"{lista}_download", "url": url, "erro": repr(erro)})
+                continue
+            item = {"nome": f"{lista}_download", "url": str(r.url), "status": r.status_code}
+            indice.append(item)
+            if r.status_code == 200 and r.content[:2] == b"PK":
+                info = _amostra_zip(r.content)
+                (saida / f"{lista}_download.json").write_text(
+                    json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8"
+                )
+                break
 
 
 if __name__ == "__main__":
