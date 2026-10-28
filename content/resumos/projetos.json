@@ -70,6 +70,40 @@
       "gerado_em": "2026-10-27",
       "impressao": "eb5194a3c042d9c6"
     },
+    "PDL-717-2024": {
+      "em_uma_frase": "A proposta cancela os efeitos de três atos do presidente da República sobre terras indígenas: um trecho das regras de demarcação e o reconhecimento de duas terras em Santa Catarina.",
+      "o_que_muda": [
+        "Cancela o reconhecimento final da terra indígena Toldo Imbu, em Abelardo Luz (SC), feito em dezembro de 2024.",
+        "Cancela o reconhecimento final da terra indígena Morro dos Cavalos, em Palhoça (SC), feito em dezembro de 2024.",
+        "Suspende o artigo 2º do decreto de 1996 que traz as regras para demarcar terras indígenas. O texto não diz o que esse artigo prevê.",
+        "A suspensão vale a partir do dia em que a decisão for publicada."
+      ],
+      "quem_e_afetado": "Comunidades indígenas ligadas às terras Toldo Imbu e Morro dos Cavalos, em Santa Catarina. A proposta também mexe nas regras gerais de demarcação de terras indígenas.",
+      "termos": [
+        {
+          "termo": "Sustar",
+          "explicacao": "Suspender os efeitos de um ato do governo. O Congresso pode fazer isso quando o governo passa dos seus limites."
+        },
+        {
+          "termo": "Decreto",
+          "explicacao": "Norma assinada pelo presidente da República para organizar ou pôr em prática as leis."
+        },
+        {
+          "termo": "Demarcação de terra indígena",
+          "explicacao": "Processo do governo que define e marca os limites de uma terra ocupada por um povo indígena."
+        },
+        {
+          "termo": "Homologar",
+          "explicacao": "Aprovar de forma oficial. Na demarcação, é o passo em que o presidente confirma os limites da terra."
+        }
+      ],
+      "ementa": "Susta o art. 2º do Decreto nº 1.775, de 8 de janeiro de 1996, que “dispõe sobre o procedimento administrativo de demarcação das terras indígenas e dá outras providências”, o Decreto nº 12.289, de 4 de dezembro de 2024, que “homologa a demarcação administrativa da terra indígena Toldo Imbu, localizada no Município de Abelardo Luz, Estado de Santa Catarina”, e o Decreto  nº 12.290, de 4 de dezembro de 2024, que “homologa a demarcação administrativa da terra indígena Morro dos Cavalos, localizada no Município de Palhoça, Estado de Santa Catarina”.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934830",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "eff7158188e3be45"
+    },
     "PDL-995-2026": {
       "em_uma_frase": "O Congresso Nacional escolhe Rodrigo Otávio Soares Pacheco para ser ministro do Tribunal de Contas da União, na vaga que era do ministro Bruno Dantas.",
       "o_que_muda": [
@@ -102,6 +136,75 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
       "impressao": "a1446341bc4f769f"
+    },
+    "PEC-14-2021": {
+      "em_uma_frase": "Muda a Constituição para dar mais direitos aos agentes comunitários de saúde e aos agentes de combate às endemias, como vaga efetiva, piso salarial e aposentadoria especial.",
+      "o_que_muda": [
+        "Os gestores do SUS nas cidades e estados devem contratar esses agentes por processo seletivo público, em vaga efetiva, e não temporária.",
+        "Uma lei federal vai definir a carreira, o piso salarial nacional como salário inicial e a formação desses profissionais.",
+        "O governo federal ajuda a pagar o piso. Esse dinheiro não entra na conta do limite de gastos com funcionários.",
+        "Agentes com 25 anos de trabalho na função terão direito a aposentadoria especial e pensão integrais e paritárias.",
+        "Agentes temporários aprovados em seleção pública depois de fevereiro de 2006 passam a efetivos. Quem não regularizar fica sem novos convênios com verba federal."
+      ],
+      "quem_e_afetado": "Os agentes comunitários de saúde e os agentes de combate às endemias. Também as prefeituras, os estados e o governo federal, que contratam e pagam esses profissionais.",
+      "termos": [
+        {
+          "termo": "Agente de combate às endemias",
+          "explicacao": "Profissional do SUS que trabalha para prevenir e controlar doenças que se espalham numa região."
+        },
+        {
+          "termo": "Processo seletivo público",
+          "explicacao": "Um tipo de concurso público, com provas ou com provas e títulos, usado para escolher esses agentes."
+        },
+        {
+          "termo": "Provimento efetivo",
+          "explicacao": "Contratação permanente, por tempo indeterminado. Não é temporária nem feita por meio de outra empresa."
+        },
+        {
+          "termo": "Aposentadoria integral e paritária",
+          "explicacao": "Aposentadoria igual ao último salário, com os mesmos reajustes dados a quem ainda está trabalhando."
+        }
+      ],
+      "ementa": "Altera o art. 198 da Constituição Federal para estabelecer o Sistema de Proteção Social e Valorização dos Agentes Comunitários de Saúde e Agentes de Combate às Endemias, a aposentadoria especial e exclusiva, e fixar a responsabilidade do gestor local do SUS pela regularidade do vínculo empregatício desses profissionais.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2017826",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "bfa1d6cf94e6094b"
+    },
+    "PEC-221-2019": {
+      "em_uma_frase": "A proposta muda a Constituição para baixar o limite da jornada normal de trabalho para 36 horas por semana. A mudança começaria a valer 10 anos depois de aprovada.",
+      "o_que_muda": [
+        "O limite da semana de trabalho normal passa a ser de 36 horas. Hoje, segundo a justificativa do autor, é de 44 horas.",
+        "Continua o limite de 8 horas de trabalho normal por dia.",
+        "Continua permitido compensar horários e reduzir ainda mais a jornada por acordo ou convenção coletiva.",
+        "A nova regra só passa a valer 10 anos depois da publicação. O texto não prevê redução aos poucos nesse período."
+      ],
+      "quem_e_afetado": "Os trabalhadores protegidos pelos direitos do artigo 7º da Constituição e os patrões que os contratam, pois muda o limite de horas de trabalho por semana.",
+      "termos": [
+        {
+          "termo": "PEC (Proposta de Emenda à Constituição)",
+          "explicacao": "Proposta para mudar o texto da Constituição, a lei mais importante do país."
+        },
+        {
+          "termo": "Jornada de trabalho",
+          "explicacao": "Quantidade de horas que a pessoa trabalha por dia ou por semana."
+        },
+        {
+          "termo": "Compensação de horários",
+          "explicacao": "Trabalhar mais em um dia e menos em outro, sem passar do total combinado."
+        },
+        {
+          "termo": "Acordo ou convenção coletiva",
+          "explicacao": "Combinado entre sindicato e patrões que define regras de trabalho para um grupo de trabalhadores."
+        }
+      ],
+      "ementa": "Altera o Art. 7º inciso XII da constituição Federal, reduzindo a jornada de trabalho a 36 horas semanais em 10 anos.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1845483",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "a010f00fcd6e3c7d"
     },
     "PL-1448-2026": {
       "em_uma_frase": "Cria um programa nacional para assentar famílias em terras rurais perto das cidades. Lá elas vão produzir alimentos e vender em feiras e mercados locais.",
@@ -243,6 +346,41 @@
       "gerado_em": "2026-10-27",
       "impressao": "1870eee3ebcbad4c"
     },
+    "PL-2898-2025": {
+      "em_uma_frase": "Muda a Lei de Crimes Ambientais para que pequenos produtores rurais que produzem para o próprio sustento escapem de algumas punições e ganhem 24 meses para reparar danos.",
+      "o_que_muda": [
+        "Pequenos produtores rurais deixam de sofrer quatro punições ambientais: apreensão, destruição de produtos, suspensão de venda ou fabricação e embargo da atividade.",
+        "O produtor ganha 24 meses para fazer as obras ou ações que diminuam o dano ambiental encontrado pela fiscalização.",
+        "Se não fizer as correções no prazo, o produtor pode receber as punições previstas na Lei de Crimes Ambientais.",
+        "Quem conta como pequeno produtor segue as regras da Lei da Agricultura Familiar, como ter até quatro módulos fiscais e trabalhar com a família.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Pequenos agricultores familiares que produzem para o próprio sustento e são multados ou fiscalizados por danos ao meio ambiente, além dos órgãos de fiscalização ambiental.",
+      "termos": [
+        {
+          "termo": "Subsistência",
+          "explicacao": "Produzir principalmente para o sustento da própria família, como a comida do dia a dia."
+        },
+        {
+          "termo": "Embargo",
+          "explicacao": "Ordem do governo que manda parar uma obra ou atividade, como plantar ou criar animais em certa área."
+        },
+        {
+          "termo": "Módulo fiscal",
+          "explicacao": "Medida de terra usada pelo governo. O tamanho muda de cidade para cidade."
+        },
+        {
+          "termo": "Sanção administrativa",
+          "explicacao": "Punição dada por um órgão do governo, como o órgão ambiental, sem precisar passar pela Justiça."
+        }
+      ],
+      "ementa": "Altera a Lei nº 9.605, de 12 de fevereiro de 1998, que \"dispõe sobre as infrações e sanções administrativas ao meio ambiente, estabelece o processo administrativo federal para apuração destas infrações, e dá outras providências\", para estabelecer regime especial de sanções para pequenos produtores rurais que produzam para subsistência.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2936064",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "44903c16b92cf98d"
+    },
     "PL-3085-2026": {
       "em_uma_frase": "Cria regras para que o Superior Tribunal de Justiça (STJ) só julgue recursos especiais sobre leis federais quando o assunto for relevante para além das partes do processo.",
       "o_que_muda": [
@@ -277,6 +415,75 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
       "impressao": "866b2f697f8aa2a7"
+    },
+    "PL-4133-2023": {
+      "em_uma_frase": "Cria regras para o governo federal planejar sua política para a indústria, a tecnologia e o comércio com outros países, com metas e prestação de contas ao Congresso.",
+      "o_que_muda": [
+        "No fim do primeiro ano de cada mandato presidencial, o governo federal deve apresentar essa política ao Congresso. Ela vale até o fim do primeiro ano do mandato seguinte.",
+        "A política deve ter objetivos e metas medidos por números, como produção, empregos, salários, tecnologia, desigualdade e gases de efeito estufa.",
+        "A política deve seguir o plano do país de reduzir a poluição que aquece o planeta e mudar para fontes de energia mais limpas.",
+        "O governo deve dizer que ferramentas usará em cada meta, como estatais, compras públicas, redução de impostos e empréstimos mais baratos de bancos públicos.",
+        "Todo ano, o governo deve entregar ao Congresso um relatório detalhado sobre as metas cumpridas, a proteção do mercado nacional e os registros de patentes."
+      ],
+      "quem_e_afetado": "O governo federal, que terá de planejar e prestar contas, e o Congresso, que acompanhará os resultados. O texto não detalha efeitos diretos para empresas ou trabalhadores.",
+      "termos": [
+        {
+          "termo": "Comércio exterior",
+          "explicacao": "Compra e venda de produtos e serviços entre o Brasil e outros países."
+        },
+        {
+          "termo": "Descarbonização",
+          "explicacao": "Diminuir a liberação de gases, como o gás carbônico, que aquecem o planeta."
+        },
+        {
+          "termo": "Transição energética",
+          "explicacao": "Troca de fontes de energia poluentes, como petróleo e carvão, por fontes mais limpas."
+        },
+        {
+          "termo": "Desoneração fiscal",
+          "explicacao": "Quando o governo reduz ou deixa de cobrar impostos para incentivar uma atividade."
+        }
+      ],
+      "ementa": "Dispõe sobre diretrizes para a formulação da política industrial, tecnológica e de comércio exterior brasileira.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2318092",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "f3637faa951da9b9"
+    },
+    "PL-424-2015": {
+      "em_uma_frase": "O projeto deixa o governo comprar remédios feitos do sangue ou por biotecnologia direto de uma empresa pública, sem licitação, para atender pacientes do SUS.",
+      "o_que_muda": [
+        "Muda a Lei de Licitações: o governo pode comprar sem licitação esses remédios de uma empresa pública criada para isso.",
+        "Esses remédios devem ser usados em pacientes do SUS.",
+        "Muda a lei da Hemobrás: ela pode fechar contratos sem licitação para fornecer esses remédios a órgãos públicos.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Pacientes do SUS que usam remédios feitos do sangue ou por biotecnologia, a Hemobrás e os órgãos públicos que compram esses remédios.",
+      "termos": [
+        {
+          "termo": "Licitação",
+          "explicacao": "Disputa que o governo faz entre fornecedores para escolher a melhor oferta antes de comprar algo."
+        },
+        {
+          "termo": "Hemoderivados",
+          "explicacao": "Remédios feitos a partir de partes do sangue humano."
+        },
+        {
+          "termo": "Biotecnologia",
+          "explicacao": "Uso de seres vivos, como células e microrganismos, para fabricar produtos como remédios."
+        },
+        {
+          "termo": "Hemobrás",
+          "explicacao": "Empresa Brasileira de Hemoderivados e Biotecnologia, empresa pública criada para fornecer esses remédios ao SUS."
+        }
+      ],
+      "ementa": "Acrescenta o Inciso XXXII ao art. 24 da Lei nº 8.666, de 21 de junho de 1993, e altera o art. 3º da Lei nº 10.972, de 2 de dezembro de 2004, permitindo a dispensa de licitação para aquisição de hemoderivados pelo Sistema Único de Saúde - SUS.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1303000",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "b5aeac1487ad53cb"
     },
     "PL-4921-2026": {
       "em_uma_frase": "O projeto aumenta de 14 para 18 o número de desembargadores do tribunal trabalhista de Goiás. Para isso, usa vagas de juiz que estão sem ocupante.",
@@ -417,6 +624,76 @@
       "gerado_em": "2026-10-27",
       "impressao": "d6384b8912062ac6"
     },
+    "PL-849-2025": {
+      "em_uma_frase": "O projeto tira da Área de Proteção Ambiental da Baleia Franca, em Santa Catarina, toda a parte em terra. A área protegida fica só do lado do mar.",
+      "o_que_muda": [
+        "Toda a faixa de terra deixa de fazer parte da Área de Proteção Ambiental da Baleia Franca. O limite passa a ser a linha da maré mais alta.",
+        "A proteção continua só na parte que fica do lado do mar a partir dessa linha.",
+        "Os terrenos em terra deixam de seguir as regras próprias dessa área protegida.",
+        "Segundo a autora, o objetivo é regularizar imóveis já ocupados e diminuir conflitos com os planos das cidades.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Donos e moradores de terrenos na parte em terra da área protegida, no litoral de Santa Catarina, e as cidades da região, como Jaguaruna.",
+      "termos": [
+        {
+          "termo": "Área de Proteção Ambiental (APA)",
+          "explicacao": "Área protegida pelo governo, onde as pessoas podem morar e trabalhar, mas seguindo regras para cuidar da natureza."
+        },
+        {
+          "termo": "Linha de preamar",
+          "explicacao": "Linha que marca até onde a água do mar chega quando a maré está mais alta."
+        },
+        {
+          "termo": "Polígono",
+          "explicacao": "Desenho no mapa, feito com pontos e linhas, que mostra os limites exatos de uma área."
+        },
+        {
+          "termo": "Plano diretor",
+          "explicacao": "Lei de cada cidade que define como o seu espaço pode ser usado e ocupado."
+        }
+      ],
+      "ementa": "Reduz a Área de Proteção Ambiental da Baleia Franca, no Estado de Santa Catarina.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864727",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "a7fe47f28adef98e"
+    },
+    "PL-896-2023": {
+      "em_uma_frase": "A proposta torna crime a discriminação e a ofensa contra mulheres por ódio a elas, colocando a misoginia na mesma lei que pune o racismo.",
+      "o_que_muda": [
+        "A lei contra o racismo também passa a punir crimes cometidos por misoginia, isto é, por ódio ou aversão às mulheres.",
+        "Ofender a dignidade de alguém por misoginia passa a ser injúria punida por essa lei, como já acontece com a injúria por raça ou cor.",
+        "Praticar ou incentivar discriminação ou preconceito contra mulheres por misoginia passa a ser crime.",
+        "O juiz deve considerar discriminação o tratamento que humilha, envergonha ou assusta alguém por ser mulher, se outros grupos não seriam tratados assim.",
+        "Crimes contra a honra cometidos contra mulher em situação de violência doméstica e familiar passam a ter pena em dobro."
+      ],
+      "quem_e_afetado": "As mulheres, que ganham mais proteção na lei. Também quem ofender, discriminar ou incentivar o ódio contra mulheres, que pode ser punido.",
+      "termos": [
+        {
+          "termo": "Misoginia",
+          "explicacao": "Ódio ou aversão às mulheres, segundo a definição do próprio projeto."
+        },
+        {
+          "termo": "Injúria",
+          "explicacao": "Crime de ofender alguém com palavras ou atitudes que atacam sua dignidade ou sua honra."
+        },
+        {
+          "termo": "Lei Caó (Lei nº 7.716/1989)",
+          "explicacao": "Lei que define os crimes de racismo e de preconceito por cor, etnia, religião ou origem."
+        },
+        {
+          "termo": "Crimes contra a honra",
+          "explicacao": "Crimes do Código Penal que atacam a reputação ou a dignidade de alguém, como calúnia, difamação e injúria."
+        }
+      ],
+      "ementa": "Altera a Lei nº 7.716, de 5 de janeiro de 1989, e o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para dispor sobre crimes praticados em razão de misoginia.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107208",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "4120d14a899e68eb"
+    },
     "PLP-114-2026": {
       "em_uma_frase": "Em 2026, permite que o governo federal baixe impostos sobre combustíveis por causa da guerra no Oriente Médio e cubra essa perda com dinheiro extra do petróleo.",
       "o_que_muda": [
@@ -451,6 +728,75 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
       "impressao": "54804af73e608ec7"
+    },
+    "PLP-124-2022": {
+      "em_uma_frase": "Muda o Código Tributário Nacional para limitar multas de impostos, permitir acordos e arbitragem com o Fisco e criar regras comuns para recorrer de cobranças.",
+      "o_que_muda": [
+        "Multas sobre impostos passam a ter teto: 75% do valor devido, 100% em caso de fraude e 150% para quem repete a infração.",
+        "No governo federal, multas podem cair de 10% a 50% para quem tem bons antecedentes, cooperou ou errou de boa-fé. Devedor contumaz fica de fora.",
+        "A lei poderá permitir arbitragem e mediação para resolver disputas sobre impostos, sem levar tudo à Justiça.",
+        "O Fisco deve seguir as decisões obrigatórias do STF e do STJ e não pode cobrar o que eles decidiram a favor do contribuinte.",
+        "Cria regras de recurso para todo o país: 60 dias para se defender de uma autuação e 30 dias para recorrer da decisão."
+      ],
+      "quem_e_afetado": "Pessoas e empresas que pagam impostos ou importam e exportam. Também afeta os governos federal, estaduais e municipais, que terão dois anos para ajustar suas leis.",
+      "termos": [
+        {
+          "termo": "Código Tributário Nacional",
+          "explicacao": "Lei de 1966 com as regras gerais sobre impostos que valem para todo o Brasil."
+        },
+        {
+          "termo": "Fisco",
+          "explicacao": "Órgão do governo que cobra e fiscaliza impostos, como a Receita Federal."
+        },
+        {
+          "termo": "Arbitragem",
+          "explicacao": "Forma de resolver uma briga fora da Justiça comum. Um terceiro decide, e a decisão vale como sentença."
+        },
+        {
+          "termo": "Devedor contumaz",
+          "explicacao": "Quem deixa de pagar impostos de forma repetida. Outra lei vai definir quem se encaixa nisso."
+        }
+      ],
+      "ementa": "Altera a Lei nº 5.172, de 25 de outubro de 1966 (Código Tributário Nacional), para dispor sobre normas gerais para solução de controvérsias, consensualidade e processo administrativo em matéria tributária e aduaneira.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847152",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "255dc88f3904e88d"
+    },
+    "PLP-18-2021": {
+      "em_uma_frase": "O projeto permite que os serviços de resgate dos Corpos de Bombeiros Militares recebam emendas individuais de deputados e senadores destinadas à saúde pública.",
+      "o_que_muda": [
+        "O resgate feito pelos bombeiros militares antes de a vítima chegar ao hospital passa a contar como gasto com saúde pública.",
+        "A lei já diz que gastos com assistência social não contam como saúde. O projeto abre uma exceção para esse resgate dos bombeiros.",
+        "Assim, os serviços de resgate dos bombeiros dos estados e do Distrito Federal poderão receber emendas individuais destinadas à saúde.",
+        "A mudança passa a valer no dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Os serviços de resgate dos Corpos de Bombeiros Militares de todos os estados e do Distrito Federal, que poderão receber verbas destinadas à saúde pública.",
+      "termos": [
+        {
+          "termo": "Lei Complementar nº 141/2012",
+          "explicacao": "Lei que define quais gastos do governo contam como gastos com saúde pública."
+        },
+        {
+          "termo": "Emenda individual",
+          "explicacao": "Parte do orçamento federal que cada deputado ou senador pode indicar para onde vai."
+        },
+        {
+          "termo": "Ações e Serviços Públicos de Saúde (ASPS)",
+          "explicacao": "Lista de atividades que a lei aceita como gasto do governo com saúde pública."
+        },
+        {
+          "termo": "Resgate pré-hospitalar",
+          "explicacao": "Socorro dado à vítima no local da ocorrência e durante o transporte até o hospital."
+        }
+      ],
+      "ementa": "Inclui o inciso XIII ao art. 3º e altera o inciso VIII do art. 4º, ambos da Lei Complementar nº 141, de 13 de janeiro de 2012, para permitir que os Serviço de Resgate Pré-Hospitalar dos Corpos de Bombeiros Militares de todos os estados e do Distrito Federal possam perceber emendas individuais destinadas às Ações e Serviços Públicos de Saúde (ASPS).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1963997",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "5e97454b25e81125"
     },
     "PLP-186-2026": {
       "em_uma_frase": "O projeto aumenta o limite de faturamento anual do MEI de R$ 81 mil para R$ 110 mil em 2027 e R$ 140 mil a partir de 2028. Também permite até dois empregados.",
@@ -487,6 +833,146 @@
       "gerado_em": "2026-10-27",
       "impressao": "e38b414a02bd243d"
     },
+    "PLP-230-2025": {
+      "em_uma_frase": "Proíbe o governo de cortar ou travar o dinheiro do Fust, fundo que paga a expansão da internet e da telefonia. Também mantém por cinco anos um desconto para operadoras.",
+      "o_que_muda": [
+        "O governo fica proibido de cortar ou segurar gastos com projetos aprovados pelo Conselho Gestor do Fust.",
+        "Só pode haver limite para gastar o dinheiro do Fust se o fundo arrecadar menos do que o previsto.",
+        "O dinheiro do Fust não pode mais ficar guardado no orçamento como reserva para imprevistos.",
+        "Pelo menos metade do que o Fust arrecadar no ano deve ser usada em uma forma de aplicação definida na lei do fundo.",
+        "Operadoras que pagarem projetos aprovados com dinheiro próprio podem pagar até 50% menos ao Fust. Esse desconto vale por cinco anos."
+      ],
+      "quem_e_afetado": "Empresas de telefonia e internet, que contribuem para o Fust, e o governo federal, que cuida do orçamento. Segundo a justificativa, os projetos do fundo incluem internet em escolas e áreas rurais.",
+      "termos": [
+        {
+          "termo": "Fust",
+          "explicacao": "Fundo de Universalização dos Serviços de Telecomunicações. É um dinheiro público usado para levar internet e telefonia a mais lugares."
+        },
+        {
+          "termo": "Limitação de empenho (contingenciamento)",
+          "explicacao": "Quando o governo trava parte dos gastos previstos no orçamento para economizar ou equilibrar as contas."
+        },
+        {
+          "termo": "Reserva de contingência",
+          "explicacao": "Parte do orçamento guardada para gastos inesperados, que não vai direto para os projetos."
+        },
+        {
+          "termo": "Lei de Responsabilidade Fiscal",
+          "explicacao": "Lei que define regras para o governo controlar os gastos e as dívidas públicas."
+        }
+      ],
+      "ementa": "Altera a Lei Complementar nº 101, de 4 de maio de 2000, para vedar a limitação de empenho e movimentação financeira das despesas relativas ao Fundo de Universalização dos Serviços de Telecomunicações, e a Lei nº 9.998, de 17 de agosto de 2000, para os fins que especifica.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3037247",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "1f0b7e08dc4ed8ab"
+    },
+    "PLP-281-2019": {
+      "em_uma_frase": "Cria novas regras para quando um banco, uma seguradora, uma bolsa ou outra instituição financeira entra em crise grave. Há dois caminhos: manter a empresa funcionando ou fechá-la.",
+      "o_que_muda": [
+        "Na estabilização, a empresa segue funcionando com um administrador nomeado pelo órgão fiscalizador. Saques de depósitos podem ser suspensos por até dois dias úteis.",
+        "Os prejuízos são cobertos primeiro pelo dinheiro dos donos. Depois, dívidas com alguns credores podem virar ações, exceto a parte garantida por fundo garantidor.",
+        "Dinheiro público só poderá ser usado depois de acabarem os recursos dos donos e dos fundos pagos pelas próprias instituições.",
+        "A liquidação compulsória substitui a atual liquidação extrajudicial. Ela serve para fechar a empresa, vender seus bens e pagar os credores.",
+        "Ex-donos e ex-diretores podem responder pelos prejuízos e ter os bens bloqueados. Negar informações ao liquidante vira crime, com pena de 1 a 2 anos de prisão."
+      ],
+      "quem_e_afetado": "Bancos, seguradoras, bolsas, administradoras de consórcio e de previdência privada, com seus donos e diretores. Também clientes dessas empresas em crise, como correntistas, investidores e segurados.",
+      "termos": [
+        {
+          "termo": "Regime de resolução",
+          "explicacao": "Regras que o Banco Central, a CVM ou a Susep usam quando uma instituição financeira quebra ou corre esse risco."
+        },
+        {
+          "termo": "Regime de estabilização",
+          "explicacao": "Caminho em que a empresa em crise continua funcionando, sob novo comando, enquanto se busca uma solução."
+        },
+        {
+          "termo": "Liquidação compulsória",
+          "explicacao": "Fechamento obrigatório da empresa, decidido pelo órgão fiscalizador, com venda dos bens para pagar a quem ela deve."
+        },
+        {
+          "termo": "Fundo Garantidor de Crédito (FGC)",
+          "explicacao": "Fundo mantido pelas próprias instituições que garante aos clientes, até um limite, valores aplicados nelas."
+        }
+      ],
+      "ementa": "Dispõe sobre os regimes de resolução das instituições autorizadas a funcionar pelo Banco Central do Brasil, pela Superintendência de Seguros Privados e pela Comissão de Valores Mobiliários.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1851535",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "2405752850ec6aa1"
+    },
+    "PLP-337-2017": {
+      "em_uma_frase": "Reorganiza a Advocacia-Geral da União (AGU). Coloca oficialmente os procuradores federais e os do Banco Central dentro dela e cria o cargo de Vice Advogado-Geral da União.",
+      "o_que_muda": [
+        "A Procuradoria-Geral Federal e a Procuradoria-Geral do Banco Central passam a fazer parte da direção da AGU.",
+        "Procurador Federal e Procurador do Banco Central passam a ser carreiras da AGU, cada uma com três níveis.",
+        "O cargo de Secretário-Geral de Consultoria vira Vice Advogado-Geral da União, que substitui e ajuda o chefe da AGU.",
+        "A Secretaria-Geral de Contencioso entra na lei. Ela coordena o trabalho da AGU no Supremo Tribunal Federal.",
+        "Um grupo técnico liderado pelo Vice Advogado-Geral vai analisar as divergências jurídicas entre os setores da AGU."
+      ],
+      "quem_e_afetado": "Os advogados e procuradores do governo federal, principalmente os Procuradores Federais e os do Banco Central. Também os órgãos federais que a AGU defende e orienta.",
+      "termos": [
+        {
+          "termo": "Advocacia-Geral da União (AGU)",
+          "explicacao": "Órgão que defende o governo federal na Justiça e dá orientação jurídica a ele."
+        },
+        {
+          "termo": "Lei Complementar",
+          "explicacao": "Tipo de lei exigido pela Constituição para alguns temas. Precisa de mais votos para ser aprovada."
+        },
+        {
+          "termo": "Autarquias e fundações públicas",
+          "explicacao": "Órgãos do governo com certa independência, como o INSS e as universidades federais."
+        },
+        {
+          "termo": "Procuradoria",
+          "explicacao": "Setor de advogados públicos que defende um órgão do governo na Justiça."
+        }
+      ],
+      "ementa": "Altera a Lei Complementar nº 73, de 10 de fevereiro de 1993, que institui a Lei Orgânica da Advocacia-Geral da União.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1520485",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "4a51a555afc753a2"
+    },
+    "PLP-41-2026": {
+      "em_uma_frase": "Cria um sistema nacional de combate à violência contra meninas e mulheres e autoriza o governo federal a repassar até R$ 5 bilhões a estados e municípios contra o feminicídio.",
+      "o_que_muda": [
+        "O dinheiro pode chegar a R$ 3 bilhões em 2026, R$ 1 bilhão em 2027 e R$ 1 bilhão em 2028, repassado direto, sem convênio.",
+        "Metade do dinheiro vai para os estados e metade para os municípios. A divisão leva em conta a população e os casos de violência registrados.",
+        "Para receber, é preciso publicar um plano de ação. Quem não entregar o plano ou não for transparente tem o repasse suspenso.",
+        "Pelo menos 30% deve ir para a educação contra a violência, voltada sobretudo a homens e meninos, e para a rede de atendimento às mulheres.",
+        "O governo federal pode deixar esses gastos fora da meta fiscal e do limite de despesas do arcabouço fiscal."
+      ],
+      "quem_e_afetado": "Meninas e mulheres em situação de violência, que dependem da rede de atendimento, e os governos de estados e municípios que recebem e aplicam o dinheiro.",
+      "termos": [
+        {
+          "termo": "Feminicídio",
+          "explicacao": "Assassinato de uma mulher por ela ser mulher, muitas vezes ligado à violência dentro de casa."
+        },
+        {
+          "termo": "Lei complementar",
+          "explicacao": "Tipo de lei que trata de temas especiais e precisa de mais votos para ser aprovada."
+        },
+        {
+          "termo": "Meta fiscal",
+          "explicacao": "Objetivo de economia que o governo federal precisa cumprir a cada ano para controlar as contas públicas."
+        },
+        {
+          "termo": "Arcabouço fiscal",
+          "explicacao": "Regra criada em 2023 que limita quanto o governo federal pode gastar a cada ano."
+        }
+      ],
+      "ementa": "Dispõe sobre o Sistema Nacional de Enfrentamento da Violência contra Meninas e Mulheres e a destinação de recursos às ações de enfrentamento ao feminicídio e de garantia da vida de meninas e mulheres.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091429",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "dd90d9dde9ff319e"
+    },
     "PLP-55-2026": {
       "em_uma_frase": "Permite que cidades e o Distrito Federal deixem de cobrar o ISS de empresas ligadas à organização ou realização da Copa do Mundo Feminina de 2027.",
       "o_que_muda": [
@@ -521,6 +1007,38 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
       "impressao": "94b1985176713957"
+    },
+    "PLP-73-2025": {
+      "em_uma_frase": "O projeto muda a Lei de Responsabilidade Fiscal para que os gastos das agências reguladoras federais não possam ser cortados nem bloqueados pelo governo.",
+      "o_que_muda": [
+        "As despesas das agências reguladoras federais entram na lista de gastos que o governo não pode bloquear.",
+        "O governo não pode atrasar a liberação de dinheiro para essas agências quando precisar segurar gastos."
+      ],
+      "quem_e_afetado": "As agências reguladoras federais e o governo federal, que perde a opção de cortar ou segurar os gastos dessas agências.",
+      "termos": [
+        {
+          "termo": "Lei de Responsabilidade Fiscal",
+          "explicacao": "Lei Complementar nº 101, de 2000, que define regras para os governos controlarem gastos e dívidas."
+        },
+        {
+          "termo": "Agências reguladoras",
+          "explicacao": "Órgãos do governo que fiscalizam setores como energia, telefonia, saúde suplementar e transportes."
+        },
+        {
+          "termo": "Limitação de empenho",
+          "explicacao": "Bloqueio de gastos previstos no orçamento quando a arrecadação pode não bastar. Também chamado de contingenciamento."
+        },
+        {
+          "termo": "Movimentação financeira",
+          "explicacao": "Liberação do dinheiro para pagar as despesas já autorizadas no orçamento."
+        }
+      ],
+      "ementa": "Altera o art. 9º da Lei Complementar nº 101, de 4 de maio de 2000, para ressalvar despesas das agências reguladoras federais da limitação de empenho e movimentação financeira.",
+      "base": "ementa",
+      "url_texto": null,
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-28",
+      "impressao": "117d9d476e887df2"
     },
     "PLP-74-2026": {
       "em_uma_frase": "Cria exceções, só para 2026, a regras que limitam novos descontos em impostos e novos gastos obrigatórios do governo federal.",
