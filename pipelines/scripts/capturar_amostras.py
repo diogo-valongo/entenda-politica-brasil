@@ -136,6 +136,47 @@ def main(saida: Path) -> None:
             {"sigla": "PEC", "ano": hoje.year},
         )
 
+        # Pauta do Plenário: eventos (sessões) da Câmara com a pauta de cada um, e agenda do Senado.
+        eventos = pegar(
+            "camara_eventos_plenario",
+            f"{CAMARA}/eventos",
+            {
+                "idOrgao": 180,
+                "dataInicio": (hoje - timedelta(days=7)).isoformat(),
+                "dataFim": (hoje + timedelta(days=14)).isoformat(),
+                "ordem": "ASC",
+                "ordenarPor": "dataHoraInicio",
+                "itens": 100,
+            },
+        )
+        dados_ev = (eventos or {}).get("dados", [])
+        deliberativas = [e for e in dados_ev if "Deliberativa" in (e.get("descricaoTipo") or "")]
+        for e in (deliberativas[-3:] or dados_ev[-2:]):
+            pegar(f"camara_evento_{e['id']}", f"{CAMARA}/eventos/{e['id']}")
+            pegar(f"camara_evento_{e['id']}_pauta", f"{CAMARA}/eventos/{e['id']}/pauta")
+        pegar(
+            "camara_orgao_180_eventos",
+            f"{CAMARA}/orgaos/180/eventos",
+            {"dataInicio": hoje.isoformat(), "dataFim": (hoje + timedelta(days=14)).isoformat()},
+        )
+        for nome, caminho in [
+            ("senado_agenda_mes", f"plenario/agenda/mes/{hoje.strftime('%Y%m%d')}.json"),
+            ("senado_agenda_dia", f"plenario/agenda/dia/{hoje.strftime('%Y%m%d')}.json"),
+            (
+                "senado_agenda_periodo",
+                f"plenario/agenda/{(hoje - timedelta(days=7)).strftime('%Y%m%d')}/"
+                f"{(hoje + timedelta(days=14)).strftime('%Y%m%d')}.json",
+            ),
+            ("senado_agenda_cn_mes", f"plenario/agenda/cn/{hoje.strftime('%Y%m%d')}.json"),
+            ("senado_agenda_atual", "plenario/agenda/atual.json"),
+        ]:
+            pegar(nome, f"{SENADO}/{caminho}")
+        for dias in range(0, 15):
+            d = hoje + timedelta(days=dias)
+            if d.weekday() == 1:  # primeira terça-feira: dia típico de sessão deliberativa
+                pegar("senado_agenda_dia_terca", f"{SENADO}/plenario/agenda/dia/{d.strftime('%Y%m%d')}.json")
+                break
+
         capturar_cotas(cliente, saida, indice, hoje.year)
         capturar_executivo(cliente, saida, indice)
         capturar_portal(cliente, saida, indice)
