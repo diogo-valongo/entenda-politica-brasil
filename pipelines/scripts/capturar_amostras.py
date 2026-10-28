@@ -151,7 +151,7 @@ def main(saida: Path) -> None:
         )
         dados_ev = (eventos or {}).get("dados", [])
         deliberativas = [e for e in dados_ev if "Deliberativa" in (e.get("descricaoTipo") or "")]
-        for e in (deliberativas[-3:] or dados_ev[-2:]):
+        for e in deliberativas[-3:] or dados_ev[-2:]:
             pegar(f"camara_evento_{e['id']}", f"{CAMARA}/eventos/{e['id']}")
             pegar(f"camara_evento_{e['id']}_pauta", f"{CAMARA}/eventos/{e['id']}/pauta")
         pegar(
@@ -174,7 +174,10 @@ def main(saida: Path) -> None:
         for dias in range(0, 15):
             d = hoje + timedelta(days=dias)
             if d.weekday() == 1:  # primeira terça-feira: dia típico de sessão deliberativa
-                pegar("senado_agenda_dia_terca", f"{SENADO}/plenario/agenda/dia/{d.strftime('%Y%m%d')}.json")
+                pegar(
+                    "senado_agenda_dia_terca",
+                    f"{SENADO}/plenario/agenda/dia/{d.strftime('%Y%m%d')}.json",
+                )
                 break
 
         capturar_cotas(cliente, saida, indice, hoje.year)
