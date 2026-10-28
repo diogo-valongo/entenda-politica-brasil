@@ -7,6 +7,7 @@ epb coletar-votacoes --desde 2023-02-01
 epb coletar-despesas --desde 2023
 epb coletar-executivo
 epb coletar-emendas
+epb coletar-tse
 epb verificar-fontes
 """
 
@@ -148,14 +149,7 @@ def _coletar_emendas(args: argparse.Namespace) -> int:
     from epb.fontes import emendas as fonte
 
     saida = Path(args.saida)
-    # Os parlamentares vêm da coleta da Câmara e do Senado, feita antes.
-    parlamentares = [
-        json.loads(linha)
-        for casa in ("camara", "senado")
-        if (saida / f"{casa}.jsonl").exists()
-        for linha in (saida / f"{casa}.jsonl").read_text(encoding="utf-8").splitlines()
-        if linha.strip()
-    ]
+    parlamentares = _ler_parlamentares(saida)
     with Cliente() as cliente:
         lista, brutos = fonte.coletar(cliente, Path(args.bruto))
     resumo = emendas.resumir(lista, parlamentares)
@@ -168,6 +162,93 @@ def _coletar_emendas(args: argparse.Namespace) -> int:
         print("Emendas não gravadas por falha nos testes de sanidade.", file=sys.stderr)
         return 1
     emendas.gravar(saida, resumo, brutos)
+    print(f"  gravado em {saida}")
+    return 0
+
+
+def _ler_parlamentares(saida: Path) -> list[dict]:
+    """Os parlamentares da coleta da Câmara e do Senado, feita antes na mesma pasta."""
+    return [
+        json.loads(linha)
+        for casa in ("camara", "senado")
+        if (saida / f"{casa}.jsonl").exists()
+        for linha in (saida / f"{casa}.jsonl").read_text(encoding="utf-8").splitlines()
+        if linha.strip()
+    ]
+
+
+def _coletar_tse(args: argparse.Namespace) -> int:
+    from datetime import date
+
+    import httpx
+
+    from epb import sancoes, tse
+    from epb.fontes import sancoes as fonte_sancoes
+    from epb.fontes import tse as fonte
+
+    saida = Path(args.saida)
+    cache = Path(args.cache)
+    parlamentares = _ler_parlamentares(saida)
+    deputados = [p["id_externo"] for p in parlamentares if p["fonte"] == "camara"]
+    arquivos: list[fonte.Arquivo] = []
+    with Cliente() as cliente:
+        cpfs_camara = camara.cpfs_deputados(cliente, deputados)
+        print(f"tse: CPF de {len(cpfs_camara)} de {len(deputados)} deputados pela Câmara")
+        candidaturas: dict[int, fonte.Arquivo] = {}
+        for ano in fonte.anos_de_eleicao(date.today().year, args.desde):
+            a = fonte.baixar(cliente, fonte.URL_CANDIDATOS.format(ano=ano), cache)
+            if a:
+                candidaturas[ano] = a
+                arquivos.append(a)
+
+        def ler(ano: int):
+            return (fonte.candidatura(linha) for linha in fonte.linhas(candidaturas[ano].caminho))
+
+        recentes = (c for ano in tse.ANOS_MANDATO if ano in candidaturas for c in ler(ano))
+        achados = tse.identificar(parlamentares, recentes, cpfs_camara)
+        metodos = {m: sum(1 for _, x in achados.values() if x == m) for m in ("camara", "tse_nome")}
+        print(f"  CPF de {len(achados)} de {len(parlamentares)} parlamentares: {metodos}")
+        cpfs = {cpf for cpf, _ in achados.values()}
+        por_cpf = tse.juntar_candidaturas(sorted(candidaturas, reverse=True), ler, cpfs)
+        procurados: dict[int, set[str]] = {}
+        for lista in por_cpf.values():
+            for c in lista:
+                procurados.setdefault(c.ano, set()).add(c.sq_candidato)
+        bens: dict[str, list[fonte.Bem]] = {}
+        for ano in sorted(procurados):
+            if ano < fonte.PRIMEIRO_ANO_BENS:
+                continue
+            a = fonte.baixar(cliente, fonte.URL_BENS.format(ano=ano), cache)
+            if not a:
+                continue
+            arquivos.append(a)
+            for linha in fonte.linhas(a.caminho):
+                b = fonte.bem(linha)
+                if b.sq_candidato in procurados[ano]:
+                    bens.setdefault(f"{ano}:{b.sq_candidato}", []).append(b)
+        try:
+            lista_sancoes, arq_sancoes = fonte_sancoes.coletar(cliente, cache)
+            arquivos.extend(arq_sancoes)
+        except (httpx.HTTPError, ValueError) as erro:
+            print(f"  sanções: Portal indisponível ({erro!r})", file=sys.stderr)
+            lista_sancoes = None
+
+    resumo = tse.resumir(achados, por_cpf, bens)
+    if lista_sancoes is not None:
+        sancoes.anexar(resumo, achados, lista_sancoes)
+    com_bens = sum(1 for p in resumo["pessoas"].values() if p["bens"])
+    com_sancoes = sum(1 for p in resumo["pessoas"].values() if p.get("sancoes"))
+    print(
+        f"  {len(resumo['pessoas'])} com candidaturas, {com_bens} com bens, "
+        f"{com_sancoes} com sanções no CEIS/CNEP"
+    )
+    problemas = tse.verificar(parlamentares, achados, resumo)
+    if problemas:
+        for p in problemas:
+            print(f"  sanidade: {p}", file=sys.stderr)
+        print("TSE não gravado por falha nos testes de sanidade.", file=sys.stderr)
+        return 1
+    tse.gravar(saida, resumo, arquivos, {"sancoes_coletadas": lista_sancoes is not None})
     print(f"  gravado em {saida}")
     return 0
 
@@ -327,6 +408,14 @@ def main(argv: list[str] | None = None) -> int:
     cm.add_argument("--bruto", default="dados/bruto")
     cm.add_argument("--saida", default="dados/normalizado")
     cm.set_defaults(funcao=_coletar_emendas)
+
+    ct = sub.add_parser(
+        "coletar-tse", help="candidaturas, bens (TSE) e sanções (CEIS/CNEP) dos parlamentares"
+    )
+    ct.add_argument("--desde", type=int, default=1994, help="primeira eleição")
+    ct.add_argument("--cache", default="cache/tse", help="pasta dos arquivos grandes baixados")
+    ct.add_argument("--saida", default="dados/normalizado")
+    ct.set_defaults(funcao=_coletar_tse)
 
     rp = sub.add_parser("resumir-projetos", help="resumos em linguagem simples (API do Claude)")
     rp.add_argument("--proposicoes", default="dados/normalizado/proposicoes.jsonl")

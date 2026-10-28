@@ -14,8 +14,10 @@ import {
 import EmendasParlamentar from "@/components/EmendasParlamentar";
 import GastosCota from "@/components/GastosCota";
 import ModeloMensagem from "@/components/ModeloMensagem";
+import { Bens, Sancoes, Trajetoria } from "@/components/TrajetoriaTse";
 import { carregarDespesas, despesasDe } from "@/lib/despesas";
 import { carregarEmendas, emendasDe } from "@/lib/emendas";
+import { carregarTse, tseDe } from "@/lib/tse";
 import { NOME_CASA, SEM_PARTIDO } from "@/lib/congresso";
 import { rotulo, slugProposicao, votosDaPessoa } from "@/lib/projetos";
 
@@ -38,6 +40,8 @@ export default async function Perfil({ params }: Props) {
   const meta = carregarBase().meta[p.fonte];
   const votos = votosDaPessoa(p.fonte, p.id_externo);
   const cota = carregarDespesas();
+  const tse = carregarTse();
+  const historico = tseDe(p.fonte, p.id_externo);
   const participacao = typeof p.extras.participacao === "string" ? p.extras.participacao : null;
 
   return (
@@ -93,6 +97,9 @@ export default async function Perfil({ params }: Props) {
         {formatarData(SUBSIDIO.vigenteDesde)}. Fonte: <a href={SUBSIDIO.fonte}>{SUBSIDIO.rotuloFonte}</a>.
         A cota para despesas do mandato não é salário e aparece separada, abaixo.
       </p>
+
+      <h2>Trajetória eleitoral</h2>
+      <Trajetoria resumo={historico} coletadoEm={tse.coletadoEm} />
 
       <details className="cobrar">
         <summary>
@@ -159,11 +166,14 @@ export default async function Perfil({ params }: Props) {
         coletadoEm={carregarEmendas().coletadoEm}
       />
 
+      <h2>Bens declarados ao TSE</h2>
+      <Bens resumo={historico} />
+
+      <h2>Sanções em cadastros federais</h2>
+      <Sancoes resumo={historico} coletadas={tse.sancoesColetadas} />
+
       <h2>Em breve neste perfil</h2>
-      <p className="discreto">
-        Projetos apresentados, histórico de candidaturas e bens
-        declarados (TSE) e sanções registradas.
-      </p>
+      <p className="discreto">Projetos apresentados e processos na Justiça.</p>
     </article>
   );
 }

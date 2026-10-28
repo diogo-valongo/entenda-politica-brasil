@@ -1,4 +1,5 @@
-# Coleta diária de deputados, senadores, votações nominais, cota parlamentar, emendas e estrutura do Executivo. Guarda o bruto e o normalizado como
+# Coleta diária de deputados, senadores, votações nominais, cota parlamentar, emendas,
+# estrutura do Executivo e candidaturas, bens e sanções (TSE e CGU). Guarda o bruto e o normalizado como
 # artefatos do job e carrega no banco quando o segredo DATABASE_URL existir.
 name: Coleta diária
 
@@ -13,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fonte: [camara, senado, votacoes, despesas, emendas, executivo]
+        fonte: [camara, senado, votacoes, despesas, emendas, executivo, tse]
     defaults:
       run:
         working-directory: pipelines
@@ -40,6 +41,21 @@ jobs:
           epb coletar camara --bruto dados/bruto --saida dados/normalizado
           epb coletar senado --bruto dados/bruto --saida dados/normalizado
           epb coletar-emendas --bruto dados/bruto --saida dados/normalizado
+      - if: matrix.fonte == 'tse'
+        # Os arquivos do TSE somam alguns GB e quase não mudam: ficam em cache, renovado por mês.
+        id: mes
+        run: echo "mes=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - if: matrix.fonte == 'tse'
+        uses: actions/cache@v4
+        with:
+          path: pipelines/cache/tse
+          key: tse-${{ steps.mes.outputs.mes }}
+          restore-keys: tse-
+      - if: matrix.fonte == 'tse'
+        run: |
+          epb coletar camara --bruto dados/bruto --saida dados/normalizado
+          epb coletar senado --bruto dados/bruto --saida dados/normalizado
+          epb coletar-tse --saida dados/normalizado
       - if: matrix.fonte == 'executivo'
         run: epb coletar-executivo --bruto dados/bruto --saida dados/normalizado
       - uses: actions/upload-artifact@v4

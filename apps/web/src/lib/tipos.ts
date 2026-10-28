@@ -148,3 +148,53 @@ export interface ResumoProjeto {
   modelo: string;
   gerado_em: string;
 }
+
+/** Uma candidatura do TSE (ver epb.tse.resumir_pessoa). Textos já em caixa de frase. */
+export interface CandidaturaTse {
+  ano: number;
+  cargo: string;
+  uf: string;
+  municipio: string | null;
+  partido: string | null;
+  numero: string | null;
+  nome_urna: string;
+  resultado: string | null;
+  situacao: string | null;
+  eleito: boolean;
+}
+
+export interface BensTse {
+  /** Total declarado em cada eleição, em reais da época (sem correção pela inflação). */
+  por_ano: Record<string, number>;
+  ultimo_ano: number;
+  itens_total: number;
+  itens: { tipo: string; descricao: string; valor: number }[];
+}
+
+/** Um registro no CEIS ou no CNEP (ver epb.sancoes). */
+export interface Sancao {
+  cadastro: "CEIS" | "CNEP";
+  tipo: string;
+  orgao: string;
+  uf_orgao: string | null;
+  inicio: string | null;
+  fim: string | null;
+  processo: string | null;
+  fundamentacao: string | null;
+  multa: number | null;
+}
+
+/** Uma linha de tse.json["pessoas"]. */
+export interface ResumoTse {
+  vinculo: "camara" | "tse_nome";
+  nascimento: string | null;
+  instrucao: string | null;
+  ocupacao: string | null;
+  primeira_candidatura: number;
+  primeira_vitoria: number | null;
+  vitorias: number;
+  candidaturas: CandidaturaTse[];
+  bens: BensTse | null;
+  /** Ausente quando o Portal não respondeu na coleta; lista vazia quando nada foi achado. */
+  sancoes?: Sancao[];
+}

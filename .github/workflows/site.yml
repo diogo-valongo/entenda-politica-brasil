@@ -24,6 +24,15 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
+      - name: Mês do cache do TSE
+        id: mes
+        run: echo "mes=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        # Os arquivos do TSE somam alguns GB e quase não mudam: ficam em cache, renovado por mês.
+        with:
+          path: pipelines/cache/tse
+          key: tse-${{ steps.mes.outputs.mes }}
+          restore-keys: tse-
       - name: Coletar Congresso, votações, despesas e Executivo
         working-directory: pipelines
         # Os logs completos nem sempre ficam acessíveis; o fim da saída de um
@@ -44,11 +53,13 @@ jobs:
           rodar epb coletar-despesas --bruto dados/bruto --saida dados/normalizado
           rodar epb coletar-emendas --bruto dados/bruto --saida dados/normalizado
           rodar epb coletar-executivo --bruto dados/bruto --saida dados/normalizado
+          rodar epb coletar-tse --saida dados/normalizado
           cd dados/normalizado
           echo "::notice title=Coleta::$(for f in *.jsonl; do printf '%s: %s linhas. ' "$f" "$(wc -l < "$f")"; done)"
           python -c "import json,collections; c=collections.Counter((v['casa'],v['merito']) for v in map(json.loads,open('votacoes.jsonl'))); p=collections.Counter(json.loads(l)['categoria'] for l in open('proposicoes.jsonl')); print('::notice title=Votações::', dict(c), dict(p))"
           python -c "import json; p=json.load(open('despesas.json'))['pessoas']; em=[(c, json.loads(l)['id_externo']) for c in ('camara','senado') for l in open(c+'.jsonl')]; sem=[f'{c}:{i}' for c,i in em if f'{c}:{i}' not in p]; print('::notice title=Despesas::', len(em)-len(sem), 'de', len(em), 'parlamentares em exercício têm despesas; sem despesas:', sem[:15])"
           python -c "import json; p=json.load(open('emendas.json'))['pessoas']; em=[(c, json.loads(l)) for c in ('camara','senado') for l in open(c+'.jsonl')]; sem=[x['nome_publico'] for c,x in em if f\"{c}:{x['id_externo']}\" not in p]; print('::notice title=Emendas::', len(em)-len(sem), 'de', len(em), 'parlamentares em exercício com emendas; sem emendas:', sem[:40])"
+          python -c "import json; p=json.load(open('tse.json'))['pessoas']; em=[(c, json.loads(l)) for c in ('camara','senado') for l in open(c+'.jsonl')]; sem=[x['nome_publico'] for c,x in em if f\"{c}:{x['id_externo']}\" not in p]; s=[k for k,v in p.items() if v.get('sancoes')]; print('::notice title=TSE::', len(em)-len(sem), 'de', len(em), 'com candidaturas;', sum(1 for v in p.values() if v['bens']), 'com bens;', len(s), 'com sanções; sem TSE:', sem[:40])"
           python -c "import json; o=[json.loads(l) for l in open('executivo.jsonl') if json.loads(l)['tipo']!='presidencia']; sem=[x['sigla'] for x in o if not x.get('titular')]; print('::notice title=Titulares::', len(o)-len(sem), 'de', len(o), 'órgãos com nome do titular; sem nome:', sem)"
       - name: Gerar site
         working-directory: apps/web

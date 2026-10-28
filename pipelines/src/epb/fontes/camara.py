@@ -93,3 +93,19 @@ def votacoes_recentes(cliente: Cliente, data_inicio: date, data_fim: date) -> li
 
 def votos(cliente: Cliente, id_votacao: str) -> list[dict]:
     return cliente.get(f"{BASE}/votacoes/{id_votacao}/votos").json()["dados"]
+
+
+def cpfs_deputados(cliente: Cliente, ids: list[str]) -> dict[str, str]:
+    """id -> CPF, do detalhe de cada deputado (a lista não traz). Falhas ficam de fora."""
+    import httpx
+
+    cpfs = {}
+    for id_ in ids:
+        try:
+            dados = cliente.get(f"{BASE}/deputados/{id_}").json()["dados"]
+        except (httpx.HTTPError, ValueError, KeyError):
+            continue
+        cpf = "".join(c for c in (dados.get("cpf") or "") if c.isdigit())
+        if len(cpf) == 11:
+            cpfs[id_] = cpf
+    return cpfs
