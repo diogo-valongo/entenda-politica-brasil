@@ -96,16 +96,20 @@ def votos(cliente: Cliente, id_votacao: str) -> list[dict]:
 
 
 def cpfs_deputados(cliente: Cliente, ids: list[str]) -> dict[str, str]:
-    """id -> CPF, do detalhe de cada deputado (a lista não traz). Falhas ficam de fora."""
+    """id -> CPF, do detalhe de cada deputado (a lista não traz). Falhas ficam de fora.
+    São mais de 500 pedidos: vão em paralelo, poucos de cada vez."""
+    from concurrent.futures import ThreadPoolExecutor
+
     import httpx
 
-    cpfs = {}
-    for id_ in ids:
+    def um(id_: str) -> str | None:
         try:
             dados = cliente.get(f"{BASE}/deputados/{id_}").json()["dados"]
         except (httpx.HTTPError, ValueError, KeyError):
-            continue
+            return None
         cpf = "".join(c for c in (dados.get("cpf") or "") if c.isdigit())
-        if len(cpf) == 11:
-            cpfs[id_] = cpf
-    return cpfs
+        return cpf if len(cpf) == 11 else None
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        resultados = list(pool.map(um, ids))
+    return {id_: cpf for id_, cpf in zip(ids, resultados, strict=True) if cpf}

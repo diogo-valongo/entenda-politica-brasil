@@ -18,6 +18,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from epb.emendas import normalizar
+from epb.fontes import tse as fonte
 from epb.fontes.tse import Arquivo, Bem, Candidatura
 
 ANOS_MANDATO = (2018, 2022)
@@ -68,16 +69,11 @@ def identificar(
     return achados
 
 
-def _chaves_secundarias(c: Candidatura) -> list[str]:
-    """Como achar a pessoa num ano sem CPF: título de eleitor e nome com nascimento."""
-    chaves = [f"t:{c.titulo}"] if c.titulo else []
-    if c.nome and c.nascimento:
-        chaves.append(f"n:{normalizar(c.nome)}|{c.nascimento}")
-    return chaves
+Ler = Callable[[int, Callable[[fonte.Coluna], bool]], Iterable[Candidatura]]
 
 
 def juntar_candidaturas(
-    anos: Iterable[int], ler: Callable[[int], Iterable[Candidatura]], cpfs: set[str]
+    anos: Iterable[int], ler: Ler, cpfs: set[str]
 ) -> dict[str, list[Candidatura]]:
     """CPF -> candidaturas, da mais nova à mais antiga.
 
@@ -98,23 +94,35 @@ def juntar_candidaturas(
 
     for ano in anos:
         algum_sem_cpf = False
-        for c in ler(ano):
-            if not c.cpf:
+
+        def com_cpf(coluna: fonte.Coluna) -> bool:
+            nonlocal algum_sem_cpf
+            cpf = coluna("NR_CPF_CANDIDATO").strip()
+            if cpf in cpfs:
+                return True
+            if not fonte.cpf_valido(cpf):
                 algum_sem_cpf = True
-            elif c.cpf in cpfs:
-                guardar(c.cpf, c)
-                for k in _chaves_secundarias(c):
-                    donos[k].add(c.cpf)
+            return False
+
+        for c in ler(ano, com_cpf):
+            guardar(c.cpf, c)
+            for k in fonte.chaves_secundarias(c.titulo, c.nome, c.nascimento):
+                donos[k].add(c.cpf)
         if algum_sem_cpf:
             sem_cpf.append(ano)
     chaves = {k: next(iter(v)) for k, v in donos.items() if len(v) == 1}
+
+    def sem_cpf_conhecida(coluna: fonte.Coluna) -> bool:
+        if fonte.cpf_valido(coluna("NR_CPF_CANDIDATO").strip()):
+            return False
+        return any(k in chaves for k in fonte.chaves_da_linha(coluna))
+
     for ano in sem_cpf:
-        for c in ler(ano):
-            if c.cpf:
-                continue
-            cpf = next((chaves[k] for k in _chaves_secundarias(c) if k in chaves), None)
-            if cpf:
-                guardar(cpf, c)
+        for c in ler(ano, sem_cpf_conhecida):
+            k = next(
+                k for k in fonte.chaves_secundarias(c.titulo, c.nome, c.nascimento) if k in chaves
+            )
+            guardar(chaves[k], c)
     return {
         cpf: sorted(cs.values(), key=lambda c: (-c.ano, c.cargo)) for cpf, cs in achadas.items()
     }

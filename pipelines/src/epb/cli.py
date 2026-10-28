@@ -8,6 +8,7 @@ epb coletar-despesas --desde 2023
 epb coletar-executivo
 epb coletar-emendas
 epb coletar-tse
+epb coletar-pauta --dias 14
 epb verificar-fontes
 """
 
@@ -178,6 +179,8 @@ def _ler_parlamentares(saida: Path) -> list[dict]:
 
 
 def _coletar_tse(args: argparse.Namespace) -> int:
+    import time
+    from concurrent.futures import ThreadPoolExecutor
     from datetime import date
 
     import httpx
@@ -194,17 +197,28 @@ def _coletar_tse(args: argparse.Namespace) -> int:
     with Cliente() as cliente:
         cpfs_camara = camara.cpfs_deputados(cliente, deputados)
         print(f"tse: CPF de {len(cpfs_camara)} de {len(deputados)} deputados pela Câmara")
-        candidaturas: dict[int, fonte.Arquivo] = {}
-        for ano in fonte.anos_de_eleicao(date.today().year, args.desde):
-            a = fonte.baixar(cliente, fonte.URL_CANDIDATOS.format(ano=ano), cache)
-            if a:
-                candidaturas[ano] = a
-                arquivos.append(a)
+        inicio = time.monotonic()
+        anos = fonte.anos_de_eleicao(date.today().year, args.desde)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            baixados = pool.map(
+                lambda ano: fonte.baixar(cliente, fonte.URL_CANDIDATOS.format(ano=ano), cache),
+                anos,
+            )
+            candidaturas = {ano: a for ano, a in zip(anos, baixados, strict=True) if a}
+        arquivos.extend(candidaturas.values())
+        print(f"  {len(candidaturas)} arquivos de candidaturas em {time.monotonic() - inicio:.0f}s")
 
-        def ler(ano: int):
-            return (fonte.candidatura(linha) for linha in fonte.linhas(candidaturas[ano].caminho))
+        def ler(ano: int, filtro=None):
+            linhas = fonte.linhas(candidaturas[ano].caminho, filtro)
+            return (fonte.candidatura(linha) for linha in linhas)
 
-        recentes = (c for ano in tse.ANOS_MANDATO if ano in candidaturas for c in ler(ano))
+        def do_congresso(coluna) -> bool:
+            cargo = coluna("DS_CARGO")
+            return cargo in ("DEPUTADO FEDERAL", "SENADOR") or "SUPLENTE" in cargo
+
+        recentes = (
+            c for ano in tse.ANOS_MANDATO if ano in candidaturas for c in ler(ano, do_congresso)
+        )
         achados = tse.identificar(parlamentares, recentes, cpfs_camara)
         metodos = {m: sum(1 for _, x in achados.values() if x == m) for m in ("camara", "tse_nome")}
         print(f"  CPF de {len(achados)} de {len(parlamentares)} parlamentares: {metodos}")
@@ -214,18 +228,22 @@ def _coletar_tse(args: argparse.Namespace) -> int:
         for lista in por_cpf.values():
             for c in lista:
                 procurados.setdefault(c.ano, set()).add(c.sq_candidato)
+        print(f"  candidaturas juntadas em {time.monotonic() - inicio:.0f}s")
         bens: dict[str, list[fonte.Bem]] = {}
-        for ano in sorted(procurados):
-            if ano < fonte.PRIMEIRO_ANO_BENS:
-                continue
-            a = fonte.baixar(cliente, fonte.URL_BENS.format(ano=ano), cache)
-            if not a:
-                continue
+        anos_bens = [a for a in sorted(procurados) if a >= fonte.PRIMEIRO_ANO_BENS]
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            baixados = pool.map(
+                lambda ano: fonte.baixar(cliente, fonte.URL_BENS.format(ano=ano), cache),
+                anos_bens,
+            )
+            arquivos_bens = {ano: a for ano, a in zip(anos_bens, baixados, strict=True) if a}
+        for ano, a in arquivos_bens.items():
             arquivos.append(a)
-            for linha in fonte.linhas(a.caminho):
+            sqs = procurados[ano]
+            for linha in fonte.linhas(a.caminho, lambda col, sqs=sqs: col("SQ_CANDIDATO") in sqs):
                 b = fonte.bem(linha)
-                if b.sq_candidato in procurados[ano]:
-                    bens.setdefault(f"{ano}:{b.sq_candidato}", []).append(b)
+                bens.setdefault(f"{ano}:{b.sq_candidato}", []).append(b)
+        print(f"  bens lidos em {time.monotonic() - inicio:.0f}s")
         try:
             lista_sancoes, arq_sancoes = fonte_sancoes.coletar(cliente, cache)
             arquivos.extend(arq_sancoes)
@@ -294,6 +312,64 @@ def _coletar_executivo(args: argparse.Namespace) -> int:
         "sha256": [b.sha256 for b in brutos],
     }
     (saida / "executivo.meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(f"  gravado em {saida}")
+    return 0
+
+
+def _coletar_pauta(args: argparse.Namespace) -> int:
+    from datetime import UTC, date, datetime, timedelta
+
+    import httpx
+
+    from epb.fontes import pauta
+
+    hoje = date.today()
+    inicio, fim = hoje - timedelta(days=1), hoje + timedelta(days=args.dias)
+    bruto = Path(args.bruto)
+    sessoes, brutos, erros = [], [], {}
+    with Cliente() as cliente:
+        for casa, coletar in (("camara", pauta.coletar_camara), ("senado", pauta.coletar_senado)):
+            # Uma Casa fora do ar não impede a outra: a falha fica registrada no meta.
+            try:
+                s, b = coletar(cliente, inicio, fim, bruto)
+            except (httpx.HTTPError, ValueError) as erro:
+                erros[casa] = repr(erro)
+                print(f"  {casa}: falhou ({erro!r})", file=sys.stderr)
+                continue
+            sessoes += s
+            brutos += b
+            print(
+                f"pauta {casa}: {len(s)} sessões deliberativas, "
+                f"{sum(len(x.itens) for x in s)} itens"
+            )
+    if len(erros) == 2:
+        print("Pauta não gravada: as duas Casas falharam.", file=sys.stderr)
+        return 1
+    saida = Path(args.saida)
+    saida.mkdir(parents=True, exist_ok=True)
+    sessoes.sort(key=lambda s: (s.data, s.hora or "", s.casa))
+    (saida / "pauta.json").write_text(
+        json.dumps(
+            {
+                "inicio": inicio.isoformat(),
+                "fim": fim.isoformat(),
+                "sessoes": [s.como_dict() for s in sessoes],
+            },
+            ensure_ascii=False,
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
+    meta = {
+        "fonte": "pauta",
+        "coletado_em": datetime.now(UTC).isoformat(),
+        "urls": [b.url for b in brutos],
+        "sha256": [b.sha256 for b in brutos],
+        "erros": erros,
+    }
+    (saida / "pauta.meta.json").write_text(
         json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(f"  gravado em {saida}")
@@ -416,6 +492,12 @@ def main(argv: list[str] | None = None) -> int:
     ct.add_argument("--cache", default="cache/tse", help="pasta dos arquivos grandes baixados")
     ct.add_argument("--saida", default="dados/normalizado")
     ct.set_defaults(funcao=_coletar_tse)
+
+    cp = sub.add_parser("coletar-pauta", help="pauta das sessões deliberativas do Plenário")
+    cp.add_argument("--dias", type=int, default=14, help="quantos dias à frente")
+    cp.add_argument("--bruto", default="dados/bruto")
+    cp.add_argument("--saida", default="dados/normalizado")
+    cp.set_defaults(funcao=_coletar_pauta)
 
     rp = sub.add_parser("resumir-projetos", help="resumos em linguagem simples (API do Claude)")
     rp.add_argument("--proposicoes", default="dados/normalizado/proposicoes.jsonl")

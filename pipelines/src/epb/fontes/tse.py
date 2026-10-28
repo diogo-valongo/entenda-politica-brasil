@@ -18,7 +18,7 @@ import csv
 import hashlib
 import io
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -113,12 +113,58 @@ def _csvs(z: zipfile.ZipFile) -> list[str]:
     return nacional or nomes
 
 
-def linhas(caminho: Path) -> Iterator[dict[str, str]]:
+Coluna = Callable[[str], str]
+
+
+def linhas(caminho: Path, filtro: Callable[[Coluna], bool] | None = None) -> Iterator[dict]:
+    """Linhas dos CSVs do zip. O filtro recebe uma função coluna -> valor e roda antes de
+    montar o dicionário: nas eleições municipais são meio milhão de linhas por ano, e só
+    algumas centenas interessam."""
     with zipfile.ZipFile(caminho) as z:
         for nome in _csvs(z):
             with z.open(nome) as f:
-                texto = io.TextIOWrapper(f, encoding="latin-1", newline="")
-                yield from csv.DictReader(texto, delimiter=";")
+                leitor = csv.reader(
+                    io.TextIOWrapper(f, encoding="latin-1", newline=""), delimiter=";"
+                )
+                cabecalho = next(leitor, None)
+                if not cabecalho:
+                    continue
+                indice = {c: i for i, c in enumerate(cabecalho)}
+                atual: list[str] = []
+
+                def coluna(c: str, indice=indice, atual=atual) -> str:
+                    i = indice.get(c)
+                    return atual[i] if i is not None and i < len(atual) else ""
+
+                for linha in leitor:
+                    if filtro:
+                        atual[:] = linha
+                        if not filtro(coluna):
+                            continue
+                    yield dict(zip(cabecalho, linha, strict=False))
+
+
+def limpo(texto: str | None) -> str | None:
+    texto = (texto or "").strip()
+    return None if texto.upper() in NULOS else texto
+
+
+def chaves_secundarias(titulo: str | None, nome: str | None, nascimento: str | None) -> list[str]:
+    """Como achar a pessoa num ano sem CPF: título de eleitor e nome com nascimento."""
+    from epb.emendas import normalizar
+
+    chaves = [f"t:{titulo}"] if titulo else []
+    if nome and nascimento:
+        chaves.append(f"n:{normalizar(nome)}|{nascimento}")
+    return chaves
+
+
+def chaves_da_linha(coluna: Coluna) -> list[str]:
+    return chaves_secundarias(
+        _so_digitos(limpo(coluna("NR_TITULO_ELEITORAL_CANDIDATO")), 12),
+        limpo(coluna("NM_CANDIDATO")),
+        limpo(coluna("DT_NASCIMENTO")),
+    )
 
 
 def _v(linha: dict, *colunas: str) -> str | None:
@@ -138,7 +184,7 @@ def _so_digitos(texto: str | None, tamanho: int) -> str | None:
     return digitos.zfill(tamanho) if len(digitos) <= tamanho else None
 
 
-def _cpf(texto: str | None) -> str | None:
+def cpf_valido(texto: str | None) -> str | None:
     # Alguns registros antigos trazem o CPF truncado; só o completo serve para cruzar.
     return texto if texto and len(texto) == 11 and texto.isdigit() and texto != "0" * 11 else None
 
@@ -155,7 +201,7 @@ def candidatura(linha: dict) -> Candidatura:
         ano=_int(_v(linha, "ANO_ELEICAO")),
         turno=_int(_v(linha, "NR_TURNO"), 1),
         sq_candidato=_v(linha, "SQ_CANDIDATO") or "",
-        cpf=_cpf(_v(linha, "NR_CPF_CANDIDATO")),
+        cpf=cpf_valido(_v(linha, "NR_CPF_CANDIDATO")),
         titulo=_so_digitos(_v(linha, "NR_TITULO_ELEITORAL_CANDIDATO"), 12),
         nome=_v(linha, "NM_CANDIDATO") or "",
         nome_urna=_v(linha, "NM_URNA_CANDIDATO") or "",

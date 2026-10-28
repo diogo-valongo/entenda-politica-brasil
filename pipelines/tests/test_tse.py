@@ -170,8 +170,9 @@ def test_identifica_pelo_cpf_da_camara_e_pelo_nome_civil_no_tse():
 
 
 def _ana(ano, sq, **kw):
+    """Uma linha crua do CSV, como o filtro de fonte.linhas a vê."""
     base = dict(ano=ano, cargo="VEREADOR", uf="SP", sq=sq, nome="ANA", urna="ANA")
-    return _c(**(base | kw))
+    return dict(zip(COLUNAS, cand(**(base | kw)), strict=True))
 
 
 def test_junta_anos_sem_cpf_pelo_titulo_ou_nome_e_fica_com_o_ultimo_turno():
@@ -200,9 +201,10 @@ def test_junta_anos_sem_cpf_pelo_titulo_ou_nome_e_fica_com_o_ultimo_turno():
     }
     lidos = []
 
-    def ler(ano):
+    def ler(ano, filtro):
         lidos.append(ano)
-        return por_ano[ano]
+        linhas = [x for x in por_ano[ano] if filtro(lambda c, x=x: x.get(c, ""))]
+        return [fonte.candidatura(x) for x in linhas]
 
     lista = tse.juntar_candidaturas([2024, 2022], ler, {"11111111111"})["11111111111"]
     assert [(c.ano, c.sq_candidato, c.resultado) for c in lista] == [

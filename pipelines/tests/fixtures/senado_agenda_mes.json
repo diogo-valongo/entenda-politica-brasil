@@ -1,0 +1,60 @@
+{
+ "AgendaPlenario": {
+  "noNamespaceSchemaLocation": "https://legis.senado.leg.br/dadosabertos/dados/AgendaPlenariov2.xsd",
+  "Metadados": {
+   "Versao": "28/10/2026 00:42:04",
+   "VersaoServico": "2",
+   "DataVersaoServico": "2019-10-15",
+   "DescricaoDataSet": "Retorna a Agenda do mês nos Plenários do Senado Federal e Congresso Nacional (a partir da data informada até o fim do mês."
+  },
+  "Sessoes": {
+   "Sessao": [
+    {
+     "DiaUtil": "28",
+     "Data": "2026-10-28",
+     "DiaSemana": "quarta-feira",
+     "Mes": "Outubro",
+     "Horario": "16 horas ",
+     "Hora": "16:00",
+     "TipoSessao": "SESSÃO DELIBERATIVA EXTRAORDINÁRIA ",
+     "Comunicado": "Destinada à deliberação das seguintes matérias:\n\n\t- PL nº 5.649/2026, que trata do apoio financeiro aos produtores independentes de cana-de-açúcar da Região Nordeste, oriundo da MP nº 1.374/2026; e\n\n\t- MP nº 1.375/2026, que dispõe sobre adicional de fronteira para servidores que atuam em localidades estratégicas.\n\nA convocação da sessão justifica-se pela proximidade do término dos prazos de vigência das MPs, previsto para 28 de outubro (MP nº 1.374/2026) e 30 de outubro (MP nº 1.375/2026).",
+     "LocalSessao": "Plenário do Senado Federal",
+     "CodigoSessao": "593614",
+     "Casa": "SF",
+     "SessaoLegislativa": "4",
+     "Legislatura": "57",
+     "CodigoSituacaoSessao": "30",
+     "SituacaoSessao": "Agendada",
+     "Realizada": {
+      "Status": "Não"
+     },
+     "PautaConfirmada": "Não",
+     "TipoPresenca": "S",
+     "DescricaoTipoPresenca": "Semipresencial",
+     "Oradores": {
+      "TipoOrador": [
+       {
+        "DescricaoTipoOrador": "Oradores Inscritos",
+        "CodigoTipoOrador": "13",
+        "OradorSessao": {
+         "Orador": [
+          {
+           "Ordem": "1",
+           "Parlamentar": "Senador Paulo Paim",
+           "IndicadorCancelado": "N"
+          },
+          {
+           "Ordem": "2",
+           "Parlamentar": "Senador Zequinha Marinho",
+           "IndicadorCancelado": "N"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

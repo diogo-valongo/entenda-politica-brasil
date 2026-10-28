@@ -604,3 +604,24 @@ a.trilha-cartao:hover .trilha-num { color: var(--accent); }
 .evento-atencao { background: var(--warn-soft); border-radius: 6px; padding: 6px 10px; font-size: 15.5px; }
 .evento-atencao b { color: var(--warn); }
 .evento .fonte { font-size: 13px; }
+
+/* Pauta do Plenário */
+.pauta { display: grid; gap: 10px; }
+.pauta-vazia { background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 14px 16px; color: var(--muted); }
+.pauta-sessoes { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.aprenda .rolagem .pauta-sessoes { padding: 0; }
+.pauta-sessao { max-width: none; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--ent); border-radius: 8px; padding: 12px 16px; }
+.pauta-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pauta-cabeca strong { font-family: var(--display); font-size: 1.1rem; }
+.pauta-cabeca .ent { cursor: default; }
+.pauta-tipo { margin: 2px 0 8px; color: var(--muted); font-size: 15px; }
+.pauta-itens { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.pauta-itens li { max-width: none; border-top: 1px solid var(--line); padding-top: 8px; }
+.pauta-item-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.pauta-item-topo a.sigla { color: var(--accent); }
+.pauta-marca { font-size: 12.5px; font-weight: 600; background: var(--warn-soft); color: var(--warn); border-radius: 999px; padding: 1px 8px; }
+.pauta-ementa { margin: 4px 0 0; font-size: 15.5px; max-width: none; }
+.pauta-itens .meta { margin: 2px 0 0; }
+.pauta-comunicado { margin-top: 8px; font-size: 15px; }
+.pauta-comunicado summary { cursor: pointer; color: var(--accent); }
+.pauta-comunicado p { white-space: pre-line; max-width: none; }

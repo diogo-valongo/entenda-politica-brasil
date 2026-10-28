@@ -1,0 +1,153 @@
+{
+ "dados": [
+  {
+   "ordem": 1,
+   "topico": "Requerimentos de Urgência Art. 155",
+   "regime": "Matéria Sobre a Mesa",
+   "codRegime": 99,
+   "titulo": "REQ 4300/2026",
+   "proposicao_": {
+    "id": 2647742,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2647742",
+    "siglaTipo": "REQ",
+    "codTipo": 392,
+    "numero": 4300,
+    "ano": 2026,
+    "ementa": "Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei nº 5.542, de 2026, que altera a Lei nº 11.340, de 7 de agosto de 2006 – Lei Maria da Penha, a fim de estabelecer garantias mínimas para a execução da monitoração eletrônica como medida protetiva de urgência, inclusive quanto à emissão de alertas sonoros e luminosos, à utilização excepcional de mecanismo de\ncontenção física remota e à proteção da vítima.",
+    "dataApresentacao": "2026-10-14T20:46"
+   },
+   "relator": null,
+   "textoParecer": null,
+   "proposicaoRelacionada_": {
+    "id": 2647427,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2647427",
+    "siglaTipo": "PL",
+    "codTipo": "139",
+    "numero": "5542",
+    "ano": "2026",
+    "ementa": "Altera a Lei nº 11.340, de 7 de agosto de 2006 – Lei Maria da Penha, a fim de estabelecer garantias mínimas para a execução da monitoração eletrônica como medida protetiva de urgência, inclusive quanto à emissão de alertas sonoros e luminosos, à utilização excepcional de mecanismo de contenção física remota e à proteção da vítima.",
+    "dataApresentacao": null
+   },
+   "uriVotacao": null,
+   "situacaoItem": null
+  },
+  {
+   "ordem": 2,
+   "topico": "Discussão",
+   "regime": "Urgência (Art. 155, RICD)",
+   "codRegime": 21,
+   "titulo": "PL 5902/2023",
+   "proposicao_": {
+    "id": 2410357,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2410357",
+    "siglaTipo": "PL",
+    "codTipo": 139,
+    "numero": 5902,
+    "ano": 2023,
+    "ementa": "Altera o Decreto-Lei nº 2848, de 07 de dezembro de 1940 – Código Penal, para dispor sobre o uso de drones no espaço aéreo dos presídios.",
+    "dataApresentacao": "2023-12-06T16:20"
+   },
+   "relator": null,
+   "textoParecer": null,
+   "proposicaoRelacionada_": null,
+   "uriVotacao": null,
+   "situacaoItem": null
+  },
+  {
+   "ordem": 3,
+   "topico": "Discussão",
+   "regime": "Urgência (Art. 155, RICD)",
+   "codRegime": 21,
+   "titulo": "PL 68/2025",
+   "proposicao_": {
+    "id": 2482275,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2482275",
+    "siglaTipo": "PL",
+    "codTipo": 139,
+    "numero": 68,
+    "ano": 2025,
+    "ementa": "Altera a Lei nº 14.192, de 2021, que dispõe sobre a violência política de gênero, e a Lei nº 4.737, de 1965 (Código Eleitoral), para incluir medidas específicas de proteção e apoio a mulheres em espaços de poder que sofram violência política de gênero.",
+    "dataApresentacao": "2025-02-03T09:52"
+   },
+   "relator": {
+    "id": 204453,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/204453",
+    "nome": "Natália Bonavides",
+    "siglaPartido": "PT",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/36844",
+    "siglaUf": "RN",
+    "idLegislatura": 57,
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/204453.jpg",
+    "email": "dep.nataliabonavides@camara.leg.br"
+   },
+   "textoParecer": null,
+   "proposicaoRelacionada_": null,
+   "uriVotacao": null,
+   "situacaoItem": null
+  },
+  {
+   "ordem": 4,
+   "topico": "Discussão",
+   "regime": "Urgência (Art. 155, RICD)",
+   "codRegime": 21,
+   "titulo": "PL 4553/2025",
+   "proposicao_": {
+    "id": 2560757,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2560757",
+    "siglaTipo": "PL",
+    "codTipo": 139,
+    "numero": 4553,
+    "ano": 2025,
+    "ementa": "Institui o Portal Nacional de Informações Estratégicas Socioambientais, Climáticas e Territoriais - “INFOCLIMA-TERRA-BRASIL”, e dá outras providências.",
+    "dataApresentacao": "2025-09-12T13:15"
+   },
+   "relator": {
+    "id": 74075,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/74075",
+    "nome": "Elcione Barbalho",
+    "siglaPartido": "MDB",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/36899",
+    "siglaUf": "PA",
+    "idLegislatura": 57,
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/74075.jpg",
+    "email": "dep.elcionebarbalho@camara.leg.br"
+   },
+   "textoParecer": null,
+   "proposicaoRelacionada_": null,
+   "uriVotacao": null,
+   "situacaoItem": null
+  },
+  {
+   "ordem": 5,
+   "topico": "Discussão",
+   "regime": "Urgência (Art. 151, I \"j\", RICD)",
+   "codRegime": 101,
+   "titulo": "PDL 274/2026",
+   "proposicao_": {
+    "id": 2620905,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2620905",
+    "siglaTipo": "PDL",
+    "codTipo": 554,
+    "numero": 274,
+    "ano": 2026,
+    "ementa": "Aprova o texto do Acordo sobre o Reconhecimento Mútuo de Medidas de Proteção às Mulheres em Situações de Violência de Gênero entre os Estados Partes do MERCOSUL e Estados Associados, assinado na cidade de Assunção, República do Paraguai, em 20 de julho de 2022",
+    "dataApresentacao": "2026-05-04T18:00"
+   },
+   "relator": {
+    "id": 73701,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/73701",
+    "nome": "Benedita da Silva",
+    "siglaPartido": "PT",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/36844",
+    "siglaUf": "RJ",
+    "idLegislatura": 57,
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/73701.jpg",
+    "email": "dep.beneditadasilva@camara.leg.br"
+   },
+   "textoParecer": null,
+   "proposicaoRelacionada_": null,
+   "uriVotacao": null,
+   "situacaoItem": null
+  }
+ ]
+}

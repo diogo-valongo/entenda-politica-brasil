@@ -8,7 +8,7 @@ import { classeDoTermo, marcarEntidades, type ClasseEntidade } from "@/lib/entid
 const PASTA = path.resolve(process.cwd(), "../../content/aprenda");
 
 /** Componentes interativos que o Markdown pode chamar com `<!-- componente:nome -->`. */
-export const COMPONENTES = ["fluxo-tramitacao", "freios-contrapesos", "modelo-mensagem", "calendario-politico"] as const;
+export const COMPONENTES = ["fluxo-tramitacao", "freios-contrapesos", "modelo-mensagem", "calendario-politico", "pauta-plenario"] as const;
 
 /** Um pedaço do corpo: HTML vindo do Markdown ou um componente interativo marcado no texto. */
 export type Parte = { html: string } | { componente: string };

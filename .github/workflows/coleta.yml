@@ -1,5 +1,5 @@
 # Coleta diária de deputados, senadores, votações nominais, cota parlamentar, emendas,
-# estrutura do Executivo e candidaturas, bens e sanções (TSE e CGU). Guarda o bruto e o normalizado como
+# estrutura do Executivo, pauta do Plenário e candidaturas, bens e sanções (TSE e CGU). Guarda o bruto e o normalizado como
 # artefatos do job e carrega no banco quando o segredo DATABASE_URL existir.
 name: Coleta diária
 
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fonte: [camara, senado, votacoes, despesas, emendas, executivo, tse]
+        fonte: [camara, senado, votacoes, despesas, emendas, executivo, pauta, tse]
     defaults:
       run:
         working-directory: pipelines
@@ -58,6 +58,8 @@ jobs:
           epb coletar-tse --saida dados/normalizado
       - if: matrix.fonte == 'executivo'
         run: epb coletar-executivo --bruto dados/bruto --saida dados/normalizado
+      - if: matrix.fonte == 'pauta'
+        run: epb coletar-pauta --dias 14 --bruto dados/bruto --saida dados/normalizado
       - uses: actions/upload-artifact@v4
         if: always()
         with:

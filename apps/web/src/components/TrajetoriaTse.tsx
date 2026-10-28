@@ -18,7 +18,11 @@ export function Trajetoria({ resumo, coletadoEm }: { resumo: ResumoTse | null; c
   if (!resumo) {
     return (
       <>
-        <p className="discreto">Não foi possível ligar este parlamentar às candidaturas do TSE com segurança.</p>
+        <p className="discreto">
+          {coletadoEm
+            ? "Não foi possível ligar este parlamentar às candidaturas do TSE com segurança."
+            : "Os dados do TSE não foram coletados nesta versão do site."}
+        </p>
         <FonteTse coletadoEm={coletadoEm} />
       </>
     );

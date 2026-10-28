@@ -53,13 +53,19 @@ jobs:
           rodar epb coletar-despesas --bruto dados/bruto --saida dados/normalizado
           rodar epb coletar-emendas --bruto dados/bruto --saida dados/normalizado
           rodar epb coletar-executivo --bruto dados/bruto --saida dados/normalizado
-          rodar epb coletar-tse --saida dados/normalizado
+          # O TSE também é um extra: se demorar ou falhar, o site sai sem a trajetória.
+          timeout 20m epb coletar-tse --saida dados/normalizado \
+            || echo "::warning title=TSE::coleta do TSE falhou ou passou de 20 min; perfis saem sem trajetória, bens e sanções"
+          # A pauta é um extra do calendário: se as duas Casas falharem, o site sai sem ela.
+          epb coletar-pauta --dias 14 --bruto dados/bruto --saida dados/normalizado \
+            || echo "::warning title=Pauta::coleta da pauta falhou; o calendário sai só com as datas fixas"
+          python -c "import json; p=json.load(open('dados/normalizado/pauta.json')); print('::notice title=Pauta::', len(p['sessoes']), 'sessões deliberativas;', sum(len(s['itens']) for s in p['sessoes']), 'itens;', json.load(open('dados/normalizado/pauta.meta.json'))['erros'])" || true
           cd dados/normalizado
           echo "::notice title=Coleta::$(for f in *.jsonl; do printf '%s: %s linhas. ' "$f" "$(wc -l < "$f")"; done)"
           python -c "import json,collections; c=collections.Counter((v['casa'],v['merito']) for v in map(json.loads,open('votacoes.jsonl'))); p=collections.Counter(json.loads(l)['categoria'] for l in open('proposicoes.jsonl')); print('::notice title=Votações::', dict(c), dict(p))"
           python -c "import json; p=json.load(open('despesas.json'))['pessoas']; em=[(c, json.loads(l)['id_externo']) for c in ('camara','senado') for l in open(c+'.jsonl')]; sem=[f'{c}:{i}' for c,i in em if f'{c}:{i}' not in p]; print('::notice title=Despesas::', len(em)-len(sem), 'de', len(em), 'parlamentares em exercício têm despesas; sem despesas:', sem[:15])"
           python -c "import json; p=json.load(open('emendas.json'))['pessoas']; em=[(c, json.loads(l)) for c in ('camara','senado') for l in open(c+'.jsonl')]; sem=[x['nome_publico'] for c,x in em if f\"{c}:{x['id_externo']}\" not in p]; print('::notice title=Emendas::', len(em)-len(sem), 'de', len(em), 'parlamentares em exercício com emendas; sem emendas:', sem[:40])"
-          python -c "import json; p=json.load(open('tse.json'))['pessoas']; em=[(c, json.loads(l)) for c in ('camara','senado') for l in open(c+'.jsonl')]; sem=[x['nome_publico'] for c,x in em if f\"{c}:{x['id_externo']}\" not in p]; s=[k for k,v in p.items() if v.get('sancoes')]; print('::notice title=TSE::', len(em)-len(sem), 'de', len(em), 'com candidaturas;', sum(1 for v in p.values() if v['bens']), 'com bens;', len(s), 'com sanções; sem TSE:', sem[:40])"
+          [ -f tse.json ] && python -c "import json; p=json.load(open('tse.json'))['pessoas']; em=[(c, json.loads(l)) for c in ('camara','senado') for l in open(c+'.jsonl')]; sem=[x['nome_publico'] for c,x in em if f\"{c}:{x['id_externo']}\" not in p]; s=[k for k,v in p.items() if v.get('sancoes')]; print('::notice title=TSE::', len(em)-len(sem), 'de', len(em), 'com candidaturas;', sum(1 for v in p.values() if v['bens']), 'com bens;', len(s), 'com sanções; sem TSE:', sem[:40])" || true
           python -c "import json; o=[json.loads(l) for l in open('executivo.jsonl') if json.loads(l)['tipo']!='presidencia']; sem=[x['sigla'] for x in o if not x.get('titular')]; print('::notice title=Titulares::', len(o)-len(sem), 'de', len(o), 'órgãos com nome do titular; sem nome:', sem)"
       - name: Gerar site
         working-directory: apps/web
