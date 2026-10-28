@@ -1,9 +1,9 @@
 from datetime import date
 
 import httpx
+from conftest import cliente_falso, fixture
 
 from epb.fontes import pauta
-from tests.conftest import cliente_falso, fixture
 
 
 def test_sessoes_camara_ficam_so_as_deliberativas_do_plenario():
