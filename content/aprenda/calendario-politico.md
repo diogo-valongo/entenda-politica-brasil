@@ -12,6 +12,12 @@ revisado_em: 2026-10-27
 
 Boa parte das grandes decisões tem data marcada pela Constituição e pelas leis. O orçamento chega ao Congresso no fim de agosto e precisa ser votado até dezembro. Os presidentes da Câmara e do Senado são eleitos em fevereiro, a cada dois anos. As eleições são sempre no primeiro domingo de outubro. Saber essas datas ajuda a se preparar antes de a decisão ser tomada.
 
+## Votações marcadas no Plenário
+
+O que a Câmara e o Senado marcaram para votar nas próximas duas semanas, atualizado todo dia a partir da agenda oficial de cada Casa. Itens "em urgência" podem ser votados direto no plenário, sem passar pelas comissões. Um "pedido de urgência" é a votação que decide se o projeto ganha esse atalho.
+
+<!-- componente:pauta-plenario -->
+
 ## Próximos 12 meses
 
 Filtre pelo tipo de data e baixe tudo para a agenda do seu celular ou computador. As cores seguem as do resto do site: índigo para o Congresso, âmbar para o governo, verde-azulado para o orçamento e vinho para as eleições, que são organizadas pela Justiça Eleitoral.
@@ -26,4 +32,4 @@ Filtre pelo tipo de data e baixe tudo para a agenda do seu celular ou computador
 
 ## O que este calendário ainda não mostra
 
-Por enquanto ele traz as datas fixas, previstas em lei. A pauta de cada semana, com os projetos que vão a votação na Câmara e no Senado, vai entrar aqui quando o site passar a coletar as agendas oficiais das duas Casas.
+As reuniões das comissões, onde boa parte dos projetos é decidida, ainda não aparecem aqui. Elas também estão nos dados abertos das duas Casas e devem entrar numa próxima etapa.

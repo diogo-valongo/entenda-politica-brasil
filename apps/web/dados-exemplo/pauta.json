@@ -1,0 +1,33 @@
+{
+ "inicio": "2025-03-09",
+ "fim": "2025-03-24",
+ "sessoes": [
+  {
+   "casa": "camara",
+   "id_externo": "90001",
+   "data": "2025-03-11",
+   "hora": "13:55",
+   "tipo": "Sessão Deliberativa Extraordinária (exemplo)",
+   "situacao": "Convocada",
+   "url": null,
+   "itens": [
+    {"titulo": "PL 10/2025", "sigla": "PL", "numero": 10, "ano": 2025, "ementa": "Projeto fictício que cria regras para a divulgação de agendas de autoridades.", "regime": "Urgência (Art. 155, RICD)", "urgencia": true, "pedido_urgencia": false, "relator": "Ana Exemplo (AAA-RJ)", "url": null},
+    {"titulo": "PL 20/2025", "sigla": "PL", "numero": 20, "ano": 2025, "ementa": "Projeto fictício sobre transparência de obras públicas.", "regime": null, "urgencia": false, "pedido_urgencia": true, "relator": null, "url": null}
+   ],
+   "comunicado": null
+  },
+  {
+   "casa": "senado",
+   "id_externo": "90002",
+   "data": "2025-03-12",
+   "hora": "14:00",
+   "tipo": "Sessão deliberativa ordinária (exemplo)",
+   "situacao": "Agendada",
+   "url": null,
+   "itens": [
+    {"titulo": "PLP 5/2025", "sigla": "PLP", "numero": 5, "ano": 2025, "ementa": null, "regime": null, "urgencia": false, "pedido_urgencia": false, "relator": null, "url": null}
+   ],
+   "comunicado": "Destinada à deliberação do PLP nº 5/2025 (exemplo)."
+  }
+ ]
+}

@@ -7,6 +7,7 @@ epb coletar-votacoes --desde 2023-02-01
 epb coletar-despesas --desde 2023
 epb coletar-executivo
 epb coletar-emendas
+epb coletar-pauta --dias 14
 epb verificar-fontes
 """
 
@@ -219,6 +220,64 @@ def _coletar_executivo(args: argparse.Namespace) -> int:
     return 0
 
 
+def _coletar_pauta(args: argparse.Namespace) -> int:
+    from datetime import UTC, date, datetime, timedelta
+
+    import httpx
+
+    from epb.fontes import pauta
+
+    hoje = date.today()
+    inicio, fim = hoje - timedelta(days=1), hoje + timedelta(days=args.dias)
+    bruto = Path(args.bruto)
+    sessoes, brutos, erros = [], [], {}
+    with Cliente() as cliente:
+        for casa, coletar in (("camara", pauta.coletar_camara), ("senado", pauta.coletar_senado)):
+            # Uma Casa fora do ar não impede a outra: a falha fica registrada no meta.
+            try:
+                s, b = coletar(cliente, inicio, fim, bruto)
+            except (httpx.HTTPError, ValueError) as erro:
+                erros[casa] = repr(erro)
+                print(f"  {casa}: falhou ({erro!r})", file=sys.stderr)
+                continue
+            sessoes += s
+            brutos += b
+            print(
+                f"pauta {casa}: {len(s)} sessões deliberativas, "
+                f"{sum(len(x.itens) for x in s)} itens"
+            )
+    if len(erros) == 2:
+        print("Pauta não gravada: as duas Casas falharam.", file=sys.stderr)
+        return 1
+    saida = Path(args.saida)
+    saida.mkdir(parents=True, exist_ok=True)
+    sessoes.sort(key=lambda s: (s.data, s.hora or "", s.casa))
+    (saida / "pauta.json").write_text(
+        json.dumps(
+            {
+                "inicio": inicio.isoformat(),
+                "fim": fim.isoformat(),
+                "sessoes": [s.como_dict() for s in sessoes],
+            },
+            ensure_ascii=False,
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
+    meta = {
+        "fonte": "pauta",
+        "coletado_em": datetime.now(UTC).isoformat(),
+        "urls": [b.url for b in brutos],
+        "sha256": [b.sha256 for b in brutos],
+        "erros": erros,
+    }
+    (saida / "pauta.meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(f"  gravado em {saida}")
+    return 0
+
+
 def _resumir_projetos(args: argparse.Namespace) -> int:
     # A assinatura tem prioridade: não gasta créditos da API.
     usar_api = not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")
@@ -327,6 +386,12 @@ def main(argv: list[str] | None = None) -> int:
     cm.add_argument("--bruto", default="dados/bruto")
     cm.add_argument("--saida", default="dados/normalizado")
     cm.set_defaults(funcao=_coletar_emendas)
+
+    cp = sub.add_parser("coletar-pauta", help="pauta das sessões deliberativas do Plenário")
+    cp.add_argument("--dias", type=int, default=14, help="quantos dias à frente")
+    cp.add_argument("--bruto", default="dados/bruto")
+    cp.add_argument("--saida", default="dados/normalizado")
+    cp.set_defaults(funcao=_coletar_pauta)
 
     rp = sub.add_parser("resumir-projetos", help="resumos em linguagem simples (API do Claude)")
     rp.add_argument("--proposicoes", default="dados/normalizado/proposicoes.jsonl")
