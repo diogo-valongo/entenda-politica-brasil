@@ -206,6 +206,76 @@
       "gerado_em": "2026-10-28",
       "impressao": "a010f00fcd6e3c7d"
     },
+    "PEC-383-2017": {
+      "em_uma_frase": "Coloca o Sistema Único de Assistência Social (SUAS) na Constituição e obriga o governo federal a gastar com ele, todo ano, pelo menos 1% da sua receita corrente líquida.",
+      "o_que_muda": [
+        "A Constituição passa a citar o SUAS como o sistema que organiza as ações de assistência social no país.",
+        "O texto diz que o SUAS funciona de forma descentralizada e participativa.",
+        "O governo federal deve aplicar todo ano no SUAS pelo menos 1% da sua receita corrente líquida daquele ano.",
+        "Se o dinheiro que entrou de fato for diferente do previsto, o valor é corrigido nos primeiros quatro meses do ano seguinte.",
+        "A mudança passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "O governo federal, que passa a ter um valor mínimo para gastar no SUAS, e as famílias atendidas pela assistência social, como nos CRAS e CREAS.",
+      "termos": [
+        {
+          "termo": "SUAS",
+          "explicacao": "Sistema Único de Assistência Social. Organiza a ajuda pública a famílias e pessoas em situação de necessidade."
+        },
+        {
+          "termo": "Receita corrente líquida",
+          "explicacao": "Dinheiro que o governo arrecada no ano, como impostos, depois de tirar alguns repasses e descontos previstos em lei."
+        },
+        {
+          "termo": "Descentralizado e participativo",
+          "explicacao": "União, estados e municípios dividem as tarefas, e a sociedade participa das decisões, por exemplo em conselhos."
+        },
+        {
+          "termo": "PEC",
+          "explicacao": "Proposta de Emenda à Constituição. É um projeto que muda o texto da Constituição Federal."
+        }
+      ],
+      "ementa": "Altera a Constituição Federal para garantir recursos mínimos para o financiamento do Sistema Único de Assistência Social (SUAS)",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1620954",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "e6e4938d7c39587b"
+    },
+    "PEC-5-2023": {
+      "em_uma_frase": "A proposta muda a Constituição para dizer que igrejas e outras entidades que já não pagam impostos também ficam livres deles quando compram bens e serviços.",
+      "o_que_muda": [
+        "As entidades que já têm imunidade tributária também não pagam impostos quando compram bens e serviços.",
+        "Isso vale para compras usadas para formar o patrimônio, gerar renda e prestar serviços.",
+        "A regra vale para templos religiosos e para as entidades citadas na alínea \"c\", como partidos, sindicatos e escolas sem fins lucrativos.",
+        "Segundo o autor, a proposta só coloca na Constituição o que o STF já decidiu e quer evitar brigas na Justiça.",
+        "A mudança passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Igrejas e templos religiosos. Também partidos, sindicatos de trabalhadores e instituições de educação e de assistência social sem fins lucrativos, que têm o mesmo tipo de proteção.",
+      "termos": [
+        {
+          "termo": "PEC",
+          "explicacao": "Proposta de Emenda à Constituição. É um pedido para mudar o texto da Constituição Federal."
+        },
+        {
+          "termo": "Imunidade tributária",
+          "explicacao": "Regra da Constituição que proíbe o governo de cobrar impostos de certas pessoas ou entidades."
+        },
+        {
+          "termo": "Patrimônio",
+          "explicacao": "Conjunto de bens de uma entidade, como prédios, terrenos, carros e equipamentos."
+        },
+        {
+          "termo": "STF",
+          "explicacao": "Supremo Tribunal Federal, o tribunal mais alto do país, que interpreta a Constituição."
+        }
+      ],
+      "ementa": "Acrescenta § 4º-A ao art. 150 da Constituição Federal, para dispor sobre a imunidade tributária de que tratam as suas alíneas “b” e “c” do inciso VI.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2244245",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "276a785ef0a743d5"
+    },
     "PL-1448-2026": {
       "em_uma_frase": "Cria um programa nacional para assentar famílias em terras rurais perto das cidades. Lá elas vão produzir alimentos e vender em feiras e mercados locais.",
       "o_que_muda": [
@@ -275,6 +345,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
       "impressao": "40a0b418605dfcb4"
+    },
+    "PL-1822-2024": {
+      "em_uma_frase": "Garante aos pais ou responsáveis a internação imediata de jovens e adolescentes viciados em drogas, em vulnerabilidade social ou ameaçados por traficantes, em entidades de tratamento autorizadas pelo governo.",
+      "o_que_muda": [
+        "As entidades precisam ter autorização do governo e ter psicólogos e assistentes sociais na equipe. Psiquiatras, se possível.",
+        "Adolescentes com problemas graves de saúde, que precisam de hospital, não entram. Eles são enviados para a rede de saúde.",
+        "O texto também diz que a entrada e a permanência do adolescente devem ser voluntárias e registradas por escrito.",
+        "O local deve parecer uma casa, aproximar a família e oferecer comida, esporte, lazer, cultura, cursos profissionais e aulas.",
+        "Fica proibido isolar o jovem fisicamente, a não ser por decisão da Justiça."
+      ],
+      "quem_e_afetado": "Jovens e adolescentes viciados em drogas, seus pais ou responsáveis e as entidades que acolhem e tratam pessoas com dependência química.",
+      "termos": [
+        {
+          "termo": "Substâncias psicoativas",
+          "explicacao": "Drogas, como álcool, que mexem com o funcionamento do cérebro, com o humor e com o comportamento."
+        },
+        {
+          "termo": "Vulnerabilidade social",
+          "explicacao": "Situação de quem vive com pobreza, violência ou falta de apoio e fica mais exposto a riscos."
+        },
+        {
+          "termo": "Dependência química",
+          "explicacao": "Vício em álcool ou outras drogas, em que a pessoa não consegue parar de usar sozinha."
+        },
+        {
+          "termo": "Acolhimento",
+          "explicacao": "Período em que a pessoa mora numa entidade para receber cuidado e tratamento contra o vício."
+        }
+      ],
+      "ementa": "Garante aos pais ou responsáveis a imediata internação de jovens e adolescentes, viciados em substancias psicoativas, em vulnerabilidade social, ou ameaçados de morte por traficantes e facções criminosas para tratamento da dependência química em entidades que tratem desta doença, legitimadas pelos poderes públicos Municipais, Estaduais e Federais e que comprovem ter em seus quadros profissionais do sistema único de assistência social como: psicólogos, assistentes sociais, e se possível de psiquiatria.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2423598",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "230b0de4e0b42b29"
     },
     "PL-1944-2026": {
       "em_uma_frase": "Coloca de volta na Lei de Execução Penal as regras da Lei Raul Jungmann sobre quanto da pena o preso precisa cumprir antes de mudar de regime.",
@@ -346,6 +451,41 @@
       "gerado_em": "2026-10-27",
       "impressao": "1870eee3ebcbad4c"
     },
+    "PL-2780-2024": {
+      "em_uma_frase": "Cria uma política nacional para incentivar a pesquisa, a extração e o processamento de minerais críticos e estratégicos. Ela inclui um comitê do governo e benefícios em impostos.",
+      "o_que_muda": [
+        "Cria um comitê, chefiado pelo Ministro de Minas e Energia, que define os minerais críticos e estratégicos e revê a lista a cada 2 anos.",
+        "Governo federal, estados e municípios devem analisar primeiro esses projetos de mineração. O governo federal também vai apoiar o licenciamento ambiental deles.",
+        "Grandes empresas que pesquisam ou extraem esses minerais terão de aplicar, todo ano, pelo menos 0,40% da receita bruta em pesquisa e inovação.",
+        "Empresas desse setor passam a ter os benefícios em impostos da Lei do Bem e do Reidi.",
+        "Cria regras especiais para importar e exportar bens do setor. Tira o imposto de renda de pagamentos a empresas estrangeiras pelo uso de tecnologia."
+      ],
+      "quem_e_afetado": "Empresas que pesquisam, extraem ou processam minerais críticos e estratégicos. Também os órgãos públicos federais, estaduais e municipais que analisam esses projetos.",
+      "termos": [
+        {
+          "termo": "Minerais críticos",
+          "explicacao": "Minerais que podem faltar e que são essenciais para energia, alimentação ou segurança do país."
+        },
+        {
+          "termo": "Minerais estratégicos",
+          "explicacao": "Minerais em que o Brasil leva vantagem e que ajudam o país a vender mais do que compra."
+        },
+        {
+          "termo": "Lei do Bem",
+          "explicacao": "Lei de 2005 que dá descontos em impostos a empresas que investem em pesquisa e inovação."
+        },
+        {
+          "termo": "Reidi",
+          "explicacao": "Regime especial que dá benefícios em impostos a empresas com obras de infraestrutura aprovadas."
+        }
+      ],
+      "ementa": "Institui a Política Nacional de Minerais Críticos e Estratégicos (PNMCE), o Comitê de Minerais Críticos e Estratégicos (CMCE), vinculado ao Conselho Nacional de Política Mineral, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2450892",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "213bcdc6890990c9"
+    },
     "PL-2898-2025": {
       "em_uma_frase": "Muda a Lei de Crimes Ambientais para que pequenos produtores rurais que produzem para o próprio sustento escapem de algumas punições e ganhem 24 meses para reparar danos.",
       "o_que_muda": [
@@ -416,6 +556,41 @@
       "gerado_em": "2026-10-27",
       "impressao": "866b2f697f8aa2a7"
     },
+    "PL-364-2019": {
+      "em_uma_frase": "Tira os Campos de Altitude da Lei da Mata Atlântica e cria uma lei própria com regras para usar e proteger essa vegetação de campo das serras.",
+      "o_que_muda": [
+        "Os Campos de Altitude saem da Lei da Mata Atlântica e passam a seguir regras próprias e o Código Florestal.",
+        "Cortar vegetação mais preservada só será permitido em casos especiais, com autorização. Fica proibido onde ela protege fontes de água ou espécies ameaçadas.",
+        "Quem desmatar com permissão deve proteger outra área: do mesmo tamanho, metade ou 10%, conforme o estado da vegetação. Nas cidades, cai pela metade.",
+        "Pequenos produtores e povos tradicionais podem usar plantas nativas para consumo próprio sem autorização. Fica livre colher frutos, folhas e sementes.",
+        "Áreas desmatadas até a lei começar a valer poderão ser regularizadas com licença ambiental. Também fica permitido deixar a terra descansar (pousio)."
+      ],
+      "quem_e_afetado": "Produtores rurais, pequenos agricultores e povos tradicionais com terras nos Campos de Altitude. Também quem fizer obras, loteamentos ou construções que precisem cortar essa vegetação.",
+      "termos": [
+        {
+          "termo": "Campos de Altitude",
+          "explicacao": "Vegetação de capim e arbustos baixos que cresce em serras e planaltos altos dentro da área da Mata Atlântica."
+        },
+        {
+          "termo": "Vegetação primária e secundária",
+          "explicacao": "Primária é a vegetação original, nunca destruída. Secundária é a que voltou a crescer depois de ser cortada."
+        },
+        {
+          "termo": "Compensação ambiental",
+          "explicacao": "Obrigação de proteger ou recuperar outra área com vegetação nativa em troca da área que foi desmatada."
+        },
+        {
+          "termo": "Pousio",
+          "explicacao": "Deixar a terra parada por até dez anos, sem plantar nem criar animais, para o solo recuperar a fertilidade."
+        }
+      ],
+      "ementa": "Dispõe sobre a utilização e proteção da vegetação nativa dos Campos de Altitude associados ou abrangidos pelo bioma Mata Atlântica.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707353",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "1674608252661853"
+    },
     "PL-4133-2023": {
       "em_uma_frase": "Cria regras para o governo federal planejar sua política para a indústria, a tecnologia e o comércio com outros países, com metas e prestação de contas ao Congresso.",
       "o_que_muda": [
@@ -485,6 +660,76 @@
       "gerado_em": "2026-10-28",
       "impressao": "b5aeac1487ad53cb"
     },
+    "PL-4822-2025": {
+      "em_uma_frase": "Muda a Lei dos Partidos Políticos para que cada diretório pague sozinho as multas e punições em dinheiro que receber, com regras para pagamento e parcelamento.",
+      "o_que_muda": [
+        "Só o diretório que errou paga. É proibido usar o Fundo Partidário do diretório nacional para pagar dívidas de diretórios estaduais ou municipais, e vice-versa.",
+        "O diretório devedor paga direto ao Tesouro Nacional e prova o pagamento no processo, em até 15 dias se a decisão não der prazo.",
+        "Parcelamento, se a Justiça Eleitoral autorizar: até 2% da cota mensal do Fundo Partidário por punição; acima de 20% somadas, uma espera a outra acabar.",
+        "Deixando de pagar mais de 2 parcelas seguidas ou 3 alternadas, o parcelamento pode ser cancelado e o resto cobrado na hora.",
+        "As regras valem logo e atingem também processos em andamento ou já encerrados, que podem ser revistos."
+      ],
+      "quem_e_afetado": "Os partidos políticos e seus diretórios nacionais, estaduais e municipais, que recebem dinheiro do Fundo Partidário e podem ser punidos pela Justiça Eleitoral.",
+      "termos": [
+        {
+          "termo": "Fundo Partidário",
+          "explicacao": "Dinheiro público dividido todo mês entre os partidos para manter suas atividades."
+        },
+        {
+          "termo": "Diretório (órgão partidário)",
+          "explicacao": "Direção do partido em cada nível: nacional, estadual, distrital ou municipal."
+        },
+        {
+          "termo": "Trânsito em julgado",
+          "explicacao": "Quando uma decisão da Justiça vira definitiva e não cabe mais recurso."
+        },
+        {
+          "termo": "ADC 31",
+          "explicacao": "Julgamento do STF que confirmou que cada diretório responde só pelos próprios atos."
+        }
+      ],
+      "ementa": "Altera a Lei nº 9.096, de 19 de setembro de 1995, para dispor sobre a responsabilidade individualizada de cada órgão dos partidos políticos pela execução de sanções pecuniárias e vedar descontos de cotas do Fundo Partidário de órgãos distintos, regulamentando a forma de cumprimento, parcelamento e fiscalização dessas obrigações, aplicadas aos órgãos nacionais, órgãos estaduais, distrital e municipais das agremiações, de acordo com o artigo 15-A e § 3º do artigo 28 da Lei n.º 9.096, de 19 de setembro de 1995, bem como a decisão do Supremo Tribunal Federal na Ação Direta de Constitucionalidade 31.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009561",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "c21571d113a182a5"
+    },
+    "PL-488-2019": {
+      "em_uma_frase": "O projeto obriga a Justiça a proibir quem foi condenado por crimes sexuais contra crianças de chegar perto de escolas e de frequentar parques e praças com parquinho.",
+      "o_que_muda": [
+        "O condenado fica proibido de chegar a até 200 metros de escolas públicas ou particulares de educação infantil, ensino fundamental e ensino médio.",
+        "O condenado fica proibido de frequentar parques públicos ou particulares que tenham parquinho infantil.",
+        "O condenado fica proibido de frequentar praças públicas ou particulares que tenham parquinho infantil.",
+        "As proibições passam a ser obrigatórias. O juiz não pode deixar de aplicá-las. A mudança entra na Lei de Execução Penal.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Pessoas condenadas por estupro de vulnerável, corrupção de menores, por praticar ato sexual na frente de criança, por crimes de pornografia infantil ou por aliciar crianças pela internet.",
+      "termos": [
+        {
+          "termo": "Pena restritiva de direitos",
+          "explicacao": "Punição que limita o que a pessoa pode fazer, como proibir que ela frequente certos lugares."
+        },
+        {
+          "termo": "Lei de Execução Penal",
+          "explicacao": "Lei que define como as penas dos condenados são cumpridas no Brasil."
+        },
+        {
+          "termo": "Estupro de vulnerável",
+          "explicacao": "Ato sexual com menor de 14 anos ou com alguém que não consegue se defender ou consentir."
+        },
+        {
+          "termo": "Corrupção de menores",
+          "explicacao": "Crime de levar alguém menor de 14 anos a satisfazer o desejo sexual de outra pessoa."
+        }
+      ],
+      "ementa": "Determina a obrigatoriedade de imposição de penas restritivas de direitos aos condenados por crimes de pedofilia.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707910",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "c41b9f11aafa6231"
+    },
     "PL-4921-2026": {
       "em_uma_frase": "O projeto aumenta de 14 para 18 o número de desembargadores do tribunal trabalhista de Goiás. Para isso, usa vagas de juiz que estão sem ocupante.",
       "o_que_muda": [
@@ -518,6 +763,111 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
       "impressao": "1f15154d8a18243a"
+    },
+    "PL-580-2023": {
+      "em_uma_frase": "Exige uma nova ação na Justiça para desfazer uma decisão definitiva que livrou alguém de pagar um tributo, quando o STF depois disser que esse tributo é válido.",
+      "o_que_muda": [
+        "Muda o Código de Processo Civil: decisão definitiva contrária ao STF, quando ele aprova uma lei de tributo, só pode ser desfeita por ação rescisória.",
+        "A regra vale para decisões do STF em controle concentrado ou com repercussão geral, que valem para todos os casos parecidos.",
+        "Quem já tem decisão definitiva a seu favor não é atingido na hora pela decisão do STF; antes é preciso passar pela ação rescisória.",
+        "Muda também a lei sobre as ações que julgam se uma lei respeita a Constituição, para incluir essa mesma exceção.",
+        "A nova lei começa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Pessoas e empresas que ganharam na Justiça, de forma definitiva, o direito de não pagar um tributo, e os governos que cobram esses tributos.",
+      "termos": [
+        {
+          "termo": "Coisa julgada",
+          "explicacao": "Decisão da Justiça que virou definitiva, porque não cabe mais recurso."
+        },
+        {
+          "termo": "Ação rescisória",
+          "explicacao": "Novo processo na Justiça usado para desfazer uma decisão que já era definitiva."
+        },
+        {
+          "termo": "Controle concentrado",
+          "explicacao": "Julgamento no STF que decide se uma lei respeita a Constituição, valendo para todo o país."
+        },
+        {
+          "termo": "Repercussão geral",
+          "explicacao": "Quando o STF julga um caso e a decisão passa a valer para todos os casos iguais."
+        }
+      ],
+      "ementa": "Submete a desconstituição da coisa julgada tributária, contrária à decisão proferida em controle concentrado ou em sede de repercussão geral, à ação rescisória.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235963",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "a0db7f66e582256d"
+    },
+    "PL-5900-2025": {
+      "em_uma_frase": "Exige que o Ministério da Agricultura analise antes qualquer regra do governo federal que afete plantas, animais, peixes ou árvores usados na produção. Sem essa análise, a regra não vale.",
+      "o_que_muda": [
+        "Regras federais que afetem espécies usadas na produção só podem sair depois de uma análise técnica do Ministério da Agricultura.",
+        "Os outros órgãos terão que seguir a opinião do Ministério da Agricultura sobre os efeitos na economia e na produção.",
+        "Se essa análise não for feita antes, a regra não pode ser publicada nem aplicada. Ela passa a não ter valor.",
+        "Vale para regras sobre risco ambiental, licença ambiental, crédito rural, criação, cultivo, transporte, processamento e venda dessas espécies.",
+        "O órgão federal do meio ambiente continua com suas funções, mas deve agir junto com o da agricultura."
+      ],
+      "quem_e_afetado": "Produtores rurais, criadores de peixes e camarões, pescadores, empresas florestais e da agroindústria. Também os órgãos federais que criam regras, como os da área ambiental.",
+      "termos": [
+        {
+          "termo": "Manifestação vinculante",
+          "explicacao": "Opinião oficial que os outros órgãos são obrigados a seguir. Eles não podem ignorá-la."
+        },
+        {
+          "termo": "Nulo de pleno direito",
+          "explicacao": "Algo que não tem nenhum valor legal desde o começo, como se nunca tivesse existido."
+        },
+        {
+          "termo": "Ato normativo",
+          "explicacao": "Regra criada por um órgão do governo, como portaria, resolução ou instrução normativa."
+        },
+        {
+          "termo": "Licenciamento ambiental",
+          "explicacao": "Autorização do governo para uma atividade que pode afetar a natureza funcionar."
+        }
+      ],
+      "ementa": "Acrescenta dispositivos à Lei nº 14.600, de 19 de junho de 2023, para estabelecer a competência privativa do órgão federal responsável pela agricultura para análise econômica e manifestação prévia vinculante sobre atos normativos que impactem espécies de interesse produtivo; e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049494",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "63090e3a72271484"
+    },
+    "PL-68-2025": {
+      "em_uma_frase": "Amplia a proteção contra a violência política para mulheres líderes, também fora das eleições. Também inclui orientação sexual e identidade de gênero nos crimes eleitorais contra mulheres.",
+      "o_que_muda": [
+        "A lei passa a proteger também mulheres líderes de comunidades, sindicatos, partidos e movimentos sociais, além de defensoras de direitos humanos.",
+        "Mulheres em cargos de chefia em empresas privadas e nos órgãos públicos também passam a receber atenção especial da lei.",
+        "Essas mulheres terão direito à proteção especial das autoridades, como a polícia e o Ministério Público, para trabalhar com segurança.",
+        "Governo federal, estados e municípios deverão fazer campanhas sobre a violência política contra mulheres. Os órgãos responsáveis deverão acompanhar e avaliar as ações de proteção.",
+        "Nos crimes eleitorais contra mulheres, passa a contar também a discriminação por orientação sexual ou identidade de gênero, além de cor, raça e etnia."
+      ],
+      "quem_e_afetado": "Mulheres candidatas e eleitas e mulheres líderes em comunidades, sindicatos, partidos, movimentos sociais, empresas e órgãos públicos. Também quem cometer violência política contra elas.",
+      "termos": [
+        {
+          "termo": "Violência política de gênero",
+          "explicacao": "Atos ou omissões para impedir ou dificultar que uma mulher exerça seus direitos políticos ou sua liderança."
+        },
+        {
+          "termo": "Código Eleitoral",
+          "explicacao": "Lei que traz as regras das eleições no Brasil, incluindo os crimes eleitorais."
+        },
+        {
+          "termo": "Ministério Público",
+          "explicacao": "Órgão público que defende os direitos da sociedade e pode levar à Justiça quem comete crimes."
+        },
+        {
+          "termo": "Orientação sexual e identidade de gênero",
+          "explicacao": "Orientação sexual: por quem a pessoa sente atração. Identidade de gênero: como a pessoa se reconhece."
+        }
+      ],
+      "ementa": "Altera a Lei nº 14.192, de 2021, que dispõe sobre a violência política de gênero, e a Lei nº 4.737, de 1965 (Código Eleitoral), para incluir medidas específicas de proteção e apoio a mulheres em espaços de poder que sofram violência política de gênero.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849857",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "95bf5ebeca8fdc27"
     },
     "PL-68-2026": {
       "em_uma_frase": "Declara de interesse público os remédios Mounjaro e Zepbound, usados contra diabetes tipo 2 e obesidade, para permitir a quebra de patente prevista na Lei de Propriedade Industrial.",
@@ -694,6 +1044,73 @@
       "gerado_em": "2026-10-28",
       "impressao": "4120d14a899e68eb"
     },
+    "PL-957-2024": {
+      "em_uma_frase": "Atualiza o Código de Mineração e duas leis do setor. Muda regras para pesquisar e explorar minérios, cuidar do meio ambiente, fiscalizar, punir e leiloar áreas.",
+      "o_que_muda": [
+        "A Agência Nacional de Mineração passa a conceder o direito de explorar minas. Para minerais estratégicos, a decisão fica com o governo federal.",
+        "A mineradora deve recuperar a área degradada, fechar a mina do jeito certo e dar garantias financeiras que cubram esse custo.",
+        "Áreas liberadas ficam disponíveis por 90 dias. Se houver mais de um interessado, vão a leilão pela internet, e vence quem pagar mais.",
+        "Cria o “leilão social”, com áreas reservadas só para garimpo com permissão. As cooperativas de garimpeiros podem ter prioridade.",
+        "Tirar minério sem permissão, concessão ou licença, inclusive a ambiental, é crime, com pena de 6 meses a 5 anos de prisão e multa."
+      ],
+      "quem_e_afetado": "Mineradoras, garimpeiros e suas cooperativas, donos de terras onde há pesquisa ou mina, e comunidades que vivem perto de minas e barragens de rejeitos.",
+      "termos": [
+        {
+          "termo": "ANM",
+          "explicacao": "Agência Nacional de Mineração, órgão federal que regula e fiscaliza a mineração no país."
+        },
+        {
+          "termo": "Lavra",
+          "explicacao": "Trabalho de tirar o minério da terra e prepará-lo para uso ou venda."
+        },
+        {
+          "termo": "Rejeitos",
+          "explicacao": "Restos que sobram depois que se separa o minério útil. Muitas vezes ficam guardados em barragens."
+        },
+        {
+          "termo": "Garantias financeiras",
+          "explicacao": "Dinheiro ou seguro reservado com antecedência para garantir que um gasto futuro será pago."
+        }
+      ],
+      "ementa": "Altera dispositivos do Decreto-Lei nº 227, de 28 de fevereiro de 1967, o Código de Mineração, da Lei nº 6.567, de 24 de setembro de 1978, e da Lei nº 7.805, de 18 de julho de 1989.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2399552",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "5bdfdd2d9f2fc434"
+    },
+    "PLP-11-2026": {
+      "em_uma_frase": "Este projeto muda um trecho da Lei Complementar nº 224, de dezembro de 2025. A ementa não diz qual é a mudança nem do que trata essa lei.",
+      "o_que_muda": [
+        "Muda o inciso V do parágrafo 8º do artigo 4º da Lei Complementar nº 224, de 2025.",
+        "A ementa não diz o que o novo texto passa a dizer."
+      ],
+      "quem_e_afetado": "O texto não deixa claro quem é afetado.",
+      "termos": [
+        {
+          "termo": "PLP (Projeto de Lei Complementar)",
+          "explicacao": "Proposta de lei sobre temas que a Constituição exige tratar por lei complementar. Precisa de mais votos para ser aprovada."
+        },
+        {
+          "termo": "Lei Complementar",
+          "explicacao": "Tipo de lei que detalha regras da Constituição. Para ser aprovada, precisa do voto da maioria dos parlamentares."
+        },
+        {
+          "termo": "Ementa",
+          "explicacao": "Resumo oficial e curto que aparece no começo de uma proposta de lei."
+        },
+        {
+          "termo": "Inciso",
+          "explicacao": "Pequena parte de um artigo de lei, numerada com algarismos romanos (I, II, III...)."
+        }
+      ],
+      "ementa": "Altera o art. 4º, §8º, inciso V, da Lei Complementar nº 224, de 26 de dezembro de 2025.",
+      "base": "ementa",
+      "url_texto": null,
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "ce3ba98956a77a35"
+    },
     "PLP-114-2026": {
       "em_uma_frase": "Em 2026, permite que o governo federal baixe impostos sobre combustíveis por causa da guerra no Oriente Médio e cubra essa perda com dinheiro extra do petróleo.",
       "o_que_muda": [
@@ -764,6 +1181,41 @@
       "gerado_em": "2026-10-28",
       "impressao": "255dc88f3904e88d"
     },
+    "PLP-128-2022": {
+      "em_uma_frase": "O projeto obriga o fundo nacional das prisões a gastar pelo menos 10% do seu dinheiro em cursos e treinamento para quem trabalha nas prisões e para os policiais penais.",
+      "o_que_muda": [
+        "O dinheiro do Funpen passa a poder pagar treinamento contínuo para quem trabalha nas prisões e para os policiais penais.",
+        "Pelo menos 10% do dinheiro do Funpen deve ir para formação, cursos e treinamento desses trabalhadores.",
+        "Esse dinheiro também pode pagar um valor extra, de caráter indenizatório, a quem fizer os cursos seguindo as regras.",
+        "Antes de ser pago, esse valor extra precisa ser criado por lei federal e depois por lei de cada estado ou município.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Funcionários do sistema prisional e policiais penais, que podem ter mais cursos e receber um valor extra. Também os governos que usam o dinheiro do Funpen.",
+      "termos": [
+        {
+          "termo": "Funpen",
+          "explicacao": "Fundo Penitenciário Nacional: dinheiro do governo federal reservado para melhorar as prisões do país."
+        },
+        {
+          "termo": "Policial penal",
+          "explicacao": "Policial que faz a segurança das prisões e cuida da vigilância dos presos."
+        },
+        {
+          "termo": "Capacitação continuada",
+          "explicacao": "Cursos e treinamentos feitos de tempos em tempos, ao longo da carreira do trabalhador."
+        },
+        {
+          "termo": "Adicional de caráter indenizatório",
+          "explicacao": "Valor extra pago ao servidor para compensar algo, e não como aumento de salário."
+        }
+      ],
+      "ementa": "Altera a Lei Complementar nº 79, de 7 de janeiro de 1994, que cria o Fundo Penitenciário Nacional – Funpen, para definir o percentual mínimo de aplicação na capacitação continuada dos servidores do Sistema Penitenciário e dos policiais penais.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2207488",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "e9a70700fee99051"
+    },
     "PLP-18-2021": {
       "em_uma_frase": "O projeto permite que os serviços de resgate dos Corpos de Bombeiros Militares recebam emendas individuais de deputados e senadores destinadas à saúde pública.",
       "o_que_muda": [
@@ -833,6 +1285,41 @@
       "gerado_em": "2026-10-27",
       "impressao": "e38b414a02bd243d"
     },
+    "PLP-21-2026": {
+      "em_uma_frase": "Cria uma opção para clubes esportivos sem fins lucrativos pagarem quatro tributos federais juntos, todo mês, com uma taxa única de 5% sobre o que recebem.",
+      "o_que_muda": [
+        "Clubes que aderirem pagam IRPJ, CSLL, PIS/Pasep e Cofins juntos, todo mês, com taxa de 5% sobre a receita bruta.",
+        "Para aderir, o clube precisa investir 20% da receita comercial em outros esportes olímpicos ou paralímpicos, ou manter cinco dessas modalidades.",
+        "O clube que aderir deve apresentar balanços financeiros completos e separar suas contas por esporte, para facilitar a fiscalização.",
+        "Mensalidades de sócios com direito a voto, doações e verba pública para o esporte ficam fora da conta. IBS e CBS continuam sendo cobrados.",
+        "Também reescreve a regra das SAFs, citando a mesma taxa de 5% sobre os mesmos quatro tributos. Tudo vale após IBS e CBS valerem plenamente."
+      ],
+      "quem_e_afetado": "Clubes e associações esportivas sem fins lucrativos com equipes de competição, que podem escolher aderir. Também atinge as SAFs, cuja regra de impostos é reescrita.",
+      "termos": [
+        {
+          "termo": "Receita bruta",
+          "explicacao": "Todo o dinheiro que o clube recebe com vendas e serviços, antes de descontar os gastos."
+        },
+        {
+          "termo": "SAF (Sociedade Anônima do Futebol)",
+          "explicacao": "Clube de futebol organizado como empresa, com donos e possibilidade de dar lucro."
+        },
+        {
+          "termo": "IRPJ, CSLL, PIS/Pasep e Cofins",
+          "explicacao": "Quatro tributos federais cobrados sobre o lucro ou o faturamento de empresas e entidades."
+        },
+        {
+          "termo": "IBS e CBS",
+          "explicacao": "Novos tributos sobre o consumo, criados pela reforma tributária. Para atividades esportivas, já existe uma regra mais favorável."
+        }
+      ],
+      "ementa": "Institui o Regime Especial de Tributação para Associações Desportivas (RETAD), para unificar a apuração de tributos federais incidentes sobre as receitas de associações civis desportivas sem fins lucrativos, e altera a Lei nº 14.193, de 6 de agosto de 2021",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3080895",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "8fbaa432108f3da0"
+    },
     "PLP-230-2025": {
       "em_uma_frase": "Proíbe o governo de cortar ou travar o dinheiro do Fust, fundo que paga a expansão da internet e da telefonia. Também mantém por cinco anos um desconto para operadoras.",
       "o_que_muda": [
@@ -867,6 +1354,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
       "impressao": "1f0b7e08dc4ed8ab"
+    },
+    "PLP-262-2019": {
+      "em_uma_frase": "A proposta deixa as cooperativas receberem financiamento de três fundos do governo que apoiam negócios no Nordeste, na Amazônia e no Centro-Oeste.",
+      "o_que_muda": [
+        "Cooperativas passam a poder receber financiamento do Fundo de Desenvolvimento do Nordeste (FDNE) para seus projetos.",
+        "Cooperativas passam a poder receber financiamento do Fundo de Desenvolvimento da Amazônia (FDA) para seus projetos.",
+        "Cooperativas passam a poder receber financiamento do Fundo de Desenvolvimento do Centro-Oeste (FDCO) para seus projetos.",
+        "As cooperativas de crédito também estão incluídas. As regras do dia a dia ficam para um regulamento.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "As cooperativas comuns e as de crédito, e as pessoas que fazem parte delas, nas regiões atendidas pelos fundos do Nordeste, da Amazônia e do Centro-Oeste.",
+      "termos": [
+        {
+          "termo": "Cooperativa",
+          "explicacao": "Grupo de pessoas que se juntam e dividem tarefas e ganhos para trabalhar, produzir ou vender juntas."
+        },
+        {
+          "termo": "Fundo de desenvolvimento",
+          "explicacao": "Dinheiro público guardado para financiar projetos que ajudam a economia de uma região a crescer."
+        },
+        {
+          "termo": "Lei complementar",
+          "explicacao": "Tipo de lei que a Constituição exige para certos temas. Precisa de mais votos para ser aprovada."
+        },
+        {
+          "termo": "Regulamento",
+          "explicacao": "Regras mais detalhadas, feitas depois pelo governo, que explicam como a lei vai funcionar na prática."
+        }
+      ],
+      "ementa": "Altera a Medida Provisória nº 2.156-5, de 24 de agosto de 2001, a Medida Provisória nº 2.157-5, de 24 de agosto de 2001, e a Lei Complementar nº 129, de 8 de janeiro de 2009, para permitir que as cooperativas sejam beneficiárias dos recursos do Fundo de Desenvolvimento do Nordeste (FDNE), do Fundo de Desenvolvimento da Amazônia (FDA) e do Fundo de Desenvolvimento do Centro-Oeste (FDCO).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2452202",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-29",
+      "impressao": "2bd6d4df5a8fe548"
     },
     "PLP-281-2019": {
       "em_uma_frase": "Cria novas regras para quando um banco, uma seguradora, uma bolsa ou outra instituição financeira entra em crise grave. Há dois caminhos: manter a empresa funcionando ou fechá-la.",
