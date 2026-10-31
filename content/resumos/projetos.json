@@ -1,6 +1,41 @@
 {
   "aviso": "Resumos gerados automaticamente pela API do Claude a partir dos textos oficiais. Gerados por epb resumir-projetos; corrija à mão quando preciso e mantenha o campo impressao.",
   "resumos": {
+    "MPV-1323-2025": {
+      "em_uma_frase": "Muda as regras do seguro-defeso, pago ao pescador artesanal quando a pesca é proibida. O pedido passa ao Ministério do Trabalho e o controle contra fraudes aumenta.",
+      "o_que_muda": [
+        "O Ministério do Trabalho passa a receber e analisar os pedidos, no lugar do INSS. O INSS cuida dos defesos iniciados até 31/10/2025.",
+        "Quem pede o benefício precisa ter registro biométrico, estar no CadÚnico e morar na cidade do defeso ou em cidade vizinha.",
+        "O pescador precisa provar que pescou entre um defeso e outro, com relatório periódico sobre a venda do peixe.",
+        "Quem fraudar pode ter o registro de pescador cancelado e ficar três anos sem pedir o benefício. Valor recebido sem direito é descontado do próximo.",
+        "O gasto com o benefício fica limitado ao orçamento do ano anterior, corrigido. Em 2025, o limite é de R$ 7,325 bilhões."
+      ],
+      "quem_e_afetado": "Pescadores profissionais artesanais que pedem o seguro-desemprego no período de defeso. Também o Ministério do Trabalho e o INSS, que trocam de tarefa.",
+      "termos": [
+        {
+          "termo": "Defeso",
+          "explicacao": "Época do ano em que a pesca fica proibida para os peixes se reproduzirem."
+        },
+        {
+          "termo": "Medida provisória",
+          "explicacao": "Regra feita pelo presidente que já vale na hora, mas precisa ser aprovada pelo Congresso."
+        },
+        {
+          "termo": "CadÚnico",
+          "explicacao": "Cadastro do governo federal com famílias de baixa renda, usado para dar acesso a programas sociais."
+        },
+        {
+          "termo": "Registro biométrico",
+          "explicacao": "Cadastro de dados do corpo, como digitais e rosto, para confirmar quem a pessoa é."
+        }
+      ],
+      "ementa": "Altera a Lei nº 10.779, de 25 de novembro de 2003, que dispõe sobre a concessão do benefício de seguro-desemprego, durante o período de defeso, ao pescador profissional que exerce a atividade pesqueira de forma artesanal.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055048",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "4b274772aa604d8d"
+    },
     "MPV-1343-2026": {
       "em_uma_frase": "A medida obriga registrar todo frete de carga feito por rodovia em um código da ANTT. Também cria punições mais duras para quem paga menos que o frete mínimo.",
       "o_que_muda": [
@@ -276,6 +311,76 @@
       "gerado_em": "2026-10-29",
       "impressao": "276a785ef0a743d5"
     },
+    "PL-1069-2025": {
+      "em_uma_frase": "Cria uma lista nacional, chamada \"Lista Suja do Racismo no Futebol\", com os clubes e entidades do futebol punidos por racismo durante partidas.",
+      "o_que_muda": [
+        "Clubes e entidades entram na lista depois de condenação por racismo na Justiça, em processo administrativo ou na justiça desportiva.",
+        "Quem está na lista fica dois anos sem poder fechar contratos com o governo nem receber patrocínio, ajuda em dinheiro ou desconto em impostos.",
+        "O clube sai da lista sozinho depois de dois anos. Pode sair antes se provar que fez ações contra a discriminação nos jogos.",
+        "Um órgão do governo ligado ao Sistema Nacional do Desporto cuidará da lista. As regras vão prever um canal de denúncia anônima e segura.",
+        "A lista também vai mostrar o que os clubes fazem para combater o racismo e conscientizar seus torcedores."
+      ],
+      "quem_e_afetado": "Clubes de futebol e entidades que organizam o esporte punidos por racismo. Também afeta torcedores e pessoas que queiram denunciar racismo em partidas.",
+      "termos": [
+        {
+          "termo": "Entidades de Administração do Esporte",
+          "explicacao": "Organizações que comandam o esporte, como federações e confederações que organizam campeonatos."
+        },
+        {
+          "termo": "Justiça desportiva",
+          "explicacao": "Tribunais do próprio esporte que julgam infrações em competições, como os tribunais de futebol."
+        },
+        {
+          "termo": "Subvenções",
+          "explicacao": "Dinheiro que o governo repassa para ajudar uma entidade, sem cobrar de volta."
+        },
+        {
+          "termo": "Benefícios fiscais",
+          "explicacao": "Descontos ou isenções de impostos dados pelo governo."
+        }
+      ],
+      "ementa": "Cria o Cadastro Nacional de Equipes de Futebol e Entidades de Administração do Esporte que tenham sofrido punições decorrentes da prática de racismo (Lista Suja do Racismo no Futebol) durante a realização de partidas de futebol.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868721",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "3edfd15a1ae147d5"
+    },
+    "PL-1248-2024": {
+      "em_uma_frase": "O projeto muda a Lei da Alimentação Escolar. A ideia é que o governo federal leve em conta o \"custo amazônico\" ao calcular a verba da merenda dos alunos da região amazônica.",
+      "o_que_muda": [
+        "A verba da merenda escolar continua sendo calculada pelo número de alunos matriculados nas escolas públicas, segundo o censo escolar.",
+        "O cálculo continua levando em conta a etapa de ensino, o tipo de escola e o tempo que o aluno passa nela.",
+        "O cálculo passa a levar em conta também o custo amazônico para os alunos matriculados na região amazônica.",
+        "O texto não diz quanto a mais será pago nem como o custo amazônico será medido.",
+        "Se for aprovada, a lei vale a partir da data em que for publicada."
+      ],
+      "quem_e_afetado": "Os alunos das escolas públicas da região amazônica e os estados e municípios dessa região, que recebem a verba federal para a merenda.",
+      "termos": [
+        {
+          "termo": "Custo amazônico",
+          "explicacao": "Gastos maiores na Amazônia por causa das grandes distâncias, do transporte por rios e das dificuldades com energia e comunicação."
+        },
+        {
+          "termo": "Censo escolar",
+          "explicacao": "Pesquisa feita todo ano pelo Ministério da Educação que conta os alunos matriculados em cada escola."
+        },
+        {
+          "termo": "Educação básica",
+          "explicacao": "Inclui a educação infantil (creche e pré-escola), o ensino fundamental e o ensino médio."
+        },
+        {
+          "termo": "Entes governamentais",
+          "explicacao": "Os governos que cuidam das escolas públicas: estados, municípios e o Distrito Federal."
+        }
+      ],
+      "ementa": "Altera a redação do § 4º no art. 5º da Lei nº 11.947, de 16 de junho de 2009, para que seja considerado o custo amazônico em relação às matrículas da região amazônica.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2407095",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "3313a26dce117d47"
+    },
     "PL-1448-2026": {
       "em_uma_frase": "Cria um programa nacional para assentar famílias em terras rurais perto das cidades. Lá elas vão produzir alimentos e vender em feiras e mercados locais.",
       "o_que_muda": [
@@ -521,6 +626,41 @@
       "gerado_em": "2026-10-28",
       "impressao": "44903c16b92cf98d"
     },
+    "PL-3025-2023": {
+      "em_uma_frase": "Cria regras mais duras para controlar a origem do ouro e como ele é comprado, vendido e transportado no Brasil, com guia eletrônica e nota fiscal obrigatórias.",
+      "o_que_muda": [
+        "O ouro tirado de garimpo só poderá ser vendido pela primeira vez a instituições autorizadas pelo Banco Central, com pagamento em reais na conta.",
+        "Todo transporte e guarda de ouro precisará de uma guia eletrônica feita na ANM, com dados de quem vende, quem compra, origem e licença ambiental.",
+        "Antes da primeira venda, o ouro do garimpo não pode sair da região onde foi tirado. Ouro sem os documentos certos será apreendido e perdido.",
+        "A nota fiscal eletrônica passa a ser obrigatória em toda operação com ouro. Quem compra deve checar a origem e avisar a polícia sobre ouro ilegal.",
+        "Donos de áreas de mineração, seus representantes e condenados por certos crimes não poderão controlar nem dirigir instituições que compram ouro de garimpo. Parentes dos dois primeiros também não."
+      ],
+      "quem_e_afetado": "Garimpeiros, donos de permissão de garimpo, quem transporta ouro e as instituições financeiras que compram ouro. A Agência Nacional de Mineração também ganha novas tarefas de controle.",
+      "termos": [
+        {
+          "termo": "Permissão de lavra garimpeira",
+          "explicacao": "Autorização do governo para uma pessoa ou cooperativa tirar minério, como ouro, por meio de garimpo."
+        },
+        {
+          "termo": "ANM",
+          "explicacao": "Agência Nacional de Mineração, órgão federal que autoriza e fiscaliza a mineração no país."
+        },
+        {
+          "termo": "Apreensão e perdimento",
+          "explicacao": "O ouro é recolhido pelas autoridades, e o dono perde o direito sobre ele."
+        },
+        {
+          "termo": "Ativo financeiro",
+          "explicacao": "Bem tratado como investimento ou dinheiro, com regras próprias de compra, venda e cobrança de impostos."
+        }
+      ],
+      "ementa": "Dispõe sobre normas de controle de origem, compra, venda e transporte de ouro no território nacional e altera a Lei nº 7.766, de 11 de maio de 1989.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2286678",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "679a05c07d9083eb"
+    },
     "PL-3085-2026": {
       "em_uma_frase": "Cria regras para que o Superior Tribunal de Justiça (STJ) só julgue recursos especiais sobre leis federais quando o assunto for relevante para além das partes do processo.",
       "o_que_muda": [
@@ -591,6 +731,109 @@
       "gerado_em": "2026-10-29",
       "impressao": "1674608252661853"
     },
+    "PL-3780-2023": {
+      "em_uma_frase": "O projeto muda o Código Penal para aumentar as penas de prisão de quem comete furto ou roubo.",
+      "o_que_muda": [
+        "A pena por furto passa de 1 a 4 anos de prisão para 4 a 8 anos, além de multa.",
+        "A pena por roubo passa de 4 a 10 anos de prisão para 8 a 20 anos, além de multa.",
+        "As novas penas começam a valer no dia em que a lei for publicada.",
+        "Uma versão posterior, a nova ementa, também aumenta penas de receptação e de quem interrompe serviços de telefone, internet ou informação pública.",
+        "A nova ementa também cria os crimes de fraude bancária e de receptação de animal doméstico. O texto lido não traz os detalhes."
+      ],
+      "quem_e_afetado": "Pessoas condenadas por furto ou roubo, que podem pegar penas maiores. Na versão posterior, também quem for condenado por receptação, fraude bancária ou por interromper serviços de comunicação.",
+      "termos": [
+        {
+          "termo": "Furto",
+          "explicacao": "Pegar uma coisa de outra pessoa sem usar violência nem ameaça."
+        },
+        {
+          "termo": "Roubo",
+          "explicacao": "Pegar uma coisa de outra pessoa usando violência ou ameaça."
+        },
+        {
+          "termo": "Receptação",
+          "explicacao": "Comprar, receber ou esconder algo que a pessoa sabe que foi roubado ou furtado."
+        },
+        {
+          "termo": "Reclusão",
+          "explicacao": "O tipo mais duro de pena de prisão, que pode começar em regime fechado."
+        }
+      ],
+      "ementa": "Altera o Decreto-Lei nº 2.848, de 07 de dezembro de 1940 – Código Penal, para aumentar as penas cominadas aos crimes de furto e roubo.\n\r\n\r\nNOVA EMENTA: Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), a fim de majorar as penas previstas para os crimes de furto, roubo, receptação, receptação de animal e interrupção ou perturbação de serviço telegráfico, telefônico, informático, telemático ou de informação de utilidade pública, bem como para tipificar os crimes de recepção de animal doméstico e de fraude bancária.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2307331",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "8210e3c97d421f0c"
+    },
+    "PL-3838-2024": {
+      "em_uma_frase": "Obriga produtos e serviços da União Europeia vendidos no Brasil a compensar parte dos gases poluentes que geram, usando créditos de carbono ligados a florestas brasileiras.",
+      "o_que_muda": [
+        "Quem importa da União Europeia deve provar a compensação com créditos de carbono da CPR Verde, a partir de 12 meses após a publicação da lei.",
+        "A compensação mínima sobe a cada ano: 15% no primeiro, 25% no segundo, 35% no terceiro e 50% a partir do quarto.",
+        "Os importadores devem entregar todo ano um relatório conferido por auditores credenciados. O Ministério do Meio Ambiente regulamenta e fiscaliza a lei.",
+        "Quem não cumprir paga multa de 10% sobre o valor FOB da venda e pode sofrer outras punições e restrições comerciais.",
+        "O dinheiro das multas vai para o Fundo Nacional sobre Mudança do Clima ou para projetos que pagam imóveis rurais por serviços ambientais."
+      ],
+      "quem_e_afetado": "Empresas brasileiras que compram produtos e serviços da União Europeia e as empresas europeias que vendem para o Brasil.",
+      "termos": [
+        {
+          "termo": "Pegada de carbono",
+          "explicacao": "Total de gases que esquentam o planeta, soltos durante toda a vida de um produto ou serviço."
+        },
+        {
+          "termo": "CPR Verde",
+          "explicacao": "Título que representa créditos de carbono gerados por projetos que conservam ou replantam florestas."
+        },
+        {
+          "termo": "Crédito de carbono",
+          "explicacao": "Certificado que mostra que certa quantidade de gases poluentes deixou de ir para o ar ou foi retirada dele."
+        },
+        {
+          "termo": "Valor FOB",
+          "explicacao": "Preço do produto já colocado no navio para embarque, sem contar frete e seguro internacional."
+        }
+      ],
+      "ementa": "Institui exigências de compensação de pegada de carbono para produtos e serviços provenientes da União Europeia, com base na Cédula de Produto Rural Verde (CPR Verde), e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2482958",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "3389231bb9e889cc"
+    },
+    "PL-3880-2024": {
+      "em_uma_frase": "Muda a Lei Maria da Penha para incluir a violência vicária: quando o agressor ataca filhos, parentes ou pessoas próximas da mulher para atingir a mulher.",
+      "o_que_muda": [
+        "A Lei Maria da Penha passa a citar a violência vicária como uma forma de violência doméstica e familiar contra a mulher.",
+        "A lei explica que violência vicária é qualquer violência contra filho, dependente, parente ou pessoa de apoio da mulher, feita para atingi-la.",
+        "A mudança vale a partir do dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Mulheres que sofrem violência doméstica, e também os filhos, dependentes, parentes e pessoas próximas que o agressor ataca para atingi-las.",
+      "termos": [
+        {
+          "termo": "Violência vicária",
+          "explicacao": "Violência contra uma pessoa próxima, como um filho, feita para fazer a mulher sofrer."
+        },
+        {
+          "termo": "Lei Maria da Penha",
+          "explicacao": "Lei de 2006 que protege mulheres contra a violência dentro de casa e da família."
+        },
+        {
+          "termo": "Dependente",
+          "explicacao": "Pessoa que depende da mulher para viver, como um filho ou outra pessoa sob seus cuidados."
+        },
+        {
+          "termo": "Rede de apoio",
+          "explicacao": "Pessoas próximas que ajudam a mulher, como a mãe, as irmãs e as amigas íntimas."
+        }
+      ],
+      "ementa": "Altera a Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), para incluir a violência vicária dentre as definições de violência doméstica e familiar contra a mulher de que trata o respectivo art. 7º.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484097",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "5fd5ff86efa0ae04"
+    },
     "PL-4133-2023": {
       "em_uma_frase": "Cria regras para o governo federal planejar sua política para a indústria, a tecnologia e o comércio com outros países, com metas e prestação de contas ao Congresso.",
       "o_que_muda": [
@@ -659,6 +902,75 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
       "impressao": "b5aeac1487ad53cb"
+    },
+    "PL-4397-2024": {
+      "em_uma_frase": "Proíbe que as regras de um condomínio impeçam ou limitem o aluguel de salas e lojas comerciais para partidos políticos.",
+      "o_que_muda": [
+        "A convenção do condomínio não poderá ter regra que proíba ou limite, de qualquer forma, alugar imóvel comercial para partido político.",
+        "Essa proibição entra no Código Civil, na parte que trata dos deveres de quem mora ou tem imóvel em condomínio.",
+        "A mesma proibição entra também na Lei do Condomínio, de 1964.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Partidos políticos que querem alugar imóvel comercial, donos desses imóveis em condomínios e os condomínios, que não poderão criar essa limitação em suas regras.",
+      "termos": [
+        {
+          "termo": "Convenção condominial",
+          "explicacao": "Documento com as regras principais de um condomínio, que todos os donos e moradores precisam seguir."
+        },
+        {
+          "termo": "Agremiação partidária",
+          "explicacao": "Outro nome para partido político."
+        },
+        {
+          "termo": "Locação",
+          "explicacao": "Aluguel de um imóvel."
+        },
+        {
+          "termo": "Cláusula",
+          "explicacao": "Cada regra ou item escrito em um contrato ou documento."
+        }
+      ],
+      "ementa": "Veda a disposição em convenção condominial de cláusula que restrinja, de qualquer forma, a locação de imóveis comerciais para agremiações partidárias.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2821681",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "dee7559a671a3290"
+    },
+    "PL-4675-2025": {
+      "em_uma_frase": "Cria no Cade um setor para vigiar grandes plataformas digitais. Essas plataformas poderão ser marcadas como de \"relevância sistêmica\" e receber regras especiais para proteger a concorrência.",
+      "o_que_muda": [
+        "Cria a Superintendência de Mercados Digitais no Cade. O chefe dela é indicado pelo Presidente, aprovado pelo Senado e tem mandato de dois anos.",
+        "Só podem ser marcadas empresas com faturamento acima de R$ 50 bilhões no mundo ou de R$ 5 bilhões no Brasil. A marca vale por até dez anos.",
+        "O Cade pode proibir essas empresas de favorecer os próprios produtos, de prejudicar concorrentes ou de obrigar a compra de um produto junto com outro.",
+        "O Cade também pode exigir que expliquem como ordenam buscas e cobram taxas. Pode exigir ainda que deixem o usuário instalar apps de outros e levar seus dados.",
+        "As empresas marcadas devem ter escritório no Brasil. Sem ele, pagam multa de R$ 20 mil por dia, que pode aumentar até 50 vezes."
+      ],
+      "quem_e_afetado": "Grandes plataformas digitais, as empresas e os profissionais que vendem por meio delas e as pessoas que usam esses aplicativos e serviços.",
+      "termos": [
+        {
+          "termo": "Cade",
+          "explicacao": "Órgão do governo federal que fiscaliza a concorrência entre empresas e pune abusos de quem domina o mercado."
+        },
+        {
+          "termo": "Relevância sistêmica",
+          "explicacao": "Marca dada a uma grande plataforma digital tão importante que muitos outros negócios dependem dela."
+        },
+        {
+          "termo": "Efeitos de rede",
+          "explicacao": "Quando um serviço fica mais útil e mais forte quanto mais pessoas e empresas o usam."
+        },
+        {
+          "termo": "Interoperabilidade",
+          "explicacao": "Capacidade de um sistema funcionar junto e trocar informações com produtos ou serviços de outras empresas."
+        }
+      ],
+      "ementa": "Altera a Lei nº 12.529, de 30 de novembro de 2011, dispõe sobre os processos de designação de agentes econômicos de relevância sistêmica em mercados digitais e de determinação de obrigações especiais a agentes econômicos de relevância sistêmica e cria a Superintendência de Mercados Digitais no âmbito do Conselho Administrativo de Defesa Econômica",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003060",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "23349481db0a97cb"
     },
     "PL-4822-2025": {
       "em_uma_frase": "Muda a Lei dos Partidos Políticos para que cada diretório pague sozinho as multas e punições em dinheiro que receber, com regras para pagamento e parcelamento.",
@@ -764,6 +1076,41 @@
       "gerado_em": "2026-10-27",
       "impressao": "1f15154d8a18243a"
     },
+    "PL-533-2024": {
+      "em_uma_frase": "Cria a Política Nacional Mais Cultura nas Escolas. O objetivo é levar arte e cultura às escolas públicas, com parceria entre governos e sociedade civil.",
+      "o_que_muda": [
+        "A escola pública que entrar na política faz um Plano de Atividade Cultural anual, com ações, metas e prazos, para receber dinheiro.",
+        "O plano deve ter pelo menos um tema, como artistas na escola, cultura afro-brasileira, culturas indígenas, cultura digital ou museus.",
+        "A própria escola escolhe os projetos por chamamento público, e o Conselho Escolar acompanha a escolha.",
+        "O dinheiro pode pagar materiais, serviços culturais, transporte e aluguel de instrumentos e equipamentos. Pode seguir as regras do PDDE.",
+        "O governo terá 120 dias para publicar as regras que colocam a lei em prática."
+      ],
+      "quem_e_afetado": "Estudantes, professores e comunidades de escolas públicas de educação básica. Também artistas e trabalhadores da cultura que podem ser contratados para atividades nas escolas.",
+      "termos": [
+        {
+          "termo": "Chamamento público",
+          "explicacao": "Aviso aberto em que a escola convida interessados a apresentar projetos e escolhe os melhores."
+        },
+        {
+          "termo": "Conselho Escolar",
+          "explicacao": "Grupo de pais, alunos, professores e funcionários que ajuda a tomar decisões na escola."
+        },
+        {
+          "termo": "PDDE (Programa Dinheiro Direto na Escola)",
+          "explicacao": "Programa do governo federal que manda dinheiro direto para as escolas públicas gastarem com suas necessidades."
+        },
+        {
+          "termo": "Educação básica",
+          "explicacao": "Inclui a educação infantil, o ensino fundamental e o ensino médio."
+        }
+      ],
+      "ementa": "Institui a Política Nacional “Mais Cultura nas Escolas” e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391116",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "8044ff08b35dc09d"
+    },
     "PL-580-2023": {
       "em_uma_frase": "Exige uma nova ação na Justiça para desfazer uma decisão definitiva que livrou alguém de pagar um tributo, quando o STF depois disser que esse tributo é válido.",
       "o_que_muda": [
@@ -833,6 +1180,74 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
       "impressao": "63090e3a72271484"
+    },
+    "PL-6359-2025": {
+      "em_uma_frase": "O projeto cria oito novas varas da Justiça Federal: duas no Amazonas e seis em Mato Grosso do Sul.",
+      "o_que_muda": [
+        "Cria duas novas varas federais no Amazonas. As cidades citadas são Tefé e Humaitá.",
+        "Cria seis novas varas federais em Mato Grosso do Sul. As cidades citadas são Bonito, Corumbá, Ponta Porã, Naviraí, Três Lagoas e Dourados.",
+        "Pelas palavras-chave, o projeto também trata de vagas para juízes federais e de outros cargos e funções nessas varas."
+      ],
+      "quem_e_afetado": "Moradores do Amazonas e de Mato Grosso do Sul que têm processos na Justiça Federal, além de juízes e servidores que vão trabalhar nas novas varas.",
+      "termos": [
+        {
+          "termo": "Vara federal",
+          "explicacao": "Unidade da Justiça Federal onde um juiz analisa e decide processos de uma região."
+        },
+        {
+          "termo": "Justiça Federal",
+          "explicacao": "Parte da Justiça que julga casos que envolvem a União, órgãos federais e alguns crimes."
+        },
+        {
+          "termo": "Tribunal Regional Federal (TRF)",
+          "explicacao": "Tribunal que comanda as varas federais de vários estados. O Amazonas e Mato Grosso do Sul ficam em TRFs diferentes."
+        },
+        {
+          "termo": "Cargo em comissão",
+          "explicacao": "Cargo público de confiança. A pessoa é nomeada sem concurso e pode ser dispensada a qualquer momento."
+        }
+      ],
+      "ementa": "Dispõe sobre a criação de duas varas federais no Estado do Amazonas e de seis varas federais no Estado de Mato Grosso do Sul.",
+      "base": "ementa",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3066192",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "085a2f7cc5582a6b"
+    },
+    "PL-6461-2019": {
+      "em_uma_frase": "Cria o Estatuto do Aprendiz, uma lei única com as regras de contratação, formação e direitos dos jovens aprendizes, no lugar das regras atuais da CLT e da Lei da Aprendizagem.",
+      "o_que_muda": [
+        "Empresas obrigadas devem ter de 4% a 15% de aprendizes. Empresas com mais de mil empregados podem ter um mínimo menor, até 3%.",
+        "O aprendiz tem de 14 a 24 anos e contrato de até 3 anos. Trabalha até 6 horas por dia e recebe pelo menos o salário mínimo por hora.",
+        "Jovens em situação difícil contam em dobro na cota. Exemplos: famílias em programas de renda, quem saiu do trabalho infantil e pessoas com deficiência.",
+        "O salário do aprendiz não entra na conta da renda familiar para programas sociais. A pessoa com deficiência continua recebendo o BPC enquanto durar o contrato.",
+        "A empresa que descumprir a lei paga multa de R$ 1.000 por aprendiz em situação irregular. A multa dobra se a empresa repetir o erro."
+      ],
+      "quem_e_afetado": "Adolescentes e jovens de 14 a 24 anos que trabalham como aprendizes, pessoas com deficiência, empresas obrigadas a contratar aprendizes e as escolas e entidades que dão os cursos.",
+      "termos": [
+        {
+          "termo": "Cota de aprendizagem",
+          "explicacao": "Número mínimo de aprendizes que uma empresa precisa contratar, calculado em cima do total de empregados dela."
+        },
+        {
+          "termo": "Entidade formadora",
+          "explicacao": "Escola ou instituição, como o SENAI e o SENAC, que dá as aulas teóricas do aprendiz."
+        },
+        {
+          "termo": "BPC (Benefício de Prestação Continuada)",
+          "explicacao": "Pagamento mensal do governo para pessoas com deficiência ou idosos de baixa renda."
+        },
+        {
+          "termo": "CLT",
+          "explicacao": "Consolidação das Leis do Trabalho. É a principal lei com os direitos de quem tem carteira assinada."
+        }
+      ],
+      "ementa": "Institui o Estatuto do Aprendiz e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1847157",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "0d558dfc65056aac"
     },
     "PL-68-2025": {
       "em_uma_frase": "Amplia a proteção contra a violência política para mulheres líderes, também fora das eleições. Também inclui orientação sexual e identidade de gênero nos crimes eleitorais contra mulheres.",
@@ -1078,6 +1493,75 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
       "impressao": "5bdfdd2d9f2fc434"
+    },
+    "PLP-104-2025": {
+      "em_uma_frase": "O projeto coloca a sardinha em lata na lista de alimentos da cesta básica. Assim, ela deixa de pagar os dois novos impostos sobre consumo, a CBS e o IBS.",
+      "o_que_muda": [
+        "A sardinha em conserva entra na lista de alimentos da cesta básica que não pagam CBS nem IBS.",
+        "Muda a lei da reforma tributária de 2025. Ela passa a citar as conservas de peixe com o código da sardinha.",
+        "Outras conservas de peixe continuam fora da lista. É o caso do atum e do salmão.",
+        "A regra vale a partir do dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Quem compra sardinha em lata e as empresas que fabricam e vendem esse produto.",
+      "termos": [
+        {
+          "termo": "CBS e IBS",
+          "explicacao": "Novos impostos sobre a compra de produtos e serviços. Foram criados pela reforma tributária e substituem impostos antigos."
+        },
+        {
+          "termo": "Cesta básica nacional",
+          "explicacao": "Lista de alimentos definida em lei que ficam livres da CBS e do IBS."
+        },
+        {
+          "termo": "Lei complementar",
+          "explicacao": "Tipo de lei que precisa de mais votos para passar. A Constituição exige esse tipo de lei para alguns assuntos."
+        },
+        {
+          "termo": "NCM",
+          "explicacao": "Código usado para identificar cada tipo de mercadoria na cobrança de impostos."
+        }
+      ],
+      "ementa": "Altera a Lei Complementar nº 214 de 16 de janeiro de 2025, incluindo a sardinha em conserva na lista de produtos da cesta básica isentos de incidência da Contribuição sobre Bens e Serviços (CBS) e do Imposto sobre Bens e Serviços (IBS).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2894244",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "b1a4eefa31ca1e09"
+    },
+    "PLP-109-2025": {
+      "em_uma_frase": "Permite que a ANP, órgão que fiscaliza o setor de combustíveis, veja os dados das notas fiscais eletrônicas das empresas do setor que estão com os órgãos de impostos.",
+      "o_que_muda": [
+        "A ANP poderá pedir aos órgãos de impostos os dados das notas fiscais eletrônicas emitidas pelas empresas que ela fiscaliza.",
+        "Os dados tratam de produção, venda, movimentação, estoques e preços de derivados de petróleo, gás natural e outros combustíveis.",
+        "Entram combustíveis fósseis, biocombustíveis e combustíveis sintéticos.",
+        "O acesso está ligado à liberação de concessões e autorizações para empresas atuarem no setor.",
+        "A ANP terá de manter esses dados em segredo. A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Empresas que produzem, vendem, movimentam ou estocam combustíveis e dependem de permissão da ANP. Também afeta a ANP e os órgãos de impostos.",
+      "termos": [
+        {
+          "termo": "ANP",
+          "explicacao": "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis. Órgão do governo que regula e fiscaliza o setor de combustíveis."
+        },
+        {
+          "termo": "Sigilo fiscal",
+          "explicacao": "Regra que obriga o governo a manter em segredo os dados de impostos de pessoas e empresas."
+        },
+        {
+          "termo": "Documento fiscal eletrônico",
+          "explicacao": "Nota fiscal feita pelo computador. Registra vendas e outras operações e vai para os órgãos de impostos."
+        },
+        {
+          "termo": "Concessão e autorização",
+          "explicacao": "Permissões que o governo dá para uma empresa poder atuar em um setor controlado."
+        }
+      ],
+      "ementa": "Dispõe sobre o acesso da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP) às informações fiscais dos agentes regulados para fins de fiscalização e regulação do setor, nos termos do art. 145, § 1º, da Constituição Federal.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2898282",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "f00cf90aff7ca727"
     },
     "PLP-11-2026": {
       "em_uma_frase": "Este projeto muda um trecho da Lei Complementar nº 224, de dezembro de 2025. A ementa não diz qual é a mudança nem do que trata essa lei.",
@@ -1529,6 +2013,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
       "impressao": "94b1985176713957"
+    },
+    "PLP-6-2024": {
+      "em_uma_frase": "Cria um caminho mais simples para passar parte de uma cidade para a cidade vizinha e resolver disputas de limites, sem criar nenhuma cidade nova.",
+      "o_que_muda": [
+        "Uma parte de uma cidade pode passar para a cidade vizinha, mas só para resolver disputa de limites, nunca para criar cidade nova.",
+        "A mudança exige um estudo simples sobre a área e um plebiscito com os moradores, de preferência no dia das eleições.",
+        "A Assembleia Legislativa do estado começa o processo. Se ela rejeitar o plebiscito, o mesmo pedido só pode voltar depois de quatro anos.",
+        "O estudo verifica se as cidades continuam vizinhas, a história e a cultura do lugar e os serviços públicos da área.",
+        "O dinheiro que a União repassa às cidades só muda depois do ano em que a lei estadual for aprovada e do ano seguinte."
+      ],
+      "quem_e_afetado": "Moradores de áreas na divisa entre cidades com disputa de limites, as prefeituras dessas cidades e as Assembleias Legislativas dos estados.",
+      "termos": [
+        {
+          "termo": "Desmembramento",
+          "explicacao": "Tirar um pedaço do território de uma cidade. Neste projeto, esse pedaço passa a fazer parte de outra cidade."
+        },
+        {
+          "termo": "Plebiscito",
+          "explicacao": "Votação em que a população diz sim ou não a uma proposta antes de ela virar lei."
+        },
+        {
+          "termo": "Fundo de Participação dos Municípios",
+          "explicacao": "Dinheiro que o governo federal divide entre as cidades, tirado de parte dos impostos que arrecada."
+        },
+        {
+          "termo": "Projeto de lei complementar",
+          "explicacao": "Tipo de lei que trata de assuntos que a Constituição manda regular. Precisa de mais votos para ser aprovado."
+        }
+      ],
+      "ementa": "Disciplina o processo de desmembramento simplificado de Municípios com o fim exclusivo de solucionar conflitos territoriais.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390076",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-10-31",
+      "impressao": "fa1f112273c606d1"
     },
     "PLP-73-2025": {
       "em_uma_frase": "O projeto muda a Lei de Responsabilidade Fiscal para que os gastos das agências reguladoras federais não possam ser cortados nem bloqueados pelo governo.",
