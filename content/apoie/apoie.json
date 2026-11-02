@@ -1,9 +1,9 @@
 {
   "_leia": "Preencha para ativar a página /apoie e a linha no rodapé. Use uma chave Pix ALEATÓRIA (não CPF nem celular). Com a chave vazia, nada aparece no site.",
   "pix": {
-    "chave": "",
-    "nome": "",
-    "cidade": ""
+    "chave": "42eb1478-ff02-49c9-a096-ad158b9f2b87",
+    "nome": "Diogo Valongo",
+    "cidade": "Niterói"
   },
   "mensal": {
     "servico": "",
