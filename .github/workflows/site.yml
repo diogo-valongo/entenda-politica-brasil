@@ -1,5 +1,7 @@
-# Gera o site com a coleta oficial do dia. O resultado fica como artefato
-# "site" (pasta estática) até decidirmos onde hospedar.
+# Gera o site com a coleta oficial do dia e publica no Cloudflare Pages
+# (entenda-politica-brasil.pages.dev). A publicação só acontece fora de PRs e
+# quando os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID existem; a pasta
+# gerada também fica como artefato "site" por 14 dias.
 name: Site
 
 on:
@@ -11,9 +13,18 @@ on:
   schedule:
     - cron: "30 9 * * *"  # 6h30 em Brasília, depois da coleta
 
+# Duas gerações seguidas (push no main + horário) não publicam ao mesmo tempo.
+concurrency:
+  group: site-${{ github.event_name == 'pull_request' && github.ref || 'publicar' }}
+  cancel-in-progress: false
+
 jobs:
   gerar:
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PROJETO_PAGES: entenda-politica-brasil
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -80,6 +91,27 @@ jobs:
             echo "O build caiu nos dados de exemplo." >&2
             exit 1
           fi
+      - name: Conferir os limites do Cloudflare Pages
+        # Plano gratuito: até 20 mil arquivos por publicação e 25 MiB por arquivo.
+        run: |
+          total=$(find apps/web/out -type f | wc -l)
+          grandes=$(find apps/web/out -type f -size +25M)
+          echo "::notice title=Tamanho do site::$total arquivos, $(du -sh apps/web/out | cut -f1)"
+          [ "$total" -le 20000 ] || { echo "::error title=Cloudflare Pages::$total arquivos (limite 20000)"; exit 1; }
+          [ -z "$grandes" ] || { echo "::error title=Cloudflare Pages::arquivos acima de 25 MiB: $grandes"; exit 1; }
+      - name: Criar o projeto no Cloudflare Pages (só na primeira vez)
+        if: github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: |
+          npx --yes wrangler@4 pages project list | grep -q "$PROJETO_PAGES" \
+            || npx --yes wrangler@4 pages project create "$PROJETO_PAGES" --production-branch=main
+      - name: Publicar no Cloudflare Pages
+        if: github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: |
+          npx --yes wrangler@4 pages deploy apps/web/out --project-name="$PROJETO_PAGES" --branch=main --commit-dirty=true
+          echo "::notice title=Site publicado::https://$PROJETO_PAGES.pages.dev"
+      - name: Avisar que falta configurar a hospedagem
+        if: github.event_name != 'pull_request' && (env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == '')
+        run: echo "::warning title=Hospedagem::Sem CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID; o site ficou só como artefato."
       - uses: actions/upload-artifact@v4
         with:
           name: site
