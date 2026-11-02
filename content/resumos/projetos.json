@@ -105,6 +105,40 @@
       "gerado_em": "2026-10-27",
       "impressao": "eb5194a3c042d9c6"
     },
+    "PDL-330-2022": {
+      "em_uma_frase": "A proposta cancela uma regra do Ministério da Agricultura que mudou as exigências sanitárias para trazer ao Brasil sementes de cacau da Costa do Marfim.",
+      "o_que_muda": [
+        "Deixa sem efeito a Instrução Normativa nº 125, de março de 2021, que mudou as regras para importar cacau da Costa do Marfim.",
+        "O cancelamento vale a partir do dia em que o decreto for publicado.",
+        "Segundo o autor, a regra de 2021 acabou com a exigência de tratar o cacau com brometo de metila contra pragas.",
+        "O autor afirma que os produtores brasileiros de cacau não foram ouvidos antes de a regra ser criada."
+      ],
+      "quem_e_afetado": "Empresas que importam sementes de cacau da Costa do Marfim e, segundo o autor, os produtores de cacau no Brasil.",
+      "termos": [
+        {
+          "termo": "Sustar",
+          "explicacao": "Suspender ou cancelar os efeitos de uma regra feita pelo governo. O Congresso pode fazer isso por decreto legislativo."
+        },
+        {
+          "termo": "Instrução normativa",
+          "explicacao": "Regra feita por um órgão do governo, como um ministério, para explicar como aplicar uma lei."
+        },
+        {
+          "termo": "Requisitos fitossanitários",
+          "explicacao": "Exigências para impedir que pragas e doenças de plantas entrem no país junto com produtos importados."
+        },
+        {
+          "termo": "Brometo de metila",
+          "explicacao": "Produto químico usado para matar pragas em grãos e sementes antes de eles entrarem no país."
+        }
+      ],
+      "ementa": "Susta a Instrução Normativa nº 125, de 23 de março de 2021, da Secretaria de Defesa Agropecuária do Ministério da Agricultura, Pecuária e Abastecimento, que atualiza os requisitos fitossanitários para a importação de amêndoas fermentadas e secas de cacau produzidas na Costa do Marfim.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2205718",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "a77af452816ca536"
+    },
     "PDL-717-2024": {
       "em_uma_frase": "A proposta cancela os efeitos de três atos do presidente da República sobre terras indígenas: um trecho das regras de demarcação e o reconhecimento de duas terras em Santa Catarina.",
       "o_que_muda": [
@@ -206,6 +240,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
       "impressao": "bfa1d6cf94e6094b"
+    },
+    "PEC-18-2025": {
+      "em_uma_frase": "Muda a Constituição para que o governo federal planeje e coordene a segurança pública no país, junto com estados e municípios, e muda o papel de várias polícias.",
+      "o_que_muda": [
+        "O governo federal passa a criar a política nacional de segurança pública e a coordenar o sistema de segurança e os presídios. Os governadores continuam comandando suas polícias.",
+        "A Polícia Federal passa a investigar também crimes ambientais e crimes de grupos criminosos e milícias que agem em vários estados ou países.",
+        "A Polícia Rodoviária Federal vira Polícia Viária Federal e passa a patrulhar também ferrovias e hidrovias federais. Ela não poderá investigar crimes.",
+        "As guardas municipais entram na lista oficial de órgãos de segurança. Elas podem fazer policiamento nas ruas e são fiscalizadas pelo Ministério Público.",
+        "Os fundos de segurança e de presídios entram na Constituição, e o governo não pode bloquear o dinheiro deles. Ouvidorias recebem queixas e elogios sobre policiais."
+      ],
+      "quem_e_afetado": "Policiais federais e rodoviários federais, guardas municipais, governos estaduais e municipais e a população, que ganha ouvidorias para reclamar de policiais ou elogiá-los.",
+      "termos": [
+        {
+          "termo": "PEC",
+          "explicacao": "Proposta de Emenda à Constituição. É um projeto que muda a Constituição, a lei mais importante do país."
+        },
+        {
+          "termo": "Policiamento ostensivo",
+          "explicacao": "Policiamento feito à vista de todos, com policiais fardados nas ruas, para evitar crimes."
+        },
+        {
+          "termo": "Contingenciamento",
+          "explicacao": "Quando o governo segura ou bloqueia uma verba que já estava prevista no orçamento."
+        },
+        {
+          "termo": "Corregedoria",
+          "explicacao": "Setor que investiga e pune erros e faltas cometidos pelos próprios policiais e agentes."
+        }
+      ],
+      "ementa": "Altera os art. 21, art. 22, art. 23, art. 24 e art. 144 da Constituição, para dispor sobre competências da União, dos Estados, do Distrito Federal e dos Municípios relativas à segurança pública.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891161",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "b2b25dafa167e5bb"
     },
     "PEC-221-2019": {
       "em_uma_frase": "A proposta muda a Constituição para baixar o limite da jornada normal de trabalho para 36 horas por semana. A mudança começaria a valer 10 anos depois de aprovada.",
@@ -451,6 +520,41 @@
       "gerado_em": "2026-10-27",
       "impressao": "40a0b418605dfcb4"
     },
+    "PL-1769-2019": {
+      "em_uma_frase": "Define o que pode ser chamado de chocolate e de outros produtos de cacau. Também fixa a quantidade mínima de cacau e cria regras para os rótulos.",
+      "o_que_muda": [
+        "O chocolate amargo ou meio amargo precisa ter pelo menos 35% de cacau. O chocolate ao leite precisa de 25%, e o chocolate em pó, de 32%.",
+        "O chocolate branco precisa ter pelo menos 20% de manteiga de cacau e 14% de leite, e não pode ter corantes.",
+        "O produto que não atingir esses mínimos deve usar no rótulo, de forma clara, nomes como “chocolate fantasia” ou “cobertura sabor chocolate”.",
+        "O rótulo pode mostrar a frase “Contém X% de cacau”. No texto, essa informação é opcional, não obrigatória.",
+        "Quem descumprir as regras pode ser punido pelo Código de Defesa do Consumidor e pelas regras sanitárias. A lei só começa a valer 1.080 dias depois de publicada."
+      ],
+      "quem_e_afetado": "Quem fabrica, importa ou vende chocolate e outros produtos de cacau no Brasil. Também quem compra esses produtos e lê os rótulos.",
+      "termos": [
+        {
+          "termo": "Sólidos totais de cacau",
+          "explicacao": "Tudo o que vem do cacau no produto, somando a massa, o pó e a manteiga de cacau."
+        },
+        {
+          "termo": "Manteiga de cacau",
+          "explicacao": "A gordura natural tirada da massa feita com as sementes do cacau."
+        },
+        {
+          "termo": "Nibs de cacau",
+          "explicacao": "Pedacinhos limpos da semente do cacau."
+        },
+        {
+          "termo": "Legislação sanitária",
+          "explicacao": "Regras que protegem a saúde e controlam a qualidade dos alimentos vendidos."
+        }
+      ],
+      "ementa": "Dispõe sobre as definições e características dos produtos derivados de cacau, o percentual mínimo de cacau nos chocolates e a informação do percentual total de cacau nos rótulos desses produtos, nacionais e importados, comercializados em todo o território nacional.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897992",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "9c27804542e27b79"
+    },
     "PL-1822-2024": {
       "em_uma_frase": "Garante aos pais ou responsáveis a internação imediata de jovens e adolescentes viciados em drogas, em vulnerabilidade social ou ameaçados por traficantes, em entidades de tratamento autorizadas pelo governo.",
       "o_que_muda": [
@@ -486,6 +590,41 @@
       "gerado_em": "2026-10-29",
       "impressao": "230b0de4e0b42b29"
     },
+    "PL-1922-2022": {
+      "em_uma_frase": "Muda a Lei de Saneamento Básico para tratar o acesso à água potável e ao esgoto como direitos humanos e cria regras para proteger famílias de baixa renda.",
+      "o_que_muda": [
+        "Famílias no CadÚnico ou com alguém que recebe BPC têm direito à tarifa social. A conta não deve passar de 5% da renda.",
+        "Famílias com direito à tarifa social ganham ligação de água e esgoto grátis. Para pedir ligação, basta declarar que mora no imóvel.",
+        "Corte por dívida exige aviso 30 dias antes. Quem não pode pagar mantém ao menos 10 mil litros por mês e parcela a dívida.",
+        "Proíbe cortar água de serviços de saúde, escolas e locais de internação por dívida. Também proíbe cortar o esgoto de residências.",
+        "A lei passa a prever bebedouros e banheiros públicos acessíveis nas ruas, sem cobrança direta do usuário, podendo ser pagos com publicidade."
+      ],
+      "quem_e_afetado": "Famílias de baixa renda, em especial as do CadÚnico ou com BPC; usuários de água e esgoto em geral; empresas de saneamento; e quem usa ruas e praças.",
+      "termos": [
+        {
+          "termo": "Tarifa social",
+          "explicacao": "Preço mais baixo da conta de água e esgoto para famílias de baixa renda."
+        },
+        {
+          "termo": "CadÚnico",
+          "explicacao": "Cadastro do governo federal com famílias de baixa renda, usado para dar acesso a programas sociais."
+        },
+        {
+          "termo": "BPC",
+          "explicacao": "Benefício de Prestação Continuada: um salário mínimo por mês para idosos e pessoas com deficiência de baixa renda."
+        },
+        {
+          "termo": "Entidade reguladora",
+          "explicacao": "Órgão público que fiscaliza o serviço de água e esgoto e define regras e preços."
+        }
+      ],
+      "ementa": "Altera a Lei n.º 11.445, de 5 de janeiro de 2007 (Lei de Saneamento Básico), para garantir o acesso à água potável e ao esgotamento sanitário como direitos humanos, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2195518",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "dbaa1ffac558df30"
+    },
     "PL-1944-2026": {
       "em_uma_frase": "Coloca de volta na Lei de Execução Penal as regras da Lei Raul Jungmann sobre quanto da pena o preso precisa cumprir antes de mudar de regime.",
       "o_que_muda": [
@@ -520,6 +659,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
       "impressao": "0c4d9286bfa27888"
+    },
+    "PL-2158-2023": {
+      "em_uma_frase": "Permite que supermercados tenham farmácia dentro da loja, em espaço separado e com farmacêutico, e cria regras para a venda de remédios nesse local.",
+      "o_que_muda": [
+        "Supermercados podem ter farmácia na área de vendas, em espaço separado e só para remédios. O próprio mercado ou uma farmácia contratada cuida dela.",
+        "Um farmacêutico habilitado precisa estar presente durante todo o horário de funcionamento da farmácia no supermercado.",
+        "Remédios de controle especial só são entregues depois do pagamento. Outra opção é levá-los até o caixa em embalagem lacrada e identificada.",
+        "Fica proibido expor remédios fora da farmácia, como em bancadas, estandes ou prateleiras espalhadas pelo supermercado.",
+        "Farmácias e drogarias podem contratar aplicativos e sites de venda para entregar remédios ao consumidor, desde que sigam as regras sanitárias."
+      ],
+      "quem_e_afetado": "Quem compra remédios, supermercados, farmácias e drogarias, farmacêuticos e empresas de venda e entrega pela internet.",
+      "termos": [
+        {
+          "termo": "Drogaria",
+          "explicacao": "Loja que vende remédios já prontos, mas não fabrica remédios por encomenda, como algumas farmácias fazem."
+        },
+        {
+          "termo": "Medicamento de controle especial",
+          "explicacao": "Remédio com regras mais rígidas de venda, que costuma exigir receita retida na farmácia."
+        },
+        {
+          "termo": "Dispensação",
+          "explicacao": "Entrega do remédio ao cliente pelo farmacêutico, com orientação sobre o uso."
+        },
+        {
+          "termo": "Regulamentação sanitária",
+          "explicacao": "Regras de saúde pública que lojas de remédios precisam seguir, fiscalizadas pela vigilância sanitária."
+        }
+      ],
+      "ementa": "Altera a Lei nº 5.991, de 17 de dezembro de 1973, que “dispõe sobre o Controle Sanitário do Comércio de Drogas, Medicamentos, Insumos Farmacêuticos e Correlatos, e dá outras Providências”, para dispor sobre a comercialização de medicamentos em farmácia ou drogaria instalada na área de venda de supermercados.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013027",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "dcc26c3002882308"
     },
     "PL-278-2026": {
       "em_uma_frase": "Cria o REDATA, que tira impostos da compra de equipamentos para datacenters em troca de contrapartidas. Também manda as multas do Estatuto Digital da Criança para um fundo.",
@@ -626,6 +800,41 @@
       "gerado_em": "2026-10-28",
       "impressao": "44903c16b92cf98d"
     },
+    "PL-2942-2024": {
+      "em_uma_frase": "Cria regras para que o juiz mande agressores em casos de violência doméstica usarem tornozeleira eletrônica, para proteger as vítimas e evitar novas agressões.",
+      "o_que_muda": [
+        "O juiz pode mandar o agressor usar tornozeleira quando a vítima corre risco, quando ele já desobedeceu proteções anteriores ou quando achar necessário.",
+        "O agressor fica sabendo de quais lugares não pode se aproximar. A vítima pode receber um aparelho que avisa se ele chegar perto.",
+        "A polícia e outros órgãos de segurança vigiam o aparelho o tempo todo e devem agir na hora se o agressor entrar nesses lugares.",
+        "Se o agressor desobedecer às regras da tornozeleira, pode ser preso preventivamente e receber punição maior, conforme a gravidade.",
+        "As vítimas têm direito a apoio social, psicológico e jurídico. O governo deve fazer campanhas e usar dinheiro da segurança pública para comprar aparelhos."
+      ],
+      "quem_e_afetado": "Vítimas de violência doméstica, pessoas acusadas de agressão, juízes e órgãos de segurança pública, que vão instalar e vigiar os aparelhos.",
+      "termos": [
+        {
+          "termo": "Medida protetiva de urgência",
+          "explicacao": "Ordem rápida do juiz para proteger a vítima, como proibir o agressor de chegar perto dela."
+        },
+        {
+          "termo": "Monitoramento eletrônico",
+          "explicacao": "Uso de aparelho, como tornozeleira, que mostra onde a pessoa está em tempo real."
+        },
+        {
+          "termo": "Áreas de exclusão",
+          "explicacao": "Lugares definidos pelo juiz onde o agressor não pode entrar nem chegar perto."
+        },
+        {
+          "termo": "Prisão preventiva",
+          "explicacao": "Prisão decidida pelo juiz antes do fim do processo, para evitar riscos."
+        }
+      ],
+      "ementa": "Determina a aplicação de monitoramento eletrônico para agressores em casos de violência doméstica , como medida de proteção às vítimas e prevenção de novos episódios de agressão.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2455837",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "ca1fef109b73a5c6"
+    },
     "PL-3025-2023": {
       "em_uma_frase": "Cria regras mais duras para controlar a origem do ouro e como ele é comprado, vendido e transportado no Brasil, com guia eletrônica e nota fiscal obrigatórias.",
       "o_que_muda": [
@@ -731,6 +940,41 @@
       "gerado_em": "2026-10-29",
       "impressao": "1674608252661853"
     },
+    "PL-3640-2025": {
+      "em_uma_frase": "Manda reunir e divulgar dados sobre como a crise do clima afeta a vida de meninas e mulheres no Brasil, separando por raça, idade, região e renda.",
+      "o_que_muda": [
+        "Os dados devem cobrir violência, saúde, morte de mães, trabalho, salário, moradia, escola, água e fome entre mulheres e meninas.",
+        "Os dados também devem medir as perdas das mulheres em desastres do clima e quanto dinheiro público vai para reduzir esses riscos.",
+        "Estados e municípios devem planejar suas ações com base nos resultados anuais do levantamento, respeitando o próprio orçamento.",
+        "Escolas públicas e privadas devem mostrar os resultados aos alunos, para que a comunidade entenda o problema e proponha soluções.",
+        "Muda a Política Nacional sobre Mudança do Clima: inclui o combate à discriminação e mais participação das mulheres nas decisões."
+      ],
+      "quem_e_afetado": "Meninas e mulheres de todo o país, com atenção às negras, indígenas e quilombolas. Também governos estaduais e municipais e escolas, que terão de usar e divulgar os dados.",
+      "termos": [
+        {
+          "termo": "Política Nacional sobre Mudança do Clima",
+          "explicacao": "Lei de 2009 que traz as regras e metas do Brasil para enfrentar as mudanças do clima."
+        },
+        {
+          "termo": "Quilombolas",
+          "explicacao": "Pessoas que vivem em comunidades formadas por descendentes de pessoas negras escravizadas."
+        },
+        {
+          "termo": "Bioma",
+          "explicacao": "Grande região natural com clima, plantas e animais parecidos, como a Amazônia, o Cerrado e a Caatinga."
+        },
+        {
+          "termo": "Interseccionalidade",
+          "explicacao": "Ideia de que vários fatores juntos, como raça, gênero e renda, podem aumentar as desigualdades que uma pessoa sofre."
+        }
+      ],
+      "ementa": "Dispõe sobre o mapeamento, organização e divulgação dos dados sobre os impactos da crise climática na vida de meninas e mulheres que vivem no Brasil.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2963629",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "194bfc3409c5b48d"
+    },
     "PL-3780-2023": {
       "em_uma_frase": "O projeto muda o Código Penal para aumentar as penas de prisão de quem comete furto ou roubo.",
       "o_que_muda": [
@@ -801,6 +1045,41 @@
       "gerado_em": "2026-10-31",
       "impressao": "3389231bb9e889cc"
     },
+    "PL-3879-2024": {
+      "em_uma_frase": "Muda o nome dos servidores de segurança do Ministério Público da União para Inspetor e Agente de Polícia Institucional e explica na lei o que é essa Polícia Institucional.",
+      "o_que_muda": [
+        "Servidores do Ministério Público da União que fazem a segurança passam a ser chamados de Inspetor e Agente de Polícia Institucional.",
+        "Hoje esses servidores são chamados de inspetores ou agentes de segurança institucional.",
+        "A lei passa a dizer que a Polícia Institucional é o setor do Ministério Público da União que cuida da segurança da instituição.",
+        "A organização da Polícia Institucional será definida depois, em um regulamento.",
+        "Segundo o autor, o projeto não cria cargos novos nem aumenta gastos com servidores. Ele muda só o nome."
+      ],
+      "quem_e_afetado": "Os servidores do Ministério Público da União que trabalham na segurança da instituição. Eles mudam de nome.",
+      "termos": [
+        {
+          "termo": "Ministério Público da União",
+          "explicacao": "Grupo de órgãos federais que defendem a lei e os interesses da sociedade e acusam crimes na Justiça."
+        },
+        {
+          "termo": "Polícia Institucional",
+          "explicacao": "Setor interno que protege prédios, pessoas e atividades do próprio órgão público. Não é a polícia das ruas."
+        },
+        {
+          "termo": "Segurança institucional",
+          "explicacao": "Proteção do órgão público, dos seus membros, servidores, prédios e informações."
+        },
+        {
+          "termo": "Regulamento",
+          "explicacao": "Regras internas feitas pelo próprio órgão para explicar como uma lei vai funcionar na prática."
+        }
+      ],
+      "ementa": "Altera a Lei nº 13.316, de 20 de julho de 2016, que dispõe sobre as carreiras dos servidores do Ministério Público da União e as carreiras dos servidores do Conselho Nacional do Ministério Público.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484078",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "af913d49f03daae5"
+    },
     "PL-3880-2024": {
       "em_uma_frase": "Muda a Lei Maria da Penha para incluir a violência vicária: quando o agressor ataca filhos, parentes ou pessoas próximas da mulher para atingir a mulher.",
       "o_que_muda": [
@@ -833,6 +1112,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
       "impressao": "5fd5ff86efa0ae04"
+    },
+    "PL-3946-2021": {
+      "em_uma_frase": "Cria regras para a profissão de doula: quem pode exercê-la, o que ela pode e não pode fazer, e garante sua presença no parto se a grávida pedir.",
+      "o_que_muda": [
+        "Para ser doula, é preciso ter ensino médio e curso de doula (de no mínimo 120 horas) ou comprovar mais de 3 anos na profissão.",
+        "A doula dá apoio e informação à grávida, ajuda a aliviar a dor com massagens, banhos mornos e respiração, e orienta sobre amamentação.",
+        "A doula não pode dar remédios, usar equipamentos médicos, fazer procedimentos de saúde nem interferir no trabalho da equipe de saúde.",
+        "Maternidades e casas de parto, públicas e privadas, devem aceitar a doula escolhida pela grávida no parto e logo depois, sem cobrar taxa extra.",
+        "A doula fará parte das equipes da atenção básica. Ela não substitui o acompanhante nem os profissionais de saúde, e o hospital não precisa pagá-la."
+      ],
+      "quem_e_afetado": "Doulas, pessoas grávidas ou que acabaram de dar à luz, e maternidades, casas de parto e outros locais de parto, públicos e privados.",
+      "termos": [
+        {
+          "termo": "Doula",
+          "explicacao": "Profissional que dá apoio físico, emocional e informações à pessoa na gravidez, no parto e depois dele."
+        },
+        {
+          "termo": "Ciclo gravídico-puerperal",
+          "explicacao": "Período que vai da gravidez, passa pelo parto e segue pelas semanas seguintes ao nascimento."
+        },
+        {
+          "termo": "Puérpera",
+          "explicacao": "Mulher ou pessoa que acabou de dar à luz e está se recuperando do parto."
+        },
+        {
+          "termo": "Atenção básica",
+          "explicacao": "Primeiro atendimento de saúde, feito em postos e unidades básicas de saúde perto de casa."
+        }
+      ],
+      "ementa": "Dispõe sobre o exercício da profissão de doula.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2151754",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "435d7d96e20af0ed"
     },
     "PL-4133-2023": {
       "em_uma_frase": "Cria regras para o governo federal planejar sua política para a indústria, a tecnologia e o comércio com outros países, com metas e prestação de contas ao Congresso.",
@@ -868,6 +1182,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
       "impressao": "f3637faa951da9b9"
+    },
+    "PL-4183-2024": {
+      "em_uma_frase": "Permite que crianças e adolescentes viciados em drogas se internem por vontade própria. Também deixa filhos menores ficarem com pais ou mães que estão internados para tratamento.",
+      "o_que_muda": [
+        "Crianças e adolescentes dependentes de drogas podem ser internados para tratamento, mas só se quiserem, em locais autorizados pelo governo.",
+        "Pais e mães em tratamento contra drogas podem manter os filhos menores com eles durante a internação.",
+        "Os locais precisam ter equipe com psicólogos, médicos, enfermeiros, assistentes sociais, professores, nutricionistas, advogados, teólogos e outros profissionais.",
+        "Os locais precisam ter salas de aula, quadras, campos de futebol, piscinas e brinquedotecas.",
+        "O local pode mandar embora na hora quem for violento, fizer ameaças ou agredir outras pessoas."
+      ],
+      "quem_e_afetado": "Crianças e adolescentes viciados em drogas, pais e mães pobres em tratamento contra drogas com seus filhos, e os locais de tratamento autorizados pelo governo.",
+      "termos": [
+        {
+          "termo": "Dependência química",
+          "explicacao": "Vício em drogas, álcool ou outras substâncias, que a pessoa não consegue largar sozinha."
+        },
+        {
+          "termo": "Internação voluntária",
+          "explicacao": "Internação que acontece porque a pessoa aceita e pede, sem ser obrigada."
+        },
+        {
+          "termo": "Equipe multidisciplinar",
+          "explicacao": "Grupo de profissionais de áreas diferentes que cuidam juntos da mesma pessoa."
+        },
+        {
+          "termo": "Vulnerabilidade social",
+          "explicacao": "Situação de quem vive em risco por pobreza, falta de casa ou falta de apoio."
+        }
+      ],
+      "ementa": "Garante o internamento voluntário de menores para tratar dependência química, bem como, a permanência, destes quando estejam sob a tutela de pais ou mães dependentes químicos em tratamento voluntário, de forma a garantir a continuidade do vínculo familiar durante o processo de recuperação, em instituições de tratamento credenciadas pelos órgãos públicos, assegurando ambiente apropriado e recursos especializados.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2707336",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "c7077cace829eaf3"
     },
     "PL-424-2015": {
       "em_uma_frase": "O projeto deixa o governo comprar remédios feitos do sangue ou por biotecnologia direto de uma empresa pública, sem licitação, para atender pacientes do SUS.",
@@ -971,6 +1320,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
       "impressao": "23349481db0a97cb"
+    },
+    "PL-4709-2025": {
+      "em_uma_frase": "Cria regras e crimes para combater o \"golpe do falso advogado\", em que golpistas usam dados de processos judiciais para enganar pessoas e obter dinheiro.",
+      "o_que_muda": [
+        "Cria o crime de enganar pessoas fingindo ser advogado ou usando dados de processos, com pena de 4 a 8 anos de prisão.",
+        "Também vira crime usar, vender ou emprestar senhas e certificados de acesso aos sistemas da Justiça, com pena de 2 a 6 anos.",
+        "O juiz pode bloquear dinheiro e chaves de pagamento dos suspeitos por até 72 horas. O dinheiro recuperado vai primeiro para as vítimas.",
+        "Tribunais terão 180 dias para exigir login com dupla verificação, esconder telefone e endereço das partes e registrar quem acessa os processos.",
+        "Cria um cadastro de condenados por golpe eletrônico, que não será público. Bancos terão atendimento 24 horas para vítimas; redes sociais bloquearão contas apontadas pela Justiça."
+      ],
+      "quem_e_afetado": "Pessoas com processos na Justiça, advogados, juízes e servidores, bancos, redes sociais e aplicativos de mensagem, além de quem aplica esse tipo de golpe.",
+      "termos": [
+        {
+          "termo": "Credencial de acesso",
+          "explicacao": "Login, senha, token ou certificado digital usado para entrar nos sistemas eletrônicos da Justiça."
+        },
+        {
+          "termo": "Autenticação multifator",
+          "explicacao": "Forma de entrar no sistema que pede mais de uma prova, como senha e código no celular."
+        },
+        {
+          "termo": "Certificado digital",
+          "explicacao": "Identidade eletrônica que comprova quem a pessoa é na internet, usada para assinar documentos."
+        },
+        {
+          "termo": "Estelionato",
+          "explicacao": "Crime de enganar alguém para conseguir dinheiro ou outra vantagem de forma ilegal."
+        }
+      ],
+      "ementa": "Dispõe sobre a prevenção e repressão ao “golpe do falso advogado” e outras fraudes processuais eletrônicas; altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal); altera a Lei nº 12.965, de 23 de abril de 2014 (Marco Civil da Internet); altera a Medida Provisória nº 2.200-2, de 24 de agosto de 2001; estabelece diretrizes à proteção de dados pessoais nos sistemas judiciais eletrônicos; determina medidas de segurança e auditoria para o acesso a processos eletrônicos; institui o Cadastro Nacional de Condenados por Estelionato Eletrônico e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004912",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "e2de2bf74957bebd"
     },
     "PL-4822-2025": {
       "em_uma_frase": "Muda a Lei dos Partidos Políticos para que cada diretório pague sozinho as multas e punições em dinheiro que receber, com regras para pagamento e parcelamento.",
@@ -1111,6 +1495,40 @@
       "gerado_em": "2026-10-31",
       "impressao": "8044ff08b35dc09d"
     },
+    "PL-5490-2025": {
+      "em_uma_frase": "A proposta cria novos cargos e funções para os servidores do Conselho Nacional de Justiça, mudando a lei que organiza o pessoal desse órgão.",
+      "o_que_muda": [
+        "Cria novos cargos efetivos no Conselho Nacional de Justiça. Quem ocupa esses cargos entra por concurso público.",
+        "Cria novos cargos em comissão no Conselho Nacional de Justiça, para funções de chefia e assessoria.",
+        "Cria novas funções comissionadas, que são tarefas extras de chefia pagas a servidores.",
+        "Muda a Lei nº 11.364, de 2006, que trata dos servidores do Conselho Nacional de Justiça."
+      ],
+      "quem_e_afetado": "Servidores do Conselho Nacional de Justiça e pessoas que querem trabalhar nele. A ementa não diz quantos cargos são criados.",
+      "termos": [
+        {
+          "termo": "Conselho Nacional de Justiça (CNJ)",
+          "explicacao": "Órgão que fiscaliza e organiza o trabalho dos juízes e tribunais do país."
+        },
+        {
+          "termo": "Cargo efetivo",
+          "explicacao": "Vaga permanente no serviço público. Para ocupar, a pessoa precisa passar em concurso."
+        },
+        {
+          "termo": "Cargo em comissão",
+          "explicacao": "Vaga de chefia ou assessoria. A pessoa é escolhida e pode ser trocada a qualquer hora."
+        },
+        {
+          "termo": "Função comissionada",
+          "explicacao": "Tarefa extra de chefia dada a um servidor concursado, que ganha um valor a mais por ela."
+        }
+      ],
+      "ementa": "Dispõe sobre a criação de cargos efetivos, cargos em comissão e funções comissionadas no Quadro de Pessoal do Conselho Nacional de Justiça.",
+      "base": "ementa",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3034087",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "05fac3d326214bfb"
+    },
     "PL-580-2023": {
       "em_uma_frase": "Exige uma nova ação na Justiça para desfazer uma decisão definitiva que livrou alguém de pagar um tributo, quando o STF depois disser que esse tributo é válido.",
       "o_que_muda": [
@@ -1181,6 +1599,41 @@
       "gerado_em": "2026-10-29",
       "impressao": "63090e3a72271484"
     },
+    "PL-6139-2023": {
+      "em_uma_frase": "Cria regras para o apoio do governo a empréstimos e seguros de empresas que vendem para fora do país, e muda leis sobre fundos de garantia e o BNDES.",
+      "o_que_muda": [
+        "Bancos e seguradoras privados poderão atuar no apoio oficial a empréstimos e seguros para exportação.",
+        "Cria um portal único na internet para pedir esse apoio, com informação clara sobre custos e andamento dos pedidos.",
+        "Servidores que decidem sobre esse apoio só respondem pessoalmente se agirem de má-fé (dolo) ou cometerem erro grosseiro.",
+        "Fundos de garantia passam a cobrir riscos de micro, pequenas e médias empresas e projetos de exportação de alta tecnologia ou economia verde.",
+        "O BNDES não poderá dar novos créditos a governos estrangeiros que devem ao Brasil, salvo renegociação, e deverá divulgar esses financiamentos."
+      ],
+      "quem_e_afetado": "Empresas brasileiras que exportam, inclusive micro, pequenas e médias, bancos e seguradoras privados, o BNDES, servidores que decidem sobre esse apoio e governos estrangeiros que pegam empréstimos.",
+      "termos": [
+        {
+          "termo": "Camex",
+          "explicacao": "Câmara de Comércio Exterior, órgão do governo que define regras para o comércio com outros países."
+        },
+        {
+          "termo": "FGE",
+          "explicacao": "Fundo de Garantia à Exportação: dinheiro público usado para cobrir prejuízos em vendas para o exterior."
+        },
+        {
+          "termo": "Risco comercial",
+          "explicacao": "Perigo de o comprador não pagar o que deve ao exportador."
+        },
+        {
+          "termo": "Dolo ou erro grosseiro",
+          "explicacao": "Dolo é errar de propósito. Erro grosseiro é um erro muito grave, fácil de evitar."
+        }
+      ],
+      "ementa": "Estabelece o sistema brasileiro de apoio oficial ao crédito à exportação e altera a Lei nº 12.712, de 30 de agosto de 2012, a Lei nº 9.818, de 23 de agosto de 1999, e a Lei nº 10.184, de 12 de fevereiro de 2001.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971670",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "9737bb41e273225b"
+    },
     "PL-6359-2025": {
       "em_uma_frase": "O projeto cria oito novas varas da Justiça Federal: duas no Amazonas e seis em Mato Grosso do Sul.",
       "o_que_muda": [
@@ -1213,6 +1666,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
       "impressao": "085a2f7cc5582a6b"
+    },
+    "PL-6415-2025": {
+      "em_uma_frase": "Cria uma política nacional para garantir ajuda de advogado ou defensor, sem custo, a vítimas de violência mais frágeis, como mulheres, crianças, idosos e pessoas com deficiência.",
+      "o_que_muda": [
+        "Essas vítimas passam a ter direito a ajuda jurídica gratuita durante todo o processo e também fora da Justiça.",
+        "Defensoria Pública, Ministério Público, advogados indicados pela OAB e faculdades de Direito dividem o atendimento. Se um órgão falhar, os outros devem ajudar.",
+        "O juiz deve garantir advogado à vítima nos atos do processo. Sem isso, o ato fica adiado por no mínimo 48 horas, salvo urgência.",
+        "A OAB cria um cadastro de advogados para atender vítimas e publica todo ano uma tabela de valores para pagar esse trabalho.",
+        "O pagamento pode vir de dinheiro público, de empresas por meio de acordos e de outros fundos. A lei começa a valer 180 dias após publicada."
+      ],
+      "quem_e_afetado": "Mulheres, crianças, adolescentes, idosos e pessoas com deficiência vítimas de violência, familiares de vítimas de feminicídio, além de juízes, defensores, promotores e advogados.",
+      "termos": [
+        {
+          "termo": "Advogado dativo",
+          "explicacao": "Advogado particular indicado para atender quem precisa, pago com dinheiro público ou de convênios, não pela pessoa atendida."
+        },
+        {
+          "termo": "Revitimização",
+          "explicacao": "Quando a vítima sofre de novo por ter que contar o crime muitas vezes ou ser tratada com desrespeito."
+        },
+        {
+          "termo": "Vítima indireta de feminicídio",
+          "explicacao": "Familiar ou pessoa próxima de uma mulher morta por ser mulher, como filhos, pais ou irmãos."
+        },
+        {
+          "termo": "Defensoria Pública",
+          "explicacao": "Órgão público que dá ajuda de advogado gratuita a quem não pode pagar."
+        }
+      ],
+      "ementa": "Institui a Política Nacional de Assistência Jurídica Obrigatória às Vítimas em Situação de Vulnerabilidade – PNAJOV, dispõe sobre a prestação de assistência jurídica às vítimas, altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067753",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "78cdd6f780ff654b"
     },
     "PL-6461-2019": {
       "em_uma_frase": "Cria o Estatuto do Aprendiz, uma lei única com as regras de contratação, formação e direitos dos jovens aprendizes, no lugar das regras atuais da CLT e da Lei da Aprendizagem.",
@@ -1527,6 +2015,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
       "impressao": "b1a4eefa31ca1e09"
+    },
+    "PLP-108-2021": {
+      "em_uma_frase": "A proposta muda a lei das pequenas empresas. Quem fatura até R$ 130 mil por ano poderá ser MEI, e o MEI poderá ter até dois empregados.",
+      "o_que_muda": [
+        "Quem faturou até R$ 130 mil no ano anterior poderá se registrar como MEI.",
+        "Quem abrir o negócio no meio do ano terá um limite de R$ 10.833,33 por mês até o fim daquele ano.",
+        "O MEI poderá ter até dois empregados. Cada um deve ganhar um salário mínimo ou o piso da sua profissão.",
+        "Se um empregado se afastar dentro das regras da lei, o MEI poderá contratar outra pessoa no lugar até ele voltar.",
+        "Se for aprovada, a lei passa a valer em 1º de janeiro de 2022."
+      ],
+      "quem_e_afetado": "Pessoas que trabalham por conta própria ou têm pequenos negócios, inclusive no campo. Também quem for contratado por um MEI.",
+      "termos": [
+        {
+          "termo": "MEI (Microempreendedor Individual)",
+          "explicacao": "Pequeno empresário registrado de forma simples, que paga um valor fixo de impostos por mês."
+        },
+        {
+          "termo": "Receita bruta",
+          "explicacao": "Todo o dinheiro que o negócio recebe com vendas e serviços, antes de pagar as despesas."
+        },
+        {
+          "termo": "Simples Nacional",
+          "explicacao": "Sistema que junta vários impostos em um só pagamento, feito para pequenas empresas."
+        },
+        {
+          "termo": "Piso salarial",
+          "explicacao": "Menor salário que pode ser pago a quem trabalha em certa profissão."
+        }
+      ],
+      "ementa": "Altera a Lei Complementar nº 123, de 14 de dezembro de 2006, para permitir o enquadramento como Microempreendedor Individual (MEI) de pessoa com receita bruta anual igual ou inferior a                     R$ 130.000,00 (cento e trinta mil reais), bem como para permitir que o MEI contrate até 2 (dois) empregados",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2060759",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-02",
+      "impressao": "35aa7eb8752a8b0a"
     },
     "PLP-109-2025": {
       "em_uma_frase": "Permite que a ANP, órgão que fiscaliza o setor de combustíveis, veja os dados das notas fiscais eletrônicas das empresas do setor que estão com os órgãos de impostos.",
