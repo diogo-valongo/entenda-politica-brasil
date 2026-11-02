@@ -45,6 +45,10 @@ jobs:
           key: tse-${{ steps.mes.outputs.mes }}
           restore-keys: tse-
       - name: Coletar Congresso, votações, despesas e Executivo
+        id: coleta
+        # Se uma API oficial cair (a da Câmara costuma dar 504), o site sai com a
+        # última coleta completa, guardada em cache, em vez de não sair.
+        continue-on-error: true
         working-directory: pipelines
         # Os logs completos nem sempre ficam acessíveis; o fim da saída de um
         # comando que falhar vira uma anotação no resumo do job.
@@ -78,6 +82,32 @@ jobs:
           python -c "import json; p=json.load(open('emendas.json'))['pessoas']; em=[(c, json.loads(l)) for c in ('camara','senado') for l in open(c+'.jsonl')]; sem=[x['nome_publico'] for c,x in em if f\"{c}:{x['id_externo']}\" not in p]; print('::notice title=Emendas::', len(em)-len(sem), 'de', len(em), 'parlamentares em exercício com emendas; sem emendas:', sem[:40])"
           [ -f tse.json ] && python -c "import json; p=json.load(open('tse.json'))['pessoas']; em=[(c, json.loads(l)) for c in ('camara','senado') for l in open(c+'.jsonl')]; sem=[x['nome_publico'] for c,x in em if f\"{c}:{x['id_externo']}\" not in p]; s=[k for k,v in p.items() if v.get('sancoes')]; print('::notice title=TSE::', len(em)-len(sem), 'de', len(em), 'com candidaturas;', sum(1 for v in p.values() if v['bens']), 'com bens;', len(s), 'com sanções; sem TSE:', sem[:40])" || true
           python -c "import json; o=[json.loads(l) for l in open('executivo.jsonl') if json.loads(l)['tipo']!='presidencia']; sem=[x['sigla'] for x in o if not x.get('titular')]; print('::notice title=Titulares::', len(o)-len(sem), 'de', len(o), 'órgãos com nome do titular; sem nome:', sem)"
+      - name: Guardar a coleta completa para os dias em que alguma API cair
+        if: steps.coleta.outcome == 'success' && github.event_name != 'pull_request'
+        run: mkdir -p ultima-coleta && cp -r pipelines/dados/normalizado ultima-coleta/
+      - uses: actions/cache/save@v4
+        if: steps.coleta.outcome == 'success' && github.event_name != 'pull_request'
+        with:
+          path: ultima-coleta
+          key: coleta-ok-${{ github.run_id }}
+      - uses: actions/cache/restore@v4
+        if: steps.coleta.outcome == 'failure'
+        id: ultima
+        with:
+          path: ultima-coleta
+          key: coleta-ok-${{ github.run_id }}
+          restore-keys: coleta-ok-
+      - name: Usar a última coleta completa
+        if: steps.coleta.outcome == 'failure'
+        run: |
+          if [ -z "${{ steps.ultima.outputs.cache-matched-key }}" ]; then
+            echo "::error title=Coleta::a coleta falhou e não há coleta completa anterior em cache"
+            exit 1
+          fi
+          rm -rf pipelines/dados/normalizado
+          mkdir -p pipelines/dados
+          cp -r ultima-coleta/normalizado pipelines/dados/
+          echo "::warning title=Coleta::a coleta de hoje falhou; o site sai com a última coleta completa (${{ steps.ultima.outputs.cache-matched-key }})"
       - name: Gerar site
         working-directory: apps/web
         env:
