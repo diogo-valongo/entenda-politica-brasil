@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { apoioAtivo, carregarApoio } from "@/lib/apoie";
 import { carregarBase } from "@/lib/dados";
 import { formatarDataHora } from "@/lib/fontes";
 
@@ -62,6 +63,12 @@ export default function Layout({ children }: { children: ReactNode }) {
               Encontrou um erro? Veja como pedir correção na{" "}
               <Link href="/metodologia/#correcao">metodologia</Link>.
             </span>
+            {apoioAtivo(carregarApoio()) && (
+              <span className="apoio">
+                Feito por uma pessoa, sem ligação com partido. Se o site te ajudou,{" "}
+                <Link href="/apoie/">dá para apoiar</Link>.
+              </span>
+            )}
           </div>
         </footer>
       </body>
