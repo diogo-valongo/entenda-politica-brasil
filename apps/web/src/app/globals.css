@@ -683,3 +683,9 @@ details.eleitos { grid-column: 1 / -1; background: var(--surface); border: 1px s
 details.eleitos summary { cursor: pointer; }
 details.eleitos ul { columns: 3 200px; margin-top: 10px; }
 .eleitos-partidos { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
+.noticias-alerj { list-style: none; padding: 0; display: grid; gap: 8px; margin: 10px 0 18px; }
+.noticias-alerj li { padding: 8px 12px; border-left: 3px solid var(--line); max-width: none; font-size: 15px; }
+.noticias-alerj li.pauta { border-left-color: var(--ent-legislativo); background: var(--ent-legislativo-soft); border-radius: 0 8px 8px 0; }
+.noticias-alerj .meta { display: block; }
+.noticias-alerj p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+.lista-mesa .meta { min-width: 17ch; }

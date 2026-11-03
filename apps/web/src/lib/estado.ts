@@ -147,8 +147,11 @@ export interface DadosEstado {
   } | null;
   assembleia: {
     url: string;
+    url_mesa?: string;
     deputados: DeputadoEstadual[];
-    mesa: PessoaCargo[];
+    mesa: (PessoaCargo & { id?: string })[];
+    /** Manchetes da página inicial da Alerj; `pauta` marca as da pauta do Plenário. */
+    noticias?: { data: string | null; titulo: string; resumo: string | null; url: string; pauta: boolean }[];
     erro?: string | null;
   } | null;
   eleicoes: EleicaoEstado[];

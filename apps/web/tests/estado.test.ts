@@ -33,7 +33,7 @@ describe("páginas dos estados", () => {
     expect(canais.length).toBeGreaterThan(3);
     for (const o of canais) {
       expect(o.canais.length).toBeGreaterThan(0);
-      for (const c of o.canais) expect(c.url).toMatch(/^(https?:|mailto:|tel:)/);
+      for (const c of o.canais) expect(c.url).toMatch(/^(https?:|mailto:|tel:|#)/);
     }
   });
 

@@ -19,6 +19,7 @@ from epb.http import Cliente
 
 BASE = "https://www.alerj.rj.gov.br"
 URL_LISTA = BASE + "/Deputados/QuemSao"
+URL_MESA = BASE + "/Alerj/MesaDiretora"
 CADEIRAS = 70
 
 # A classe ganha um sufixo em alguns blocos ("controle_deputado lider" para líderes de bancada).
@@ -106,6 +107,87 @@ def ler_perfil(html: str) -> dict:
         "telefone": telefone.group(0) if telefone else None,
         "posse": posse.group(2) if posse else None,
     }
+
+
+_PRESIDENTE = re.compile(
+    r'href="/Deputados/PerfilDeputado/(\d+)".*?<h1>(.*?)</h1>\s*<h2>(.*?)</h2>', re.S
+)
+_MEMBRO_MESA = re.compile(
+    r'<div class="controle_deputado[^"]*">.*?PerfilDeputado/(\d+)".*?'
+    r'<div class="partido">(.*?)</div>\s*<div class="nome">(.*?)</div>\s*'
+    r'<div class="nome[^"]*">(.*?)</div>',
+    re.S,
+)
+
+
+def ler_mesa(html: str) -> list[dict]:
+    """Mesa Diretora: o presidente vem num bloco de destaque; os outros, com o cargo no
+    lugar onde a lista de deputados põe o partido."""
+    inicio = html.find("DEPUTADOS ELEITOS")
+    if inicio < 0:
+        return []
+    corpo = html[inicio:]
+    mesa = []
+    presidente = _PRESIDENTE.search(corpo.split('<div class="lista_deputados">', 1)[0])
+    if presidente:
+        ident, nome, partido = presidente.groups()
+        mesa.append(
+            {
+                "cargo": "Presidente",
+                "nome": nome_proprio(_texto(nome)),
+                "partido": _texto(partido),
+                "id": ident,
+            }
+        )
+    for ident, cargo, nome, partido in _MEMBRO_MESA.findall(corpo):
+        cargo = _texto(cargo).replace("°", "º").replace("VICE PRESIDENTE", "VICE-PRESIDENTE")
+        mesa.append(
+            {
+                "cargo": cargo[0] + cargo[1:].lower(),
+                "nome": nome_proprio(_texto(nome)),
+                "partido": _texto(partido) or None,
+                "id": ident,
+            }
+        )
+    return mesa
+
+
+def coletar_mesa(cliente: Cliente) -> list[dict]:
+    resposta = cliente._http.get(URL_MESA, headers={"Accept": "text/html"})
+    resposta.raise_for_status()
+    return ler_mesa(resposta.text)
+
+
+_NOTICIA = re.compile(
+    r'<div class="data">\s*(.*?)\s*</div>\s*<h1><a href="(/Visualizar/Noticia/\d+)">(.*?)</a></h1>'
+    r'(?:\s*<p class="resumo">(.*?)</p>)?',
+    re.S,
+)
+
+
+def ler_noticias(html: str) -> list[dict]:
+    """Manchetes da página inicial da Alerj. A pauta do Plenário da semana sai como notícia
+    ("PAUTA DE PLENÁRIO | ..."); não há outra publicação da pauta em formato legível."""
+    noticias = []
+    for data, caminho, titulo, resumo in _NOTICIA.findall(html):
+        titulo = _texto(titulo)
+        dia = re.match(r"(\d{2})\.(\d{2})\.(\d{4})", data)
+        noticias.append(
+            {
+                "data": f"{dia.group(3)}-{dia.group(2)}-{dia.group(1)}" if dia else None,
+                "titulo": titulo,
+                "resumo": _texto(resumo) or None,
+                "url": urljoin(BASE, caminho),
+                "pauta": titulo.upper().startswith("PAUTA"),
+            }
+        )
+    return noticias
+
+
+def coletar_noticias(cliente: Cliente) -> list[dict]:
+    resposta = cliente._http.get(BASE + "/", headers={"Accept": "text/html"})
+    resposta.raise_for_status()
+    return ler_noticias(resposta.text)
 
 
 def coletar(cliente: Cliente, perfis: bool = True) -> tuple[list[Deputado], list[str]]:

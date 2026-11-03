@@ -45,7 +45,7 @@ export function ResumoEstado({ dados, bancada }: { dados: DadosEstado | null; ba
       <li className="cartao ent-borda ent-executivo">
         <span className="meta">Governa hoje</span>
         <strong>{chefe?.nome ?? "Não coletado"}</strong>
-        {chefe && <span>{chefe.cargo}</span>}
+        {chefe && <span>{chefe.cargo.split(".")[0]}</span>}
       </li>
       {eleito && (
         <li className="cartao ent-borda ent-executivo">
@@ -62,7 +62,8 @@ export function ResumoEstado({ dados, bancada }: { dados: DadosEstado | null; ba
       <li className="cartao ent-borda ent-camara">
         <span className="meta">No Congresso</span>
         <strong>
-          {federais} deputados federais e {senadores} senadores
+          {federais} {federais === 1 ? "deputado federal" : "deputados federais"} e {senadores}{" "}
+          {senadores === 1 ? "senador" : "senadores"}
         </strong>
         <a href="#o-rio-em-brasilia">Ver a bancada</a>
       </li>
@@ -131,26 +132,60 @@ export function Alerj({ dados }: { dados: DadosEstado | null }) {
   return (
     <>
       <ComposicaoCasa id="alerj" titulo="Assembleia Legislativa (Alerj)" unidade={["deputado", "deputados"]} membros={membros} />
-      {a.mesa.length > 0 && (
-        <>
-          <h3>Mesa Diretora</h3>
-          <p className="discreto">Quem comanda a Casa: decide a pauta das votações e administra o orçamento da Alerj.</p>
-          <ul className="lista-mesa">
-            {a.mesa.map((m) => (
-              <li key={m.cargo + m.nome}>
-                <span className="meta">{m.cargo}</span> {m.nome}
-                {m.partido && <span className="discreto"> ({m.partido})</span>}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
       <p className="fonte">
         Cada cartão leva ao perfil oficial do deputado no site da Alerj, com telefone e e-mail do
         gabinete. A Alerj não tem uma API de dados abertos: a lista é lida da página{" "}
         <a href={a.url}>Quem São</a>
         {dados?.coletado_em ? `, coletada em ${formatarDataHora(dados.coletado_em)}` : ""}.
       </p>
+      {(a.noticias ?? []).length > 0 && (
+        <>
+          <h3>O que a Alerj está discutindo</h3>
+          <p className="discreto">
+            A Alerj não publica a pauta do Plenário em formato aberto. A pauta da semana sai como
+            notícia no site da Casa; abaixo, as manchetes mais recentes, com a pauta em destaque.
+          </p>
+          <ul className="noticias-alerj">
+            {[...(a.noticias ?? [])]
+              .sort((x, y) => Number(y.pauta) - Number(x.pauta))
+              .map((n) => (
+                <li key={n.url} className={n.pauta ? "pauta" : undefined}>
+                  <span className="meta">
+                    {n.pauta ? "Pauta do Plenário · " : ""}
+                    {n.data ? formatarData(n.data) : ""}
+                  </span>
+                  <a href={n.url}>{n.titulo}</a>
+                  {n.pauta && n.resumo && <p>{n.resumo}</p>}
+                </li>
+              ))}
+          </ul>
+        </>
+      )}
+      {a.mesa.length > 0 && (
+        <>
+          <h3>Mesa Diretora</h3>
+          <p className="discreto">
+            Quem comanda a Casa: o presidente decide o que entra na pauta de votação, e a Mesa
+            administra o orçamento da Alerj e indica nomes para o Tribunal de Contas.
+          </p>
+          <ul className="lista-mesa">
+            {a.mesa.map((m) => (
+              <li key={m.cargo + m.nome}>
+                <span className="meta">{m.cargo}</span>{" "}
+                {m.id ? (
+                  <a href={`https://www.alerj.rj.gov.br/Deputados/PerfilDeputado/${m.id}`}>{m.nome}</a>
+                ) : (
+                  m.nome
+                )}
+                {m.partido && <span className="discreto"> ({m.partido})</span>}
+              </li>
+            ))}
+          </ul>
+          <p className="fonte">
+            Fonte: <a href={a.url_mesa ?? "https://www.alerj.rj.gov.br/Alerj/MesaDiretora"}>Mesa Diretora no site da Alerj</a>.
+          </p>
+        </>
+      )}
     </>
   );
 }

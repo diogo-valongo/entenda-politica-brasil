@@ -32,6 +32,13 @@ def test_perfil_da_alerj():
     }
 
 
+def test_mesa_da_alerj():
+    mesa = alerj.ler_mesa((FIXTURES / "alerj_mesa.html").read_text(encoding="utf-8"))
+    assert mesa[0]["cargo"] == "Presidente" and mesa[0]["partido"]
+    assert mesa[1]["cargo"] == "1º vice-presidente"
+    assert all(m["nome"] and m["id"] for m in mesa)
+
+
 def test_nome_proprio():
     assert alerj.nome_proprio("MARINA DO MST") == "Marina do MST"
     assert alerj.nome_proprio("DR. DEODALTO") == "Dr. Deodalto"
@@ -116,3 +123,13 @@ def test_gravar(tmp_path):
     corpo = json.loads(arquivo.read_text(encoding="utf-8"))
     assert arquivo.name == "estado-rj.json"
     assert corpo["uf"] == "RJ" and corpo["coletado_em"]
+
+
+def test_noticias_da_alerj():
+    noticias = alerj.ler_noticias((FIXTURES / "alerj_inicio.html").read_text(encoding="utf-8"))
+    assert len(noticias) == 2
+    pauta = noticias[0]
+    assert pauta["pauta"] and pauta["titulo"].startswith("PAUTA DE PLENÁRIO")
+    assert pauta["data"] == "2026-11-02"
+    assert pauta["url"] == "https://www.alerj.rj.gov.br/Visualizar/Noticia/88791"
+    assert not noticias[1]["pauta"]

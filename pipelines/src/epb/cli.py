@@ -421,10 +421,22 @@ def _coletar_estado(args: argparse.Namespace) -> int:
             problemas += alerj.verificar(deputados)
             com_email = sum(1 for d in deputados if d.email)
             print(f"  Alerj: {len(deputados)} deputados, {com_email} com e-mail no perfil")
+            try:
+                mesa = alerj.coletar_mesa(cliente)
+            except httpx.HTTPError as erro:
+                erros["alerj_mesa"] = repr(erro)
+                mesa = []
+            try:
+                noticias = alerj.coletar_noticias(cliente)
+            except httpx.HTTPError as erro:
+                erros["alerj_noticias"] = repr(erro)
+                noticias = []
             assembleia = {
                 "url": alerj.URL_LISTA,
+                "noticias": noticias,
+                "url_mesa": alerj.URL_MESA,
                 "deputados": [d.como_dict() for d in deputados],
-                "mesa": [],
+                "mesa": mesa,
             }
         except httpx.HTTPError as erro:
             erros["alerj"] = repr(erro)
