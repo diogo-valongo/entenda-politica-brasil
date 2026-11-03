@@ -715,3 +715,33 @@ a.trilha-cartao:hover .trilha-num { color: var(--accent); }
 
 .metodologia .nota-site { margin: 16px 0 0; }
 .metodologia .rolagem ol > li > strong:first-child { margin-bottom: 2px; }
+
+/* ---------- Município ---------- */
+.trilha-cartao.cor-municipio::before { background: linear-gradient(90deg, var(--accent) 0 50%, var(--ent-legislativo) 50%); }
+/* Esferas de governo no "Quem resolve?": cidade em verde cívico, estado em ocre, União em cinza. */
+.esfera-municipio { --esf: var(--accent); --esf-soft: var(--accent-soft); }
+.esfera-estado { --esf: var(--warn); --esf-soft: var(--warn-soft); }
+.esfera-uniao { --esf: var(--ent-neutro); --esf-soft: var(--ent-neutro-soft); }
+.quem-resolve { margin: 0; display: grid; gap: 14px; }
+.quem-lista { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.quem-lista li { margin: 0; max-width: none; }
+.quem-botao {
+  font: inherit; font-size: 15px; cursor: pointer; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line); border-left: 4px solid var(--esf); border-radius: 6px; padding: 5px 10px;
+}
+.quem-botao[aria-pressed="true"] { background: var(--esf-soft); border-color: var(--esf); font-weight: 600; }
+.quem-resposta { background: var(--esf-soft); border-left: 5px solid var(--esf); border-radius: 0 8px 8px 0; padding: 12px 16px; }
+.quem-resposta p { margin: 8px 0 0; }
+.quem-resposta p strong { color: var(--esf); }
+.quem-obs { color: var(--muted); font-size: 15.5px; }
+.quem-esferas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.quem-esferas li {
+  margin: 0; max-width: none; display: grid; gap: 1px; padding: 6px 10px; border-radius: 6px;
+  border: 1px dashed var(--line); background: var(--surface); opacity: 0.6;
+}
+.quem-esferas li strong { font-family: var(--display); color: var(--esf); }
+.quem-esferas li small { color: var(--muted); font-size: 13px; line-height: 1.3; }
+.quem-esferas li.ativa { opacity: 1; border: 2px solid var(--esf); box-shadow: 0 0 0 3px var(--surface); }
+@media (max-width: 520px) {
+  .quem-esferas li small { display: none; }
+}

@@ -11,6 +11,7 @@ import LegendaCores from "@/components/LegendaCores";
 import ModeloMensagem from "@/components/ModeloMensagem";
 import MotivosTransparencia from "@/components/MotivosTransparencia";
 import PautaPlenario from "@/components/PautaPlenario";
+import QuemResolve from "@/components/QuemResolve";
 import { buscarPagina, listarPaginas, type Parte } from "@/lib/conteudo";
 import { formatarData } from "@/lib/fontes";
 import { carregarPauta } from "@/lib/pauta";
@@ -26,6 +27,7 @@ const COMPONENTES: Record<string, () => ReactNode> = {
   "canais-contato": () => <CanaisContato />,
   "motivos-transparencia": () => <MotivosTransparencia />,
   "calendario-politico": () => <CalendarioPolitico hojeBuild={new Date().toISOString().slice(0, 10)} />,
+  "quem-resolve": () => <QuemResolve />,
   "pauta-plenario": () => {
     const { sessoes, coletadoEm } = carregarPauta();
     return <PautaPlenario sessoes={sessoes} coletadoEm={coletadoEm} hojeBuild={new Date().toISOString().slice(0, 10)} />;
