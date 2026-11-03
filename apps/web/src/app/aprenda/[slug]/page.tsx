@@ -8,6 +8,7 @@ import FluxoTramitacao from "@/components/FluxoTramitacao";
 import FreiosContrapesos from "@/components/FreiosContrapesos";
 import LegendaCores from "@/components/LegendaCores";
 import ModeloMensagem from "@/components/ModeloMensagem";
+import MotivosTransparencia from "@/components/MotivosTransparencia";
 import PautaPlenario from "@/components/PautaPlenario";
 import { buscarPagina, listarPaginas, type Parte } from "@/lib/conteudo";
 import { formatarData } from "@/lib/fontes";
@@ -21,6 +22,7 @@ const COMPONENTES: Record<string, () => ReactNode> = {
   "fluxo-tramitacao": () => <FluxoTramitacao />,
   "freios-contrapesos": () => <FreiosContrapesos />,
   "modelo-mensagem": () => <ModeloMensagem />,
+  "motivos-transparencia": () => <MotivosTransparencia />,
   "calendario-politico": () => <CalendarioPolitico hojeBuild={new Date().toISOString().slice(0, 10)} />,
   "pauta-plenario": () => {
     const { sessoes, coletadoEm } = carregarPauta();

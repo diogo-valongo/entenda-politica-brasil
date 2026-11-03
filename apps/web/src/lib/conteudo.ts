@@ -8,7 +8,7 @@ import { classeDoTermo, marcarEntidades, type ClasseEntidade } from "@/lib/entid
 const PASTA = path.resolve(process.cwd(), "../../content/aprenda");
 
 /** Componentes interativos que o Markdown pode chamar com `<!-- componente:nome -->`. */
-export const COMPONENTES = ["fluxo-tramitacao", "freios-contrapesos", "modelo-mensagem", "calendario-politico", "pauta-plenario"] as const;
+export const COMPONENTES = ["fluxo-tramitacao", "freios-contrapesos", "modelo-mensagem", "calendario-politico", "pauta-plenario", "motivos-transparencia"] as const;
 
 /** Um pedaço do corpo: HTML vindo do Markdown ou um componente interativo marcado no texto. */
 export type Parte = { html: string } | { componente: string };
@@ -73,9 +73,14 @@ export function separarPartes(html: string): Parte[] {
     .filter((p) => !("html" in p) || p.html.trim() !== "");
 }
 
-/** Parágrafos que começam com "Como o site lida:" viram uma nota destacada. */
-function destacarNotas(html: string): string {
-  return html.replace(/<p><strong>(Como o site lida:)<\/strong>/g, '<p class="nota-site"><strong>$1</strong>');
+/**
+ * Parágrafos que começam com "Como o site lida:" ou "O que você pode fazer:" viram notas
+ * destacadas, cada uma com a sua cor.
+ */
+export function destacarNotas(html: string): string {
+  return html
+    .replace(/<p><strong>(Como o site lida:)<\/strong>/g, '<p class="nota-site"><strong>$1</strong>')
+    .replace(/<p><strong>(O que você pode fazer:)<\/strong>/g, '<p class="nota-cidadao"><strong>$1</strong>');
 }
 
 /** Divide o HTML nos títulos de nível 2, que viram seções com âncora. */
