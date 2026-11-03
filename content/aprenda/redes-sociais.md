@@ -2,7 +2,7 @@
 titulo: Redes sociais são ferramenta política?
 secao: aprenda
 cor: cidadao
-ordem: 7
+ordem: 6
 resumo: O que a mobilização nas redes consegue fazer, onde ela falha, como a desinformação entra no caminho e o que distingue uma campanha que muda decisões de uma que só faz barulho.
 status: rascunho
 revisado_em: 2026-11-03

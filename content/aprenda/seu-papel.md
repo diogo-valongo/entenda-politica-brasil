@@ -3,7 +3,7 @@ titulo: Seu papel como cidadão
 secao: aprenda
 cor: cidadao
 destaque: sim
-ordem: 3
+ordem: 0
 resumo: Os canais oficiais para opinar, pedir informação e denunciar, órgão por órgão, quando cada um faz diferença e os direitos que garantem sua participação.
 status: rascunho
 revisado_em: 2026-11-03

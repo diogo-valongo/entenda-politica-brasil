@@ -20,6 +20,16 @@ describe("conteúdo de Aprenda", () => {
     expect(paginas.map((p) => p.ordem)).toEqual([...paginas.map((p) => p.ordem)].sort((a, b) => a - b));
   });
 
+  it("numera a trilha sem buracos e deixa a página em destaque fora dela", () => {
+    const paginas = listarPaginas();
+    const destaques = paginas.filter((p) => p.destaque);
+    expect(destaques.map((p) => p.slug)).toEqual(["seu-papel"]);
+    expect(destaques[0].numero).toBeNull();
+    expect(paginas[0].slug).toBe("seu-papel");
+    const trilha = paginas.filter((p) => !p.destaque);
+    expect(trilha.map((p) => p.numero)).toEqual(trilha.map((_, i) => i + 1));
+  });
+
   it("separa seções numeradas e componentes", () => {
     const { introducao, secoes } = separarSecoes(
       "<p>Oi</p><h2>1. Sigilo além do necessário</h2><p>a</p><!-- componente:fluxo-tramitacao --><p>b</p><h2>Legislativo</h2>",

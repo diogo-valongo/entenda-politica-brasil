@@ -47,6 +47,11 @@ export interface Pagina {
   cor: string;
   /** Página em destaque no índice, num cartão maior. */
   destaque: boolean;
+  /**
+   * Posição na trilha numerada (1, 2, 3...). A página em destaque fica fora da
+   * trilha, porque é a porta de entrada, e não tem número.
+   */
+  numero: number | null;
   minutos: number;
   html: string;
   introducao: Parte[];
@@ -119,7 +124,7 @@ export function renderizar(markdown: string): { html: string; classes: ClasseEnt
 }
 
 export function listarPaginas(): Pagina[] {
-  return readdirSync(PASTA)
+  const paginas = readdirSync(PASTA)
     .filter((f) => f.endsWith(".md"))
     .map((arquivo) => {
       const { dados, corpo } = separarFrontmatter(readFileSync(path.join(PASTA, arquivo), "utf-8"));
@@ -142,6 +147,13 @@ export function listarPaginas(): Pagina[] {
       };
     })
     .sort((a, b) => a.ordem - b.ordem);
+  let n = 0;
+  return paginas.map((p) => ({ ...p, numero: p.destaque ? null : ++n }));
+}
+
+/** Número com dois dígitos, como aparece nos cartões e no topo da página. */
+export function formatarNumero(numero: number): string {
+  return String(numero).padStart(2, "0");
 }
 
 export function buscarPagina(slug: string): Pagina | undefined {
