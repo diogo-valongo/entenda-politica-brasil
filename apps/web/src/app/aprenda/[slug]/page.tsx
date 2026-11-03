@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import CalendarioPolitico from "@/components/CalendarioPolitico";
+import CanaisContato from "@/components/CanaisContato";
 import FluxoTramitacao from "@/components/FluxoTramitacao";
 import FreiosContrapesos from "@/components/FreiosContrapesos";
 import LegendaCores from "@/components/LegendaCores";
@@ -21,6 +22,7 @@ const COMPONENTES: Record<string, () => ReactNode> = {
   "fluxo-tramitacao": () => <FluxoTramitacao />,
   "freios-contrapesos": () => <FreiosContrapesos />,
   "modelo-mensagem": () => <ModeloMensagem />,
+  "canais-contato": () => <CanaisContato />,
   "calendario-politico": () => <CalendarioPolitico hojeBuild={new Date().toISOString().slice(0, 10)} />,
   "pauta-plenario": () => {
     const { sessoes, coletadoEm } = carregarPauta();

@@ -298,7 +298,7 @@ export function BancadaFederal({ bancada, uf }: { bancada: Parlamentar[]; uf: st
 export function CanaisEstado({ orgaos }: { orgaos: OrgaoCanais[] }) {
   if (orgaos.length === 0) return null;
   return (
-    <ul className="canais">
+    <ul className="canais-estado">
       {orgaos.map((o) => (
         <li key={o.orgao} className={`cartao ent-borda ent-${o.classe}`}>
           <h3>{o.orgao}</h3>
