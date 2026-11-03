@@ -71,6 +71,10 @@ jobs:
           # O TSE também é um extra: se demorar ou falhar, o site sai sem a trajetória.
           timeout 20m epb coletar-tse --saida dados/normalizado \
             || echo "::warning title=TSE::coleta do TSE falhou ou passou de 20 min; perfis saem sem trajetória, bens e sanções"
+          # A página do RJ (Alerj e eleições no estado) também é um extra.
+          epb coletar-estado rj --cache cache/tse --saida dados/normalizado \
+            || echo "::warning title=Estado RJ::coleta do RJ falhou; a página do estado sai sem a Alerj e as eleições"
+          [ -f dados/normalizado/estado-rj.json ] && python -c "import json; e=json.load(open('dados/normalizado/estado-rj.json')); a=e.get('assembleia') or {}; d=a.get('deputados',[]); print('::notice title=Estado RJ::', len(d), 'deputados na Alerj,', sum(1 for x in d if x.get('email')), 'com e-mail;', [(x['ano'], len(x['candidaturas'])) for x in e['eleicoes']], 'eleitos; erros:', e.get('erros'))" || true
           # A pauta é um extra do calendário: se as duas Casas falharem, o site sai sem ela.
           epb coletar-pauta --dias 14 --bruto dados/bruto --saida dados/normalizado \
             || echo "::warning title=Pauta::coleta da pauta falhou; o calendário sai só com as datas fixas"

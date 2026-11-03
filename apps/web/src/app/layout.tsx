@@ -39,6 +39,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <nav className="nav" aria-label="Seções">
               <Link href="/aprenda/">Aprenda</Link>
               <Link href="/mapa/">Mapa do poder</Link>
+              <Link href="/estado/">Estados</Link>
               <Link href="/projetos/">Projetos</Link>
               <Link href="/metodologia/">Metodologia</Link>
             </nav>

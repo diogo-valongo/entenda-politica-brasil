@@ -633,3 +633,53 @@ a.trilha-cartao:hover .trilha-num { color: var(--accent); }
 .pix-copia code { font-family: var(--mono); font-size: 12.5px; word-break: break-all; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
 .pix-copia .botao { justify-self: start; }
 .rodape .apoio a { color: var(--muted); }
+
+/* Páginas dos estados */
+.estado .texto { max-width: 78ch; }
+.resumo-estado, .canais, .grade-estados { list-style: none; padding: 0; display: grid; gap: 12px; margin: 20px 0; }
+.resumo-estado { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.resumo-estado li, .canais > li, .grade-estados li { max-width: none; }
+.resumo-estado .cartao, .poderes-estado .cartao { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; }
+.resumo-estado strong { font-family: var(--display); font-size: 1.1rem; line-height: 1.2; }
+.resumo-estado span:not(.meta), .resumo-estado a { font-size: 15px; }
+.poderes-estado { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0 20px; }
+.poderes-estado strong { font-family: var(--display); font-size: 1.05rem; }
+.poderes-estado p { margin: 4px 0 0; font-size: 15.5px; }
+.estado .cartao.ent-borda { border-left: 4px solid var(--ent); }
+
+.linha-tempo { list-style: none; padding: 0; margin: 20px 0; border-left: 2px solid var(--line); }
+.linha-tempo li { position: relative; padding: 0 0 18px 22px; max-width: 68ch; }
+.linha-tempo li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ent-executivo); }
+.linha-tempo time { display: block; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ent-executivo); }
+.linha-tempo p { margin: 2px 0 0; }
+
+.sem-dados { background: var(--warn-soft); color: var(--ink); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.lista-mesa { list-style: none; padding: 0; display: grid; gap: 4px; }
+.lista-mesa .meta { display: inline-block; min-width: 13ch; }
+
+.eleitos-topo { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.eleitos-topo .cartao strong { font-family: var(--display); font-size: 1.3rem; }
+.grade-eleitos { display: grid; gap: 12px 24px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.eleitos h3 { margin: 12px 0 6px; font-size: 1rem; }
+.eleitos ul { list-style: none; padding: 0; margin: 0; columns: 1; font-size: 15px; }
+.eleitos li { padding: 2px 0; border-bottom: 1px dashed var(--line); }
+
+.canais { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.canais > li.cartao { padding: 16px 18px; }
+.canais h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.canais > li > p { font-size: 15px; margin: 0 0 10px; }
+.canais ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.canais ul li { font-size: 15.5px; line-height: 1.35; }
+.canais a { font-weight: 600; }
+.tipo-canal { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.tipo-canal.tipo-informacao { color: var(--ent-controle); }
+.tipo-canal.tipo-denuncia { color: var(--ent-judiciario); }
+.tipo-canal.tipo-ouvidoria { color: var(--ent-executivo); }
+
+.grade-estados { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grade-estados .cartao { display: grid; gap: 6px; height: 100%; }
+.cartao.em-breve { opacity: 0.6; border-style: dashed; }
+details.eleitos { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+details.eleitos summary { cursor: pointer; }
+details.eleitos ul { columns: 3 200px; margin-top: 10px; }
+.eleitos-partidos { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }

@@ -112,8 +112,13 @@ def main(saida: Path) -> None:
         ext = "json" if "json" in tipo else "xml" if "xml" in tipo else "html"
         (saida / f"{nome}.{ext}").write_bytes(r.content[:3_000_000])
         texto = r.text
-        item = {"nome": nome, "url": str(r.url), "status": r.status_code, "tipo": tipo,
-                "bytes": len(r.content)}
+        item = {
+            "nome": nome,
+            "url": str(r.url),
+            "status": r.status_code,
+            "tipo": tipo,
+            "bytes": len(r.content),
+        }
         if guardar_links and ext == "html":
             ls = links(texto, str(r.url))
             item["links"] = len(ls)
@@ -173,17 +178,34 @@ def capturar_tse(http: httpx.Client, saida: Path, indice: list[dict]) -> None:
             texto = z.read(alvo).decode("latin-1")
         linhas = list(csv.DictReader(io.StringIO(texto), delimiter=";"))
         item["linhas_rj"] = len(linhas)
-        rel = [l for l in linhas if l.get("DS_CARGO", "").upper() in cargos]
-        resultados = Counter((l["DS_CARGO"], l.get("NR_TURNO"), l.get("DS_SIT_TOT_TURNO")) for l in rel)
+        rel = [x for x in linhas if x.get("DS_CARGO", "").upper() in cargos]
+        resultados = Counter(
+            (linha["DS_CARGO"], linha.get("NR_TURNO"), linha.get("DS_SIT_TOT_TURNO"))
+            for linha in rel
+        )
         eleitos = [
-            {k: l.get(k) for k in (
-                "NR_TURNO", "DS_CARGO", "NM_URNA_CANDIDATO", "NM_CANDIDATO", "SG_PARTIDO",
-                "NR_CANDIDATO", "DS_SIT_TOT_TURNO", "SQ_CANDIDATO", "NR_TITULO_ELEITORAL_CANDIDATO",
-                "DT_NASCIMENTO", "DS_SITUACAO_CANDIDATURA", "DS_DETALHE_SITUACAO_CAND",
-            )}
-            for l in rel
-            if (l.get("DS_SIT_TOT_TURNO") or "").upper().startswith(("ELEITO", "2º TURNO", "SEGUNDO"))
-            or l["DS_CARGO"].upper() in ("GOVERNADOR", "VICE-GOVERNADOR")
+            {
+                k: linha.get(k)
+                for k in (
+                    "NR_TURNO",
+                    "DS_CARGO",
+                    "NM_URNA_CANDIDATO",
+                    "NM_CANDIDATO",
+                    "SG_PARTIDO",
+                    "NR_CANDIDATO",
+                    "DS_SIT_TOT_TURNO",
+                    "SQ_CANDIDATO",
+                    "NR_TITULO_ELEITORAL_CANDIDATO",
+                    "DT_NASCIMENTO",
+                    "DS_SITUACAO_CANDIDATURA",
+                    "DS_DETALHE_SITUACAO_CAND",
+                )
+            }
+            for linha in rel
+            if (linha.get("DS_SIT_TOT_TURNO") or "")
+            .upper()
+            .startswith(("ELEITO", "2º TURNO", "SEGUNDO"))
+            or linha["DS_CARGO"].upper() in ("GOVERNADOR", "VICE-GOVERNADOR")
         ]
         (saida / f"tse_{ano}_rj.json").write_text(
             json.dumps(
