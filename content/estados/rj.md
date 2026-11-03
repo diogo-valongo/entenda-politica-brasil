@@ -90,6 +90,12 @@ Os órgãos que deveriam vigiar também foram atingidos. Em 2017, cinco dos sete
 
 **Como o site lida:** mostramos a data de cada coleta e o link para a página oficial de onde o dado saiu. Quando um dado não pôde ser lido, a página diz isso, em vez de esconder a lacuna.
 
+## E a sua cidade?
+
+O Rio de Janeiro tem 92 municípios, e cada um tem prefeito e Câmara de Vereadores próprios. Buraco na rua, posto de saúde, creche, coleta de lixo, ônibus municipal e IPTU são assunto da prefeitura, não do governo do estado. Na capital, quem confere as contas é o Tribunal de Contas do Município (TCM-Rio); nas outras 91 cidades, é o TCE-RJ.
+
+<!-- componente:prefeituras -->
+
 ## Como acompanhar e cobrar no Rio
 
 Cada órgão tem seus próprios canais. Para pedir um documento ou um dado que não está publicado, use o pedido de acesso à informação: ele tem prazo legal de resposta, de 20 dias prorrogáveis por mais 10. Para reclamar de um serviço, use a ouvidoria. Para denunciar uma irregularidade, procure o Ministério Público ou o Tribunal de Contas.

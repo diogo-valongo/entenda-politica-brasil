@@ -11,7 +11,7 @@ const PASTA = path.resolve(process.cwd(), "../../content/aprenda");
 export const COMPONENTES = ["fluxo-tramitacao", "freios-contrapesos", "modelo-mensagem", "canais-contato", "calendario-politico", "pauta-plenario"] as const;
 
 /** Componentes das páginas de estado (content/estados). */
-export const COMPONENTES_ESTADO = ["resumo-estado", "governo-estado", "alerj", "eleicao-estado", "bancada-federal", "canais-estado"] as const;
+export const COMPONENTES_ESTADO = ["resumo-estado", "governo-estado", "alerj", "eleicao-estado", "bancada-federal", "prefeituras", "canais-estado"] as const;
 
 /** Um pedaço do corpo: HTML vindo do Markdown ou um componente interativo marcado no texto. */
 export type Parte = { html: string } | { componente: string };

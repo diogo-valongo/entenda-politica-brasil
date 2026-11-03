@@ -84,6 +84,8 @@ const TERMOS: Record<string, ClasseEntidade> = {
   "Tribunal de Contas da União": "controle",
   "Tribunal de Contas": "controle",
   "Tribunal de Contas do Estado": "controle",
+  "Tribunal de Contas do Município": "controle",
+  "TCM-Rio": "controle",
   "TCE-RJ": "controle",
   "MP-RJ": "controle",
   TCU: "controle",

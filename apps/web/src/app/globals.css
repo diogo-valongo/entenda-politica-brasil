@@ -743,3 +743,5 @@ details.eleitos ul { columns: 3 200px; margin-top: 10px; }
 
 .metodologia .nota-site { margin: 16px 0 0; }
 .metodologia .rolagem ol > li > strong:first-child { margin-bottom: 2px; }
+.ponte-aprenda { display: grid; gap: 4px; border-left: 4px solid var(--accent); margin: 12px 0; }
+.ponte-aprenda strong { font-family: var(--display); font-size: 1.1rem; }

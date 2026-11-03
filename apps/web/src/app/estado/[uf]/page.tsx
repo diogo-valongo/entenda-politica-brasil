@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { Alerj, BancadaFederal, CanaisEstado, EleicaoEstado, GovernoEstado, ResumoEstado } from "@/components/Estado";
+import { Alerj, BancadaFederal, CanaisEstado, EleicaoEstado, GovernoEstado, Prefeituras, ResumoEstado } from "@/components/Estado";
 import LegendaCores from "@/components/LegendaCores";
-import type { Parte } from "@/lib/conteudo";
+import { buscarPagina, type Parte } from "@/lib/conteudo";
 import { carregarBase } from "@/lib/dados";
 import { buscarEstado, carregarCanais, carregarDadosEstado, listarEstados } from "@/lib/estado";
 import { formatarData } from "@/lib/fontes";
@@ -35,6 +35,7 @@ export default async function PaginaEstado({ params }: Props) {
     alerj: () => <Alerj dados={dados} />,
     "eleicao-estado": () => <EleicaoEstado dados={dados} />,
     "bancada-federal": () => <BancadaFederal bancada={bancada} uf={estado.uf} />,
+    prefeituras: () => <Prefeituras pagina={buscarPagina("prefeituras")} />,
     "canais-estado": () => <CanaisEstado orgaos={carregarCanais(estado.uf)} />,
   };
 

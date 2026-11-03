@@ -317,3 +317,18 @@ export function CanaisEstado({ orgaos }: { orgaos: OrgaoCanais[] }) {
     </ul>
   );
 }
+
+/**
+ * Ponte para o texto geral sobre prefeituras na seção Aprenda. Enquanto a página
+ * content/aprenda/prefeituras.md não existir, o bloco não aparece.
+ */
+export function Prefeituras({ pagina }: { pagina: { slug: string; titulo: string; resumo: string } | undefined }) {
+  if (!pagina) return null;
+  return (
+    <Link href={`/aprenda/${pagina.slug}/`} className="cartao ponte-aprenda">
+      <span className="meta">Aprenda</span>
+      <strong>{pagina.titulo}</strong>
+      <p>{pagina.resumo}</p>
+    </Link>
+  );
+}
