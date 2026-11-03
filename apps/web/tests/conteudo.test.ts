@@ -38,3 +38,19 @@ describe("conteúdo de Aprenda", () => {
     for (const nome of usados) expect(COMPONENTES).toContain(nome);
   });
 });
+
+describe("página de transparência", () => {
+  it("o quadro dos sete motivos aponta para seções que existem, na mesma ordem", async () => {
+    const { MOTIVOS } = await import("@/lib/transparencia");
+    const pagina = listarPaginas().find((p) => p.slug === "transparencia-prejudicada");
+    const numeradas = pagina!.secoes.filter((s) => s.numero).map((s) => s.id);
+    expect(MOTIVOS.map((m) => m.id)).toEqual(numeradas);
+  });
+
+  it("destaca as notas do site e do cidadão", async () => {
+    const { destacarNotas } = await import("@/lib/conteudo");
+    expect(destacarNotas("<p><strong>O que você pode fazer:</strong> recorra.</p>")).toBe(
+      '<p class="nota-cidadao"><strong>O que você pode fazer:</strong> recorra.</p>',
+    );
+  });
+});
