@@ -49,7 +49,7 @@ Neste site, cada número tem um link para a fonte oficial de onde saiu. Esse é 
 As campanhas que mudam decisões costumam ter estas características:
 
 - **Um pedido claro e possível.** "Reabrir o posto de saúde do bairro" funciona melhor do que "melhorar a saúde".
-- **O destinatário certo.** Uma linha de ônibus municipal se resolve com a prefeitura e a Câmara Municipal, não com o presidente. Veja [quem resolve cada problema](/aprenda/municipio/#o-que-nao-e-com-a-prefeitura).
+- **O destinatário certo.** Uma linha de ônibus municipal se resolve com a prefeitura e a Câmara Municipal, não com o presidente. Veja [quem resolve cada problema](/aprenda/prefeituras/#o-que-nao-e-com-a-prefeitura).
 - **O momento certo.** A pressão pesa mais antes de uma votação, durante uma consulta pública ou na época do orçamento. O [calendário político](/aprenda/calendario-politico/) mostra quando.
 - **Um passo além da tela.** Pedir que as pessoas votem na enquete da Câmara, apoiem uma ideia no e-Cidadania, liguem para o gabinete, assinem um projeto de iniciativa popular ou compareçam a uma audiência. Esses registros são oficiais e contados.
 - **Fatos verificáveis.** Documentos, números com fonte e fotos com data dão credibilidade e protegem contra a acusação de que é boato.
@@ -65,4 +65,4 @@ Antes de entrar ou começar uma mobilização nas redes, vale se perguntar:
 - Estou tentando convencer quem pensa diferente ou só falando com quem já concorda?
 - A forma como estou cobrando respeita as pessoas envolvidas, inclusive quem discorda?
 
-Os canais oficiais para cada órgão estão em [Seu papel como cidadão](/aprenda/seu-papel/). Para causas da sua cidade, veja [Prefeitura e Câmara Municipal](/aprenda/municipio/).
+Os canais oficiais para cada órgão estão em [Seu papel como cidadão](/aprenda/seu-papel/). Para causas da sua cidade, veja [Prefeitura e Câmara Municipal](/aprenda/prefeituras/).
