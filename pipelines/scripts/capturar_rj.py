@@ -26,45 +26,55 @@ from epb.http import USER_AGENT
 TSE = "https://cdn.tse.jus.br/estatistica/sead/odsele"
 
 PAGINAS = {
-    # Alerj
-    "alerj_inicio": "https://www.alerj.rj.gov.br/",
-    "alerj_deputados": "https://www.alerj.rj.gov.br/Deputados",
+    # Alerj: páginas confirmadas na primeira captura e as que faltavam
     "alerj_quem_sao": "https://www.alerj.rj.gov.br/Deputados/QuemSao",
-    "alerj_mesa": "https://www.alerj.rj.gov.br/MesaDiretora",
-    "alerj_comissoes": "https://www.alerj.rj.gov.br/Comissoes",
-    "alerj_transparencia": "https://www.alerj.rj.gov.br/Transparencia",
-    "alerj_dados_abertos": "https://www.alerj.rj.gov.br/DadosAbertos",
-    "alerj_ordem_dia": "https://www.alerj.rj.gov.br/OrdemDoDia",
-    "alerj_robots": "https://www.alerj.rj.gov.br/robots.txt",
-    "alerj_sitemap": "https://www.alerj.rj.gov.br/sitemap.xml",
-    "alerj_dadosabertos_sub": "https://dadosabertos.alerj.rj.gov.br/",
-    "alerj_scpro": "http://alerjln1.alerj.rj.gov.br/scpro2327.nsf/",
-    "alerj_scpro_leis": "http://alerjln1.alerj.rj.gov.br/scpro2327.nsf/Internet/LeiInt?OpenForm",
-    "alerj_scpro_view": "http://alerjln1.alerj.rj.gov.br/scpro2327.nsf/LeiInt?OpenView",
-    "alerj_ordem_lotus": "http://alerjln1.alerj.rj.gov.br/ordemdia.nsf/",
-    "alerj_contlei": "http://alerjln1.alerj.rj.gov.br/contlei.nsf/",
-    # Governo do estado
-    "gov_inicio": "https://www.rj.gov.br/",
-    "gov_secretarias": "https://www.rj.gov.br/secretarias",
-    "gov_governo": "https://www.rj.gov.br/governo",
-    "gov_governador": "https://www.rj.gov.br/governador",
-    "gov_sitemap": "https://www.rj.gov.br/sitemap.xml",
-    "gov_casacivil": "https://www.rj.gov.br/casacivil",
-    "gov_ioerj": "https://www.ioerj.com.br/",
-    # Transparência
-    "transp_portal": "https://www.transparencia.rj.gov.br/",
-    "transp_cge": "https://www.cge.rj.gov.br/",
-    "transp_dados_abertos": "https://www.dadosabertos.rj.gov.br/",
-    "transp_dados": "https://dados.rj.gov.br/",
-    "transp_fazenda": "https://www.fazenda.rj.gov.br/",
-    "transp_tce": "https://www.tcerj.tc.br/",
-    "transp_tce_dados": "https://dados.tcerj.tc.br/",
-    "transp_tce_api": "https://dados.tcerj.tc.br/api/v1/docs",
-    "transp_mprj": "https://www.mprj.mp.br/",
-    "transp_tjrj": "https://www.tjrj.jus.br/",
-    "transp_tre": "https://www.tre-rj.jus.br/",
-    "transp_ouvidoria": "https://www.ouvidoria.rj.gov.br/",
-    "transp_fala_br": "https://falabr.cgu.gov.br/",
+    "alerj_mesa": "https://www.alerj.rj.gov.br/Alerj/MesaDiretora",
+    "alerj_como_funciona": "https://www.alerj.rj.gov.br/Alerj/ComoFunciona",
+    "alerj_noticias": "https://www.alerj.rj.gov.br/Comunicacao/SalaDeImprensa/Noticias",
+    "alerj_linha_direta": "https://www.alerj.rj.gov.br/Deputados/LinhaDireta",
+    "alerj_disques": "https://www.alerj.rj.gov.br/Contatos/Disques",
+    "alerj_alo": "https://www.aloalerj.rj.gov.br/",
+    "alerj_transp_faq": "https://transparencia.alerj.rj.gov.br/faq",
+    "alerj_transp_formulario": "https://transparencia.alerj.rj.gov.br/section/report/88",
+    "alerj_transp_acompanhar": "https://transparencia.alerj.rj.gov.br/section/report/57",
+    "alerj_transp_subsidio": "https://transparencia.alerj.rj.gov.br/section/report/62",
+    "alerj_transp_presenca": "https://transparencia.alerj.rj.gov.br/section/report/17",
+    "alerj_transp_emendas": "https://transparencia.alerj.rj.gov.br/section/report/121",
+    "alerj_leis_200": "http://alerjln1.alerj.rj.gov.br/scpro2327.nsf/Internet/LeiInt?OpenForm&Start=1&Count=200",
+    "alerj_leis_menu": "http://alerjln1.alerj.rj.gov.br/scpro2327.nsf/a7b8ab02532459560325669f004af417?OpenNavigator",
+    "alerj_projeto": "http://alerjln1.alerj.rj.gov.br/scpro2327.nsf/18c1dd68f96be3e7832566ec0018d833/dee73a8fb27b7c6f03258e9f00736bf6?OpenDocument",
+    "alerj_ordem_dia": "http://www2.alerj.rj.gov.br/ordemdodia/Default.aspx",
+    "alerj_ordem_busca": "http://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=59",
+    "alerj_cpi": "http://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=62",
+    # Governo do estado: na primeira captura o https://www.rj.gov.br recusou a conexão
+    "gov_http": "http://www.rj.gov.br/",
+    "gov_sem_www": "https://rj.gov.br/",
+    "gov_transparencia": "https://www.rj.gov.br/transparencia/",
+    "gov_casacivil": "https://www.casacivil.rj.gov.br/",
+    "gov_ouvidoria": "https://ouvidoria.rj.gov.br/",
+    "gov_ouvidoria_geral": "https://www.ouvidoriageral.rj.gov.br/",
+    "gov_esic": "https://www.esic.rj.gov.br/",
+    "gov_esic2": "https://esic.rj.gov.br/",
+    "gov_transp_portal": "https://transparencia.rj.gov.br/",
+    "gov_transp_http": "http://www.transparencia.rj.gov.br/",
+    "gov_cge": "https://cge.rj.gov.br/",
+    "gov_ioerj_do": "http://www.ioerj.com.br/portal/modules/content/index.php?id=21",
+    # Controle e Justiça
+    "tce_inicio": "https://tcerj.tc.br/",
+    "tce_transparencia": "https://www.tcerj.tc.br/portalnovo/pagina/portal-da-transparencia-tce-rj",
+    "tce_ouvidoria": "https://www.tcerj.tc.br/portalnovo/pagina/ouvidoria",
+    "tce_openapi": "https://dados.tcerj.tc.br/api/v1/openapi.json",
+    "mprj_ouvidoria": "https://www.mprj.mp.br/comunicacao/ouvidoria",
+    "mprj_lai": "https://www.mprj.mp.br/comunicacao/ouvidoria/lei-de-acesso-a-informacao",
+    "mprj_sic": "https://www.mprj.mp.br/transparencia/servicos-de-informacao-ao-cidadao",
+    "mprj_transparencia": "http://transparencia.mprj.mp.br/",
+    "tjrj_inicio": "https://www.tjrj.jus.br/",
+    "tjrj_transparencia": "http://www.tjrj.jus.br/transparencia/",
+    "tjrj_ouvidoria": "https://www.tjrj.jus.br/web/guest/ouvidoria",
+    "dpge_inicio": "https://defensoria.rj.def.br/",
+    "dpge_ouvidoria": "https://defensoria.rj.def.br/ouvidoria",
+    "tre_inicio": "https://www.tre-rj.jus.br/",
+    "stf_inicio": "https://portal.stf.jus.br/",
 }
 
 LINK = re.compile(r"<a\b[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
@@ -115,26 +125,22 @@ def main(saida: Path) -> None:
 
     paginas = {nome: baixar(nome, url) for nome, url in PAGINAS.items()}
 
-    # Segue alguns links promissores achados nas páginas, para ver os perfis e as listas.
-    pistas = re.compile(
-        r"deputad|perfil|parlamentar|secretari|governador|projeto|proposi|ordem|pauta|"
-        r"dados.?abertos|transpar|lista|composi",
-        re.I,
-    )
+    # Notícias de pauta do Plenário e as outras visões do sistema de projetos.
     seguidos = 0
-    for nome, html in paginas.items():
-        if not html or seguidos >= 60:
+    for nome in ("alerj_noticias", "alerj_leis_menu", "alerj_cpi", "alerj_ordem_busca"):
+        html = paginas.get(nome)
+        if not html:
             continue
-        for link in links(html, PAGINAS[nome])[:400]:
-            alvo = link["url"]
-            if not alvo.startswith("http") or not pistas.search(alvo + " " + link["texto"]):
+        for link in links(html, PAGINAS[nome]):
+            alvo, texto = link["url"], link["texto"]
+            if not alvo.startswith("http") or seguidos >= 25:
                 continue
-            if any(alvo == i.get("url") for i in indice):
+            if nome == "alerj_noticias" and not re.search(r"pauta|plen", texto, re.I):
+                continue
+            if nome == "alerj_leis_menu" and "nsf" not in alvo:
                 continue
             seguidos += 1
             baixar(f"seg_{seguidos:02d}_{nome}", alvo)
-            if seguidos >= 60 or sum(1 for i in indice if i["nome"].endswith(nome)) > 6:
-                break
 
     capturar_tse(http, saida, indice)
     (saida / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=1))
