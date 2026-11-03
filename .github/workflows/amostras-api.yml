@@ -41,3 +41,27 @@ jobs:
           # Cópia por ramo: execuções de PRs diferentes não se sobrescrevem.
           ramo="amostras-$(echo "${{ github.head_ref || github.ref_name }}" | tr '/' '-')"
           git push -f "$remoto" "amostras-api:$ramo"
+
+  # Fontes do estado do Rio de Janeiro (Alerj, governo, transparência, TSE no RJ),
+  # num job separado e rápido, publicado em amostras-rj-<ramo>.
+  rj:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e pipelines
+      - run: python pipelines/scripts/capturar_rj.py "$RUNNER_TEMP/rj"
+      - name: Publicar no ramo amostras-rj-<ramo>
+        run: |
+          cd "$RUNNER_TEMP/rj"
+          git init -q -b amostras-rj
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Amostras do RJ capturadas em $(date -u +%FT%TZ)"
+          remoto="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          ramo="amostras-rj-$(echo "${{ github.head_ref || github.ref_name }}" | tr '/' '-')"
+          git push -f "$remoto" "amostras-rj:$ramo"
