@@ -12,6 +12,7 @@ describe("marcação de entidades", () => {
 
   it("não confunde a Câmara de Vereadores com a Câmara dos Deputados", () => {
     expect(marcarEntidades("<p>Câmara de Vereadores</p>").classes).toEqual(["legislativo"]);
+    expect(marcarEntidades("<p>a Câmara Municipal e os vereadores</p>").classes).toEqual(["legislativo"]);
   });
 
   it("transforma siglas de proposição em abbr", () => {

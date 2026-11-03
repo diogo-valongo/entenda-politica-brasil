@@ -8,7 +8,16 @@ import { classeDoTermo, marcarEntidades, type ClasseEntidade } from "@/lib/entid
 const PASTA = path.resolve(process.cwd(), "../../content/aprenda");
 
 /** Componentes interativos que o Markdown pode chamar com `<!-- componente:nome -->`. */
-export const COMPONENTES = ["fluxo-tramitacao", "freios-contrapesos", "modelo-mensagem", "canais-contato", "calendario-politico", "pauta-plenario", "motivos-transparencia"] as const;
+export const COMPONENTES = [
+  "fluxo-tramitacao",
+  "freios-contrapesos",
+  "modelo-mensagem",
+  "canais-contato",
+  "calendario-politico",
+  "pauta-plenario",
+  "motivos-transparencia",
+  "quem-resolve",
+] as const;
 
 /** Componentes das páginas de estado (content/estados). */
 export const COMPONENTES_ESTADO = ["resumo-estado", "governo-estado", "alerj", "eleicao-estado", "bancada-federal", "prefeituras", "canais-estado"] as const;
