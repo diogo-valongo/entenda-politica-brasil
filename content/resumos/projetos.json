@@ -1,6 +1,76 @@
 {
   "aviso": "Resumos gerados automaticamente pela API do Claude a partir dos textos oficiais. Gerados por epb resumir-projetos; corrija à mão quando preciso e mantenha o campo impressao.",
   "resumos": {
+    "MPV-1313-2025": {
+      "em_uma_frase": "Muda o nome do Auxílio Gás dos Brasileiros para Auxílio Gás do Povo e cria uma nova forma de ajuda: o botijão de gás de graça na revenda.",
+      "o_que_muda": [
+        "O auxílio passa a ter duas formas: dinheiro para a família ou botijão de gás grátis. Cada família só pode receber uma delas.",
+        "Na forma grátis, a família pega o botijão direto numa revenda autorizada. A quantidade depende do número de pessoas da família.",
+        "Para ter o botijão grátis, a família precisa estar no CadÚnico, com cadastro atualizado, e ter renda por pessoa de até meio salário mínimo.",
+        "O direito ao botijão grátis vale por até seis meses. O que não for usado num período não passa para o seguinte.",
+        "Na forma em dinheiro, o pagamento vai de preferência para a mulher responsável pela família, com prioridade a vítimas de violência doméstica com medida protetiva."
+      ],
+      "quem_e_afetado": "Famílias de baixa renda do CadÚnico, revendas de gás que aderirem ao programa e grandes distribuidoras de gás, que devem garantir o botijão grátis onde faltar revenda participante.",
+      "termos": [
+        {
+          "termo": "Medida provisória",
+          "explicacao": "Regra criada pelo presidente que vale na hora, mas o Congresso precisa aprovar depois para continuar valendo."
+        },
+        {
+          "termo": "CadÚnico",
+          "explicacao": "Cadastro do governo federal com as famílias de baixa renda, usado para escolher quem recebe programas sociais."
+        },
+        {
+          "termo": "GLP",
+          "explicacao": "Gás liquefeito de petróleo, o gás de cozinha que vem no botijão."
+        },
+        {
+          "termo": "Renda per capita",
+          "explicacao": "Renda por pessoa: tudo o que a família ganha no mês dividido pelo número de moradores."
+        }
+      ],
+      "ementa": "Altera a Lei nº 14.237, de 19 de novembro de 2021, para modificar a denominação do Auxílio Gás dos Brasileiros para Auxílio Gás do Povo e criar nova modalidade de operacionalização do auxílio.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055033",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "73fdce2fe7900bb9"
+    },
+    "MPV-1317-2025": {
+      "em_uma_frase": "Transforma a Autoridade Nacional de Proteção de Dados (ANPD) em agência reguladora com autonomia e cria uma carreira própria de servidores para fiscalizar o uso de dados pessoais.",
+      "o_que_muda": [
+        "A ANPD vira agência reguladora ligada ao Ministério da Justiça. Ela terá autonomia técnica, administrativa e financeira, além de procuradoria e auditoria próprias.",
+        "Cria 200 vagas de Especialista em Regulação de Proteção de Dados, de nível superior. Em 2025, o salário inicial é R$ 16.413,35.",
+        "O concurso para o novo cargo terá curso de formação obrigatório. Os aprovados poderão interditar locais, apreender bens e pedir ajuda da polícia.",
+        "Transforma 797 cargos vagos de Agente Administrativo nos novos cargos, sem aumento de gasto. Também cria mais 26 cargos de chefia na ANPD.",
+        "Os diretores atuais terminam seus mandatos. A nova agência fica com os bens, documentos, direitos, dívidas e processos da antiga Autoridade."
+      ],
+      "quem_e_afetado": "Servidores da ANPD, candidatos a concurso e empresas e órgãos que usam dados pessoais, que passam a ser fiscalizados pela nova agência.",
+      "termos": [
+        {
+          "termo": "Medida provisória",
+          "explicacao": "Norma do Presidente que vale como lei na hora, mas precisa ser aprovada pelo Congresso para continuar valendo."
+        },
+        {
+          "termo": "Agência reguladora",
+          "explicacao": "Órgão público com autonomia que cria regras para um setor e fiscaliza se elas são cumpridas."
+        },
+        {
+          "termo": "Autarquia",
+          "explicacao": "Órgão público com orçamento, bens e administração próprios, separado dos ministérios, mas ligado a um deles."
+        },
+        {
+          "termo": "Cargo em comissão",
+          "explicacao": "Cargo de chefia ou de confiança, preenchido por indicação e não por concurso."
+        }
+      ],
+      "ementa": "Altera a Lei nº 13.709, de 14 de agosto de 2018, para tratar da Agência Nacional de Proteção de Dados, a Lei nº 10.871, de 20 de maio de 2004, para criar a Carreira de Regulação e Fiscalização de Proteção de Dados, transforma cargos no âmbito do Poder Executivo federal, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055040",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "c2416429dd15558c"
+    },
     "MPV-1323-2025": {
       "em_uma_frase": "Muda as regras do seguro-defeso, pago ao pescador artesanal quando a pesca é proibida. O pedido passa ao Ministério do Trabalho e o controle contra fraudes aumenta.",
       "o_que_muda": [
@@ -276,6 +346,39 @@
       "gerado_em": "2026-11-02",
       "impressao": "b2b25dafa167e5bb"
     },
+    "PEC-22-2025": {
+      "em_uma_frase": "A proposta muda a Constituição para criar uma política nacional de apoio ao trabalho de quem transporta cargas ou pessoas pelas estradas como profissão.",
+      "o_que_muda": [
+        "Coloca na Constituição uma regra nova, o artigo 139 do ADCT.",
+        "Cria a Política Nacional de Apoio à Atividade de Transporte Rodoviário Profissional.",
+        "A ementa não explica quais apoios, regras ou prazos essa política terá."
+      ],
+      "quem_e_afetado": "Pessoas que trabalham com transporte profissional nas estradas, como os motoristas. O texto recebido não detalha quem exatamente entra na política.",
+      "termos": [
+        {
+          "termo": "PEC",
+          "explicacao": "Proposta de Emenda à Constituição. É um projeto que muda a Constituição, a lei mais importante do país."
+        },
+        {
+          "termo": "ADCT",
+          "explicacao": "Parte da Constituição com regras de transição ou temporárias, chamada Ato das Disposições Constitucionais Transitórias."
+        },
+        {
+          "termo": "Política nacional",
+          "explicacao": "Conjunto de ações e metas do governo sobre um tema, que vale para todo o país."
+        },
+        {
+          "termo": "Transporte rodoviário",
+          "explicacao": "Transporte de cargas ou de pessoas feito por estradas, com caminhões, ônibus e outros veículos."
+        }
+      ],
+      "ementa": "Acrescenta o art. 139 ao Ato das Disposições Constitucionais Transitórias (ADCT), para instituir a Política Nacional de Apoio à Atividade de Transporte Rodoviário Profissional.",
+      "base": "ementa",
+      "url_texto": null,
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "b780e03f4a4ababf"
+    },
     "PEC-221-2019": {
       "em_uma_frase": "A proposta muda a Constituição para baixar o limite da jornada normal de trabalho para 36 horas por semana. A mudança começaria a valer 10 anos depois de aprovada.",
       "o_que_muda": [
@@ -520,6 +623,41 @@
       "gerado_em": "2026-10-27",
       "impressao": "40a0b418605dfcb4"
     },
+    "PL-1743-2024": {
+      "em_uma_frase": "Muda o Estatuto da Advocacia para mudar o nome de um cargo na direção nacional da OAB, criar dois cargos de diretor e permitir diretorias temporárias nas OABs estaduais.",
+      "o_que_muda": [
+        "O cargo de Secretário-Geral Adjunto na direção nacional da OAB passa a se chamar Corregedor-Geral.",
+        "A direção nacional da OAB ganha dois cargos novos: Diretor Administrativo e Diretor Executivo.",
+        "A direção nacional passa a ter sete cargos: presidente, vice, secretário-geral, corregedor-geral, tesoureiro, diretor administrativo e diretor executivo.",
+        "As seções estaduais da OAB podem, se quiserem, criar diretorias temporárias, cada uma voltada para um tema.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "A OAB, que é a entidade dos advogados: sua direção nacional e suas seções nos estados. Os advogados podem sentir a mudança no funcionamento da entidade.",
+      "termos": [
+        {
+          "termo": "Estatuto da Advocacia",
+          "explicacao": "Lei de 1994 que traz as regras da profissão de advogado e do funcionamento da OAB."
+        },
+        {
+          "termo": "Conselho Federal da OAB",
+          "explicacao": "Órgão nacional que comanda a OAB e representa os advogados de todo o Brasil."
+        },
+        {
+          "termo": "Conselho Seccional",
+          "explicacao": "Parte da OAB que funciona em cada estado e no Distrito Federal."
+        },
+        {
+          "termo": "Corregedor-Geral",
+          "explicacao": "Pessoa que fiscaliza o trabalho dentro da entidade e verifica se as regras estão sendo seguidas."
+        }
+      ],
+      "ementa": "Altera o artigo 55 da Lei nº 8.906, de 4 de julho de 1994 - que dispõe sobre o Estatuto da Advocacia e a Ordem dos Advogados do Brasil - OAB, para fins de alterar a nomenclatura da Secretaria-Geral Adjunta, bem como a composição da Diretoria do Conselho Federal da OAB, e acrescenta o parágrafo único ao artigo 57.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2421784",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "c3b27ce785c23c34"
+    },
     "PL-1769-2019": {
       "em_uma_frase": "Define o que pode ser chamado de chocolate e de outros produtos de cacau. Também fixa a quantidade mínima de cacau e cria regras para os rótulos.",
       "o_que_muda": [
@@ -694,6 +832,75 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
       "impressao": "dcc26c3002882308"
+    },
+    "PL-2162-2023": {
+      "em_uma_frase": "Perdoa crimes e punições de quem participou ou apoiou manifestações políticas ou eleitorais entre 30 de outubro de 2022 e o dia em que a lei começar a valer.",
+      "o_que_muda": [
+        "Quem participou dos protestos ou os apoiou com doações, serviços, ajuda na organização ou posts em redes sociais deixa de ser punido.",
+        "Perdem efeito as decisões da Justiça que limitavam a fala política dessas pessoas na imprensa e nas redes sociais.",
+        "As multas da Justiça Eleitoral ou da Justiça comum ligadas a esses atos também são perdoadas, para pessoas e empresas.",
+        "Não há perdão para tortura, tráfico, terrorismo, crimes hediondos, crimes contra a vida, lesão corporal, dano a bens, incêndio e explosão.",
+        "Também ficam de fora as doações em dinheiro acima de R$ 40 mil e as faltas disciplinares de servidores e agentes de segurança."
+      ],
+      "quem_e_afetado": "Pessoas e empresas que participaram de manifestações políticas ou eleitorais desde 30 de outubro de 2022, ou que as apoiaram. Segundo o autor, isso inclui os presos pelos atos de 8 de janeiro.",
+      "termos": [
+        {
+          "termo": "Anistia",
+          "explicacao": "Perdão dado por lei. Apaga o crime e a punição de um grupo de pessoas."
+        },
+        {
+          "termo": "Crime hediondo",
+          "explicacao": "Crime considerado muito grave pela lei, como estupro e latrocínio. Tem regras mais duras."
+        },
+        {
+          "termo": "Medida cautelar ou liminar",
+          "explicacao": "Decisão rápida e provisória da Justiça, tomada antes do fim do processo."
+        },
+        {
+          "termo": "Infração disciplinar",
+          "explicacao": "Falta cometida por um servidor público no trabalho. É punida pelo próprio órgão onde ele trabalha."
+        }
+      ],
+      "ementa": "Concede anistia aos participantes das manifestações reivindicatórias de motivação política ocorridas entre o dia 30 de outubro de 2022 e o dia de entrada em vigor desta Lei, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2264284",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "54c267b3235c1268"
+    },
+    "PL-2234-2022": {
+      "em_uma_frase": "A proposta cria regras para explorar jogos e apostas em todo o Brasil e tira da lei trechos que hoje proíbem ou punem essas atividades.",
+      "o_que_muda": [
+        "Cria regras sobre como jogos e apostas podem funcionar em todo o país.",
+        "Muda a lei sobre as atividades com cavalos, que inclui as apostas em corridas de cavalos (Lei nº 7.291, de 1984).",
+        "Cancela o decreto de 1946 que proibiu os jogos de azar no Brasil.",
+        "Cancela partes da Lei das Contravenções Penais e do Código Civil. A ementa não diz quais partes são."
+      ],
+      "quem_e_afetado": "O texto não deixa claro quem é afetado. A ementa fala apenas da exploração de jogos e apostas em todo o país.",
+      "termos": [
+        {
+          "termo": "Ementa",
+          "explicacao": "Resumo oficial curto que aparece no começo de uma proposta de lei."
+        },
+        {
+          "termo": "Revogar",
+          "explicacao": "Cancelar uma lei ou parte dela, que deixa de valer."
+        },
+        {
+          "termo": "Decreto-Lei",
+          "explicacao": "Norma antiga com força de lei, feita pelo presidente sem votação no Congresso."
+        },
+        {
+          "termo": "Lei das Contravenções Penais",
+          "explicacao": "Lei de 1941 que lista infrações mais leves que crimes e as punições para cada uma."
+        }
+      ],
+      "ementa": "Dispõe sobre a exploração de jogos e apostas em todo o território nacional; altera a Lei nº 7.291, de 19 de dezembro de 1984; e revoga o Decreto-Lei nº 9.215, de 30 de abril de 1946, e dispositivos do Decreto-Lei nº 3.688, de 3 de outubro de 1941 (Lei das Contravenções Penais), e da Lei nº 10.406, de 19 de janeiro de 2002 (Código Civil).",
+      "base": "ementa",
+      "url_texto": null,
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "d63c1becb67c7e2a"
     },
     "PL-278-2026": {
       "em_uma_frase": "Cria o REDATA, que tira impostos da compra de equipamentos para datacenters em troca de contrapartidas. Também manda as multas do Estatuto Digital da Criança para um fundo.",
@@ -904,6 +1111,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
       "impressao": "866b2f697f8aa2a7"
+    },
+    "PL-3278-2021": {
+      "em_uma_frase": "Cria regras nacionais para o transporte público coletivo nas cidades. As regras tratam da passagem, do dinheiro que paga o serviço, dos contratos com empresas e dos direitos dos passageiros.",
+      "o_que_muda": [
+        "Separa o preço da passagem do valor pago à empresa. O pagamento à empresa depende do cumprimento de metas de qualidade previstas no contrato.",
+        "Gratuidades e descontos na passagem serão pagos com dinheiro público previsto em lei, não pelos outros passageiros. Os governos têm 5 anos para se adaptar.",
+        "Passageiros passam a ter direitos, como informação sobre linhas e horários, poder pagar em dinheiro, canais para denunciar assédio e discriminação e prioridade nas ruas.",
+        "Prevê cobranças sobre aplicativos de transporte, estacionamento e congestionamento. O dinheiro deve ir para o transporte coletivo, a pé e de bicicleta.",
+        "Veículos do transporte coletivo ficam livres de pedágio. Quem faz transporte ilegal de passageiros pode levar multa de até R$ 15 mil e perder o veículo se repetir."
+      ],
+      "quem_e_afetado": "Passageiros do transporte coletivo nas cidades, empresas que operam o serviço, prefeituras e governos estaduais. Também são afetados aplicativos de transporte e motoristas, que podem passar a pagar novas cobranças.",
+      "termos": [
+        {
+          "termo": "Subsídio",
+          "explicacao": "Dinheiro do governo usado para pagar parte do custo do serviço, para a passagem ficar mais barata."
+        },
+        {
+          "termo": "Receitas extratarifárias",
+          "explicacao": "Dinheiro para o transporte que não vem da passagem, como propaganda nos ônibus e aluguel de lojas em estações."
+        },
+        {
+          "termo": "Licitação",
+          "explicacao": "Disputa pública que o governo faz para escolher qual empresa vai prestar um serviço."
+        },
+        {
+          "termo": "Cide",
+          "explicacao": "Imposto federal cobrado sobre combustíveis. A proposta permite usar esse dinheiro para baratear passagens."
+        }
+      ],
+      "ementa": "Institui o marco legal do transporte público coletivo urbano e altera a Lei nº 10.257, de 10 de julho de 2001 (Estatuto da Cidade), a Lei nº 10.336, de 19 de dezembro de 2001, a Lei nº 10.636, de 30 de dezembro de 2002, e a Lei nº 12.587, de 3 de janeiro de 2012 (Lei de Mobilidade Urbana).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846546",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "4157dc762a4a6a9f"
     },
     "PL-364-2019": {
       "em_uma_frase": "Tira os Campos de Altitude da Lei da Mata Atlântica e cria uma lei própria com regras para usar e proteger essa vegetação de campo das serras.",
@@ -1599,6 +1841,76 @@
       "gerado_em": "2026-10-29",
       "impressao": "63090e3a72271484"
     },
+    "PL-6132-2025": {
+      "em_uma_frase": "Cria a Universidade Federal Indígena (Unind). Ela será uma universidade pública ligada ao Ministério da Educação, com sede em Brasília, voltada aos saberes, culturas e línguas indígenas.",
+      "o_que_muda": [
+        "A Unind pode ter campi em várias regiões do país. Ela só começa a funcionar se houver dinheiro reservado no orçamento federal.",
+        "Vai oferecer cursos superiores, pesquisa e extensão. Também vai valorizar os saberes, as culturas, as histórias e as línguas dos povos indígenas.",
+        "Pode fazer sua própria seleção de alunos, ouvindo as comunidades indígenas. A seleção precisa garantir uma parte mínima das vagas para candidatos indígenas.",
+        "O reitor e o vice-reitor precisam ser professores indígenas. No começo, o ministro da Educação escolhe os dois de forma temporária.",
+        "Professores e funcionários vão entrar por concurso público, com uma parte mínima das vagas para indígenas. Uma outra lei vai criar esses cargos."
+      ],
+      "quem_e_afetado": "Povos indígenas, pessoas que querem estudar na nova universidade e candidatos a professor ou funcionário dela.",
+      "termos": [
+        {
+          "termo": "Autarquia",
+          "explicacao": "Órgão público com administração e patrimônio próprios, mas ligado a um ministério do governo."
+        },
+        {
+          "termo": "Extensão universitária",
+          "explicacao": "Projetos em que a universidade leva conhecimento e serviços para a comunidade fora das salas de aula."
+        },
+        {
+          "termo": "Pro tempore",
+          "explicacao": "Expressão em latim que quer dizer \"por um tempo\". É um cargo provisório até a escolha definitiva."
+        },
+        {
+          "termo": "Estatuto",
+          "explicacao": "Conjunto de regras internas que define como a universidade se organiza e funciona."
+        }
+      ],
+      "ementa": "Cria a Universidade Federal Indígena.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058412",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "6210e1ed0b6d7d0a"
+    },
+    "PL-6133-2025": {
+      "em_uma_frase": "O governo federal propõe criar a Universidade Federal do Esporte, uma universidade pública com sede em Brasília, para formar profissionais e fazer pesquisas sobre esporte.",
+      "o_que_muda": [
+        "Cria a UFEsporte, ligada ao Ministério da Educação, com sede em Brasília. Ela pode abrir campi em outros estados aos poucos.",
+        "A universidade vai formar gestores do esporte e técnicos de atletas, com atenção ao esporte de alto nível e ao esporte para pessoas com deficiência.",
+        "Entre os objetivos estão incluir mulheres e pessoas negras e combater o machismo, o racismo e a violência no esporte.",
+        "O dinheiro virá do orçamento federal, de doações, de convênios e de parte do que o governo arrecada com apostas esportivas.",
+        "Professores e funcionários vão entrar por concurso público. Até a universidade se organizar, o ministro da Educação nomeia o primeiro reitor e o vice-reitor."
+      ],
+      "quem_e_afetado": "Estudantes e atletas que querem cursar faculdade na área do esporte, inclusive atletas que estudam e treinam ao mesmo tempo, além de futuros professores e funcionários da universidade.",
+      "termos": [
+        {
+          "termo": "Autarquia",
+          "explicacao": "Órgão público com administração e orçamento próprios, mas ligado a um ministério do governo."
+        },
+        {
+          "termo": "Paradesporto",
+          "explicacao": "Esporte praticado por pessoas com deficiência, como as modalidades das Paralimpíadas."
+        },
+        {
+          "termo": "Apostas de quota fixa",
+          "explicacao": "Apostas em que a pessoa já sabe quanto pode ganhar ao apostar, como nos sites de apostas esportivas."
+        },
+        {
+          "termo": "Reitor pro tempore",
+          "explicacao": "Reitor temporário, que dirige a universidade até ela escolher seu dirigente pelas regras próprias."
+        }
+      ],
+      "ementa": "Cria a Universidade Federal do Esporte.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058416",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "01f0ed0a3c68aa25"
+    },
     "PL-6139-2023": {
       "em_uma_frase": "Cria regras para o apoio do governo a empréstimos e seguros de empresas que vendem para fora do país, e muda leis sobre fundos de garantia e o BNDES.",
       "o_que_muda": [
@@ -1633,6 +1945,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
       "impressao": "9737bb41e273225b"
+    },
+    "PL-6240-2013": {
+      "em_uma_frase": "Cria no Código Penal o crime de desaparecimento forçado: prender alguém e esconder onde a pessoa está. Agentes do Estado ou grupos armados cometem esse crime, que vira hediondo.",
+      "o_que_muda": [
+        "Prender alguém e esconder a prisão ou o paradeiro da pessoa passa a dar de 6 a 12 anos de prisão, mais multa.",
+        "Com tortura ou ferimento grave, a pena sobe para 12 a 24 anos. Se a vítima morrer, a pena vai de 20 a 30 anos.",
+        "A pena cresce se o sumiço passar de 30 dias, se o autor for servidor público ou se a vítima for vulnerável, como criança ou idoso.",
+        "A pena de quem nunca foi condenado antes pode diminuir se ele ajudar a achar a vítima viva ou a identificar os outros envolvidos.",
+        "Vira crime hediondo e nunca deixa de ser punido com o tempo. O crime continua acontecendo enquanto não se souber o destino da pessoa."
+      ],
+      "quem_e_afetado": "Agentes do Estado, servidores públicos e membros de grupos armados ou paramilitares que prendam pessoas e escondam onde elas estão. Também afeta as vítimas e suas famílias.",
+      "termos": [
+        {
+          "termo": "Crime hediondo",
+          "explicacao": "Crime que a lei considera muito grave. Por isso, segue regras mais duras de punição."
+        },
+        {
+          "termo": "Imprescritível",
+          "explicacao": "Crime que pode ser punido a qualquer momento, não importa quanto tempo tenha passado."
+        },
+        {
+          "termo": "Colaboração premiada",
+          "explicacao": "A pena do acusado diminui quando ele ajuda a investigação a esclarecer o crime."
+        },
+        {
+          "termo": "Grupo paramilitar",
+          "explicacao": "Grupo armado que se organiza como uma força militar, mas não é oficialmente Exército nem polícia."
+        }
+      ],
+      "ementa": "Acrescenta art. 149-A ao Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para tipificar o crime de desaparecimento forçado de pessoa, e acrescenta inciso VIII ao art. 1º da Lei nº 8.072, de 25 de julho de 1990, para considerar esse crime hediondo.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1123680",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "9fb0367309bd26c4"
     },
     "PL-6359-2025": {
       "em_uma_frase": "O projeto cria oito novas varas da Justiça Federal: duas no Amazonas e seis em Mato Grosso do Sul.",
@@ -1736,6 +2083,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
       "impressao": "0d558dfc65056aac"
+    },
+    "PL-6601-2025": {
+      "em_uma_frase": "Cria regras para a profissão de quem trabalha em cozinhas que fazem comida em grande quantidade, tratando de salário, jornada, adicionais por risco, equipe mínima e aposentadoria.",
+      "o_que_muda": [
+        "No setor privado, o piso salarial é definido em acordo com o sindicato. Se houver mais de um acordo, vale o melhor para o trabalhador.",
+        "A jornada segue a CLT e pode cair até 6 horas sem cortar salário. Intervalo mínimo: 1 hora (jornada de 8h) ou 15 minutos (6h).",
+        "Garante adicional de insalubridade (piso molhado, frio, calor, vapor, riscos em hospitais) ou de periculosidade (caldeiras, inflamáveis). Não dá para receber os dois juntos.",
+        "O número mínimo de trabalhadores segue a quantidade de refeições por turno, conforme regras do Ministério do Trabalho. Equipamentos de proteção e treinamentos passam a ser obrigatórios.",
+        "Quem trabalha sempre em condições que prejudicam a saúde terá direito à aposentadoria especial pelo INSS."
+      ],
+      "quem_e_afetado": "Quem prepara, serve ou limpa em cozinhas de escolas, hospitais, empresas, fast food, aviões e plataformas, inclusive terceirizados, e seus patrões. Nutricionistas ficam de fora.",
+      "termos": [
+        {
+          "termo": "Adicional de insalubridade",
+          "explicacao": "Valor a mais no salário de quem trabalha em lugar que faz mal à saúde, como frio ou calor forte."
+        },
+        {
+          "termo": "Adicional de periculosidade",
+          "explicacao": "Valor a mais no salário de quem trabalha correndo risco de vida, como perto de inflamáveis."
+        },
+        {
+          "termo": "Convenção ou acordo coletivo",
+          "explicacao": "Regras de trabalho e salário combinadas entre o sindicato dos trabalhadores e as empresas."
+        },
+        {
+          "termo": "Aposentadoria especial",
+          "explicacao": "Aposentadoria com regras próprias para quem trabalhou exposto a condições que prejudicam a saúde."
+        }
+      ],
+      "ementa": "Dispõe sobre a regulamentação da profissão de Trabalhador em Refeições Coletivas e dá outras providências",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070886",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "8968f4459a4101fa"
     },
     "PL-68-2025": {
       "em_uma_frase": "Amplia a proteção contra a violência política para mulheres líderes, também fora das eleições. Também inclui orientação sexual e identidade de gênero nos crimes eleitorais contra mulheres.",
@@ -2051,6 +2433,41 @@
       "gerado_em": "2026-11-02",
       "impressao": "35aa7eb8752a8b0a"
     },
+    "PLP-108-2024": {
+      "em_uma_frase": "Cria o Comitê Gestor do IBS, que vai cobrar e repartir o novo imposto entre estados e municípios, e define regras nacionais para o imposto sobre heranças e doações.",
+      "o_que_muda": [
+        "Cria o Comitê Gestor do IBS, com 27 representantes dos estados e 27 dos municípios, para cobrar o imposto e dividir o dinheiro.",
+        "Cria multas para quem descumpre regras do IBS, como 75% do imposto não declarado nem pago, e um processo único online para contestar cobranças.",
+        "Explica como o dinheiro do IBS será dividido entre estados e municípios, com uma transição de 2029 a 2077 para evitar perdas bruscas.",
+        "Empresas com créditos de ICMS sobrando no fim de 2032 poderão usá-los para abater o IBS, em 240 parcelas mensais.",
+        "Imposto sobre heranças e doações terá taxa maior para valores maiores, calculado pelo preço de mercado do bem; igrejas, partidos e entidades sociais não pagam."
+      ],
+      "quem_e_afetado": "Estados, municípios e empresas que pagam o IBS. Também pessoas que recebem herança ou doação e quem compra imóvel, pois o cálculo do ITBI muda.",
+      "termos": [
+        {
+          "termo": "IBS",
+          "explicacao": "Imposto sobre Bens e Serviços. Novo imposto da reforma tributária sobre o consumo, dividido entre estados e municípios."
+        },
+        {
+          "termo": "ICMS",
+          "explicacao": "Imposto estadual atual sobre mercadorias e alguns serviços. Será substituído pelo IBS e deixa de existir após 2032."
+        },
+        {
+          "termo": "ITCMD",
+          "explicacao": "Imposto estadual cobrado quando alguém recebe herança ou doação de bens, dinheiro ou direitos."
+        },
+        {
+          "termo": "ITBI",
+          "explicacao": "Imposto municipal pago quando um imóvel é comprado ou vendido."
+        }
+      ],
+      "ementa": "Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário relativo ao lançamento de ofício do Imposto sobre Bens e Serviços - IBS, sobre a distribuição para os entes federativos do produto da arrecadação do IBS, e sobre o Imposto sobre TransmissãoCausa mortis e Doação de Quaisquer Bens ou Direitos - ITCMD, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433204",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "643f527ce9ccf1ac"
+    },
     "PLP-109-2025": {
       "em_uma_frase": "Permite que a ANP, órgão que fiscaliza o setor de combustíveis, veja os dados das notas fiscais eletrônicas das empresas do setor que estão com os órgãos de impostos.",
       "o_que_muda": [
@@ -2222,6 +2639,111 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
       "impressao": "e9a70700fee99051"
+    },
+    "PLP-128-2025": {
+      "em_uma_frase": "Manda o governo federal cortar pelo menos 10% dos descontos em impostos, ajudas em dinheiro e empréstimos mais baratos que dá a empresas e setores, em 2025 e 2026.",
+      "o_que_muda": [
+        "O corte total é de pelo menos 10%: no mínimo 5% em 2025 e mais 5% em 2026.",
+        "O corte pode ser maior em um setor da economia e menor em outro, desde que a soma alcance o mínimo exigido.",
+        "Alguns benefícios citados em uma emenda à Constituição de 2021 ficam fora do corte.",
+        "Fica proibido criar ou prorrogar benefícios, a não ser que outros benefícios do mesmo tipo e de mesmo valor sejam cortados ao mesmo tempo.",
+        "As regras entram na lei do Regime Fiscal Sustentável, que controla os gastos do governo federal."
+      ],
+      "quem_e_afetado": "Empresas, setores da economia e pessoas que hoje recebem do governo federal descontos em impostos, ajudas em dinheiro ou empréstimos com juros mais baixos.",
+      "termos": [
+        {
+          "termo": "Benefício tributário",
+          "explicacao": "Imposto que o governo deixa de cobrar, total ou em parte, para ajudar um setor ou grupo."
+        },
+        {
+          "termo": "Benefício financeiro e creditício",
+          "explicacao": "Dinheiro que o governo paga a um setor ou empréstimo que oferece com juros mais baixos que o normal."
+        },
+        {
+          "termo": "Lei Complementar",
+          "explicacao": "Tipo de lei que precisa de mais votos para ser aprovada e trata de temas definidos pela Constituição."
+        },
+        {
+          "termo": "Regime Fiscal Sustentável",
+          "explicacao": "Lei de 2023 com as regras que limitam os gastos do governo federal. Também é chamada de arcabouço fiscal."
+        }
+      ],
+      "ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2926623",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "6e0119e96799a7f1"
+    },
+    "PLP-14-2026": {
+      "em_uma_frase": "Reduz dois tributos federais (PIS/Pasep e Cofins) cobrados da indústria química e petroquímica em 2026, como transição até um novo programa do setor começar em 2027.",
+      "o_que_muda": [
+        "Taxas no setor: 1,52% (PIS/Pasep) e 7% (Cofins) de janeiro de 2025 a fevereiro de 2026; depois, 0,62% e 2,83% até dezembro de 2026.",
+        "O desconto vale para vendas de insumos como gás natural, amônia, eteno e benzeno, usados para fabricar plásticos e outros produtos químicos.",
+        "As mesmas taxas menores valem quando indústrias químicas importam matérias-primas como nafta, etano, propano, benzeno e eteno.",
+        "Empresas que entrarem no REIQ pela primeira vez terão 1º de dezembro de 2025 como data de referência para cumprir uma das exigências.",
+        "Limita a R$ 1,1 bilhão a perda de arrecadação de um benefício do REIQ em 2026 e afasta regras da Lei de Responsabilidade Fiscal."
+      ],
+      "quem_e_afetado": "Indústrias químicas e petroquímicas que compram ou importam matérias-primas. Também o governo federal, que deixa de arrecadar parte desses tributos em 2026.",
+      "termos": [
+        {
+          "termo": "PIS/Pasep e Cofins",
+          "explicacao": "Tributos federais cobrados das empresas sobre o que vendem ou importam. O dinheiro ajuda a pagar a seguridade social."
+        },
+        {
+          "termo": "Alíquota",
+          "explicacao": "Percentual usado para calcular quanto de imposto deve ser pago sobre um valor."
+        },
+        {
+          "termo": "REIQ",
+          "explicacao": "Regime Especial da Indústria Química: regras que dão desconto de tributos às indústrias químicas e petroquímicas."
+        },
+        {
+          "termo": "Renúncia fiscal",
+          "explicacao": "Dinheiro que o governo deixa de arrecadar ao dar desconto ou isenção de impostos."
+        }
+      ],
+      "ementa": "Dispõe sobre a redução de alíquotas da Contribuição para o PIS/Pasep e da Cofins incidentes sobre a indústria química e petroquímica, e altera a Lei nº 11.196, de 21 de novembro de 2005, e a Lei nº 10.865, de 30 de abril de 2004.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078874",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "7153fc5355522c35"
+    },
+    "PLP-143-2020": {
+      "em_uma_frase": "A proposta tira os trabalhadores da educação pública de várias proibições criadas na pandemia de Covid-19 sobre aumentos de salário, benefícios, contratações e concursos.",
+      "o_que_muda": [
+        "Muda a lei do programa de combate à Covid-19 (Lei Complementar 173, de 2020), que limitou gastos com servidores públicos.",
+        "Trabalhadores da educação pública deixam de seguir sete proibições dessa lei (incisos I a VI e IX do artigo 8º).",
+        "Segundo a justificativa, eles poderiam receber aumento, auxílio ou benefício, mesmo que isso eleve o gasto com pessoal em 2020 e 2021.",
+        "Segundo a justificativa, a educação poderia contratar e repor pessoal e fazer concursos públicos em 2020 e 2021.",
+        "A regra vale para a União, os estados, o Distrito Federal e os municípios, a partir da publicação da lei."
+      ],
+      "quem_e_afetado": "Trabalhadores da educação pública em todo o país, pessoas que querem ser contratadas pela educação pública e os governos que pagam esses salários.",
+      "termos": [
+        {
+          "termo": "Lei complementar",
+          "explicacao": "Tipo de lei que trata de temas que a Constituição exige e que precisa de mais votos para ser aprovada."
+        },
+        {
+          "termo": "Despesa com pessoal",
+          "explicacao": "Dinheiro que o governo gasta com salários e benefícios dos seus servidores."
+        },
+        {
+          "termo": "Veto",
+          "explicacao": "Quando o presidente recusa uma parte ou toda uma lei aprovada pelo Congresso."
+        },
+        {
+          "termo": "Concurso público",
+          "explicacao": "Prova que o governo faz para escolher quem vai ocupar um cargo público."
+        }
+      ],
+      "ementa": "\"Altera a Lei Complementar nº 173, de 27 de 2020, que estabelece o Programa Federativo de Enfrentamento ao Coronavírus SARS-CoV-2 (Covid-19), altera a\",\", e dá outras providências, para ressalvar os servidores da educação pública das restrições contidas na lei .\"",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1898591",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-03",
+      "impressao": "0440ae5e9a190f95"
     },
     "PLP-18-2021": {
       "em_uma_frase": "O projeto permite que os serviços de resgate dos Corpos de Bombeiros Militares recebam emendas individuais de deputados e senadores destinadas à saúde pública.",
