@@ -19,6 +19,9 @@ export const COMPONENTES = [
   "quem-resolve",
 ] as const;
 
+/** Componentes das páginas de estado (content/estados). */
+export const COMPONENTES_ESTADO = ["resumo-estado", "governo-estado", "alerj", "eleicao-estado", "bancada-federal", "prefeituras", "canais-estado"] as const;
+
 /** Um pedaço do corpo: HTML vindo do Markdown ou um componente interativo marcado no texto. */
 export type Parte = { html: string } | { componente: string };
 
@@ -110,6 +113,11 @@ export function separarSecoes(html: string): { introducao: Parte[]; secoes: Seca
   return { introducao: separarPartes(pedacos[0]), secoes };
 }
 
+/** Markdown versionado em content/ para HTML, com notas destacadas e entidades coloridas. */
+export function renderizar(markdown: string): { html: string; classes: ClasseEntidade[] } {
+  return marcarEntidades(destacarNotas(marked.parse(markdown, { async: false })));
+}
+
 export function listarPaginas(): Pagina[] {
   return readdirSync(PASTA)
     .filter((f) => f.endsWith(".md"))
@@ -117,7 +125,7 @@ export function listarPaginas(): Pagina[] {
       const { dados, corpo } = separarFrontmatter(readFileSync(path.join(PASTA, arquivo), "utf-8"));
       // O título já aparece no cabeçalho da página, então o H1 do Markdown sai do corpo.
       const semH1 = corpo.replace(/^\s*# .*\n/, "");
-      const { html, classes } = marcarEntidades(destacarNotas(marked.parse(semH1, { async: false })));
+      const { html, classes } = renderizar(semH1);
       return {
         slug: arquivo.replace(/\.md$/, ""),
         titulo: dados.titulo ?? arquivo,

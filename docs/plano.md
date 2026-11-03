@@ -22,6 +22,7 @@ Este arquivo resume as decisões que afetam o código.
 | 2026-10-26 | MVP cobre o Congresso Nacional. Estados piloto sugeridos: MG, SP e PE. |
 | 2026-10-27 | O mapa tem filtro por partido (vários ao mesmo tempo), além de estado, Casa e busca por nome. |
 | 2026-10-27 | O mapa do Congresso deixa de ser um grafo (Cytoscape): com 594 pessoas ficava lento e ilegível. Agora cada Casa tem uma barra de cadeiras por partido e uma lista de partidos que abrem em cartões com foto; com 40 resultados ou menos, tudo já vem aberto. |
+| 2026-11-03 | Fase dos estados começa pelo Rio de Janeiro (residência do dono do projeto), depois MG, SP e PE. A Alerj não tem API: a lista de deputados, a Mesa e as manchetes são lidas do site. O portal rj.gov.br recusa conexões do GitHub Actions, então o chefe do governo fica em `content/estados/rj.curado.json`, conferido à mão. |
 | 2026-10-27 | Site estático (Next.js `output: export`), gerado a cada coleta. Hospedagem ainda a decidir. |
 
 ## Fases

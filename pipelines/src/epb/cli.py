@@ -9,6 +9,7 @@ epb coletar-executivo
 epb coletar-emendas
 epb coletar-tse
 epb coletar-pauta --dias 14
+epb coletar-estado rj
 epb verificar-fontes
 """
 
@@ -376,6 +377,88 @@ def _coletar_pauta(args: argparse.Namespace) -> int:
     return 0
 
 
+def _coletar_estado(args: argparse.Namespace) -> int:
+    import time
+    from datetime import date
+
+    import httpx
+
+    from epb import estado
+    from epb.fontes import alerj
+    from epb.fontes import tse as fonte_tse
+
+    uf = args.uf.upper()
+    erros: dict[str, str] = {}
+    # O TSE continua atualizando o arquivo da eleição do ano (resultados, cassações); o
+    # cache guarda os arquivos para sempre, então o do ano corrente é renovado por semana.
+    recente = Path(args.cache) / f"consulta_cand_{date.today().year}.zip"
+    if recente.exists() and time.time() - recente.stat().st_mtime > 7 * 86400:
+        recente.unlink()
+    problemas: list[str] = []
+    eleicoes = []
+    with Cliente() as cliente:
+        for ano in args.anos:
+            url = fonte_tse.URL_CANDIDATOS.format(ano=ano)
+            try:
+                arquivo = fonte_tse.baixar(cliente, url, Path(args.cache))
+            except httpx.HTTPError as erro:
+                erros[f"tse_{ano}"] = repr(erro)
+                continue
+            if arquivo is None:
+                erros[f"tse_{ano}"] = "arquivo ainda não publicado"
+                continue
+            dados = estado.eleicao(arquivo.caminho, uf, ano, url)
+            problemas += estado.verificar_eleicao(dados)
+            eleicoes.append(dados)
+            print(
+                f"estado {uf}: {ano}, {len(dados['candidaturas'])} eleitos "
+                f"de {dados['candidatos']} candidatos"
+            )
+
+        assembleia = None
+        try:
+            deputados, urls = alerj.coletar(cliente)
+            problemas += alerj.verificar(deputados)
+            com_email = sum(1 for d in deputados if d.email)
+            print(f"  Alerj: {len(deputados)} deputados, {com_email} com e-mail no perfil")
+            try:
+                mesa = alerj.coletar_mesa(cliente)
+            except httpx.HTTPError as erro:
+                erros["alerj_mesa"] = repr(erro)
+                mesa = []
+            try:
+                noticias = alerj.coletar_noticias(cliente)
+            except httpx.HTTPError as erro:
+                erros["alerj_noticias"] = repr(erro)
+                noticias = []
+            assembleia = {
+                "url": alerj.URL_LISTA,
+                "noticias": noticias,
+                "url_mesa": alerj.URL_MESA,
+                "deputados": [d.como_dict() for d in deputados],
+                "mesa": mesa,
+            }
+        except httpx.HTTPError as erro:
+            erros["alerj"] = repr(erro)
+            print(f"  Alerj indisponível: {erro!r}", file=sys.stderr)
+
+    if problemas:
+        for p in problemas:
+            print(f"  sanidade: {p}", file=sys.stderr)
+        print("Estado não gravado por falha nos testes de sanidade.", file=sys.stderr)
+        return 1
+    if assembleia is None and not eleicoes:
+        print("Nenhuma fonte do estado respondeu.", file=sys.stderr)
+        return 1
+    arquivo = estado.gravar(
+        Path(args.saida),
+        uf,
+        {"governo": None, "assembleia": assembleia, "eleicoes": eleicoes, "erros": erros},
+    )
+    print(f"  gravado em {arquivo}")
+    return 0
+
+
 def _resumir_projetos(args: argparse.Namespace) -> int:
     # A assinatura tem prioridade: não gasta créditos da API.
     usar_api = not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")
@@ -498,6 +581,13 @@ def main(argv: list[str] | None = None) -> int:
     cp.add_argument("--bruto", default="dados/bruto")
     cp.add_argument("--saida", default="dados/normalizado")
     cp.set_defaults(funcao=_coletar_pauta)
+
+    cs = sub.add_parser("coletar-estado", help="assembleia e eleições de um estado (por ora, RJ)")
+    cs.add_argument("uf", choices=["rj"])
+    cs.add_argument("--anos", type=int, nargs="+", default=[2026, 2022], help="eleições gerais")
+    cs.add_argument("--cache", default="cache/tse", help="pasta dos arquivos do TSE")
+    cs.add_argument("--saida", default="dados/normalizado")
+    cs.set_defaults(funcao=_coletar_estado)
 
     rp = sub.add_parser("resumir-projetos", help="resumos em linguagem simples (API do Claude)")
     rp.add_argument("--proposicoes", default="dados/normalizado/proposicoes.jsonl")
