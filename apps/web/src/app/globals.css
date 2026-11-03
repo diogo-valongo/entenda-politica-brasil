@@ -442,6 +442,33 @@ a.trilha-cartao:hover .trilha-num { color: var(--accent); }
 /* Notas */
 .nota-site { background: var(--accent-soft); border-radius: 8px; padding: 12px 16px; }
 .nota-site strong:first-child { color: var(--accent); }
+.nota-cidadao { background: var(--ent-controle-soft); border-radius: 8px; padding: 12px 16px; }
+.nota-cidadao strong:first-child { color: var(--ent-controle); }
+.nota-site + .nota-cidadao { margin-top: -6px; }
+/* A linha do tempo logo depois de uma nota do cidadão continua a nota, na mesma cor. */
+.aprenda .rolagem .nota-cidadao + ol > li::before { background: var(--ent-controle); }
+
+/* Transparência: os sete motivos numa olhada, cada cartão leva à sua seção. */
+.motivos { margin: 24px 0 8px; }
+.aprenda .rolagem .motivos ol, .motivos ol {
+  list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.aprenda .rolagem .motivos ol > li { padding: 0; counter-increment: none; }
+.aprenda .rolagem .motivos ol > li::before, .aprenda .rolagem .motivos ol > li::after { content: none; }
+.motivo {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; height: 100%;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+  color: var(--ink); text-decoration: none; border-top: 4px solid var(--ent-controle);
+}
+.motivo:hover { border-color: var(--ent-controle); }
+.motivo-num {
+  display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%;
+  background: var(--ent-controle-soft); color: var(--ent-controle); font-family: var(--display); font-weight: 700;
+}
+.motivo-trava { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.motivo strong { grid-column: 1 / -1; font-family: var(--display); font-size: 1.05rem; line-height: 1.25; }
+.motivo-problema { grid-column: 1 / -1; font-size: 14.5px; color: var(--muted); line-height: 1.4; }
 .aprenda .rolagem blockquote { border-radius: 0 8px 8px 0; border-left-color: var(--warn); background: var(--warn-soft); }
 .aprenda .rolagem blockquote p { margin: 0; }
 
@@ -581,6 +608,34 @@ a.trilha-cartao:hover .trilha-num { color: var(--accent); }
 .cobrar summary { cursor: pointer; }
 .cobrar[open] summary { margin-bottom: 12px; }
 .cobrar .mensagem { border: 0; padding: 0; }
+
+/* Canais oficiais por órgão */
+.canais { margin: 0; display: grid; gap: 16px; }
+.canais-filtro { border: 0; padding: 0; margin: 0; }
+.canais-filtro legend { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
+.canais-orgaos { display: grid; gap: 16px; }
+.canais-orgao { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--ent); border-radius: 10px; overflow: hidden; }
+.canais-orgao > header { background: var(--ent-soft); padding: 12px 16px; }
+.canais-orgao h3 { margin: 0; color: var(--ent); font-size: 1.25rem; }
+.canais-orgao > header p { margin: 2px 0 0; font-size: 15.5px; max-width: none; }
+.aprenda .rolagem .canais-orgao ul, .canais-orgao ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.canal { margin: 0; max-width: none; padding: 12px 16px; border-top: 1px solid var(--line); }
+.canal:first-child { border-top: 0; }
+.canal-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.canal-cabeca strong { font-family: var(--display); font-size: 1.08rem; margin-right: 2px; }
+.canal-formato { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ent); border: 1px solid var(--ent); border-radius: 999px; padding: 0 8px; }
+.canal p { margin: 4px 0 0; max-width: none; }
+.canal-serve { font-weight: 500; }
+.canal-como { color: var(--muted); font-size: 15px; }
+.canal-acoes { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px !important; font-size: 15px; }
+.canal-telefone { font-family: var(--mono); font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.canal-link { font-weight: 600; color: var(--ent); overflow-wrap: anywhere; }
+.canais figcaption { font-size: 13.5px; }
+@media (min-width: 760px) {
+  .canal { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 0 20px; }
+  .canal-cabeca, .canal-serve, .canal-como { grid-column: 1; }
+  .canal-acoes { grid-column: 2; grid-row: 1 / span 3; flex-direction: column; align-items: flex-start; margin-top: 2px !important; }
+}
 
 /* Calendário político */
 .calendario { display: grid; gap: 8px; }

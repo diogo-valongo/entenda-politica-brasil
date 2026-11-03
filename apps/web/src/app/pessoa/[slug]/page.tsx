@@ -108,7 +108,7 @@ export default async function Perfil({ params }: Props) {
         </summary>
         <ModeloMensagem email={p.email} destinatario={p.nome_publico} />
         <p className="discreto">
-          Outros canais e dicas em <Link href="/aprenda/seu-papel/#como-cobrar-os-politicos">Seu papel como cidadão</Link>.
+          Outros canais e dicas em <Link href="/aprenda/seu-papel/#canais-oficiais-orgao-por-orgao">Seu papel como cidadão</Link>.
         </p>
       </details>
 
