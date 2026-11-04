@@ -81,6 +81,9 @@ def main(saida: Path) -> None:
             pegar(f"camara_proposicao_{pid}_autores", f"{CAMARA}/proposicoes/{pid}/autores")
             pegar(f"camara_proposicao_{pid}_tramitacoes", f"{CAMARA}/proposicoes/{pid}/tramitacoes")
             pegar(f"camara_proposicao_{pid}_votacoes", f"{CAMARA}/proposicoes/{pid}/votacoes")
+            pegar(f"camara_proposicao_{pid}_temas", f"{CAMARA}/proposicoes/{pid}/temas")
+        # Lista completa dos temas oficiais, para conferir a tradução em epb.temas.
+        pegar("camara_referencias_temas", f"{CAMARA}/referencias/proposicoes/codTema")
 
         deps = pegar("camara_deputados_amostra", f"{CAMARA}/deputados", {"itens": 2})
         for d in (deps or {}).get("dados", [])[:1]:

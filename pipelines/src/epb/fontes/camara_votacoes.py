@@ -10,6 +10,9 @@ from __future__ import annotations
 from collections import defaultdict
 from pathlib import Path
 
+import httpx
+
+from epb import temas
 from epb.bruto import RegistroBruto, guardar
 from epb.http import Cliente
 from epb.merito import e_merito
@@ -165,4 +168,10 @@ def coletar(
             p.situacao = situacao(cliente, id_camara)
             corpo = cliente.get(f"{API}/proposicoes/{id_camara}/autores").json()
             p.autores, p.outros_signatarios = autores(corpo)
+            try:
+                corpo_temas = cliente.get(f"{API}/proposicoes/{id_camara}/temas").json()
+            except (httpx.HTTPError, ValueError):
+                continue  # o tema é complemento: a falha não derruba a coleta de votos
+            p.temas_oficiais = temas.da_camara(corpo_temas)
+            p.temas = temas.mapear(p.temas_oficiais)
     return votacoes, list(props.values()), brutos

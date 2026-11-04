@@ -10,6 +10,7 @@ from pathlib import Path
 
 import httpx
 
+from epb import temas
 from epb.bruto import RegistroBruto, guardar
 from epb.http import Cliente
 from epb.merito import e_merito
@@ -119,4 +120,6 @@ def coletar(
             except (httpx.HTTPError, ValueError):
                 continue  # autoria é complemento: a falha não derruba a coleta de votos
             proposicoes[chave].autores = autores(processo)
+            proposicoes[chave].temas_oficiais = temas.do_senado(processo)
+            proposicoes[chave].temas = temas.mapear(proposicoes[chave].temas_oficiais)
     return votacoes, list(proposicoes.values()), brutos

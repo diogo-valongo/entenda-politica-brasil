@@ -1,0 +1,4 @@
+{
+  "aviso": "Correções manuais de tema. Valem sobre a classificação oficial e a da IA. Use os ids de apps/web/src/lib/temas.ts. Exemplo: \"PL-1-2025\": { \"principal\": \"saude\", \"secundarios\": [\"previdencia\"], \"motivo\": \"...\" }",
+  "correcoes": {}
+}

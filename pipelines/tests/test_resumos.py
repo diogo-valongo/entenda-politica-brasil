@@ -182,3 +182,38 @@ def test_pendentes_comeca_pelas_votadas_mais_recentemente():
     assert datas == {"PL-1-2020": "2025-03-01", "PL-2-2020": "2026-10-20"}
     fila = resumos.pendentes([antiga, sem_votacao, nova], {}, datas)
     assert [p.chave for p in fila] == ["PL-2-2020", "PL-1-2020", "PL-3-2020"]
+
+
+def test_esquema_pede_tema_principal_da_lista_do_site():
+    from epb.temas import TEMAS
+
+    assert resumos.ESQUEMA["properties"]["tema_principal"]["enum"] == list(TEMAS)
+    assert "tema_principal" in resumos.ESQUEMA["required"]
+    assert "saude (Saúde)" in resumos.SISTEMA
+
+
+def test_resumos_antigos_ganham_tema_sem_pdf():
+    antigos = {
+        "PL-1-2025": {
+            "ementa": "Dispõe sobre vacinas.",
+            "em_uma_frase": "Cria regras.",
+            "o_que_muda": ["a"],
+        },
+        "PL-2-2025": {"ementa": "x", "tema_principal": "saude"},
+    }
+    assert resumos.sem_tema(antigos) == ["PL-1-2025"]
+    executar = Execucao({"is_error": False, "structured_output": {"tema_principal": "saude"}})
+    tema = resumos.classificar_com_claude_code(
+        "PL-1-2025", antigos["PL-1-2025"], ["Saúde"], executar
+    )
+    assert tema == "saude"
+    comando, arquivos = executar.chamadas[0]
+    assert arquivos == []
+    assert "Classificação oficial: Saúde" in comando[2]
+    assert comando[comando.index("--tools") + 1] == ""
+
+
+def test_tema_fora_da_lista_e_recusado():
+    executar = Execucao({"is_error": False, "structured_output": {"tema_principal": "outro"}})
+    with pytest.raises(ValueError, match="tema inválido"):
+        resumos.classificar_com_claude_code("PL-1-2025", {}, [], executar)

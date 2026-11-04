@@ -97,6 +97,22 @@ export default function Metodologia() {
         durante a tramitação, como substitutivos, podem não estar no resumo.
       </p>
 
+      <h2 id="temas">Como separamos os projetos por assunto</h2>
+      <p>
+        Cada projeto tem um assunto principal (saúde, segurança, impostos e outros dez temas do dia a
+        dia) e até dois secundários, para aparecer também neles. A base é a classificação oficial: a
+        Câmara marca cada proposição com temas como &quot;Direito Penal e Processual Penal&quot;, e o
+        Senado com classificações como &quot;Política Social / Saúde&quot;. Um programa traduz esses
+        nomes para os temas do site, com regras fixas que ficam no repositório público.
+      </p>
+      <p>
+        Como um projeto costuma ter vários temas oficiais sem dizer qual pesa mais, o assunto
+        principal é escolhido pelo Claude junto com o resumo, pelo efeito maior no dia a dia e não
+        pela lei que o texto altera. Quando a escolha parece errada, corrigimos à mão num arquivo
+        público, que vale sobre as outras duas fontes. Projetos sem nenhuma classificação ficam em
+        &quot;Outros&quot; até ganharem uma.
+      </p>
+
       <h2 id="tse">Como ligamos cada parlamentar ao TSE e às sanções</h2>
       <p>
         O TSE identifica cada candidato pelo CPF. O CPF dos deputados vem da própria Câmara; o
