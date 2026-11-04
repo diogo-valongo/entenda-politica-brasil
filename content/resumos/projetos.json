@@ -1,6 +1,41 @@
 {
   "aviso": "Resumos gerados automaticamente pela API do Claude a partir dos textos oficiais. Gerados por epb resumir-projetos; corrija à mão quando preciso e mantenha o campo impressao.",
   "resumos": {
+    "MPV-1308-2025": {
+      "em_uma_frase": "Cria a Licença Ambiental Especial, uma licença com análise prioritária e prazo máximo para obras e atividades que o governo considerar estratégicas para o país.",
+      "o_que_muda": [
+        "O governo define, por decreto, quais obras e atividades são estratégicas, a partir de proposta do Conselho de Governo.",
+        "Os órgãos ambientais devem analisar e decidir primeiro os pedidos de licença dessas obras, com uma equipe técnica fixa só para isso.",
+        "Órgãos públicos federais, estaduais e municipais também devem dar prioridade às autorizações e documentos necessários para essa licença.",
+        "A análise do pedido deve terminar em até 12 meses, contados da entrega dos estudos e documentos exigidos.",
+        "A licença continua exigindo EIA/Rima e audiência pública. O órgão pode pedir informações extras ao empreendedor só uma vez."
+      ],
+      "quem_e_afetado": "Empresas e responsáveis por obras e atividades consideradas estratégicas e os órgãos públicos que analisam e emitem licenças e autorizações ambientais.",
+      "termos": [
+        {
+          "termo": "Medida provisória",
+          "explicacao": "Regra feita pelo presidente que já vale como lei, mas precisa ser aprovada pelo Congresso depois."
+        },
+        {
+          "termo": "Licenciamento ambiental",
+          "explicacao": "Processo em que o governo avalia uma obra ou atividade e autoriza ou não, para proteger a natureza."
+        },
+        {
+          "termo": "EIA/Rima",
+          "explicacao": "Estudo que mostra os danos que uma obra pode causar ao meio ambiente e um resumo desse estudo."
+        },
+        {
+          "termo": "Audiência pública",
+          "explicacao": "Reunião aberta em que a população pode conhecer o projeto e dar sua opinião."
+        }
+      ],
+      "ementa": "Dispõe sobre o licenciamento ambiental especial, visando à consecução eficiente e eficaz de atividades e empreendimentos estratégicos, nos termos que especifica.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969817",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "5df07669343fdfaf"
+    },
     "MPV-1313-2025": {
       "em_uma_frase": "Muda o nome do Auxílio Gás dos Brasileiros para Auxílio Gás do Povo e cria uma nova forma de ajuda: o botijão de gás de graça na revenda.",
       "o_que_muda": [
@@ -311,6 +346,39 @@
       "gerado_em": "2026-10-28",
       "impressao": "bfa1d6cf94e6094b"
     },
+    "PEC-169-2019": {
+      "em_uma_frase": "Muda a Constituição para que um servidor público possa ter, com salário nos dois, um cargo de professor e outro cargo público de qualquer tipo.",
+      "o_que_muda": [
+        "Hoje, o professor só pode ter um segundo cargo público pago se esse cargo for técnico ou científico.",
+        "Com a mudança, o segundo cargo do professor pode ser de qualquer tipo.",
+        "A mudança passa a valer no dia em que a emenda for publicada."
+      ],
+      "quem_e_afetado": "Professores que trabalham no serviço público e querem ter um segundo cargo público, e pessoas com cargo público que querem também dar aula como professor concursado.",
+      "termos": [
+        {
+          "termo": "PEC",
+          "explicacao": "Proposta de Emenda à Constituição. É um pedido para mudar o texto da Constituição, a lei mais importante do país."
+        },
+        {
+          "termo": "Acumulação de cargos",
+          "explicacao": "Quando a mesma pessoa ocupa dois cargos públicos ao mesmo tempo e recebe salário pelos dois."
+        },
+        {
+          "termo": "Cargo técnico ou científico",
+          "explicacao": "Cargo público que exige formação específica, como curso superior ou curso técnico."
+        },
+        {
+          "termo": "Cargo de qualquer natureza",
+          "explicacao": "Qualquer tipo de cargo público, sem exigência de formação técnica ou científica."
+        }
+      ],
+      "ementa": "Altera o art. 37 da Constituição Federal, para permitir a acumulação remunerada de um cargo de professor com outro de qualquer natureza.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1820760",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "6224d5c9b556829f"
+    },
     "PEC-18-2025": {
       "em_uma_frase": "Muda a Constituição para que o governo federal planeje e coordene a segurança pública no país, junto com estados e municípios, e muda o papel de várias polícias.",
       "o_que_muda": [
@@ -448,6 +516,38 @@
       "gerado_em": "2026-10-29",
       "impressao": "e6e4938d7c39587b"
     },
+    "PEC-48-2023": {
+      "em_uma_frase": "A proposta muda a Constituição para criar um marco temporal, uma data de referência usada para decidir quais terras indígenas podem ser demarcadas.",
+      "o_que_muda": [
+        "Muda um trecho da Constituição que trata das terras ocupadas tradicionalmente pelos povos indígenas.",
+        "Cria um marco temporal, uma data de referência, para a demarcação dessas terras."
+      ],
+      "quem_e_afetado": "Os povos indígenas e os processos de demarcação de suas terras. O texto recebido não diz quem mais é afetado.",
+      "termos": [
+        {
+          "termo": "PEC",
+          "explicacao": "Proposta de Emenda à Constituição. Serve para mudar o texto da Constituição Federal."
+        },
+        {
+          "termo": "Marco temporal",
+          "explicacao": "Data usada como referência para decidir se uma terra pode ser reconhecida como indígena."
+        },
+        {
+          "termo": "Demarcação",
+          "explicacao": "Processo oficial que define e marca os limites de uma terra indígena."
+        },
+        {
+          "termo": "Terras tradicionalmente ocupadas",
+          "explicacao": "Terras onde os povos indígenas vivem e mantêm seu modo de vida e sua cultura."
+        }
+      ],
+      "ementa": "Altera o §1º do art. 231 da Constituição Federal para definir marco temporal de demarcação das terras tradicionalmente ocupadas pelos povos indígenas.",
+      "base": "ementa",
+      "url_texto": null,
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "4a038098983e1909"
+    },
     "PEC-5-2023": {
       "em_uma_frase": "A proposta muda a Constituição para dizer que igrejas e outras entidades que já não pagam impostos também ficam livres deles quando compram bens e serviços.",
       "o_que_muda": [
@@ -482,6 +582,71 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
       "impressao": "276a785ef0a743d5"
+    },
+    "PEC-72-2023": {
+      "em_uma_frase": "A proposta muda a Constituição para proibir a cobrança de IPVA de carros, caminhonetes e veículos mistos com 20 anos ou mais de fabricação.",
+      "o_que_muda": [
+        "Carros de passageiros com 20 anos ou mais de fabricação deixam de pagar IPVA.",
+        "Caminhonetes e veículos mistos com 20 anos ou mais de fabricação também deixam de pagar IPVA.",
+        "Micro-ônibus, ônibus, reboques e semirreboques continuam pagando IPVA, mesmo se forem antigos.",
+        "A regra passa a valer no dia em que a mudança for publicada."
+      ],
+      "quem_e_afetado": "Donos de carros, caminhonetes e veículos mistos com 20 anos ou mais de fabricação. Os estados, que cobram o IPVA, também são afetados.",
+      "termos": [
+        {
+          "termo": "PEC",
+          "explicacao": "Proposta de Emenda à Constituição. É um projeto que muda o texto da Constituição Federal."
+        },
+        {
+          "termo": "IPVA",
+          "explicacao": "Imposto que o dono de um veículo paga todo ano ao estado."
+        },
+        {
+          "termo": "Imunidade tributária",
+          "explicacao": "Regra da Constituição que proíbe o governo de cobrar um imposto de certas pessoas ou coisas."
+        },
+        {
+          "termo": "Veículo misto",
+          "explicacao": "Veículo feito para levar ao mesmo tempo pessoas e carga."
+        }
+      ],
+      "ementa": "Altera o art. 155 da Constituição Federal para conceder imunidade do Imposto sobre a Propriedade de Veículos Automotores (IPVA) aos veículos que especifica.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398479",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "b875dd5933ed65d8"
+    },
+    "PEC-76-2019": {
+      "em_uma_frase": "A proposta muda a Constituição para colocar as polícias científicas na lista oficial de órgãos de segurança pública.",
+      "o_que_muda": [
+        "As polícias científicas passam a fazer parte da lista de órgãos de segurança pública que está na Constituição."
+      ],
+      "quem_e_afetado": "As polícias científicas e quem trabalha nelas. O texto não deixa claro se há outros afetados.",
+      "termos": [
+        {
+          "termo": "PEC",
+          "explicacao": "Proposta de Emenda à Constituição. É um projeto que muda o texto da Constituição Federal."
+        },
+        {
+          "termo": "Polícia científica",
+          "explicacao": "Polícia que faz perícias, ou seja, analisa provas e vestígios de crimes com técnicas científicas."
+        },
+        {
+          "termo": "Órgãos de segurança pública",
+          "explicacao": "Instituições que a Constituição encarrega de proteger as pessoas e manter a ordem, como as polícias."
+        },
+        {
+          "termo": "Rol",
+          "explicacao": "Lista."
+        }
+      ],
+      "ementa": "Altera a Constituição Federal, para incluir as polícias científicas no rol dos órgãos de segurança pública.",
+      "base": "ementa",
+      "url_texto": null,
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "0da856187a7b07e3"
     },
     "PL-1069-2025": {
       "em_uma_frase": "Cria uma lista nacional, chamada \"Lista Suja do Racismo no Futebol\", com os clubes e entidades do futebol punidos por racismo durante partidas.",
@@ -972,6 +1137,41 @@
       "gerado_em": "2026-10-29",
       "impressao": "213bcdc6890990c9"
     },
+    "PL-2829-2025": {
+      "em_uma_frase": "Reorganiza a carreira dos servidores do Tribunal de Contas da União (TCU): muda salários, gratificações, regras de entrada e promoção, e cria um pagamento extra para chefias.",
+      "o_que_muda": [
+        "O cargo de Técnico Federal de Controle Externo passa a exigir curso superior. O cargo de Auxiliar deixa de existir quando seus ocupantes saírem.",
+        "Cria uma nova gratificação por desempenho, de 40% a 100%, revista a cada seis meses. Até o TCU definir as regras, paga-se 40%.",
+        "Cria um pagamento extra de até 25% da remuneração para servidores com função de chefia. Até haver regulamento, o valor é 10%, sem imposto de renda.",
+        "Define novas tabelas de salários de 2026 a 2029. Para subir de classe na carreira, o servidor terá de concluir uma pós-graduação.",
+        "Revoga a lei de 2008 que criou uma quarta vaga de ministro substituto no TCU. Segundo a justificativa, o número volta a ser três."
+      ],
+      "quem_e_afetado": "Os servidores do TCU, sobretudo auditores, técnicos e auxiliares, os aposentados e pensionistas da carreira e quem quer prestar concurso para o tribunal.",
+      "termos": [
+        {
+          "termo": "Função de confiança",
+          "explicacao": "Cargo de chefia ou coordenação dado a um servidor concursado, que recebe um valor a mais por isso."
+        },
+        {
+          "termo": "Gratificação",
+          "explicacao": "Valor pago além do salário básico. Neste caso, depende da avaliação do trabalho do servidor."
+        },
+        {
+          "termo": "Cargo típico de Estado",
+          "explicacao": "Cargo que faz uma tarefa essencial do governo e que não pode ser repassada a empresas privadas."
+        },
+        {
+          "termo": "Ministro substituto",
+          "explicacao": "Membro do TCU que substitui os ministros titulares quando eles estão ausentes."
+        }
+      ],
+      "ementa": "Altera dispositivos da Lei nº 10.356, de 27 de dezembro de 2001, que dispõe sobre o Quadro de Pessoal e o Plano de Carreira do Tribunal de Contas da União e dá outras providências . Revoga expressamente a Lei 11.854/2008.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934251",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "a8b8ab8d1e3bae2d"
+    },
     "PL-2898-2025": {
       "em_uma_frase": "Muda a Lei de Crimes Ambientais para que pequenos produtores rurais que produzem para o próprio sustento escapem de algumas punições e ganhem 24 meses para reparar danos.",
       "o_que_muda": [
@@ -1146,6 +1346,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
       "impressao": "4157dc762a4a6a9f"
+    },
+    "PL-331-2020": {
+      "em_uma_frase": "Autoriza o governo federal a doar ao Paraguai dois helicópteros da Polícia Federal para ajudar no combate a crimes na fronteira entre os dois países.",
+      "o_que_muda": [
+        "O governo pode doar ao Paraguai dois helicópteros Bell 412 Classic que hoje são da Polícia Federal.",
+        "Os helicópteros serão entregues no estado em que estão, sem reforma.",
+        "O Brasil paga o transporte até a fronteira. O governo calcula esse gasto em cerca de R$ 103,6 mil.",
+        "O Paraguai cuida dos trâmites para entrada dos helicópteros no país e da regularização deles.",
+        "O diretor-geral da Polícia Federal assina a doação, e o ministro da Justiça precisa confirmá-la."
+      ],
+      "quem_e_afetado": "A Polícia Federal, que perde dois helicópteros, e as forças de segurança do Paraguai, que passam a usá-los no combate ao crime na fronteira.",
+      "termos": [
+        {
+          "termo": "Aeronave de asas rotativas",
+          "explicacao": "Nome técnico do helicóptero."
+        },
+        {
+          "termo": "Poder Executivo federal",
+          "explicacao": "O governo federal: o presidente e os ministérios."
+        },
+        {
+          "termo": "Donatário",
+          "explicacao": "Quem recebe a doação. Aqui, o Paraguai."
+        },
+        {
+          "termo": "Crimes transfronteiriços",
+          "explicacao": "Crimes que cruzam a fronteira entre países, como tráfico de drogas e armas e contrabando."
+        }
+      ],
+      "ementa": "Autoriza o Poder Executivo federal a doar duas aeronaves de asas rotativas à República do Paraguai.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1858696",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "7ccf951ca78b41e3"
     },
     "PL-364-2019": {
       "em_uma_frase": "Tira os Campos de Altitude da Lei da Mata Atlântica e cria uma lei própria com regras para usar e proteger essa vegetação de campo das serras.",
@@ -1494,6 +1729,70 @@
       "gerado_em": "2026-10-28",
       "impressao": "b5aeac1487ad53cb"
     },
+    "PL-4278-2025": {
+      "em_uma_frase": "A proposta muda a composição do Tribunal Regional Federal da 5ª Região e cria novos cargos nele, entre eles cargos de desembargador.",
+      "o_que_muda": [
+        "Muda uma lei de 2000 (Lei nº 9.967) que trata desse tribunal.",
+        "Aumenta o número de cargos públicos no tribunal, segundo as palavras-chave da Câmara.",
+        "Inclui cargos de desembargador, os juízes que julgam os recursos no tribunal. O texto recebido não diz quantos são."
+      ],
+      "quem_e_afetado": "O tribunal e quem tem processos na Justiça Federal de Alagoas, Ceará, Paraíba, Pernambuco, Rio Grande do Norte e Sergipe.",
+      "termos": [
+        {
+          "termo": "Tribunal Regional Federal (TRF)",
+          "explicacao": "Tribunal da Justiça Federal que julga recursos contra decisões dos juízes federais de uma região."
+        },
+        {
+          "termo": "Desembargador",
+          "explicacao": "Juiz que trabalha num tribunal e julga recursos, ou seja, pedidos para revisar decisões."
+        },
+        {
+          "termo": "Cargo público",
+          "explicacao": "Vaga de trabalho no governo ou na Justiça, criada por lei e paga com dinheiro público."
+        }
+      ],
+      "ementa": "Dispõe sobre a composição e criação de cargos do Tribunal Regional Federal da 5° Região.",
+      "base": "ementa",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2987629",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "83edf9a0d41ef5ba"
+    },
+    "PL-4333-2025": {
+      "em_uma_frase": "Muda o Código de Processo Penal para que quem é preso em flagrante por crime grave fique, em regra, preso por até 60 dias enquanto o processo começa.",
+      "o_que_muda": [
+        "A regra vale para crimes com pena máxima acima de 4 anos ou cometidos com violência ou ameaça grave contra uma pessoa.",
+        "Nesses casos, a lei considera que a prisão é necessária. O juiz só solta antes se justificar que não há risco.",
+        "O juiz deve mandar o caso logo ao Ministério Público, que decide se faz a acusação formal (denúncia).",
+        "Depois de 60 dias, ou quando os primeiros passos do processo terminarem, o juiz revê a prisão: mantém, troca por outras medidas ou solta.",
+        "O juiz pode rever a prisão a qualquer momento se as autoridades deixarem o processo parado."
+      ],
+      "quem_e_afetado": "Pessoas presas em flagrante por crimes graves ou violentos. Também juízes e promotores, que passam a seguir novas regras e prazos nesses casos.",
+      "termos": [
+        {
+          "termo": "Prisão em flagrante",
+          "explicacao": "Prisão feita no momento do crime ou logo depois dele."
+        },
+        {
+          "termo": "Prisão preventiva",
+          "explicacao": "Prisão decidida pelo juiz antes do julgamento, para evitar fuga, novos crimes ou atrapalhar o processo."
+        },
+        {
+          "termo": "Medidas cautelares",
+          "explicacao": "Outras regras no lugar da prisão, como tornozeleira ou proibição de sair da cidade."
+        },
+        {
+          "termo": "Denúncia",
+          "explicacao": "Acusação formal feita pelo Ministério Público contra alguém na Justiça, dando início ao processo criminal."
+        }
+      ],
+      "ementa": "Altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 – Código de Processo Penal para dar mais celeridade e eficiência aos processos penais decorrentes de prisão em flagrante, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989339",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "bfc21f7837b2dd18"
+    },
     "PL-4397-2024": {
       "em_uma_frase": "Proíbe que as regras de um condomínio impeçam ou limitem o aluguel de salas e lojas comerciais para partidos políticos.",
       "o_que_muda": [
@@ -1527,6 +1826,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
       "impressao": "dee7559a671a3290"
+    },
+    "PL-4497-2024": {
+      "em_uma_frase": "Cria regras para confirmar no cartório o registro de terras rurais na faixa de fronteira que os estados venderam ou cederam no passado, e aumenta o prazo para pedir essa confirmação.",
+      "o_que_muda": [
+        "A confirmação vale para terras rurais na faixa de fronteira registradas no cartório até 23 de outubro de 2015. O pedido é feito no próprio cartório.",
+        "O dono precisa provar que o governo federal não questiona a posse da terra. Para isso, apresenta certidões da Justiça Federal, do Incra e da SPU.",
+        "Terras com mais de 15 módulos fiscais também precisam ser produtivas e estar no CAR. O dono não pode estar na lista de quem usou trabalho escravo.",
+        "Terras com mais de 2.500 hectares só têm o registro confirmado se o Congresso Nacional aprovar antes.",
+        "Donos de terras maiores passam a ter 15 anos, contados de outubro de 2015, para fazer o pedido ao Incra. Sem confirmação, a terra pode ser registrada em nome da União."
+      ],
+      "quem_e_afetado": "Donos de terras rurais na faixa de fronteira que receberam títulos dos estados, além de cartórios de imóveis e do Incra.",
+      "termos": [
+        {
+          "termo": "Ratificação",
+          "explicacao": "Confirmação oficial de que o registro da terra no cartório é válido."
+        },
+        {
+          "termo": "Faixa de fronteira",
+          "explicacao": "Área do Brasil de até 150 quilômetros de largura, ao longo da divisa com outros países."
+        },
+        {
+          "termo": "Módulo fiscal",
+          "explicacao": "Medida de tamanho de terra rural. O valor muda de um município para outro."
+        },
+        {
+          "termo": "Terras devolutas",
+          "explicacao": "Terras públicas que nunca foram usadas pelo governo nem passadas legalmente para um particular."
+        }
+      ],
+      "ementa": "Dispõe sobre a ratificação dos registros imobiliários decorrentes de alienações e concessões de terras públicas situadas nas faixas de fronteira e altera a Lei nº 13.178, de 22 de outubro de 2015.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825379",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "16a189bca3ce25ed"
     },
     "PL-4675-2025": {
       "em_uma_frase": "Cria no Cade um setor para vigiar grandes plataformas digitais. Essas plataformas poderão ser marcadas como de \"relevância sistêmica\" e receber regras especiais para proteger a concorrência.",
@@ -1770,6 +2104,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
       "impressao": "05fac3d326214bfb"
+    },
+    "PL-5582-2025": {
+      "em_uma_frase": "Endurece as leis contra o crime organizado: cria o crime de facção criminosa, aumenta penas, facilita tomar bens de criminosos e amplia o controle nos presídios.",
+      "o_que_muda": [
+        "Cria o crime de facção criminosa, quando o grupo usa violência ou ameaça para controlar territórios ou negócios, com pena de 8 a 15 anos.",
+        "Aumenta as penas para chefes de facção e em casos como uso de crianças, armas proibidas, explosivos ou morte de policiais.",
+        "Facção criminosa passa a ser crime hediondo. Quem é investigado por organização criminosa pode ter prisão temporária.",
+        "O juiz pode tomar bens suspeitos e intervir em empresas usadas por facções. Se a origem legal não for provada, os bens podem ser perdidos.",
+        "Presídios poderão gravar conversas de presos de facções com visitantes, com ordem do juiz. Conversa com advogado só com forte suspeita."
+      ],
+      "quem_e_afetado": "Membros de facções e milícias, presos e seus visitantes, servidores públicos suspeitos, empresas que fazem contratos com o governo e empresas de telefone, internet e pagamentos.",
+      "termos": [
+        {
+          "termo": "Crime hediondo",
+          "explicacao": "Crime considerado muito grave pela lei. Tem regras mais duras, como mais tempo preso antes de mudar de regime."
+        },
+        {
+          "termo": "Prisão temporária",
+          "explicacao": "Prisão por tempo curto, feita durante a investigação, antes de existir um processo na Justiça."
+        },
+        {
+          "termo": "Milícia privada",
+          "explicacao": "Grupo armado ilegal que age como se fosse polícia e domina uma área ou comunidade."
+        },
+        {
+          "termo": "Perdimento de bens",
+          "explicacao": "Quando a Justiça tira de vez os bens de alguém, que passam a ser do governo."
+        }
+      ],
+      "ementa": "Altera a Lei nº 12.850, de 2 de agosto de 2013, o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 – Código Penal, o Decreto-Lei nº 3.689, de 3 de outubro de 1941 – Código de Processo Penal, a Lei nº 8.072, de 25 de julho de 1990, a Lei nº 7.960, de 21 de dezembro de 1989, e a Lei nº 7.210, de 11 de julho de 1984, para dispor sobre o combate às organizações criminosas no País.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036273",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "1cf484822290e29b"
     },
     "PL-580-2023": {
       "em_uma_frase": "Exige uma nova ação na Justiça para desfazer uma decisão definitiva que livrou alguém de pagar um tributo, quando o STF depois disser que esse tributo é válido.",
@@ -2605,6 +2974,41 @@
       "gerado_em": "2026-10-28",
       "impressao": "255dc88f3904e88d"
     },
+    "PLP-125-2022": {
+      "em_uma_frase": "Cria o Código de Defesa do Contribuinte: lista direitos e deveres de quem paga tributos, pune quem deixa de pagar sempre e sem motivo e premia bons pagadores.",
+      "o_que_muda": [
+        "O contribuinte ganha direitos, como receber explicações claras, ter advogado, recorrer ao menos uma vez e não entregar documentos que o governo já tem.",
+        "Quem deve R$ 15 milhões ou mais em tributos federais, acima do seu patrimônio, de forma repetida e sem justificativa, pode virar devedor contumaz.",
+        "O devedor contumaz perde benefícios fiscais, não entra em licitações nem pede recuperação judicial, e pagar a dívida não o livra de punição criminal.",
+        "Empresas de combustíveis precisam de capital mínimo: R$ 1 milhão para revender, R$ 10 milhões para distribuir e R$ 200 milhões para produzir.",
+        "Cria programas da Receita (Confia, Sintonia e OEA) e selos para bons pagadores, com descontos de até 3% na CSLL e menos multas."
+      ],
+      "quem_e_afetado": "Pessoas e empresas que pagam tributos, a Receita Federal e os órgãos de cobrança de estados e municípios, empresas de combustíveis e instituições de pagamento.",
+      "termos": [
+        {
+          "termo": "Devedor contumaz",
+          "explicacao": "Quem deixa de pagar tributos de forma grande, repetida e sem justificativa, segundo as regras desta proposta."
+        },
+        {
+          "termo": "CSLL",
+          "explicacao": "Contribuição Social sobre o Lucro Líquido: um tributo federal que as empresas pagam sobre o lucro."
+        },
+        {
+          "termo": "Recuperação judicial",
+          "explicacao": "Pedido feito à Justiça por uma empresa em crise para renegociar dívidas e tentar não falir."
+        },
+        {
+          "termo": "Capital social",
+          "explicacao": "Dinheiro que os donos colocam na empresa para ela começar e funcionar."
+        }
+      ],
+      "ementa": "Institui o Código de Defesa do Contribuinte.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2996469",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "e3ca4be622fd3cae"
+    },
     "PLP-128-2022": {
       "em_uma_frase": "O projeto obriga o fundo nacional das prisões a gastar pelo menos 10% do seu dinheiro em cursos e treinamento para quem trabalha nas prisões e para os policiais penais.",
       "o_que_muda": [
@@ -2745,6 +3149,41 @@
       "gerado_em": "2026-11-03",
       "impressao": "0440ae5e9a190f95"
     },
+    "PLP-163-2025": {
+      "em_uma_frase": "Muda o arcabouço fiscal para que gastos extras com educação e saúde e gastos pagos com empréstimos internacionais fiquem fora do limite de despesas do governo federal.",
+      "o_que_muda": [
+        "Os gastos temporários com educação pública e saúde, criados pela Lei 15.164 de 2025, deixam de contar no limite de despesas do governo.",
+        "Gastos pagos com empréstimos internacionais, e a contrapartida que o Brasil paga junto, também deixam de contar nesse limite.",
+        "Os gastos extras com educação e saúde não entram na conta da meta fiscal do governo.",
+        "Esses gastos extras não contam para o mínimo que a Constituição manda aplicar em saúde e educação. Eles vêm somados a esse mínimo.",
+        "Todo ano, a Lei de Diretrizes Orçamentárias vai definir quanto vai para saúde, quanto para educação e quais ações têm prioridade."
+      ],
+      "quem_e_afetado": "O governo federal, que organiza o orçamento com essas regras, e quem usa escolas e serviços públicos de saúde, áreas que recebem esses gastos extras.",
+      "termos": [
+        {
+          "termo": "Arcabouço fiscal",
+          "explicacao": "Lei Complementar 200, de 2023. Ela limita quanto os gastos do governo federal podem crescer a cada ano."
+        },
+        {
+          "termo": "Meta fiscal",
+          "explicacao": "Objetivo para a diferença entre o que o governo arrecada e o que gasta, sem contar os juros da dívida."
+        },
+        {
+          "termo": "Contrapartida",
+          "explicacao": "Parte do dinheiro que o próprio governo precisa pôr num projeto pago com empréstimo."
+        },
+        {
+          "termo": "Lei de Diretrizes Orçamentárias",
+          "explicacao": "Lei aprovada todo ano que define regras e prioridades para o orçamento do ano seguinte."
+        }
+      ],
+      "ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, para excluir do cômputo dos limites de despesas primárias as despesas temporárias com educação pública e saúde de que trata o art. 6º da Lei nº 15.164, de 14 de julho de 2025, e as despesas financiadas com recursos oriundos de empréstimos internacionais e suas respectivas contrapartidas, bem como excluir as referidas despesas com educação pública e saúde das metas fiscais, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967958",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "4e1d1b4dbacd0321"
+    },
     "PLP-18-2021": {
       "em_uma_frase": "O projeto permite que os serviços de resgate dos Corpos de Bombeiros Militares recebam emendas individuais de deputados e senadores destinadas à saúde pública.",
       "o_que_muda": [
@@ -2778,6 +3217,38 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
       "impressao": "5e97454b25e81125"
+    },
+    "PLP-185-2024": {
+      "em_uma_frase": "A proposta define as regras da aposentadoria especial dos agentes comunitários de saúde e dos agentes de combate às endemias, que a Constituição já garante.",
+      "o_que_muda": [
+        "Cria uma lei com as regras da aposentadoria especial dos agentes comunitários de saúde e dos agentes de combate às endemias.",
+        "Põe em prática um direito que a Constituição já prevê para esses trabalhadores, mas que ainda dependia de uma lei."
+      ],
+      "quem_e_afetado": "Os agentes comunitários de saúde e os agentes de combate às endemias, que poderão se aposentar pelas regras especiais.",
+      "termos": [
+        {
+          "termo": "PLP (Projeto de Lei Complementar)",
+          "explicacao": "Tipo de projeto usado quando a Constituição pede uma lei especial. Precisa de mais votos para ser aprovado."
+        },
+        {
+          "termo": "Aposentadoria especial",
+          "explicacao": "Aposentadoria com regras diferentes das comuns, dada a certos trabalhadores por causa do tipo de trabalho."
+        },
+        {
+          "termo": "Agente comunitário de saúde",
+          "explicacao": "Trabalhador que visita as famílias do bairro e liga a comunidade ao posto de saúde."
+        },
+        {
+          "termo": "Agente de combate às endemias",
+          "explicacao": "Trabalhador que combate doenças como a dengue, por exemplo procurando e eliminando focos de mosquito."
+        }
+      ],
+      "ementa": "Regulamenta a aposentadoria especial dos Agentes Comunitários de Saúde e dos Agentes de Combate às Endemias, estabelecida pelo § 10 do artigo 198 da Constituição Federal.",
+      "base": "ementa",
+      "url_texto": null,
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "27db135b7d664e5a"
     },
     "PLP-186-2026": {
       "em_uma_frase": "O projeto aumenta o limite de faturamento anual do MEI de R$ 81 mil para R$ 110 mil em 2027 e R$ 140 mil a partir de 2028. Também permite até dois empregados.",
@@ -3023,6 +3494,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
       "impressao": "dd90d9dde9ff319e"
+    },
+    "PLP-453-2017": {
+      "em_uma_frase": "O projeto dá ao Exército preferência para fazer obras públicas grandes, sem licitação, quando estão paradas, atrasadas ou são de transporte, energia ou de valor muito alto.",
+      "o_que_muda": [
+        "Em certos casos, o Exército passa a ter preferência para fazer obras públicas, sem licitação.",
+        "Isso vale para obras de mais de R$ 15 milhões paradas, abandonadas ou atrasadas há mais de um ano.",
+        "Vale também para obras de estradas, ferrovias, metrô, hidrovias, portos e aeroportos de mais de R$ 15 milhões.",
+        "Vale para obras de energia de mais de R$ 15 milhões, como hidrelétricas, usinas nucleares, eólicas e solares, e para qualquer obra acima de R$ 150 milhões.",
+        "O governo federal deve dar o dinheiro para o Exército fazer essas obras, incluindo treinar jovens soldados como especialistas em construção."
+      ],
+      "quem_e_afetado": "O Exército e seus jovens soldados, os órgãos públicos federais, estaduais e municipais que contratam obras e as empresas de construção que disputam essas obras.",
+      "termos": [
+        {
+          "termo": "Licitação",
+          "explicacao": "Disputa aberta que o governo faz para escolher quem vai fazer uma obra ou vender algo."
+        },
+        {
+          "termo": "Lei Complementar nº 97",
+          "explicacao": "Lei que organiza as Forças Armadas (Exército, Marinha e Aeronáutica) e diz quais são suas tarefas."
+        },
+        {
+          "termo": "Projeto de Lei Complementar (PLP)",
+          "explicacao": "Proposta que muda ou cria lei complementar. Precisa de mais votos para ser aprovada que uma lei comum."
+        },
+        {
+          "termo": "Termelétrica",
+          "explicacao": "Usina que produz energia queimando combustível, como gás, carvão ou óleo."
+        }
+      ],
+      "ementa": "Altera a Lei Complementar Nº 97, de 9 de junho de 1999, atribuindo ao Exército a execução de obras e serviços de engenharia sem necessidade de licitação pública nos casos que especifica.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1628747",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-04",
+      "impressao": "685b5c44726f39dd"
     },
     "PLP-55-2026": {
       "em_uma_frase": "Permite que cidades e o Distrito Federal deixem de cobrar o ISS de empresas ligadas à organização ou realização da Copa do Mundo Feminina de 2027.",
