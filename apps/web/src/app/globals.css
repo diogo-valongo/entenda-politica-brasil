@@ -9,6 +9,8 @@
   --accent-soft: #e2f1ec;
   --warn: #8a5f00;
   --warn-soft: #fbf1d9;
+  --contra: #a3322a;
+  --contra-soft: #f9e4e1;
   --node-casa: #2a5a8c;
   --node-partido: #0a6b52;
   --node-pessoa: #ffffff;
@@ -43,6 +45,8 @@
     --accent-soft: #163a30;
     --warn: #e3b54a;
     --warn-soft: #3a2f14;
+    --contra: #f08a80;
+    --contra-soft: #43201d;
     --node-casa: #82b1e6;
     --node-partido: #4fc59d;
     --node-pessoa: #16222a;
@@ -802,3 +806,29 @@ details.eleitos ul { columns: 3 200px; margin-top: 10px; }
 @media (max-width: 520px) {
   .quem-esferas li small { display: none; }
 }
+
+/* Votos recentes no perfil */
+.voto-legenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 24px; max-width: 900px; margin: 12px 0 16px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.voto-legenda div { display: flex; gap: 10px; align-items: baseline; }
+.voto-legenda dt { flex: none; }
+.voto-legenda dt { margin: 0; }
+.voto-legenda dd { margin: 0; font-size: 14px; color: var(--muted); }
+.voto-selo { display: inline-block; min-width: 52px; text-align: center; font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--ent-neutro-soft); color: var(--ent-neutro); white-space: nowrap; }
+.voto-sim { background: var(--accent-soft); color: var(--accent); }
+.voto-nao { background: var(--contra-soft); color: var(--contra); }
+.voto-absteve, .voto-presente { background: var(--warn-soft); color: var(--warn); }
+.voto-ausente { background: transparent; color: var(--contra); border: 1px dashed var(--contra); }
+.voto-justificado, .voto-presidindo { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+.votos-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; max-width: 900px; }
+.voto-item { max-width: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.voto-cabeca { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.voto-cabeca .voto-selo { margin-top: 3px; }
+.voto-titulo { margin: 0; font-weight: 600; }
+.voto-frase { margin: 4px 0 0; font-size: 15.5px; }
+.voto-detalhes { margin: 8px 0 0; font-size: 15px; }
+.voto-detalhes summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+.voto-detalhes p { margin: 8px 0 0; }
+.voto-rotulo { display: block; font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.voto-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+.voto-escrever { margin-top: 10px; font-size: 14.5px; font-weight: 600; }
+.voto-mensagem { margin-top: 10px; background: var(--bg); }
