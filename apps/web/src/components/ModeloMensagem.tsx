@@ -54,7 +54,10 @@ export default function ModeloMensagem({ email, destinatario = "" }: { email?: s
                 type="button"
                 className="chip"
                 aria-pressed={d.posicao === p}
-                onClick={() => setD({ ...d, posicao: p })}
+                onClick={() => {
+                  setCopiado(false);
+                  setD({ ...d, posicao: p });
+                }}
               >
                 {POSICOES[p].rotulo}
               </button>
@@ -62,8 +65,8 @@ export default function ModeloMensagem({ email, destinatario = "" }: { email?: s
           </div>
         </fieldset>
         <label className="largo">
-          Por quê, em uma ou duas frases (opcional)
-          <textarea rows={2} {...campo("motivo")} />
+          {POSICOES[d.posicao].perguntaMotivo}
+          <textarea rows={2} placeholder={POSICOES[d.posicao].exemploMotivo} {...campo("motivo")} />
         </label>
       </form>
       <div className="mensagem-previa">
