@@ -5,12 +5,16 @@ import {
   FILTROS_VAZIOS,
   LIMITE_AUTO_EXPANDIR,
   SEM_PARTIDO,
+  agrupar,
   agruparPorCasa,
   alternarItem,
   contarPartidos,
   estaAberto,
   filtrar,
   idPartido,
+  deUf,
+  emUf,
+  nomeUf,
 } from "@/lib/congresso";
 import type { Casa, ParlamentarBruto } from "@/lib/tipos";
 
@@ -115,5 +119,38 @@ describe("slugs", () => {
     const [a, b] = atribuirSlugs([bruto(1, "camara", "A"), { ...bruto(1, "senado", "A") }]);
     expect(a.slugSite).toBe("pessoa-1-sp");
     expect(b.slugSite).toBe("pessoa-1-sp-senado");
+  });
+});
+
+describe("agrupar uma Casa", () => {
+  const camara = base.filter((p) => p.fonte === "camara");
+
+  it("por partido, do maior para o menor", () => {
+    const g = agrupar("camara", camara, "partido");
+    expect(g.map((x) => [x.rotulo, x.total])).toEqual([["AAA", 30], ["BBB", 20], [SEM_PARTIDO, 1]]);
+    expect(g[0].nome).toBeNull();
+  });
+
+  it("por estado, em ordem alfabética do nome do estado", () => {
+    const g = agrupar("camara", camara, "uf");
+    // Minas Gerais, Pernambuco, São Paulo (e não MG, PE, SP por acaso)
+    expect(g.map((x) => x.nome)).toEqual(["Minas Gerais", "Pernambuco", "São Paulo"]);
+    expect(g.map((x) => x.total)).toEqual([20, 1, 30]);
+    expect(new Set(g.map((x) => x.id)).size).toBe(3);
+  });
+
+  it("nome de estado desconhecido cai na sigla", () => {
+    expect(nomeUf("RJ")).toBe("Rio de Janeiro");
+    expect(nomeUf("XX")).toBe("XX");
+    expect(deUf("RJ")).toBe("do Rio de Janeiro");
+    expect(deUf("BA")).toBe("da Bahia");
+    expect(deUf("SP")).toBe("de São Paulo");
+    expect(emUf("RJ")).toBe("no Rio de Janeiro");
+    expect(emUf("MG")).toBe("em Minas Gerais");
+  });
+
+  it("abre tudo até o limite pedido", () => {
+    expect(estaAberto("x", 81, new Set(), 90)).toBe(true);
+    expect(estaAberto("x", 81, new Set())).toBe(false);
   });
 });

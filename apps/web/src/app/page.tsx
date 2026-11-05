@@ -25,8 +25,8 @@ export default function Inicio() {
         <Link href="/mapa/" className="cartao">
           <h2>Mapa do poder</h2>
           <p>
-            {deputados} deputados e {senadores} senadores de {partidos} partidos, organizados por
-            Casa e partido. Filtre por partido, estado ou nome.
+            {deputados} deputados, {senadores} senadores de {partidos} partidos e o governo
+            federal. Encontre quem representa o seu estado.
           </p>
         </Link>
         <Link href="/projetos/" className="cartao">

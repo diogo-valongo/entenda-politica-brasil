@@ -157,10 +157,10 @@ a.cartao:hover { border-color: var(--accent); }
 
 /* Congresso: barra de cadeiras por partido e partidos que abrem em cartões. */
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.congresso { display: grid; gap: 28px; align-content: start; min-width: 0; }
+.congresso { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; min-width: 0; }
 .casa { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
 .casa-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.casa-topo h3 { margin: 0; }
+.casa-topo h2, .casa-topo h3 { margin: 0; }
 .plenario { display: flex; height: 34px; margin: 12px 0 6px; border-radius: 6px; overflow: hidden; gap: 2px; background: var(--surface); }
 .fatia {
   flex-basis: 0; min-width: 3px; border: 0; cursor: pointer; overflow: hidden;
@@ -171,15 +171,57 @@ a.cartao:hover { border-color: var(--accent); }
 .fatia[data-apagado] { background: var(--line); color: var(--muted); }
 .fatia:hover { background: var(--ink); color: var(--bg); }
 .fatia[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+.fatia-rotulo { display: inline-block; }
+.fatia[data-sem-rotulo] .fatia-rotulo { visibility: hidden; }
+.agrupar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
+
+/* Abas entre as páginas do mapa do poder */
+.abas-mapa {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 22px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 15px;
+}
+.abas-mapa a { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; background: var(--surface); }
+.abas-mapa a:hover { border-color: var(--accent); }
+.abas-mapa .abas-mapa-inicio { border-color: transparent; background: none; color: var(--muted); padding-left: 0; }
+.abas-mapa .abas-mapa-inicio::after { content: " /"; }
+.abas-mapa a[data-ent="camara"] { --ent: var(--ent-camara); }
+.abas-mapa a[data-ent="senado"] { --ent: var(--ent-senado); }
+.abas-mapa a[data-ent="executivo"] { --ent: var(--ent-executivo); }
+.abas-mapa a[aria-current="page"] { background: var(--ent); border-color: var(--ent); color: var(--surface); font-weight: 600; }
+
+/* Índice do mapa do poder: uma porta para cada parte */
+.portas-mapa { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin: 24px 0 32px; }
+.porta {
+  --ent: var(--ent-neutro); --ent-soft: var(--ent-neutro-soft);
+  display: grid; gap: 8px; align-content: start; padding: 18px 20px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--ent);
+  border-radius: 8px; color: var(--ink); text-decoration: none;
+}
+.porta[data-ent="camara"] { --ent: var(--ent-camara); --ent-soft: var(--ent-camara-soft); }
+.porta[data-ent="senado"] { --ent: var(--ent-senado); --ent-soft: var(--ent-senado-soft); }
+.porta[data-ent="executivo"] { --ent: var(--ent-executivo); --ent-soft: var(--ent-executivo-soft); }
+.porta:hover { border-color: var(--ent); border-top-color: var(--ent); }
+.porta h3 { margin: 0; font-size: 1.4rem; }
+.porta p { margin: 0; }
+.porta-rotulo { font: 500 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ent); }
+.porta-numero { font-size: 17px; color: var(--muted); }
+.porta-numero strong { font-family: var(--display); font-size: 1.6rem; color: var(--ink); }
+.porta-ir { font-weight: 600; color: var(--ent); margin-top: 4px; }
+.porta:hover .porta-ir { text-decoration: underline; }
+.barra-resumo { display: flex; gap: 2px; height: 12px; border-radius: 4px; overflow: hidden; }
+.barra-resumo span { flex-basis: 0; min-width: 2px; background: var(--ent); }
+.barra-resumo span:nth-child(even) { background: color-mix(in srgb, var(--ent) 45%, var(--surface)); }
 .partidos { list-style: none; padding: 0; margin: 10px 0 0; }
 .partidos li { max-width: none; }
 .partidos > li { border-top: 1px solid var(--line); }
 .partido {
-  width: 100%; display: grid; grid-template-columns: 9ch minmax(0, 1fr) 4ch; gap: 12px; align-items: center;
+  width: 100%; display: grid; grid-template-columns: clamp(10.5rem, 34%, 15rem) minmax(0, 1fr) 4ch; gap: 12px; align-items: center;
   font: inherit; background: none; border: 0; color: var(--ink); padding: 9px 2px; cursor: pointer; text-align: left;
 }
 .partido:disabled { cursor: default; }
-.partido-sigla { font-weight: 700; overflow-wrap: anywhere; }
+/* Sigla nunca quebra no meio (REPUBLICANOS, SOLIDARIEDADE); nome de estado quebra só entre palavras. */
+.partido-sigla { font-weight: 700; overflow-wrap: normal; word-break: normal; line-height: 1.25; }
+.partido-sigla small { font: 500 12px var(--mono); color: var(--muted); }
 .partido-sigla::before { content: "▸"; display: inline-block; width: 1.1em; color: var(--muted); transition: transform 0.15s; }
 .partido[aria-expanded="true"] .partido-sigla::before { transform: rotate(90deg); }
 .partido:disabled .partido-sigla::before { content: ""; width: 0; }
