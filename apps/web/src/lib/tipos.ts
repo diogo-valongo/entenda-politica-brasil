@@ -134,9 +134,24 @@ export interface OrgaoExecutivo {
   sigla: string;
   nome: string;
   tipo: "presidencia" | "ministerio" | "orgao_presidencia";
+  /** Registro do órgão no SIORG (em formato de dados, não é uma página para ler). */
   url: string;
-  /** Quem chefia o órgão, lido da página oficial dele; ausente quando não foi encontrado. */
-  titular?: { nome: string; cargo: string; url: string } | null;
+  /** Site oficial do órgão no gov.br, quando a lista de órgãos do gov.br o traz. */
+  site?: string | null;
+  /** Quem chefia o órgão; ausente quando nenhuma fonte trouxe o nome. */
+  titular?: TitularExecutivo | null;
+}
+
+export interface TitularExecutivo {
+  nome: string;
+  cargo: string;
+  /** Página de onde o nome foi lido. */
+  url: string;
+  /** planalto: lista do Planalto lida na coleta; pagina_orgao: página do próprio órgão;
+   * conferido: cópia da lista do Planalto conferida à mão (content/executivo/governo.json). */
+  fonte?: "planalto" | "pagina_orgao" | "conferido";
+  /** Data da lista (planalto) ou da conferência (conferido), em AAAA-MM-DD. */
+  data?: string | null;
 }
 
 /** Resumo em linguagem simples de uma proposição (ver epb.resumos). */

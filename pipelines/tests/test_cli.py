@@ -34,3 +34,43 @@ def test_coletar_grava_jsonl_e_meta_para_o_site(tmp_path, monkeypatch):
     assert meta["fonte"] == "senado"
     assert meta["coletado_em"]
     assert meta["urls"] == ["https://legis.senado.leg.br/x"]
+
+
+def test_coletar_executivo_usa_copia_conferida_quando_o_planalto_pede_verificacao(
+    tmp_path, monkeypatch
+):
+    import httpx
+    from conftest import cliente_falso
+
+    from epb.fontes import planalto, siorg
+
+    orgaos_govbr = (
+        '<a href="https://www.gov.br/saude/pt-br/">Ministério da Saúde</a>'
+        '<a href="https://www.gov.br/fazenda/pt-br/">Ministério da Fazenda</a>'
+    )
+
+    def responder(req: httpx.Request) -> httpx.Response:
+        url = str(req.url)
+        if "estruturaorganizacional" in url:
+            return httpx.Response(200, json=fixture("siorg_resumida.json"))
+        if url == planalto.URL_MINISTROS:
+            return httpx.Response(200, text="<p>What code is in the image?</p>")
+        if "orgaos-do-governo" in url:
+            return httpx.Response(200, text=orgaos_govbr)
+        return httpx.Response(404, text="")
+
+    monkeypatch.setattr(cli, "Cliente", lambda: cliente_falso(responder))
+    monkeypatch.setattr(siorg, "verificar", lambda _o: [])
+    saida = tmp_path / "normalizado"
+    codigo = cli.main(
+        ["coletar-executivo", "--bruto", str(tmp_path / "bruto"), "--saida", str(saida)]
+    )
+
+    assert codigo == 0
+    linhas = [json.loads(x) for x in (saida / "executivo.jsonl").read_text("utf-8").splitlines()]
+    por_sigla = {x["sigla"]: x for x in linhas}
+    assert por_sigla["PR"]["titular"] is None
+    assert por_sigla["MS"]["site"] == "https://www.gov.br/saude/"
+    assert por_sigla["MS"]["titular"]["nome"] == "Alexandre Rocha Santos Padilha"
+    assert por_sigla["MS"]["titular"]["fonte"] == "conferido"
+    assert por_sigla["VPR"]["titular"] is None

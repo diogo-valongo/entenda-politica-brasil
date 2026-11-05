@@ -899,6 +899,26 @@ details.eleitos ul { columns: 3 200px; margin-top: 10px; }
 .voto-escrever { margin-top: 10px; font-size: 14.5px; font-weight: 600; }
 .voto-mensagem { margin-top: 10px; background: var(--bg); }
 
+/* Página do Executivo: presidente e vice lado a lado, ministérios por área. */
+.governo-topo { flex-wrap: wrap; gap: 12px; justify-content: flex-start; }
+.cartao.chefe {
+  border-top: 4px solid var(--ent-executivo);
+  flex: 1 1 240px;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cartao.chefe strong { font-family: var(--display); font-size: 1.35rem; line-height: 1.2; }
+.cartao.chefe .meta { color: var(--ent-executivo); font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.governo .grade-orgaos .cartao { border-left: 3px solid var(--ent-executivo-soft); }
+.governo .grade-orgaos .meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.governo .site-orgao { font-size: 13.5px; color: var(--muted); margin-top: auto; padding-top: 4px; }
+.governo .site-orgao:hover { color: var(--accent); }
+.lista-explica { padding-left: 1.1rem; display: grid; gap: 8px; }
+.area-governo h3 { margin-top: 28px; }
+.area-governo .discreto { margin: 0 0 8px; }
+
 /* Envio da mensagem (copiar, Gmail, Outlook, aplicativo) */
 .envio { display: grid; gap: 8px; }
 .envio p { margin: 0; }

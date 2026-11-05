@@ -277,20 +277,81 @@ def _coletar_executivo(args: argparse.Namespace) -> int:
 
     import httpx
 
-    from epb.fontes import ministros, siorg
+    from epb.fontes import ministros, planalto, siorg
 
     with Cliente() as cliente:
         orgaos, brutos = siorg.coletar(cliente, Path(args.bruto))
-        # Os nomes vêm de páginas de cada ministério; se o gov.br falhar, a estrutura
-        # sai mesmo assim, sem os nomes.
+        # Os nomes vêm, nesta ordem: da lista do Planalto lida agora; da página de cada
+        # ministério; da cópia da lista do Planalto conferida à mão. Se o gov.br falhar,
+        # a estrutura sai mesmo assim.
+        lista_planalto: list = []
+        atualizado = None
         try:
-            titulares = ministros.coletar_titulares(cliente, orgaos)
+            r = ministros.pagina_html(cliente, planalto.URL_MINISTROS)
+            if r.status_code == 200 and not planalto.pede_verificacao(r.text):
+                lista_planalto = planalto.extrair(r.text)
+                atualizado = planalto.atualizado_em(r.text)
+            else:
+                print(
+                    "  planalto: lista indisponível (verificação de robô ou erro)", file=sys.stderr
+                )
+        except httpx.HTTPError as erro:
+            print(f"  planalto: indisponível ({erro!r})", file=sys.stderr)
+        sites: dict[str, str] = {}
+        try:
+            sites = ministros.sites_govbr(ministros.pagina_html(cliente, ministros.URL_ORGAOS).text)
+        except httpx.HTTPError as erro:
+            print(f"  lista de órgãos do gov.br indisponível ({erro!r})", file=sys.stderr)
+        faltando = [
+            o
+            for o in orgaos
+            if o.tipo != "presidencia" and not planalto.casar(o.nome, lista_planalto)
+        ]
+        try:
+            titulares_paginas = (
+                ministros.coletar_titulares(cliente, faltando, sites) if sites else {}
+            )
         except httpx.HTTPError as erro:
             print(f"  titulares: gov.br indisponível ({erro!r})", file=sys.stderr)
-            titulares = {}
+            titulares_paginas = {}
+    lista_conferida, conferido_em, url_conferida = planalto.conferidos()
+
+    def titular_de(o) -> dict | None:
+        if o.tipo == "presidencia":
+            return None
+        m = planalto.casar(o.nome, lista_planalto)
+        if m:
+            return {
+                "nome": m.nome,
+                "cargo": m.cargo,
+                "url": planalto.URL_MINISTROS,
+                "fonte": "planalto",
+                "data": atualizado,
+            }
+        t = titulares_paginas.get(o.codigo)
+        if t:
+            return {"nome": t.nome, "cargo": t.cargo, "url": t.url, "fonte": "pagina_orgao"}
+        m = planalto.casar(o.nome, lista_conferida)
+        if m:
+            return {
+                "nome": m.nome,
+                "cargo": m.cargo,
+                "url": url_conferida,
+                "fonte": "conferido",
+                "data": conferido_em,
+            }
+        return None
+
     ministerios = sum(o.tipo == "ministerio" for o in orgaos)
+    linhas = [
+        o.como_dict() | {"site": ministros.casar(o.nome, sites), "titular": titular_de(o)}
+        for o in orgaos
+    ]
+    from collections import Counter
+
+    fontes = Counter((x["titular"] or {}).get("fonte", "nenhuma") for x in linhas[1:])
     print(f"executivo: {len(orgaos)} órgãos, {ministerios} ministérios")
-    print(f"  titulares encontrados: {len(titulares)} de {len(orgaos) - 1}")
+    print(f"  titulares por fonte: {dict(fontes)}")
     problemas = siorg.verificar(orgaos)
     if problemas:
         for p in problemas:
@@ -300,16 +361,12 @@ def _coletar_executivo(args: argparse.Namespace) -> int:
     saida = Path(args.saida)
     saida.mkdir(parents=True, exist_ok=True)
     with (saida / "executivo.jsonl").open("w", encoding="utf-8") as f:
-        for o in orgaos:
-            t = titulares.get(o.codigo)
-            linha = o.como_dict() | {
-                "titular": {"nome": t.nome, "cargo": t.cargo, "url": t.url} if t else None
-            }
+        for linha in linhas:
             f.write(json.dumps(linha, ensure_ascii=False) + "\n")
     meta = {
         "fonte": "executivo",
         "coletado_em": datetime.now(UTC).isoformat(),
-        "urls": [b.url for b in brutos],
+        "urls": [b.url for b in brutos] + ([planalto.URL_MINISTROS] if lista_planalto else []),
         "sha256": [b.sha256 for b in brutos],
     }
     (saida / "executivo.meta.json").write_text(
