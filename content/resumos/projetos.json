@@ -34,7 +34,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2969817",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "5df07669343fdfaf"
+      "impressao": "5df07669343fdfaf",
+      "tema_principal": "ambiente"
     },
     "MPV-1313-2025": {
       "em_uma_frase": "Muda o nome do Auxílio Gás dos Brasileiros para Auxílio Gás do Povo e cria uma nova forma de ajuda: o botijão de gás de graça na revenda.",
@@ -69,7 +70,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055033",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "73fdce2fe7900bb9"
+      "impressao": "73fdce2fe7900bb9",
+      "tema_principal": "previdencia"
     },
     "MPV-1317-2025": {
       "em_uma_frase": "Transforma a Autoridade Nacional de Proteção de Dados (ANPD) em agência reguladora com autonomia e cria uma carreira própria de servidores para fiscalizar o uso de dados pessoais.",
@@ -104,7 +106,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055040",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "c2416429dd15558c"
+      "impressao": "c2416429dd15558c",
+      "tema_principal": "governo"
     },
     "MPV-1323-2025": {
       "em_uma_frase": "Muda as regras do seguro-defeso, pago ao pescador artesanal quando a pesca é proibida. O pedido passa ao Ministério do Trabalho e o controle contra fraudes aumenta.",
@@ -139,7 +142,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3055048",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "4b274772aa604d8d"
+      "impressao": "4b274772aa604d8d",
+      "tema_principal": "previdencia"
     },
     "MPV-1343-2026": {
       "em_uma_frase": "A medida obriga registrar todo frete de carga feito por rodovia em um código da ANTT. Também cria punições mais duras para quem paga menos que o frete mínimo.",
@@ -174,7 +178,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102087",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "d8e3a2f2ca61b0f3"
+      "impressao": "d8e3a2f2ca61b0f3",
+      "tema_principal": "economia"
     },
     "PDL-171-2026": {
       "em_uma_frase": "O projeto cancela os efeitos do decreto de março de 2026 que aumentou a Estação Ecológica de Taiamã, em Cáceres e Poconé, no Mato Grosso.",
@@ -208,7 +213,44 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107168",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "eb5194a3c042d9c6"
+      "impressao": "eb5194a3c042d9c6",
+      "tema_principal": "ambiente"
+    },
+    "PDL-3-2025": {
+      "em_uma_frase": "Cancela por completo uma regra do Conanda, de dezembro de 2024, sobre o atendimento a crianças e adolescentes vítimas de violência sexual.",
+      "o_que_muda": [
+        "A Resolução nº 258 do Conanda deixa de valer por inteiro. Ela trata do atendimento a crianças e adolescentes vítimas de violência sexual.",
+        "Segundo os autores, caem as regras sobre aborto nos casos já previstos em lei, sem boletim de ocorrência, ordem de juiz ou aviso aos pais.",
+        "Segundo os autores, também cai a regra que dizia que o tempo de gravidez não deve impedir o aborto nesses casos.",
+        "Segundo os autores, caem as regras sobre profissionais de saúde que se recusam a fazer o aborto por motivo de consciência.",
+        "O cancelamento vale a partir do dia em que o decreto for publicado."
+      ],
+      "quem_e_afetado": "Crianças e adolescentes vítimas de violência sexual, suas famílias e os profissionais que atendem essas vítimas, como os de saúde.",
+      "termos": [
+        {
+          "termo": "Decreto legislativo",
+          "explicacao": "Decisão do Congresso que pode cancelar regras do governo que, para os parlamentares, passam do limite permitido."
+        },
+        {
+          "termo": "Conanda",
+          "explicacao": "Conselho Nacional dos Direitos da Criança e do Adolescente, ligado ao governo federal, que cria orientações sobre esses direitos."
+        },
+        {
+          "termo": "Sustar",
+          "explicacao": "Suspender ou cancelar os efeitos de uma regra, para que ela deixe de valer."
+        },
+        {
+          "termo": "Objeção de consciência",
+          "explicacao": "Direito de um profissional se recusar a fazer algo que vai contra suas crenças ou valores."
+        }
+      ],
+      "tema_principal": "direitos",
+      "ementa": "Susta os efeitos da Resolução nº 258, de 23 de dezembro de 2024, do Conselho Nacional dos Direitos da Criança e do Adolescente (CONANDA).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849640",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "8ddf4e6093ad7912"
     },
     "PDL-330-2022": {
       "em_uma_frase": "A proposta cancela uma regra do Ministério da Agricultura que mudou as exigências sanitárias para trazer ao Brasil sementes de cacau da Costa do Marfim.",
@@ -242,7 +284,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2205718",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "a77af452816ca536"
+      "impressao": "a77af452816ca536",
+      "tema_principal": "ambiente"
     },
     "PDL-717-2024": {
       "em_uma_frase": "A proposta cancela os efeitos de três atos do presidente da República sobre terras indígenas: um trecho das regras de demarcação e o reconhecimento de duas terras em Santa Catarina.",
@@ -276,7 +319,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934830",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "eff7158188e3be45"
+      "impressao": "eff7158188e3be45",
+      "tema_principal": "ambiente"
     },
     "PDL-995-2026": {
       "em_uma_frase": "O Congresso Nacional escolhe Rodrigo Otávio Soares Pacheco para ser ministro do Tribunal de Contas da União, na vaga que era do ministro Bruno Dantas.",
@@ -309,7 +353,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3176595",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "a1446341bc4f769f"
+      "impressao": "a1446341bc4f769f",
+      "tema_principal": "governo"
     },
     "PEC-14-2021": {
       "em_uma_frase": "Muda a Constituição para dar mais direitos aos agentes comunitários de saúde e aos agentes de combate às endemias, como vaga efetiva, piso salarial e aposentadoria especial.",
@@ -344,7 +389,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2017826",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "bfa1d6cf94e6094b"
+      "impressao": "bfa1d6cf94e6094b",
+      "tema_principal": "saude"
     },
     "PEC-169-2019": {
       "em_uma_frase": "Muda a Constituição para que um servidor público possa ter, com salário nos dois, um cargo de professor e outro cargo público de qualquer tipo.",
@@ -377,7 +423,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1820760",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "6224d5c9b556829f"
+      "impressao": "6224d5c9b556829f",
+      "tema_principal": "governo"
     },
     "PEC-18-2025": {
       "em_uma_frase": "Muda a Constituição para que o governo federal planeje e coordene a segurança pública no país, junto com estados e municípios, e muda o papel de várias polícias.",
@@ -412,7 +459,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891161",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "b2b25dafa167e5bb"
+      "impressao": "b2b25dafa167e5bb",
+      "tema_principal": "seguranca"
     },
     "PEC-22-2025": {
       "em_uma_frase": "A proposta muda a Constituição para criar uma política nacional de apoio ao trabalho de quem transporta cargas ou pessoas pelas estradas como profissão.",
@@ -445,7 +493,8 @@
       "url_texto": null,
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "b780e03f4a4ababf"
+      "impressao": "b780e03f4a4ababf",
+      "tema_principal": "economia"
     },
     "PEC-221-2019": {
       "em_uma_frase": "A proposta muda a Constituição para baixar o limite da jornada normal de trabalho para 36 horas por semana. A mudança começaria a valer 10 anos depois de aprovada.",
@@ -479,7 +528,43 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1845483",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "a010f00fcd6e3c7d"
+      "impressao": "a010f00fcd6e3c7d",
+      "tema_principal": "economia"
+    },
+    "PEC-302-2017": {
+      "em_uma_frase": "A proposta muda a Constituição para dizer que os Tribunais de Contas são permanentes e essenciais para fiscalizar o governo. Ela também proíbe fechar os que já existem.",
+      "o_que_muda": [
+        "A Constituição passa a dizer que os Tribunais de Contas são instituições permanentes e essenciais para fiscalizar o uso do dinheiro público.",
+        "Fica proibido fechar os Tribunais de Contas e os Conselhos de Contas que ajudam as Câmaras de Vereadores a fiscalizar as prefeituras.",
+        "As regras do Tribunal de Contas da União continuam valendo, quando for possível, para os tribunais de contas dos estados, do Distrito Federal e dos municípios.",
+        "A mudança passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Os Tribunais e Conselhos de Contas dos estados e dos municípios, quem trabalha neles, os governos e as Câmaras de Vereadores. Também são afetados os prefeitos e outros gestores que têm suas contas fiscalizadas.",
+      "termos": [
+        {
+          "termo": "PEC",
+          "explicacao": "Proposta de Emenda à Constituição. É um projeto que muda o texto da Constituição Federal."
+        },
+        {
+          "termo": "Tribunal de Contas",
+          "explicacao": "Órgão que confere se os governos gastam o dinheiro público de forma correta e dentro das regras."
+        },
+        {
+          "termo": "Controle externo",
+          "explicacao": "Fiscalização das contas do governo feita por órgãos de fora dele, como o Legislativo e os Tribunais de Contas."
+        },
+        {
+          "termo": "Extinção",
+          "explicacao": "Fim ou fechamento de um órgão público."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Altera o § 1º do art. 31 e o art. 75 da Constituição Federal para estabelecer os Tribunais de Contas como órgãos permanentes e essenciais ao controle externo da administração pública.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1522482",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "1940b91279979780"
     },
     "PEC-383-2017": {
       "em_uma_frase": "Coloca o Sistema Único de Assistência Social (SUAS) na Constituição e obriga o governo federal a gastar com ele, todo ano, pelo menos 1% da sua receita corrente líquida.",
@@ -514,7 +599,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1620954",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "e6e4938d7c39587b"
+      "impressao": "e6e4938d7c39587b",
+      "tema_principal": "previdencia"
     },
     "PEC-48-2023": {
       "em_uma_frase": "A proposta muda a Constituição para criar um marco temporal, uma data de referência usada para decidir quais terras indígenas podem ser demarcadas.",
@@ -546,7 +632,8 @@
       "url_texto": null,
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "4a038098983e1909"
+      "impressao": "4a038098983e1909",
+      "tema_principal": "direitos"
     },
     "PEC-5-2023": {
       "em_uma_frase": "A proposta muda a Constituição para dizer que igrejas e outras entidades que já não pagam impostos também ficam livres deles quando compram bens e serviços.",
@@ -581,7 +668,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2244245",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "276a785ef0a743d5"
+      "impressao": "276a785ef0a743d5",
+      "tema_principal": "impostos"
     },
     "PEC-72-2023": {
       "em_uma_frase": "A proposta muda a Constituição para proibir a cobrança de IPVA de carros, caminhonetes e veículos mistos com 20 anos ou mais de fabricação.",
@@ -615,7 +703,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2398479",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "b875dd5933ed65d8"
+      "impressao": "b875dd5933ed65d8",
+      "tema_principal": "impostos"
     },
     "PEC-76-2019": {
       "em_uma_frase": "A proposta muda a Constituição para colocar as polícias científicas na lista oficial de órgãos de segurança pública.",
@@ -646,7 +735,44 @@
       "url_texto": null,
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "0da856187a7b07e3"
+      "impressao": "0da856187a7b07e3",
+      "tema_principal": "seguranca"
+    },
+    "PL-10556-2018": {
+      "em_uma_frase": "Proíbe usar a palavra \"leite\" e nomes como queijo, manteiga e iogurte em rótulos, embalagens e propagandas de alimentos que não sejam feitos de leite animal.",
+      "o_que_muda": [
+        "Só o leite tirado de fêmeas de mamíferos, sem nada adicionado ou retirado, pode ser chamado de \"leite\" em rótulos, embalagens e propagandas.",
+        "Nomes como queijo, manteiga, requeijão, iogurte, coalhada, creme de leite, doce de leite e cream cheese ficam só para produtos feitos de leite.",
+        "Produtos feitos de leite podem levar outros ingredientes, desde que eles não substituam nenhuma parte do leite.",
+        "O governo pode incluir outros nomes na lista por meio de regulamento.",
+        "As regras começam a valer 90 dias depois que a lei for publicada."
+      ],
+      "quem_e_afetado": "Empresas que fabricam ou anunciam bebidas e alimentos de origem vegetal parecidos com laticínios, como \"leite\" de soja, e os consumidores que compram esses produtos.",
+      "termos": [
+        {
+          "termo": "Produtos lácteos",
+          "explicacao": "Alimentos feitos de leite, como queijo, manteiga e iogurte."
+        },
+        {
+          "termo": "Secreção mamária",
+          "explicacao": "O líquido que sai das mamas das fêmeas, ou seja, o leite."
+        },
+        {
+          "termo": "Regulamento",
+          "explicacao": "Regras mais detalhadas que o governo cria para explicar como uma lei funciona."
+        },
+        {
+          "termo": "Ordenha",
+          "explicacao": "O ato de tirar o leite das tetas do animal."
+        }
+      ],
+      "tema_principal": "economia",
+      "ementa": "Dispõe sobre a utilização da palavra \"leite\" nas embalagens e rótulos de alimentos.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1675731",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "def729e8dbe6eada"
     },
     "PL-1069-2025": {
       "em_uma_frase": "Cria uma lista nacional, chamada \"Lista Suja do Racismo no Futebol\", com os clubes e entidades do futebol punidos por racismo durante partidas.",
@@ -681,7 +807,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868721",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "3edfd15a1ae147d5"
+      "impressao": "3edfd15a1ae147d5",
+      "tema_principal": "direitos"
     },
     "PL-1248-2024": {
       "em_uma_frase": "O projeto muda a Lei da Alimentação Escolar. A ideia é que o governo federal leve em conta o \"custo amazônico\" ao calcular a verba da merenda dos alunos da região amazônica.",
@@ -716,7 +843,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2407095",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "3313a26dce117d47"
+      "impressao": "3313a26dce117d47",
+      "tema_principal": "educacao"
     },
     "PL-1448-2026": {
       "em_uma_frase": "Cria um programa nacional para assentar famílias em terras rurais perto das cidades. Lá elas vão produzir alimentos e vender em feiras e mercados locais.",
@@ -751,7 +879,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3105707",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "2205f52bd5a93ee5"
+      "impressao": "2205f52bd5a93ee5",
+      "tema_principal": "ambiente"
     },
     "PL-1625-2026": {
       "em_uma_frase": "Torna crime aumentar sem motivo justo o preço de bens de utilidade pública, como os combustíveis, com o objetivo de lucrar de forma abusiva.",
@@ -786,7 +915,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3109125",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "40a0b418605dfcb4"
+      "impressao": "40a0b418605dfcb4",
+      "tema_principal": "economia"
     },
     "PL-1743-2024": {
       "em_uma_frase": "Muda o Estatuto da Advocacia para mudar o nome de um cargo na direção nacional da OAB, criar dois cargos de diretor e permitir diretorias temporárias nas OABs estaduais.",
@@ -821,7 +951,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2421784",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "c3b27ce785c23c34"
+      "impressao": "c3b27ce785c23c34",
+      "tema_principal": "governo"
     },
     "PL-1769-2019": {
       "em_uma_frase": "Define o que pode ser chamado de chocolate e de outros produtos de cacau. Também fixa a quantidade mínima de cacau e cria regras para os rótulos.",
@@ -856,7 +987,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897992",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "9c27804542e27b79"
+      "impressao": "9c27804542e27b79",
+      "tema_principal": "direitos"
     },
     "PL-1822-2024": {
       "em_uma_frase": "Garante aos pais ou responsáveis a internação imediata de jovens e adolescentes viciados em drogas, em vulnerabilidade social ou ameaçados por traficantes, em entidades de tratamento autorizadas pelo governo.",
@@ -891,7 +1023,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2423598",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "230b0de4e0b42b29"
+      "impressao": "230b0de4e0b42b29",
+      "tema_principal": "saude"
     },
     "PL-1922-2022": {
       "em_uma_frase": "Muda a Lei de Saneamento Básico para tratar o acesso à água potável e ao esgoto como direitos humanos e cria regras para proteger famílias de baixa renda.",
@@ -926,7 +1059,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2195518",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "dbaa1ffac558df30"
+      "impressao": "dbaa1ffac558df30",
+      "tema_principal": "infraestrutura"
     },
     "PL-1944-2026": {
       "em_uma_frase": "Coloca de volta na Lei de Execução Penal as regras da Lei Raul Jungmann sobre quanto da pena o preso precisa cumprir antes de mudar de regime.",
@@ -961,7 +1095,38 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117308",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "0c4d9286bfa27888"
+      "impressao": "0c4d9286bfa27888",
+      "tema_principal": "seguranca"
+    },
+    "PL-215-2015": {
+      "em_uma_frase": "Aumenta a pena dos crimes contra a honra, como calúnia, difamação e injúria, quando eles são cometidos nas redes sociais.",
+      "o_que_muda": [
+        "Muda o Código Penal: ofender a honra de alguém nas redes sociais passa a ser motivo para aumentar a pena.",
+        "A pena desses crimes fica um terço maior quando cometidos nas redes sociais.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Quem ofende outras pessoas nas redes sociais, como Facebook, blogs, portais e WhatsApp, e quem é vítima dessas ofensas.",
+      "termos": [
+        {
+          "termo": "Crimes contra a honra",
+          "explicacao": "Calúnia, difamação e injúria: crimes de ofender alguém ou espalhar mentiras que prejudicam sua reputação."
+        },
+        {
+          "termo": "Código Penal",
+          "explicacao": "Lei principal que define os crimes e as penas no Brasil."
+        },
+        {
+          "termo": "Aumento de pena de um terço",
+          "explicacao": "A pena prevista para o crime cresce em mais um terço do seu tamanho."
+        }
+      ],
+      "tema_principal": "seguranca",
+      "ementa": "Acrescenta inciso V ao art. 141 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1298301",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "33317c6f1e877e24"
     },
     "PL-2158-2023": {
       "em_uma_frase": "Permite que supermercados tenham farmácia dentro da loja, em espaço separado e com farmacêutico, e cria regras para a venda de remédios nesse local.",
@@ -996,7 +1161,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3013027",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "dcc26c3002882308"
+      "impressao": "dcc26c3002882308",
+      "tema_principal": "saude"
     },
     "PL-2162-2023": {
       "em_uma_frase": "Perdoa crimes e punições de quem participou ou apoiou manifestações políticas ou eleitorais entre 30 de outubro de 2022 e o dia em que a lei começar a valer.",
@@ -1031,7 +1197,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2264284",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "54c267b3235c1268"
+      "impressao": "54c267b3235c1268",
+      "tema_principal": "governo"
     },
     "PL-2234-2022": {
       "em_uma_frase": "A proposta cria regras para explorar jogos e apostas em todo o Brasil e tira da lei trechos que hoje proíbem ou punem essas atividades.",
@@ -1065,7 +1232,8 @@
       "url_texto": null,
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "d63c1becb67c7e2a"
+      "impressao": "d63c1becb67c7e2a",
+      "tema_principal": "economia"
     },
     "PL-278-2026": {
       "em_uma_frase": "Cria o REDATA, que tira impostos da compra de equipamentos para datacenters em troca de contrapartidas. Também manda as multas do Estatuto Digital da Criança para um fundo.",
@@ -1100,7 +1268,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078531",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "1870eee3ebcbad4c"
+      "impressao": "1870eee3ebcbad4c",
+      "tema_principal": "impostos"
     },
     "PL-2780-2024": {
       "em_uma_frase": "Cria uma política nacional para incentivar a pesquisa, a extração e o processamento de minerais críticos e estratégicos. Ela inclui um comitê do governo e benefícios em impostos.",
@@ -1135,7 +1304,44 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2450892",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "213bcdc6890990c9"
+      "impressao": "213bcdc6890990c9",
+      "tema_principal": "economia"
+    },
+    "PL-2809-2024": {
+      "em_uma_frase": "Inclui em três leis ambientais e do clima a educação da população para se preparar e agir diante de desastres causados pelo clima.",
+      "o_que_muda": [
+        "O dinheiro do Fundo Nacional do Meio Ambiente poderá pagar cursos e campanhas sobre riscos, prevenção e o que fazer em emergências climáticas.",
+        "Esses programas serão feitos com a defesa civil, escolas e outras instituições de ensino, e organizações da sociedade.",
+        "Os programas deverão levar em conta as diferenças de cada região e dar atenção a quem corre mais risco.",
+        "O governo deverá garantir educação ambiental e climática em todos os níveis de ensino, para todos.",
+        "A educação ambiental passa a incentivar boas práticas para que os sistemas de alerta de desastres funcionem bem e sejam confiáveis."
+      ],
+      "quem_e_afetado": "A população em geral, principalmente quem vive em áreas de risco, além de estudantes, escolas e órgãos de defesa civil.",
+      "termos": [
+        {
+          "termo": "Fundo Nacional do Meio Ambiente",
+          "explicacao": "Reserva de dinheiro do governo federal usada para pagar projetos de proteção do meio ambiente."
+        },
+        {
+          "termo": "Defesa civil",
+          "explicacao": "Órgãos públicos que previnem e respondem a desastres, como enchentes e deslizamentos."
+        },
+        {
+          "termo": "Justiça climática",
+          "explicacao": "Ideia de que quem sofre mais com os problemas do clima deve receber mais atenção e proteção."
+        },
+        {
+          "termo": "Eventos climáticos extremos",
+          "explicacao": "Fenômenos do tempo muito fortes, como chuvas intensas, secas longas e tempestades."
+        }
+      ],
+      "tema_principal": "ambiente",
+      "ementa": "Altera a Lei nº 7.797, de 10 de julho de 1989, a Lei nº 9.795, de 27 de abril de 1999, e a Lei nº 12.187, de 29 de dezembro de 2009, para incluir a previsão de educação para reação a desastres climáticos.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854629",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "e09c843807408b41"
     },
     "PL-2829-2025": {
       "em_uma_frase": "Reorganiza a carreira dos servidores do Tribunal de Contas da União (TCU): muda salários, gratificações, regras de entrada e promoção, e cria um pagamento extra para chefias.",
@@ -1170,7 +1376,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934251",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "a8b8ab8d1e3bae2d"
+      "impressao": "a8b8ab8d1e3bae2d",
+      "tema_principal": "governo"
     },
     "PL-2898-2025": {
       "em_uma_frase": "Muda a Lei de Crimes Ambientais para que pequenos produtores rurais que produzem para o próprio sustento escapem de algumas punições e ganhem 24 meses para reparar danos.",
@@ -1205,7 +1412,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2936064",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "44903c16b92cf98d"
+      "impressao": "44903c16b92cf98d",
+      "tema_principal": "ambiente"
     },
     "PL-2942-2024": {
       "em_uma_frase": "Cria regras para que o juiz mande agressores em casos de violência doméstica usarem tornozeleira eletrônica, para proteger as vítimas e evitar novas agressões.",
@@ -1240,7 +1448,44 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2455837",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "ca1fef109b73a5c6"
+      "impressao": "ca1fef109b73a5c6",
+      "tema_principal": "seguranca"
+    },
+    "PL-2947-2025": {
+      "em_uma_frase": "O projeto dá à Cipa, a comissão de segurança das empresas, a tarefa de ensinar os trabalhadores a se prevenir e agir em desastres causados pelo clima.",
+      "o_que_muda": [
+        "A Cipa passa a ter a tarefa de fazer educação climática no local de trabalho.",
+        "A Cipa deve fazer campanhas sobre eventos climáticos extremos, como enchentes, e seus efeitos no local de trabalho.",
+        "A Cipa deve informar os trabalhadores sobre os riscos que o local de trabalho corre em eventos climáticos extremos.",
+        "A Cipa deve fazer treinamentos e simulações de emergência, incluindo rotas de fuga.",
+        "A regra vale a partir do dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Trabalhadores com carteira assinada em locais que têm Cipa, os membros dessas comissões e as empresas onde elas funcionam.",
+      "termos": [
+        {
+          "termo": "Cipa",
+          "explicacao": "Comissão Interna de Prevenção de Acidentes e de Assédio. Grupo de empregados e da empresa que cuida da segurança no trabalho."
+        },
+        {
+          "termo": "CLT",
+          "explicacao": "Consolidação das Leis do Trabalho. É a principal lei com as regras do trabalho com carteira assinada."
+        },
+        {
+          "termo": "Educação climática",
+          "explicacao": "Ensino sobre o clima e como se proteger de desastres como enchentes, secas e tempestades."
+        },
+        {
+          "termo": "Eventos climáticos extremos",
+          "explicacao": "Fenômenos do tempo muito fortes, como chuvas intensas, enchentes, ondas de calor e secas."
+        }
+      ],
+      "tema_principal": "economia",
+      "ementa": "Altera a Consolidação das Leis do Trabalho (CLT), aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para atribuir à Comissão Interna de Prevenção de Acidentes e de Assédio (Cipa) o dever de promover a educação climática voltada à prevenção e à resposta a desastres.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2937956",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "948ac80653668fa7"
     },
     "PL-3025-2023": {
       "em_uma_frase": "Cria regras mais duras para controlar a origem do ouro e como ele é comprado, vendido e transportado no Brasil, com guia eletrônica e nota fiscal obrigatórias.",
@@ -1275,7 +1520,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2286678",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "679a05c07d9083eb"
+      "impressao": "679a05c07d9083eb",
+      "tema_principal": "ambiente"
     },
     "PL-3085-2026": {
       "em_uma_frase": "Cria regras para que o Superior Tribunal de Justiça (STJ) só julgue recursos especiais sobre leis federais quando o assunto for relevante para além das partes do processo.",
@@ -1310,7 +1556,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3159931",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "866b2f697f8aa2a7"
+      "impressao": "866b2f697f8aa2a7",
+      "tema_principal": "governo"
     },
     "PL-3278-2021": {
       "em_uma_frase": "Cria regras nacionais para o transporte público coletivo nas cidades. As regras tratam da passagem, do dinheiro que paga o serviço, dos contratos com empresas e dos direitos dos passageiros.",
@@ -1345,7 +1592,44 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846546",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "4157dc762a4a6a9f"
+      "impressao": "4157dc762a4a6a9f",
+      "tema_principal": "infraestrutura"
+    },
+    "PL-3292-2025": {
+      "em_uma_frase": "Aumenta de 8 para 9 o número de desembargadores do Tribunal Regional do Trabalho de Mato Grosso, trocando três vagas de juiz que estão vazias por uma de desembargador.",
+      "o_que_muda": [
+        "O Tribunal Regional do Trabalho da 23ª Região, em Cuiabá (MT), passa a ter 9 desembargadores.",
+        "Três vagas vazias de juiz do trabalho substituto deixam de existir e viram uma vaga de desembargador.",
+        "O dinheiro que sobra com essa troca paga 2 cargos em comissão e 16 funções comissionadas novas.",
+        "Esses novos cargos só podem ser ocupados por servidores concursados.",
+        "Os gastos saem do orçamento que o tribunal já recebe da União."
+      ],
+      "quem_e_afetado": "Juízes e servidores do Tribunal Regional do Trabalho de Mato Grosso e as pessoas que têm processos trabalhistas nesse tribunal.",
+      "termos": [
+        {
+          "termo": "Desembargador do Trabalho",
+          "explicacao": "Juiz de segunda instância, que julga recursos contra decisões dos juízes do trabalho."
+        },
+        {
+          "termo": "Juiz do Trabalho Substituto",
+          "explicacao": "Juiz em início de carreira na Justiça do Trabalho, que atua em várias varas."
+        },
+        {
+          "termo": "Cargo em comissão",
+          "explicacao": "Cargo de chefia ou assessoria, preenchido por escolha, sem concurso específico para ele."
+        },
+        {
+          "termo": "Função comissionada",
+          "explicacao": "Tarefa extra de chefia ou assessoria dada a servidor concursado, com um valor a mais no salário."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Dispõe sobre a transformação de cargos vagos no quadro permanente do Tribunal Regional do Trabalho da 23ª Região  sem aumento de despesas.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2951186",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "ab21fe2a950b2baf"
     },
     "PL-331-2020": {
       "em_uma_frase": "Autoriza o governo federal a doar ao Paraguai dois helicópteros da Polícia Federal para ajudar no combate a crimes na fronteira entre os dois países.",
@@ -1380,7 +1664,44 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1858696",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "7ccf951ca78b41e3"
+      "impressao": "7ccf951ca78b41e3",
+      "tema_principal": "seguranca"
+    },
+    "PL-3630-2025": {
+      "em_uma_frase": "Muda a Lei Geral de Proteção de Dados para permitir divulgar imagens e áudios de pessoas flagradas cometendo crimes dentro de lojas e outros comércios.",
+      "o_que_muda": [
+        "Imagens e áudios de alguém flagrado cometendo crime dentro de um comércio poderão ser usados e divulgados sem a proibição da lei de dados.",
+        "A divulgação só vale se servir para identificar o autor do crime, avisar a população ou ajudar as autoridades.",
+        "A divulgação não pode mostrar pessoas que não participaram do crime.",
+        "Quando possível, a divulgação deve mostrar só o necessário e ser na medida certa.",
+        "A regra começa a valer no dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Donos e funcionários de comércios com câmeras, clientes desses locais e pessoas filmadas cometendo crimes dentro deles.",
+      "termos": [
+        {
+          "termo": "Lei Geral de Proteção de Dados (LGPD)",
+          "explicacao": "Lei de 2018 que define regras para usar e proteger informações pessoais, como nome, rosto e voz."
+        },
+        {
+          "termo": "Flagrante",
+          "explicacao": "Quando a pessoa é pega no momento em que comete o crime ou logo depois."
+        },
+        {
+          "termo": "Tratamento de dados",
+          "explicacao": "Qualquer uso de informações pessoais, como gravar, guardar, compartilhar ou divulgar."
+        },
+        {
+          "termo": "Necessidade e proporcionalidade",
+          "explicacao": "Usar só o que é preciso e na medida certa, sem exagero."
+        }
+      ],
+      "tema_principal": "seguranca",
+      "ementa": "Altera a Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais), para permitir a divulgação de imagens de pessoas flagradas cometendo crimes dentro de estabelecimentos comerciais.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2962459",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "15d742847d07301c"
     },
     "PL-364-2019": {
       "em_uma_frase": "Tira os Campos de Altitude da Lei da Mata Atlântica e cria uma lei própria com regras para usar e proteger essa vegetação de campo das serras.",
@@ -1590,6 +1911,42 @@
       "gerado_em": "2026-10-31",
       "impressao": "5fd5ff86efa0ae04"
     },
+    "PL-3935-2008": {
+      "em_uma_frase": "A proposta muda a CLT para dar ao pai que trabalha com carteira assinada 15 dias seguidos de licença-paternidade. Ele não perde o salário nem o emprego.",
+      "o_que_muda": [
+        "A licença-paternidade passa a ser de 15 dias seguidos, sem perder o salário nem o emprego.",
+        "A licença começa no dia em que a criança nasce. O pai só avisa o patrão e entrega uma cópia da certidão de nascimento.",
+        "Se o filho nascer durante as férias, a licença começa no primeiro dia útil depois que as férias acabarem.",
+        "O patrão não pode demitir o pai sem motivo nos 30 dias depois do fim da licença.",
+        "O pai que adota também tem direito à licença, qualquer que seja a idade da criança adotada."
+      ],
+      "quem_e_afetado": "Pais com carteira assinada, inclusive os que adotam filhos, e as empresas onde eles trabalham.",
+      "termos": [
+        {
+          "termo": "CLT",
+          "explicacao": "Consolidação das Leis do Trabalho. É a lei principal com as regras para quem trabalha com carteira assinada."
+        },
+        {
+          "termo": "Licença-paternidade",
+          "explicacao": "Folga paga que o pai recebe quando o filho nasce ou é adotado."
+        },
+        {
+          "termo": "Dispensa imotivada",
+          "explicacao": "Demissão sem justa causa, ou seja, sem uma falta grave do empregado."
+        },
+        {
+          "termo": "Pai adotante",
+          "explicacao": "Homem que adota uma criança ou um adolescente como filho."
+        }
+      ],
+      "tema_principal": "economia",
+      "ementa": "Acrescenta arts. 473-A a 473-C à Consolidação das Leis do Trabalho - CLT, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para regulamentar a licença-paternidade a que se refere o inciso XIX do art. 7º da Constituição Federal.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=594922",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "0b99dc3f180b795c"
+    },
     "PL-3946-2021": {
       "em_uma_frase": "Cria regras para a profissão de doula: quem pode exercê-la, o que ela pode e não pode fazer, e garante sua presença no parto se a grávida pedir.",
       "o_que_muda": [
@@ -1695,6 +2052,42 @@
       "gerado_em": "2026-11-02",
       "impressao": "c7077cace829eaf3"
     },
+    "PL-420-2025": {
+      "em_uma_frase": "Cria um programa nacional e um selo para grandes obras de infraestrutura que poluem menos e aguentam melhor enchentes, secas e outros eventos do clima.",
+      "o_que_muda": [
+        "Cria o Programa Nacional de Infraestruturas Sustentáveis e Resilientes, voltado a grandes obras que podem causar muito dano ao meio ambiente.",
+        "Prevê normas técnicas para medir se uma obra resiste às mudanças do clima e se ajuda a reduzir a poluição.",
+        "Cria um selo para obras que cumprirem critérios como economizar água e energia, usar materiais menos poluentes e resistir a desastres.",
+        "O selo é opcional. Uma entidade independente avalia a obra, e o selo mostra a categoria alcançada.",
+        "Obras com o selo poderão receber dinheiro do Fundo Nacional sobre Mudança do Clima, de acordo com a categoria do selo."
+      ],
+      "quem_e_afetado": "Empresas e responsáveis por grandes obras de infraestrutura que podem causar muito dano ao meio ambiente e que queiram pedir o selo.",
+      "termos": [
+        {
+          "termo": "Infraestrutura resiliente",
+          "explicacao": "Obra feita para aguentar eventos extremos do clima e voltar a funcionar rápido se parar."
+        },
+        {
+          "termo": "Certificação de terceira parte",
+          "explicacao": "Avaliação feita por uma entidade independente, que não é o dono da obra."
+        },
+        {
+          "termo": "Gases de efeito estufa",
+          "explicacao": "Gases que prendem o calor no ar e aumentam o aquecimento do planeta."
+        },
+        {
+          "termo": "Fundo Nacional sobre Mudança do Clima",
+          "explicacao": "Reserva de dinheiro do governo federal para financiar ações contra as mudanças do clima."
+        }
+      ],
+      "tema_principal": "infraestrutura",
+      "ementa": "Institui o Programa Nacional de Infraestruturas Sustentáveis e Resilientes – PNISR, cria o Selo de Sustentabilidade e Resiliência da Infraestrutura e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2854749",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "eaac481e312aaeca"
+    },
     "PL-424-2015": {
       "em_uma_frase": "O projeto deixa o governo comprar remédios feitos do sangue ou por biotecnologia direto de uma empresa pública, sem licitação, para atender pacientes do SUS.",
       "o_que_muda": [
@@ -1793,6 +2186,40 @@
       "gerado_em": "2026-11-04",
       "impressao": "bfc21f7837b2dd18"
     },
+    "PL-4357-2023": {
+      "em_uma_frase": "Muda a Lei da Reforma Agrária para proibir que o governo desaproprie terras produtivas para a reforma agrária, mesmo quando elas não cumprem sua função social.",
+      "o_que_muda": [
+        "Terras produtivas não poderão ser desapropriadas para a reforma agrária.",
+        "A proibição vale mesmo se a terra produtiva não cumprir sua função social.",
+        "A regra entra em vigor assim que a lei for promulgada."
+      ],
+      "quem_e_afetado": "Donos de terras produtivas no campo e pessoas que esperam receber terra pela reforma agrária.",
+      "termos": [
+        {
+          "termo": "Desapropriação",
+          "explicacao": "Quando o governo toma uma propriedade particular, pagando uma indenização ao dono, para uso de interesse público."
+        },
+        {
+          "termo": "Reforma agrária",
+          "explicacao": "Política do governo que divide terras e as entrega a famílias do campo para morar e produzir."
+        },
+        {
+          "termo": "Função social da propriedade",
+          "explicacao": "Regra da Constituição: a terra deve ser bem usada, respeitar o meio ambiente e as leis trabalhistas."
+        },
+        {
+          "termo": "Interesse social",
+          "explicacao": "Motivo legal que permite ao governo desapropriar uma terra para beneficiar a coletividade."
+        }
+      ],
+      "tema_principal": "ambiente",
+      "ementa": "Altera o art. 2º da Lei nº 8.629, de 25 de fevereiro de 1993.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2324747",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "9e3023f20dd5c051"
+    },
     "PL-4397-2024": {
       "em_uma_frase": "Proíbe que as regras de um condomínio impeçam ou limitem o aluguel de salas e lojas comerciais para partidos políticos.",
       "o_que_muda": [
@@ -1861,6 +2288,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
       "impressao": "16a189bca3ce25ed"
+    },
+    "PL-4527-2025": {
+      "em_uma_frase": "Nas cidades com mais de 500 mil habitantes, o mototáxi por aplicativo só poderá ser autorizado depois de um estudo sobre os efeitos na saúde e no trânsito.",
+      "o_que_muda": [
+        "O estudo deve mostrar que os hospitais da cidade conseguem atender o aumento previsto de vítimas de acidentes de trânsito.",
+        "O estudo deve mostrar que o passageiro da moto corre pouco risco de sofrer acidentes no trânsito da cidade.",
+        "A cidade deve ter menos de 4 mortes por ano para cada 100 mil habitantes, segundo dados do IPEA.",
+        "A regra muda a Lei da Política Nacional de Mobilidade Urbana e vale a partir do dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Passageiros e motociclistas que usam ou trabalham com transporte por aplicativo em moto, as empresas de aplicativo e as prefeituras de cidades com mais de 500 mil habitantes.",
+      "termos": [
+        {
+          "termo": "Estudo prévio de impacto",
+          "explicacao": "Análise feita antes de liberar uma atividade, para prever os efeitos dela na cidade."
+        },
+        {
+          "termo": "Mobilidade urbana",
+          "explicacao": "Forma como as pessoas e as cargas se deslocam dentro das cidades."
+        },
+        {
+          "termo": "IPEA",
+          "explicacao": "Instituto de Pesquisa Econômica Aplicada, órgão do governo federal que faz pesquisas e divulga dados."
+        },
+        {
+          "termo": "Transporte remunerado privado individual",
+          "explicacao": "Viagem paga feita por motorista particular, como a pedida por aplicativo, e não por ônibus ou táxi."
+        }
+      ],
+      "tema_principal": "infraestrutura",
+      "ementa": "Altera a Lei nº 12.587 de 03 de janeiro de 2012, para prever estudo prévio de impacto do serviço de transporte de passageiros por aplicativo com uso de motocicleta no âmbito dos sistemas de saúde pública e de mobilidade urbana como requisito para autorização da atividade, na forma que especifica.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2998356",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "063f7cea79542d38"
     },
     "PL-4675-2025": {
       "em_uma_frase": "Cria no Cade um setor para vigiar grandes plataformas digitais. Essas plataformas poderão ser marcadas como de \"relevância sistêmica\" e receber regras especiais para proteger a concorrência.",
@@ -1931,6 +2393,42 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
       "impressao": "e2de2bf74957bebd"
+    },
+    "PL-4750-2025": {
+      "em_uma_frase": "Dá aumento de 8% por ano, em 2026, 2027 e 2028, no salário dos servidores do Poder Judiciário federal e nos valores pagos por cargos de chefia.",
+      "o_que_muda": [
+        "O salário-base dos servidores do Judiciário federal sobe 8% em julho de 2026, mais 8% em julho de 2027 e mais 8% em julho de 2028.",
+        "Cada aumento é calculado sobre o salário já aumentado no ano anterior.",
+        "Em 2028, o salário-base de analista judiciário vai de R$ 7.795,87 a R$ 11.705,42; o de técnico, de R$ 4.751,48 a R$ 7.134,34.",
+        "Os valores pagos por cargos em comissão e funções comissionadas também sobem 8% a cada ano, de 2026 a 2028.",
+        "A partir de julho de 2026, duas tabelas antigas da lei (Anexos VI e VII) deixam de valer."
+      ],
+      "quem_e_afetado": "Analistas, técnicos e auxiliares que trabalham nos tribunais e órgãos da Justiça federal, além dos servidores que ocupam cargos de chefia ou funções de confiança nesses órgãos.",
+      "termos": [
+        {
+          "termo": "Poder Judiciário da União",
+          "explicacao": "Tribunais federais, como STF, STJ e Justiça Eleitoral, do Trabalho e Militar, além da Justiça do Distrito Federal."
+        },
+        {
+          "termo": "Vencimento básico",
+          "explicacao": "Salário-base do servidor, sem contar gratificações e outros adicionais."
+        },
+        {
+          "termo": "Cargo em comissão",
+          "explicacao": "Cargo de chefia ou de confiança, com nomeação livre, que paga um valor próprio."
+        },
+        {
+          "termo": "Função comissionada",
+          "explicacao": "Valor extra pago ao servidor concursado que assume uma tarefa de chefia ou de confiança."
+        }
+      ],
+      "tema_principal": "economia",
+      "ementa": "Altera a Lei n° 11.416, de 15 de dezembro de 2006, que dispõe sobre as Carreiras dos Servidores do Poder Judiciário da União.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3007128",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "61a5748792f2dc72"
     },
     "PL-4822-2025": {
       "em_uma_frase": "Muda a Lei dos Partidos Políticos para que cada diretório pague sozinho as multas e punições em dinheiro que receber, com regras para pagamento e parcelamento.",
@@ -2174,6 +2672,42 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
       "impressao": "a0db7f66e582256d"
+    },
+    "PL-5809-2025": {
+      "em_uma_frase": "Muda a Lei dos Crimes Ambientais para punir com mais rigor o tráfico de animais silvestres e tornar crime a venda de peixes ornamentais sem licença.",
+      "o_que_muda": [
+        "Vender, comprar, guardar, transportar ou exportar animais silvestres, seus ovos ou produtos sem autorização dá de seis meses a um ano de detenção e multa.",
+        "Se isso for feito sempre, em grande quantidade ou pelo país e exterior, a pena sobe para dois a cinco anos de reclusão e multa.",
+        "Vender peixes ornamentais sem licença passa a ser crime, com pena de dois a cinco anos de reclusão e multa.",
+        "As penas aumentam pela metade se o crime atingir espécie ameaçada, ocorrer à noite, em área protegida ou para fugir do flagrante, entre outros casos.",
+        "O juiz pode deixar de punir quem cria em casa animal silvestre não ameaçado de extinção. Essas regras não valem para a pesca."
+      ],
+      "quem_e_afetado": "Quem vende, compra, transporta ou exporta animais silvestres sem autorização, quem vende peixes ornamentais sem licença e quem cria animais silvestres em casa.",
+      "termos": [
+        {
+          "termo": "Fauna silvestre",
+          "explicacao": "Animais selvagens, da terra ou da água, que vivem toda ou parte da vida no Brasil."
+        },
+        {
+          "termo": "Reclusão",
+          "explicacao": "Pena de prisão mais dura, que pode começar a ser cumprida em regime fechado."
+        },
+        {
+          "termo": "Detenção",
+          "explicacao": "Pena de prisão mais leve, cumprida em regime semiaberto ou aberto."
+        },
+        {
+          "termo": "Flagrante",
+          "explicacao": "Quando a pessoa é pega cometendo o crime ou logo depois dele."
+        }
+      ],
+      "tema_principal": "ambiente",
+      "ementa": "Altera a Lei nº 9.605, de 12 de fevereiro de 1998.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=117474",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "f3589ef07fee7d4d"
     },
     "PL-5900-2025": {
       "em_uma_frase": "Exige que o Ministério da Agricultura analise antes qualquer regra do governo federal que afete plantas, animais, peixes ou árvores usados na produção. Sem essa análise, a regra não vale.",
@@ -2662,6 +3196,42 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
       "impressao": "a7fe47f28adef98e"
+    },
+    "PL-8889-2017": {
+      "em_uma_frase": "Cria regras para serviços de vídeo pela internet, como os de streaming. Eles terão de oferecer e destacar filmes e séries brasileiros e pagar uma contribuição ao cinema nacional.",
+      "o_que_muda": [
+        "Empresas de vídeo sob demanda precisam se cadastrar na Ancine para funcionar, inclusive as de fora do país que atendem brasileiros. O prazo é de 180 dias.",
+        "O catálogo terá uma parte mínima de obras brasileiras: de 2% a 20% das horas, conforme a receita da empresa. Metade dessa parte será de produtoras independentes.",
+        "As obras brasileiras terão de aparecer em destaque nas buscas e nas categorias do serviço.",
+        "As empresas pagarão a Condecine, de 0% a 4% sobre a receita no Brasil. Do valor arrecadado, 30% irá para produtoras do Norte, Nordeste e Centro-Oeste.",
+        "As plataformas terão de mostrar a classificação indicativa e oferecer bloqueio por idade. Quem descumprir as regras pode receber multa de R$ 1.250 a R$ 25.000."
+      ],
+      "quem_e_afetado": "Empresas que vendem filmes e séries pela internet ou pela TV por assinatura, seus clientes, e produtoras brasileiras de cinema e vídeo. Pessoas físicas, MEIs, redes sociais e serviços gratuitos ficam de fora.",
+      "termos": [
+        {
+          "termo": "Conteúdo audiovisual por demanda",
+          "explicacao": "Filmes, séries e vídeos que a pessoa escolhe e assiste na hora que quer, como no streaming."
+        },
+        {
+          "termo": "Ancine",
+          "explicacao": "Agência Nacional do Cinema, órgão do governo que regula e fiscaliza o setor de cinema e vídeo."
+        },
+        {
+          "termo": "Condecine",
+          "explicacao": "Contribuição paga por empresas do setor de vídeo para financiar o cinema brasileiro."
+        },
+        {
+          "termo": "Produtora brasileira independente",
+          "explicacao": "Empresa brasileira que faz filmes ou séries e não pertence a canais ou distribuidoras."
+        }
+      ],
+      "tema_principal": "educacao",
+      "ementa": "Dispõe sobre a provisão de conteúdo audiovisual por demanda (CAvD) e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1612085",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-05",
+      "impressao": "0774696515eaf4c0"
     },
     "PL-896-2023": {
       "em_uma_frase": "A proposta torna crime a discriminação e a ofensa contra mulheres por ódio a elas, colocando a misoginia na mesma lei que pune o racismo.",
