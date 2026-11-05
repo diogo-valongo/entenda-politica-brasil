@@ -93,10 +93,10 @@ export default function Metodologia() {
       classe: "ent-controle",
     },
     {
-      nome: "SIORG e páginas do gov.br",
+      nome: "SIORG, Planalto e páginas do gov.br",
       url: "https://www.gov.br/gestao/pt-br/assuntos/estruturas-organizacionais/Sistema-siorg",
       orgao: "Governo Federal",
-      traz: "Estrutura dos ministérios e os nomes de quem os comanda.",
+      traz: "Estrutura dos ministérios e os nomes de quem os comanda, da lista oficial de ministros do Planalto.",
       coletadoEm: carregarExecutivo().coletadoEm,
       classe: "ent-executivo",
     },
