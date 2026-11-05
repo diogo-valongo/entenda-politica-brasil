@@ -288,8 +288,9 @@ export function BancadaFederal({ bancada, uf }: { bancada: Parlamentar[]; uf: st
       <ComposicaoCasa id="bancada-camara" titulo={`Deputados federais (${uf})`} unidade={["deputado", "deputados"]} membros={membros("camara")} />
       <ComposicaoCasa id="bancada-senado" titulo={`Senadores (${uf})`} unidade={["senador", "senadores"]} membros={membros("senado")} />
       <p className="fonte">
-        Fonte: Câmara dos Deputados e Senado Federal, dados abertos. Veja também o{" "}
-        <Link href="/mapa/">mapa do Congresso</Link>.
+        Fonte: Câmara dos Deputados e Senado Federal, dados abertos. Veja também todos os{" "}
+        <Link href={`/mapa/camara/?uf=${uf}`}>deputados</Link> e{" "}
+        <Link href={`/mapa/senado/?uf=${uf}`}>senadores</Link> do estado no mapa do poder.
       </p>
     </div>
   );

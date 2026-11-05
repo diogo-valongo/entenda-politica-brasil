@@ -96,7 +96,7 @@ export const ORGAOS: Orgao[] = [
         serve: "Cobrar um voto ou uma posição de um deputado específico.",
         como: "Pesa mais quando vem de eleitor do estado dele, cita o número da proposta e chega antes da votação. O perfil de cada deputado aqui no site tem o e-mail oficial e um modelo de mensagem.",
         objetivos: ["opinar"],
-        url: "/mapa/",
+        url: "/mapa/camara/",
         rotuloUrl: "Encontrar o deputado no mapa",
       },
       {
@@ -162,7 +162,7 @@ export const ORGAOS: Orgao[] = [
         serve: "Cobrar um voto ou uma posição de um dos três senadores do seu estado.",
         como: "Funciona melhor perto da votação, com o número da proposta. E-mail oficial e modelo de mensagem no perfil de cada senador aqui no site.",
         objetivos: ["opinar"],
-        url: "/mapa/",
+        url: "/mapa/senado/",
         rotuloUrl: "Encontrar o senador no mapa",
       },
     ],

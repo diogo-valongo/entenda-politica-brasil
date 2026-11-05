@@ -1,18 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import {
+  type Agrupamento,
   type Filtros,
   FILTROS_VAZIOS,
   LIMITE_AUTO_EXPANDIR,
   NOME_CASA,
-  agruparPorCasa,
-  alternarItem,
+  agrupar,
   contarPartidos,
+  deUf,
+  emUf,
   estaAberto,
   filtrar,
+  nomeUf,
+  partidoDe,
 } from "@/lib/congresso";
 import type { Casa, Parlamentar } from "@/lib/tipos";
 
@@ -20,9 +24,6 @@ export type PessoaMapa = Pick<
   Parlamentar,
   "fonte" | "id_externo" | "nome_publico" | "nome_civil" | "partido" | "uf" | "slugSite" | "url_foto"
 >;
-
-/** Abaixo desta fatia do plenário, a sigla não cabe na barra e fica só na dica. */
-const FATIA_COM_ROTULO = 0.045;
 
 function plural(n: number, um: string, varios: string): string {
   return `${n} ${n === 1 ? um : varios}`;
@@ -35,7 +36,8 @@ function iniciais(nome: string): string {
 
 /**
  * A composição da Casa numa barra só: cada partido ocupa a fatia das cadeiras que tem.
- * Clicar numa fatia liga ou desliga o filtro daquele partido.
+ * Clicar numa fatia liga ou desliga o filtro daquele partido. A sigla só aparece
+ * quando cabe inteira na fatia; nas estreitas ela fica na dica e no leitor de tela.
  */
 function Plenario({
   casa,
@@ -49,8 +51,28 @@ function Plenario({
   alternar: (sigla: string) => void;
 }) {
   const partidos = contarPartidos(pessoas);
+  const barra = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const el = barra.current;
+    if (!el) return;
+    const medir = () => {
+      for (const fatia of el.querySelectorAll<HTMLElement>(".fatia")) {
+        const rotulo = fatia.querySelector<HTMLElement>(".fatia-rotulo");
+        if (!rotulo) continue;
+        const cabe = rotulo.offsetWidth <= fatia.clientWidth - 4;
+        if (cabe) delete fatia.dataset.semRotulo;
+        else fatia.dataset.semRotulo = "";
+      }
+    };
+    medir();
+    const observador = new ResizeObserver(medir);
+    observador.observe(el);
+    return () => observador.disconnect();
+  }, [partidos.length, pessoas.length]);
+
   return (
-    <div className="plenario" role="group" aria-label={`Cadeiras por partido: ${NOME_CASA[casa]}`}>
+    <div className="plenario" ref={barra} role="group" aria-label={`Cadeiras por partido: ${NOME_CASA[casa]}`}>
       {partidos.map(({ sigla, total }) => {
         const fatia = total / pessoas.length;
         const ativo = escolhidos.length === 0 || escolhidos.includes(sigla);
@@ -61,11 +83,14 @@ function Plenario({
             className="fatia"
             style={{ flexGrow: total }}
             aria-pressed={escolhidos.includes(sigla)}
+            aria-label={`${sigla}: ${plural(total, "cadeira", "cadeiras")}`}
             data-apagado={!ativo || undefined}
             title={`${sigla}: ${plural(total, "cadeira", "cadeiras")} (${Math.round(fatia * 100)}%)`}
             onClick={() => alternar(sigla)}
           >
-            {fatia >= FATIA_COM_ROTULO ? sigla : <span className="so-leitor">{sigla}</span>}
+            <span className="fatia-rotulo" aria-hidden="true">
+              {sigla}
+            </span>
           </button>
         );
       })}
@@ -73,7 +98,7 @@ function Plenario({
   );
 }
 
-function CartaoPessoa({ p }: { p: Parlamentar }) {
+function CartaoPessoa({ p, meta }: { p: Parlamentar; meta: string }) {
   return (
     <li>
       <Link className="pessoa" href={`/pessoa/${p.slugSite}/`}>
@@ -85,25 +110,68 @@ function CartaoPessoa({ p }: { p: Parlamentar }) {
           </span>
         )}
         <span className="pessoa-nome">{p.nome_publico}</span>
-        <span className="meta">{p.uf}</span>
+        <span className="meta">{meta}</span>
       </Link>
     </li>
   );
 }
 
-export default function MapaPoder({ pessoas }: { pessoas: PessoaMapa[] }) {
-  const [filtros, setFiltros] = useState<Filtros>(FILTROS_VAZIOS);
+const UNIDADE: Record<Casa, [string, string]> = {
+  camara: ["deputado", "deputados"],
+  senado: ["senador", "senadores"],
+};
+
+const PARAMETROS_URL = { uf: "uf", por: "por" } as const;
+
+export default function MapaPoder({
+  casa,
+  pessoas,
+  agrupamentoInicial = "partido",
+  abrirAte = LIMITE_AUTO_EXPANDIR,
+}: {
+  casa: Casa;
+  pessoas: PessoaMapa[];
+  agrupamentoInicial?: Agrupamento;
+  /** Até quantas pessoas visíveis os grupos já vêm abertos. */
+  abrirAte?: number;
+}) {
+  const [filtros, setFiltros] = useState<Filtros>({ ...FILTROS_VAZIOS, casas: [casa] });
+  const [por, setPor] = useState<Agrupamento>(agrupamentoInicial);
   const [abertos, setAbertos] = useState<Set<string>>(new Set());
 
-  const lista = pessoas as Parlamentar[];
-  const ufs = useMemo(() => [...new Set(lista.map((p) => p.uf))].sort(), [lista]);
-  // Chips e barras de cadeiras respeitam os outros filtros, para mostrar só partidos com gente visível.
+  const lista = useMemo(() => (pessoas as Parlamentar[]).filter((p) => p.fonte === casa), [pessoas, casa]);
+  const ufs = useMemo(
+    () => [...new Set(lista.map((p) => p.uf))].sort((a, b) => nomeUf(a).localeCompare(nomeUf(b), "pt-BR")),
+    [lista],
+  );
+
+  // O estado e o agrupamento ficam no endereço (?uf=RJ&por=uf), para dar para compartilhar o link.
+  useEffect(() => {
+    const busca = new URLSearchParams(window.location.search);
+    const uf = busca.get(PARAMETROS_URL.uf)?.toUpperCase() ?? null;
+    if (uf && ufs.includes(uf)) setFiltros((f) => ({ ...f, uf }));
+    const agrup = busca.get(PARAMETROS_URL.por);
+    if (agrup === "uf" || agrup === "partido") setPor(agrup);
+  }, [ufs]);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (filtros.uf) url.searchParams.set(PARAMETROS_URL.uf, filtros.uf);
+    else url.searchParams.delete(PARAMETROS_URL.uf);
+    if (por !== agrupamentoInicial) url.searchParams.set(PARAMETROS_URL.por, por);
+    else url.searchParams.delete(PARAMETROS_URL.por);
+    window.history.replaceState(null, "", url);
+  }, [filtros.uf, por, agrupamentoInicial]);
+
+  // Chips e barra de cadeiras respeitam os outros filtros, para mostrar só partidos com gente visível.
   const semPartido = useMemo(() => filtrar(lista, { ...filtros, partidos: [] }), [lista, filtros]);
   const partidos = useMemo(() => contarPartidos(semPartido), [semPartido]);
   const visiveis = useMemo(() => filtrar(lista, filtros), [lista, filtros]);
-  const grupos = useMemo(() => agruparPorCasa(visiveis), [visiveis]);
-  // Com poucos resultados, tudo já vem aberto e o cabeçalho do partido deixa de ser botão.
-  const tudoAberto = visiveis.length <= LIMITE_AUTO_EXPANDIR;
+  const grupos = useMemo(() => agrupar(casa, visiveis, por), [casa, visiveis, por]);
+  const maior = Math.max(1, ...grupos.map((g) => g.total));
+  // Com poucos resultados, ou com um estado escolhido, tudo já vem aberto e o cabeçalho deixa de ser botão.
+  const tudoAberto = filtros.uf !== null || visiveis.length <= abrirAte;
+  const [um, varios] = UNIDADE[casa];
 
   const alternarAberto = (id: string) =>
     setAbertos((atual) => {
@@ -121,17 +189,31 @@ export default function MapaPoder({ pessoas }: { pessoas: PessoaMapa[] }) {
         : [...f.partidos, sigla],
     }));
 
-  const alternarCasa = (casa: Casa) => setFiltros((f) => ({ ...f, casas: alternarItem(f.casas, casa) }));
-
   return (
     <div className="mapa">
       <div className="filtros">
+        <fieldset>
+          <legend>Seu estado</legend>
+          <select
+            id="uf"
+            value={filtros.uf ?? ""}
+            onChange={(e) => setFiltros((f) => ({ ...f, uf: e.target.value || null }))}
+          >
+            <option value="">Todos os estados</option>
+            {ufs.map((uf) => (
+              <option key={uf} value={uf}>
+                {nomeUf(uf)} ({uf})
+              </option>
+            ))}
+          </select>
+        </fieldset>
+
         <fieldset>
           <legend>Buscar</legend>
           <input
             id="busca"
             type="search"
-            placeholder="Nome do parlamentar"
+            placeholder={casa === "camara" ? "Nome do deputado" : "Nome do senador"}
             value={filtros.busca}
             onChange={(e) => setFiltros((f) => ({ ...f, busca: e.target.value }))}
           />
@@ -164,96 +246,77 @@ export default function MapaPoder({ pessoas }: { pessoas: PessoaMapa[] }) {
           )}
         </fieldset>
 
-        <fieldset>
-          <legend>Estado</legend>
-          <select
-            id="uf"
-            value={filtros.uf ?? ""}
-            onChange={(e) => setFiltros((f) => ({ ...f, uf: e.target.value || null }))}
-          >
-            <option value="">Todos os estados</option>
-            {ufs.map((uf) => (
-              <option key={uf} value={uf}>
-                {uf}
-              </option>
-            ))}
-          </select>
-        </fieldset>
-
-        <fieldset>
-          <legend>Casa</legend>
-          <div className="casas">
-            {(["camara", "senado"] as Casa[]).map((casa) => (
-              <label key={casa}>
-                <input
-                  id={`casa-${casa}`}
-                  type="checkbox"
-                  checked={filtros.casas.length === 0 || filtros.casas.includes(casa)}
-                  onChange={() => alternarCasa(casa)}
-                />{" "}
-                {casa === "camara" ? "Câmara" : "Senado"}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
         <p className="discreto" aria-live="polite">
-          {plural(visiveis.length, "parlamentar encontrado", "parlamentares encontrados")}.
+          {plural(visiveis.length, `${um} encontrado`, `${varios} encontrados`)}
+          {filtros.uf ? ` ${emUf(filtros.uf)}` : ""}.
         </p>
       </div>
 
       <div className="congresso">
-        {grupos.length === 0 && (
-          <p className="discreto">Ninguém com esses filtros. Tente outro nome, estado ou partido.</p>
-        )}
-        {grupos.map((g) => (
-          <section key={g.casa} className="casa" aria-labelledby={`titulo-${g.casa}`}>
-            <header className="casa-topo">
-              <h3 id={`titulo-${g.casa}`}>{g.nome}</h3>
-              <span className="meta">
-                {plural(g.total, g.casa === "camara" ? "deputado" : "senador", g.casa === "camara" ? "deputados" : "senadores")}
-              </span>
-            </header>
-            <Plenario
-              casa={g.casa}
-              pessoas={semPartido.filter((p) => p.fonte === g.casa)}
-              escolhidos={filtros.partidos}
-              alternar={alternarPartido}
-            />
+        <section className="casa" aria-labelledby={`titulo-${casa}`}>
+          <header className="casa-topo">
+            <h2 id={`titulo-${casa}`}>
+              {filtros.uf ? `Bancada ${deUf(filtros.uf)}` : "Cadeiras por partido"}
+            </h2>
+            <span className="meta">{plural(semPartido.length, um, varios)}</span>
+          </header>
+          {semPartido.length > 0 && (
+            <Plenario casa={casa} pessoas={semPartido} escolhidos={filtros.partidos} alternar={alternarPartido} />
+          )}
 
-            <ul className="partidos">
-              {g.partidos.map((pt) => {
-                const aberto = estaAberto(pt.id, visiveis.length, abertos);
-                return (
-                  <li key={pt.id}>
-                    <button
-                      type="button"
-                      className="partido"
-                      aria-expanded={aberto}
-                      aria-controls={`lista-${pt.id}`}
-                      disabled={tudoAberto}
-                      onClick={() => alternarAberto(pt.id)}
-                    >
-                      <span className="partido-sigla">{pt.sigla}</span>
-                      <span className="partido-barra" aria-hidden="true">
-                        <span style={{ width: `${(pt.total / g.total) * 100}%` }} />
-                      </span>
-                      <span className="meta">{pt.total}</span>
-                    </button>
-                    {aberto && (
-                      <ul className="pessoas" id={`lista-${pt.id}`}>
-                        {pt.pessoas.map((p) => (
-                          <CartaoPessoa key={p.slugSite} p={p} />
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
-        <p className="fonte">Fonte: {Object.values(NOME_CASA).join(" e ")}, dados abertos.</p>
+          <div className="agrupar" role="group" aria-label="Agrupar a lista">
+            <span className="meta">Agrupar por</span>
+            {(["partido", "uf"] as Agrupamento[]).map((opcao) => (
+              <button
+                key={opcao}
+                type="button"
+                className="chip"
+                aria-pressed={por === opcao}
+                onClick={() => setPor(opcao)}
+              >
+                {opcao === "partido" ? "Partido" : "Estado"}
+              </button>
+            ))}
+          </div>
+
+          {grupos.length === 0 && (
+            <p className="discreto">Ninguém com esses filtros. Tente outro nome, estado ou partido.</p>
+          )}
+          <ul className="partidos">
+            {grupos.map((g) => {
+              const aberto = tudoAberto || estaAberto(g.id, visiveis.length, abertos, abrirAte);
+              return (
+                <li key={g.id}>
+                  <button
+                    type="button"
+                    className="partido"
+                    aria-expanded={aberto}
+                    aria-controls={`lista-${g.id}`}
+                    disabled={tudoAberto}
+                    onClick={() => alternarAberto(g.id)}
+                  >
+                    <span className="partido-sigla">
+                      {g.nome ?? g.rotulo}
+                      {g.nome && <small> {g.rotulo}</small>}
+                    </span>
+                    <span className="partido-barra" aria-hidden="true">
+                      <span style={{ width: `${(g.total / maior) * 100}%` }} />
+                    </span>
+                    <span className="meta">{g.total}</span>
+                  </button>
+                  {aberto && (
+                    <ul className="pessoas" id={`lista-${g.id}`}>
+                      {g.pessoas.map((p) => (
+                        <CartaoPessoa key={p.slugSite} p={p} meta={por === "partido" ? p.uf : partidoDe(p)} />
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+        <p className="fonte">Fonte: {NOME_CASA[casa]}, dados abertos.</p>
       </div>
     </div>
   );

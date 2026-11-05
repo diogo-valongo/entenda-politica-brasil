@@ -11,6 +11,40 @@ export const NOME_CASA: Record<Casa, string> = {
 
 export const SEM_PARTIDO = "Sem partido";
 
+/** Nome de cada unidade da federação, para agrupar e filtrar por estado. */
+export const NOME_UF: Record<string, string> = {
+  AC: "Acre", AL: "Alagoas", AM: "Amazonas", AP: "Amapá", BA: "Bahia", CE: "Ceará",
+  DF: "Distrito Federal", ES: "Espírito Santo", GO: "Goiás", MA: "Maranhão", MG: "Minas Gerais",
+  MS: "Mato Grosso do Sul", MT: "Mato Grosso", PA: "Pará", PB: "Paraíba", PE: "Pernambuco",
+  PI: "Piauí", PR: "Paraná", RJ: "Rio de Janeiro", RN: "Rio Grande do Norte", RO: "Rondônia",
+  RR: "Roraima", RS: "Rio Grande do Sul", SC: "Santa Catarina", SE: "Sergipe", SP: "São Paulo",
+  TO: "Tocantins",
+};
+
+export function nomeUf(uf: string): string {
+  return NOME_UF[uf] ?? uf;
+}
+
+/** Estados que pedem artigo: "do Rio de Janeiro", "da Bahia"; os outros vão sem: "de São Paulo". */
+const ARTIGO_UF: Record<string, "o" | "a"> = {
+  AC: "o", AM: "o", AP: "o", CE: "o", DF: "o", ES: "o", MA: "o", PA: "o", PI: "o", PR: "o",
+  RJ: "o", RN: "o", RS: "o", TO: "o", BA: "a", PB: "a",
+};
+
+/** "de", "em" com o artigo certo antes do nome do estado: deUf("RJ") = "do Rio de Janeiro". */
+export function deUf(uf: string): string {
+  const artigo = ARTIGO_UF[uf];
+  return `${artigo ? `d${artigo}` : "de"} ${nomeUf(uf)}`;
+}
+
+export function emUf(uf: string): string {
+  const artigo = ARTIGO_UF[uf];
+  return `${artigo ? `n${artigo}` : "em"} ${nomeUf(uf)}`;
+}
+
+/** Como a lista de parlamentares é dividida em grupos que abrem e fecham. */
+export type Agrupamento = "partido" | "uf";
+
 export interface Filtros {
   partidos: string[]; // vazio = todos
   uf: string | null;
@@ -108,6 +142,42 @@ export function agruparPorCasa(visiveis: Parlamentar[]): GrupoCasa[] {
  * Um partido aparece aberto quando a pessoa clicou nele ou quando os filtros já
  * deixaram pouca gente na tela, para a busca por nome mostrar o resultado direto.
  */
-export function estaAberto(id: string, totalVisivel: number, abertos: ReadonlySet<string>): boolean {
-  return totalVisivel <= LIMITE_AUTO_EXPANDIR || abertos.has(id);
+export function estaAberto(
+  id: string,
+  totalVisivel: number,
+  abertos: ReadonlySet<string>,
+  limite = LIMITE_AUTO_EXPANDIR,
+): boolean {
+  return totalVisivel <= limite || abertos.has(id);
+}
+
+export interface Grupo {
+  id: string;
+  /** Sigla do partido ou do estado. */
+  rotulo: string;
+  /** Nome por extenso, quando houver (o do estado). */
+  nome: string | null;
+  total: number;
+  pessoas: Parlamentar[];
+}
+
+/**
+ * Divide uma Casa em grupos: por partido, do maior para o menor, ou por estado,
+ * em ordem alfabética do nome do estado (é assim que se procura o próprio estado).
+ */
+export function agrupar(casa: Casa, lista: Parlamentar[], por: Agrupamento): Grupo[] {
+  if (por === "partido") {
+    return contarPartidos(lista).map(({ sigla, total }) => ({
+      id: idPartido(casa, sigla),
+      rotulo: sigla,
+      nome: null,
+      total,
+      pessoas: lista.filter((p) => partidoDe(p) === sigla),
+    }));
+  }
+  const ufs = [...new Set(lista.map((p) => p.uf))].sort((a, b) => nomeUf(a).localeCompare(nomeUf(b), "pt-BR"));
+  return ufs.map((uf) => {
+    const pessoas = lista.filter((p) => p.uf === uf);
+    return { id: `uf:${casa}:${uf}`, rotulo: uf, nome: nomeUf(uf), total: pessoas.length, pessoas };
+  });
 }

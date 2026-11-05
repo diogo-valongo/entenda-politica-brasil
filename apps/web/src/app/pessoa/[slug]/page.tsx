@@ -71,7 +71,8 @@ export default async function Perfil({ params }: Props) {
   return (
     <article>
       <p className="rotulo">
-        <Link href="/mapa/">Mapa do poder</Link> · {NOME_CASA[p.fonte]}
+        <Link href="/mapa/">Mapa do poder</Link> ·{" "}
+        <Link href={`/mapa/${p.fonte}/`}>{NOME_CASA[p.fonte]}</Link>
       </p>
       <div className="perfil-topo">
         {p.url_foto && (
