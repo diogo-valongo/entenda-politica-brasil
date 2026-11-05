@@ -9,6 +9,8 @@
   --accent-soft: #e2f1ec;
   --warn: #8a5f00;
   --warn-soft: #fbf1d9;
+  --contra: #a3322a;
+  --contra-soft: #f9e4e1;
   --node-casa: #2a5a8c;
   --node-partido: #0a6b52;
   --node-pessoa: #ffffff;
@@ -43,6 +45,8 @@
     --accent-soft: #163a30;
     --warn: #e3b54a;
     --warn-soft: #3a2f14;
+    --contra: #f08a80;
+    --contra-soft: #43201d;
     --node-casa: #82b1e6;
     --node-partido: #4fc59d;
     --node-pessoa: #16222a;
@@ -466,6 +470,33 @@ a.trilha-cartao:hover .trilha-num { color: var(--accent); }
 /* Notas */
 .nota-site { background: var(--accent-soft); border-radius: 8px; padding: 12px 16px; }
 .nota-site strong:first-child { color: var(--accent); }
+.nota-cidadao { background: var(--ent-controle-soft); border-radius: 8px; padding: 12px 16px; }
+.nota-cidadao strong:first-child { color: var(--ent-controle); }
+.nota-site + .nota-cidadao { margin-top: -6px; }
+/* A linha do tempo logo depois de uma nota do cidadão continua a nota, na mesma cor. */
+.aprenda .rolagem .nota-cidadao + ol > li::before { background: var(--ent-controle); }
+
+/* Transparência: os sete motivos numa olhada, cada cartão leva à sua seção. */
+.motivos { margin: 24px 0 8px; }
+.aprenda .rolagem .motivos ol, .motivos ol {
+  list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.aprenda .rolagem .motivos ol > li { padding: 0; counter-increment: none; }
+.aprenda .rolagem .motivos ol > li::before, .aprenda .rolagem .motivos ol > li::after { content: none; }
+.motivo {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; height: 100%;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+  color: var(--ink); text-decoration: none; border-top: 4px solid var(--ent-controle);
+}
+.motivo:hover { border-color: var(--ent-controle); }
+.motivo-num {
+  display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%;
+  background: var(--ent-controle-soft); color: var(--ent-controle); font-family: var(--display); font-weight: 700;
+}
+.motivo-trava { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.motivo strong { grid-column: 1 / -1; font-family: var(--display); font-size: 1.05rem; line-height: 1.25; }
+.motivo-problema { grid-column: 1 / -1; font-size: 14.5px; color: var(--muted); line-height: 1.4; }
 .aprenda .rolagem blockquote { border-radius: 0 8px 8px 0; border-left-color: var(--warn); background: var(--warn-soft); }
 .aprenda .rolagem blockquote p { margin: 0; }
 
@@ -606,6 +637,34 @@ a.trilha-cartao:hover .trilha-num { color: var(--accent); }
 .cobrar[open] summary { margin-bottom: 12px; }
 .cobrar .mensagem { border: 0; padding: 0; }
 
+/* Canais oficiais por órgão */
+.canais { margin: 0; display: grid; gap: 16px; }
+.canais-filtro { border: 0; padding: 0; margin: 0; }
+.canais-filtro legend { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
+.canais-orgaos { display: grid; gap: 16px; }
+.canais-orgao { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--ent); border-radius: 10px; overflow: hidden; }
+.canais-orgao > header { background: var(--ent-soft); padding: 12px 16px; }
+.canais-orgao h3 { margin: 0; color: var(--ent); font-size: 1.25rem; }
+.canais-orgao > header p { margin: 2px 0 0; font-size: 15.5px; max-width: none; }
+.aprenda .rolagem .canais-orgao ul, .canais-orgao ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.canal { margin: 0; max-width: none; padding: 12px 16px; border-top: 1px solid var(--line); }
+.canal:first-child { border-top: 0; }
+.canal-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.canal-cabeca strong { font-family: var(--display); font-size: 1.08rem; margin-right: 2px; }
+.canal-formato { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ent); border: 1px solid var(--ent); border-radius: 999px; padding: 0 8px; }
+.canal p { margin: 4px 0 0; max-width: none; }
+.canal-serve { font-weight: 500; }
+.canal-como { color: var(--muted); font-size: 15px; }
+.canal-acoes { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px !important; font-size: 15px; }
+.canal-telefone { font-family: var(--mono); font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.canal-link { font-weight: 600; color: var(--ent); overflow-wrap: anywhere; }
+.canais figcaption { font-size: 13.5px; }
+@media (min-width: 760px) {
+  .canal { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 0 20px; }
+  .canal-cabeca, .canal-serve, .canal-como { grid-column: 1; }
+  .canal-acoes { grid-column: 2; grid-row: 1 / span 3; flex-direction: column; align-items: flex-start; margin-top: 2px !important; }
+}
+
 /* Calendário político */
 .calendario { display: grid; gap: 8px; }
 .calendario-barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
@@ -657,3 +716,143 @@ a.trilha-cartao:hover .trilha-num { color: var(--accent); }
 .pix-copia code { font-family: var(--mono); font-size: 12.5px; word-break: break-all; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
 .pix-copia .botao { justify-self: start; }
 .rodape .apoio a { color: var(--muted); }
+
+/* Páginas dos estados */
+.estado .texto { max-width: 78ch; }
+.resumo-estado, .canais-estado, .grade-estados { list-style: none; padding: 0; display: grid; gap: 12px; margin: 20px 0; }
+.resumo-estado { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.resumo-estado li, .canais-estado > li, .grade-estados li { max-width: none; }
+.resumo-estado .cartao, .poderes-estado .cartao { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; }
+.resumo-estado strong { font-family: var(--display); font-size: 1.1rem; line-height: 1.2; }
+.resumo-estado span:not(.meta), .resumo-estado a { font-size: 15px; }
+.poderes-estado { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0 20px; }
+.poderes-estado strong { font-family: var(--display); font-size: 1.05rem; }
+.poderes-estado p { margin: 4px 0 0; font-size: 15.5px; }
+.estado .cartao.ent-borda { border-left: 4px solid var(--ent); }
+
+.linha-tempo { list-style: none; padding: 0; margin: 20px 0; border-left: 2px solid var(--line); }
+.linha-tempo li { position: relative; padding: 0 0 18px 22px; max-width: 68ch; }
+.linha-tempo li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ent-executivo); }
+.linha-tempo time { display: block; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ent-executivo); }
+.linha-tempo p { margin: 2px 0 0; }
+
+.sem-dados { background: var(--warn-soft); color: var(--ink); border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.lista-mesa { list-style: none; padding: 0; display: grid; gap: 4px; }
+.lista-mesa .meta { display: inline-block; min-width: 13ch; }
+
+.eleitos-topo { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.eleitos-topo .cartao strong { font-family: var(--display); font-size: 1.3rem; }
+.grade-eleitos { display: grid; gap: 12px 24px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.eleitos h3 { margin: 12px 0 6px; font-size: 1rem; }
+.eleitos ul { list-style: none; padding: 0; margin: 0; columns: 1; font-size: 15px; }
+.eleitos li { padding: 2px 0; border-bottom: 1px dashed var(--line); }
+
+.canais-estado { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.canais-estado > li.cartao { padding: 16px 18px; }
+.canais-estado h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.canais-estado > li > p { font-size: 15px; margin: 0 0 10px; }
+.canais-estado ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.canais-estado ul li { font-size: 15.5px; line-height: 1.35; }
+.canais-estado a { font-weight: 600; }
+.tipo-canal { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.tipo-canal.tipo-informacao { color: var(--ent-controle); }
+.tipo-canal.tipo-denuncia { color: var(--ent-judiciario); }
+.tipo-canal.tipo-ouvidoria { color: var(--ent-executivo); }
+
+.grade-estados { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grade-estados .cartao { display: grid; gap: 6px; height: 100%; }
+.cartao.em-breve { opacity: 0.6; border-style: dashed; }
+details.eleitos { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+details.eleitos summary { cursor: pointer; }
+details.eleitos ul { columns: 3 200px; margin-top: 10px; }
+.eleitos-partidos { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
+.noticias-alerj { list-style: none; padding: 0; display: grid; gap: 8px; margin: 10px 0 18px; }
+.noticias-alerj li { padding: 8px 12px; border-left: 3px solid var(--line); max-width: none; font-size: 15px; }
+.noticias-alerj li.pauta { border-left-color: var(--ent-legislativo); background: var(--ent-legislativo-soft); border-radius: 0 8px 8px 0; }
+.noticias-alerj .meta { display: block; }
+.noticias-alerj p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+.lista-mesa .meta { min-width: 17ch; }
+/* ---------- Metodologia: mesmo esqueleto do Aprenda ---------- */
+.compromissos { list-style: none; padding: 0; margin: 24px 0 4px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 10px; }
+.compromissos li { max-width: none; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; display: grid; gap: 2px; align-content: start; }
+.compromissos strong { font-family: var(--display); font-size: 1.08rem; line-height: 1.25; }
+.compromissos span { color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+.fontes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+.fontes .fonte { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--ent); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.fonte-orgao { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ent); }
+.fonte-nome { font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+.fontes .fonte p { margin: 0 0 4px; font-size: 15px; color: var(--muted); line-height: 1.45; }
+.fontes .fonte .selo { justify-self: start; }
+.metodologia .discreto .selo { margin-inline: 2px; }
+
+.lados { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.lado { border-radius: 8px; padding: 12px 16px; border: 1px solid var(--line); background: var(--surface); }
+.lado.conta { border-top: 3px solid var(--accent); }
+.lado.nao-conta { border-top: 3px solid var(--muted); }
+.aprenda .rolagem .lado ul { list-style: none; padding: 0; margin: 8px 0 0; }
+.aprenda .rolagem .lado li { position: relative; padding-left: 24px; margin: 6px 0; font-size: 15.5px; line-height: 1.45; }
+.lado li::before { position: absolute; left: 0; top: 0; font-weight: 700; }
+.lado.conta li::before { content: "✓"; color: var(--accent); }
+.lado.nao-conta li::before { content: "✕"; color: var(--muted); }
+
+.metodologia .nota-site { margin: 16px 0 0; }
+.metodologia .rolagem ol > li > strong:first-child { margin-bottom: 2px; }
+.ponte-aprenda { display: grid; gap: 4px; border-left: 4px solid var(--accent); margin: 12px 0; }
+.ponte-aprenda strong { font-family: var(--display); font-size: 1.1rem; }
+
+/* ---------- Município ---------- */
+.trilha-cartao.cor-municipio::before { background: linear-gradient(90deg, var(--accent) 0 50%, var(--ent-legislativo) 50%); }
+/* Esferas de governo no "Quem resolve?": cidade em verde cívico, estado em ocre, União em cinza. */
+.esfera-municipio { --esf: var(--accent); --esf-soft: var(--accent-soft); }
+.esfera-estado { --esf: var(--warn); --esf-soft: var(--warn-soft); }
+.esfera-uniao { --esf: var(--ent-neutro); --esf-soft: var(--ent-neutro-soft); }
+.quem-resolve { margin: 0; display: grid; gap: 14px; }
+.quem-lista { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.quem-lista li { margin: 0; max-width: none; }
+.quem-botao {
+  font: inherit; font-size: 15px; cursor: pointer; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line); border-left: 4px solid var(--esf); border-radius: 6px; padding: 5px 10px;
+}
+.quem-botao[aria-pressed="true"] { background: var(--esf-soft); border-color: var(--esf); font-weight: 600; }
+.quem-resposta { background: var(--esf-soft); border-left: 5px solid var(--esf); border-radius: 0 8px 8px 0; padding: 12px 16px; }
+.quem-resposta p { margin: 8px 0 0; }
+.quem-resposta p strong { color: var(--esf); }
+.quem-obs { color: var(--muted); font-size: 15.5px; }
+.quem-esferas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.quem-esferas li {
+  margin: 0; max-width: none; display: grid; gap: 1px; padding: 6px 10px; border-radius: 6px;
+  border: 1px dashed var(--line); background: var(--surface); opacity: 0.6;
+}
+.quem-esferas li strong { font-family: var(--display); color: var(--esf); }
+.quem-esferas li small { color: var(--muted); font-size: 13px; line-height: 1.3; }
+.quem-esferas li.ativa { opacity: 1; border: 2px solid var(--esf); box-shadow: 0 0 0 3px var(--surface); }
+@media (max-width: 520px) {
+  .quem-esferas li small { display: none; }
+}
+
+/* Votos recentes no perfil */
+.voto-legenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 24px; max-width: 900px; margin: 12px 0 16px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.voto-legenda div { display: flex; gap: 10px; align-items: baseline; }
+.voto-legenda dt { flex: none; }
+.voto-legenda dt { margin: 0; }
+.voto-legenda dd { margin: 0; font-size: 14px; color: var(--muted); }
+.voto-selo { display: inline-block; min-width: 52px; text-align: center; font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--ent-neutro-soft); color: var(--ent-neutro); white-space: nowrap; }
+.voto-sim { background: var(--accent-soft); color: var(--accent); }
+.voto-nao { background: var(--contra-soft); color: var(--contra); }
+.voto-absteve, .voto-presente { background: var(--warn-soft); color: var(--warn); }
+.voto-ausente { background: transparent; color: var(--contra); border: 1px dashed var(--contra); }
+.voto-justificado, .voto-presidindo { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+.votos-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; max-width: 900px; }
+.voto-item { max-width: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.voto-cabeca { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.voto-cabeca .voto-selo { margin-top: 3px; }
+.voto-titulo { margin: 0; font-weight: 600; }
+.voto-frase { margin: 4px 0 0; font-size: 15.5px; }
+.voto-detalhes { margin: 8px 0 0; font-size: 15px; }
+.voto-detalhes summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+.voto-detalhes p { margin: 8px 0 0; }
+.voto-rotulo { display: block; font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.voto-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+.voto-escrever { margin-top: 10px; font-size: 14.5px; font-weight: 600; }
+.voto-mensagem { margin-top: 10px; background: var(--bg); }

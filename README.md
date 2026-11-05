@@ -12,6 +12,7 @@ O plano completo do produto está em [docs/plano.md](docs/plano.md).
 | `apps/web/` | Site em Next.js, gerado como páginas estáticas |
 | `pipelines/` | Coletores em Python das fontes oficiais (Câmara e Senado por enquanto) |
 | `content/aprenda/` | Textos didáticos do site, em Markdown |
+| `content/estados/` | Texto curado, canais de contato e dados conferidos à mão de cada estado (`rj.md`, `rj.canais.json`, `rj.curado.json`) |
 | `content/resumos/` | Resumos em linguagem simples das proposições, gerados com a API do Claude |
 | `.github/workflows/` | CI, coleta diária, geração e publicação do site e verificação semanal das APIs |
 
@@ -27,6 +28,7 @@ epb coletar senado --saida dados/normalizado   # senadores em exercício
 epb coletar-votacoes --saida dados/normalizado  # votações nominais do Plenário desde 2023
 epb coletar-despesas --saida dados/normalizado  # cota parlamentar (CEAP) desde 2023
 epb coletar-executivo --saida dados/normalizado  # Presidência e ministérios (SIORG)
+epb coletar-estado rj --saida dados/normalizado # Alerj (site da Assembleia) e eleições no RJ (TSE)
 epb verificar-fontes                           # confere limitações das APIs ao vivo
 epb resumir-projetos --maximo 10               # resumos em linguagem simples (ANTHROPIC_API_KEY ou CLAUDE_CODE_OAUTH_TOKEN)
 ```

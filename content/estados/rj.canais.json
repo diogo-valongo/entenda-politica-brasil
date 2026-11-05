@@ -1,0 +1,164 @@
+[
+  {
+    "orgao": "Alerj (deputados estaduais)",
+    "classe": "legislativo",
+    "descricao": "Para cobrar um deputado, pedir apoio a uma causa ou acompanhar o que a Assembleia vota.",
+    "canais": [
+      {
+        "tipo": "contato",
+        "nome": "E-mail e telefone de cada deputado",
+        "url": "#a-alerj",
+        "descricao": "Abra o partido na seção A Alerj e clique no deputado: o perfil oficial traz o contato do gabinete."
+      },
+      {
+        "tipo": "ouvidoria",
+        "nome": "Alô Alerj: 0800 022 0008",
+        "url": "tel:08000220008",
+        "descricao": "Ligação gratuita. Recebe reclamações, pedidos de ajuda e pedidos de informação feitos por telefone."
+      },
+      {
+        "tipo": "informacao",
+        "nome": "Pedido de acesso à informação",
+        "url": "http://www2.alerj.rj.gov.br/leideacesso/formulario-2016.asp",
+        "descricao": "Formulário oficial da Lei de Acesso. Guarde o número de protocolo."
+      },
+      {
+        "tipo": "informacao",
+        "nome": "Acompanhar um pedido já feito",
+        "url": "https://transparencia.alerj.rj.gov.br/section/report/57"
+      },
+      {
+        "tipo": "acompanhar",
+        "nome": "Presença dos deputados nas sessões",
+        "url": "https://transparencia.alerj.rj.gov.br/section/report/17"
+      },
+      {
+        "tipo": "acompanhar",
+        "nome": "Emendas parlamentares ao orçamento do estado",
+        "url": "https://transparencia.alerj.rj.gov.br/section/report/121"
+      },
+      {
+        "tipo": "acompanhar",
+        "nome": "Projetos de lei de 2023 a 2027",
+        "url": "http://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=161"
+      },
+      {
+        "tipo": "acompanhar",
+        "nome": "Ordem do Dia do Plenário",
+        "url": "http://www2.alerj.rj.gov.br/ordemdodia/",
+        "descricao": "O que vai ser votado em cada sessão."
+      }
+    ]
+  },
+  {
+    "orgao": "Governo do estado",
+    "classe": "executivo",
+    "descricao": "Para reclamar de um serviço estadual (hospital, escola, polícia, transporte) ou ver como o dinheiro é gasto.",
+    "canais": [
+      {
+        "tipo": "ouvidoria",
+        "nome": "Ouvidoria do governo do estado",
+        "url": "https://ouvidoria.rj.gov.br/",
+        "descricao": "Reclamações, denúncias e sugestões sobre secretarias e serviços. Pede para entrar com a conta gov.br."
+      },
+      {
+        "tipo": "acompanhar",
+        "nome": "Portal da Transparência do Executivo",
+        "url": "https://www.rj.gov.br/transparencia/",
+        "descricao": "Gastos, salários e contratos do governo estadual."
+      },
+      {
+        "tipo": "acompanhar",
+        "nome": "Diário Oficial do estado",
+        "url": "http://www.ioerj.com.br/portal/modules/content/index.php?id=21",
+        "descricao": "Onde saem nomeações de secretários, decretos e leis sancionadas."
+      }
+    ]
+  },
+  {
+    "orgao": "Ministério Público (MP-RJ)",
+    "classe": "controle",
+    "descricao": "Para denunciar crime, corrupção, abuso policial ou um serviço público que não funciona. O MP pode investigar e processar.",
+    "canais": [
+      {
+        "tipo": "denuncia",
+        "nome": "Ouvidoria: registrar uma comunicação",
+        "url": "https://www.mprj.mp.br/comunicacao/ouvidoria/formulario",
+        "descricao": "Denúncias, reclamações e pedidos de providência."
+      },
+      {
+        "tipo": "denuncia",
+        "nome": "Ouvidoria da atividade policial",
+        "url": "https://www.mprj.mp.br/comunicacao/controle-da-atividade-policial",
+        "descricao": "Para casos de violência ou abuso cometidos por policiais."
+      },
+      {
+        "tipo": "acompanhar",
+        "nome": "Consultar uma comunicação feita",
+        "url": "https://www.mprj.mp.br/comunicacao/ouvidoria/consulte-a-sua-comunicacao"
+      },
+      {
+        "tipo": "informacao",
+        "nome": "Serviço de Informação ao Cidadão",
+        "url": "https://transparencia.mprj.mp.br/web/novo-portal-transparencia/servico-de-informacao-ao-cidadao-sic"
+      }
+    ]
+  },
+  {
+    "orgao": "Tribunal de Contas do Estado (TCE-RJ)",
+    "classe": "controle",
+    "descricao": "Confere as contas do governo e das prefeituras do estado (menos a capital, que tem tribunal próprio). Útil para ver contratos e compras sem licitação.",
+    "canais": [
+      {
+        "tipo": "acompanhar",
+        "nome": "Portal da Transparência do TCE-RJ",
+        "url": "https://www.tcerj.tc.br/portalnovo/pagina/portal-da-transparencia-tce-rj"
+      },
+      {
+        "tipo": "acompanhar",
+        "nome": "Dados abertos: contratos, compras diretas e obras paradas",
+        "url": "https://dados.tcerj.tc.br/api",
+        "descricao": "Um dos poucos órgãos do estado com dados em formato aberto."
+      }
+    ]
+  },
+  {
+    "orgao": "Defensoria Pública",
+    "classe": "controle",
+    "descricao": "Advogado gratuito para quem não pode pagar, inclusive em processos contra o próprio estado.",
+    "canais": [
+      {
+        "tipo": "contato",
+        "nome": "Pedir atendimento",
+        "url": "https://defensoria.rj.def.br/Atendimento"
+      },
+      {
+        "tipo": "ouvidoria",
+        "nome": "Ouvidoria Geral",
+        "url": "https://defensoria.rj.def.br/Institucional/ouvidoria-acesso"
+      },
+      {
+        "tipo": "informacao",
+        "nome": "Acesso à informação",
+        "url": "https://transparencia.rj.def.br/AcessoInfo"
+      }
+    ]
+  },
+  {
+    "orgao": "Tribunal de Justiça (TJ-RJ)",
+    "classe": "judiciario",
+    "descricao": "Para consultar processos e ver gastos e salários do Judiciário estadual.",
+    "canais": [
+      {
+        "tipo": "acompanhar",
+        "nome": "Portal da Transparência do TJ-RJ",
+        "url": "http://www.tjrj.jus.br/transparencia/"
+      },
+      {
+        "tipo": "acompanhar",
+        "nome": "Portal do Tribunal (consulta de processos)",
+        "url": "https://www.tjrj.jus.br/"
+      }
+    ]
+  }
+]

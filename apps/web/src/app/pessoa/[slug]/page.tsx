@@ -19,7 +19,10 @@ import { carregarDespesas, despesasDe } from "@/lib/despesas";
 import { carregarEmendas, emendasDe } from "@/lib/emendas";
 import { carregarTse, tseDe } from "@/lib/tse";
 import { NOME_CASA, SEM_PARTIDO } from "@/lib/congresso";
-import { rotulo, slugProposicao, votosDaPessoa } from "@/lib/projetos";
+import { rotulo, slugProposicao, urlOficial, votosDaPessoa } from "@/lib/projetos";
+import { resumoDe } from "@/lib/resumos";
+import { legendaVotos, orientacaoDoPartido } from "@/lib/votos";
+import VotosRecentes, { type ItemVoto } from "@/components/VotosRecentes";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -42,6 +45,27 @@ export default async function Perfil({ params }: Props) {
   const cota = carregarDespesas();
   const tse = carregarTse();
   const historico = tseDe(p.fonte, p.id_externo);
+  const itensVoto: ItemVoto[] = votos.map(({ votacao, voto, proposicao }) => {
+    const resumo = resumoDe(proposicao);
+    return {
+      id: `${votacao.casa}-${votacao.id_externo}`,
+      casa: votacao.casa,
+      data: votacao.data,
+      descricao: votacao.descricao,
+      aprovada: votacao.aprovada,
+      voto,
+      proposta: rotulo(proposicao),
+      hrefProjeto: `/projetos/${slugProposicao(proposicao.chave)}/`,
+      ementa: proposicao.ementa,
+      emUmaFrase: resumo?.em_uma_frase ?? null,
+      urlTexto: resumo?.url_texto ?? null,
+      urlFicha: urlOficial(proposicao, votacao.casa) ?? urlOficial(proposicao, votacao.casa === "camara" ? "senado" : "camara"),
+      orientacaoPartido: orientacaoDoPartido(votacao.orientacoes, p.partido),
+      orientacaoGoverno: orientacaoDoPartido(votacao.orientacoes, "Governo"),
+      partido: p.partido,
+    };
+  });
+  const legenda = legendaVotos(votos.map((v) => ({ voto: v.voto, casa: v.votacao.casa })));
   const participacao = typeof p.extras.participacao === "string" ? p.extras.participacao : null;
 
   return (
@@ -108,7 +132,7 @@ export default async function Perfil({ params }: Props) {
         </summary>
         <ModeloMensagem email={p.email} destinatario={p.nome_publico} />
         <p className="discreto">
-          Outros canais e dicas em <Link href="/aprenda/seu-papel/#como-cobrar-os-politicos">Seu papel como cidadão</Link>.
+          Outros canais e dicas em <Link href="/aprenda/seu-papel/#canais-oficiais-orgao-por-orgao">Seu papel como cidadão</Link>.
         </p>
       </details>
 
@@ -127,29 +151,30 @@ export default async function Perfil({ params }: Props) {
       {votos.length === 0 ? (
         <p className="discreto">Nenhum voto nominal sobre o texto de uma proposta no período coletado.</p>
       ) : (
-        <div className="rolagem">
-          <table className="tabela">
-            <thead>
-              <tr>
-                <th>Data</th>
-                <th>Proposta</th>
-                <th>Voto</th>
-              </tr>
-            </thead>
-            <tbody>
-              {votos.map(({ votacao, voto, proposicao }) => (
-                <tr key={votacao.id_externo}>
-                  <td>{votacao.data.split("-").reverse().join("/")}</td>
-                  <td>
-                    <Link href={`/projetos/${slugProposicao(proposicao.chave)}/`}>{rotulo(proposicao)}</Link>
-                    <span className="meta"> {proposicao.ementa.slice(0, 110)}{proposicao.ementa.length > 110 ? "…" : ""}</span>
-                  </td>
-                  <td>{voto}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <>
+          <p className="discreto">
+            As últimas votações sobre o texto de uma proposta. Abra um item para ler a ementa completa,
+            ver como o partido orientou e chegar ao texto oficial.
+          </p>
+          <dl className="voto-legenda" aria-label="O que cada voto quer dizer">
+            {legenda.map((s) => (
+              <div key={s.rotulo}>
+                <dt>
+                  <span className={`voto-selo voto-${s.classe}`}>{s.rotulo}</span>
+                </dt>
+                <dd>{s.explicacao}</dd>
+              </div>
+            ))}
+          </dl>
+          <VotosRecentes itens={itensVoto} destinatario={p.nome_publico} cargo={p.cargo} email={p.email} />
+          <p className="fonte">
+            Por que não aparece a justificativa do voto? Nem a Câmara nem o Senado publicam, nos dados
+            abertos, um motivo para cada voto. Quando o parlamentar explica, isso fica em discursos ou em
+            declarações de voto anexadas ao processo, sem formato padrão. O mais perto disso que os dados
+            trazem é a orientação do partido e do governo, mostrada quando a Câmara a publica (o Senado não
+            publica). Perguntar diretamente, com o botão de cada voto, é o caminho mais curto.
+          </p>
+        </>
       )}
 
       <h2>Gastos da cota parlamentar</h2>

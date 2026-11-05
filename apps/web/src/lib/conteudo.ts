@@ -8,7 +8,19 @@ import { classeDoTermo, marcarEntidades, type ClasseEntidade } from "@/lib/entid
 const PASTA = path.resolve(process.cwd(), "../../content/aprenda");
 
 /** Componentes interativos que o Markdown pode chamar com `<!-- componente:nome -->`. */
-export const COMPONENTES = ["fluxo-tramitacao", "freios-contrapesos", "modelo-mensagem", "calendario-politico", "pauta-plenario"] as const;
+export const COMPONENTES = [
+  "fluxo-tramitacao",
+  "freios-contrapesos",
+  "modelo-mensagem",
+  "canais-contato",
+  "calendario-politico",
+  "pauta-plenario",
+  "motivos-transparencia",
+  "quem-resolve",
+] as const;
+
+/** Componentes das páginas de estado (content/estados). */
+export const COMPONENTES_ESTADO = ["resumo-estado", "governo-estado", "alerj", "eleicao-estado", "bancada-federal", "prefeituras", "canais-estado"] as const;
 
 /** Um pedaço do corpo: HTML vindo do Markdown ou um componente interativo marcado no texto. */
 export type Parte = { html: string } | { componente: string };
@@ -35,6 +47,11 @@ export interface Pagina {
   cor: string;
   /** Página em destaque no índice, num cartão maior. */
   destaque: boolean;
+  /**
+   * Posição na trilha numerada (1, 2, 3...). A página em destaque fica fora da
+   * trilha, porque é a porta de entrada, e não tem número.
+   */
+  numero: number | null;
   minutos: number;
   html: string;
   introducao: Parte[];
@@ -73,9 +90,14 @@ export function separarPartes(html: string): Parte[] {
     .filter((p) => !("html" in p) || p.html.trim() !== "");
 }
 
-/** Parágrafos que começam com "Como o site lida:" viram uma nota destacada. */
-function destacarNotas(html: string): string {
-  return html.replace(/<p><strong>(Como o site lida:)<\/strong>/g, '<p class="nota-site"><strong>$1</strong>');
+/**
+ * Parágrafos que começam com "Como o site lida:" ou "O que você pode fazer:" viram notas
+ * destacadas, cada uma com a sua cor.
+ */
+export function destacarNotas(html: string): string {
+  return html
+    .replace(/<p><strong>(Como o site lida:)<\/strong>/g, '<p class="nota-site"><strong>$1</strong>')
+    .replace(/<p><strong>(O que você pode fazer:)<\/strong>/g, '<p class="nota-cidadao"><strong>$1</strong>');
 }
 
 /** Divide o HTML nos títulos de nível 2, que viram seções com âncora. */
@@ -96,14 +118,19 @@ export function separarSecoes(html: string): { introducao: Parte[]; secoes: Seca
   return { introducao: separarPartes(pedacos[0]), secoes };
 }
 
+/** Markdown versionado em content/ para HTML, com notas destacadas e entidades coloridas. */
+export function renderizar(markdown: string): { html: string; classes: ClasseEntidade[] } {
+  return marcarEntidades(destacarNotas(marked.parse(markdown, { async: false })));
+}
+
 export function listarPaginas(): Pagina[] {
-  return readdirSync(PASTA)
+  const paginas = readdirSync(PASTA)
     .filter((f) => f.endsWith(".md"))
     .map((arquivo) => {
       const { dados, corpo } = separarFrontmatter(readFileSync(path.join(PASTA, arquivo), "utf-8"));
       // O título já aparece no cabeçalho da página, então o H1 do Markdown sai do corpo.
       const semH1 = corpo.replace(/^\s*# .*\n/, "");
-      const { html, classes } = marcarEntidades(destacarNotas(marked.parse(semH1, { async: false })));
+      const { html, classes } = renderizar(semH1);
       return {
         slug: arquivo.replace(/\.md$/, ""),
         titulo: dados.titulo ?? arquivo,
@@ -120,6 +147,13 @@ export function listarPaginas(): Pagina[] {
       };
     })
     .sort((a, b) => a.ordem - b.ordem);
+  let n = 0;
+  return paginas.map((p) => ({ ...p, numero: p.destaque ? null : ++n }));
+}
+
+/** Número com dois dígitos, como aparece nos cartões e no topo da página. */
+export function formatarNumero(numero: number): string {
+  return String(numero).padStart(2, "0");
 }
 
 export function buscarPagina(slug: string): Pagina | undefined {

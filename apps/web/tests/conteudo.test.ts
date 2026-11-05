@@ -20,6 +20,16 @@ describe("conteúdo de Aprenda", () => {
     expect(paginas.map((p) => p.ordem)).toEqual([...paginas.map((p) => p.ordem)].sort((a, b) => a - b));
   });
 
+  it("numera a trilha sem buracos e deixa a página em destaque fora dela", () => {
+    const paginas = listarPaginas();
+    const destaques = paginas.filter((p) => p.destaque);
+    expect(destaques.map((p) => p.slug)).toEqual(["seu-papel"]);
+    expect(destaques[0].numero).toBeNull();
+    expect(paginas[0].slug).toBe("seu-papel");
+    const trilha = paginas.filter((p) => !p.destaque);
+    expect(trilha.map((p) => p.numero)).toEqual(trilha.map((_, i) => i + 1));
+  });
+
   it("separa seções numeradas e componentes", () => {
     const { introducao, secoes } = separarSecoes(
       "<p>Oi</p><h2>1. Sigilo além do necessário</h2><p>a</p><!-- componente:fluxo-tramitacao --><p>b</p><h2>Legislativo</h2>",
@@ -36,5 +46,21 @@ describe("conteúdo de Aprenda", () => {
     );
     expect(usados).toEqual(expect.arrayContaining(["fluxo-tramitacao", "freios-contrapesos"]));
     for (const nome of usados) expect(COMPONENTES).toContain(nome);
+  });
+});
+
+describe("página de transparência", () => {
+  it("o quadro dos sete motivos aponta para seções que existem, na mesma ordem", async () => {
+    const { MOTIVOS } = await import("@/lib/transparencia");
+    const pagina = listarPaginas().find((p) => p.slug === "transparencia-prejudicada");
+    const numeradas = pagina!.secoes.filter((s) => s.numero).map((s) => s.id);
+    expect(MOTIVOS.map((m) => m.id)).toEqual(numeradas);
+  });
+
+  it("destaca as notas do site e do cidadão", async () => {
+    const { destacarNotas } = await import("@/lib/conteudo");
+    expect(destacarNotas("<p><strong>O que você pode fazer:</strong> recorra.</p>")).toBe(
+      '<p class="nota-cidadao"><strong>O que você pode fazer:</strong> recorra.</p>',
+    );
   });
 });
