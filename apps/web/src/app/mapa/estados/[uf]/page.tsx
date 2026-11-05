@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { Alerj, BancadaFederal, CanaisEstado, EleicaoEstado, GovernoEstado, Prefeituras, ResumoEstado } from "@/components/Estado";
+import { Alerj, BancadaFederal, CanaisEstado, EleicaoEstado, GovernoEstado, PonteAprenda, ResumoEstado } from "@/components/Estado";
 import LegendaCores from "@/components/LegendaCores";
+import NavMapa from "@/components/NavMapa";
 import { buscarPagina, type Parte } from "@/lib/conteudo";
 import { carregarBase } from "@/lib/dados";
 import { buscarEstado, carregarCanais, carregarDadosEstado, listarEstados } from "@/lib/estado";
@@ -20,7 +21,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const estado = buscarEstado((await params).uf);
-  return { title: estado?.nome, description: estado?.resumo };
+  return { title: estado && `${estado.nome} · Quem está no poder`, description: estado?.resumo };
 }
 
 export default async function PaginaEstado({ params }: Props) {
@@ -35,7 +36,8 @@ export default async function PaginaEstado({ params }: Props) {
     alerj: () => <Alerj dados={dados} />,
     "eleicao-estado": () => <EleicaoEstado dados={dados} />,
     "bancada-federal": () => <BancadaFederal bancada={bancada} uf={estado.uf} />,
-    prefeituras: () => <Prefeituras pagina={buscarPagina("prefeituras")} />,
+    "como-funciona-estado": () => <PonteAprenda pagina={buscarPagina("estados")} />,
+    prefeituras: () => <PonteAprenda pagina={buscarPagina("prefeituras")} />,
     "canais-estado": () => <CanaisEstado orgaos={carregarCanais(estado.uf)} />,
   };
 
@@ -53,9 +55,10 @@ export default async function PaginaEstado({ params }: Props) {
 
   return (
     <article className="aprenda estado">
+      <NavMapa atual="estados" />
       <header className="aprenda-topo">
         <p className="rotulo">
-          <Link href="/estado/">Estados</Link> · {estado.uf}
+          <Link href="/mapa/estados/">Estados</Link> · {estado.uf}
         </p>
         <h1>{estado.nome}</h1>
         <p className="lede">{estado.resumo}</p>

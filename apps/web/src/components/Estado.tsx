@@ -271,28 +271,44 @@ export function EleicaoEstado({ dados }: { dados: DadosEstado | null }) {
   );
 }
 
+/**
+ * A bancada do estado no Congresso. A lista completa já existe nas páginas da Câmara e
+ * do Senado, filtradas pelo estado; aqui ficam só os números e o caminho até lá.
+ */
 export function BancadaFederal({ bancada, uf }: { bancada: Parlamentar[]; uf: string }) {
-  const membros = (casa: "camara" | "senado"): MembroCasa[] =>
-    bancada
-      .filter((p) => p.fonte === casa)
-      .map((p) => ({
-        chave: p.slugSite,
-        nome: p.nome_publico,
-        partido: p.partido,
-        href: `/pessoa/${p.slugSite}/`,
-        foto: p.url_foto,
-      }));
   if (bancada.length === 0) return <SemDados oque="A bancada do estado no Congresso" />;
+  const casas = [
+    { casa: "camara", nome: "Câmara dos Deputados", unidade: ["deputado federal", "deputados federais"] },
+    { casa: "senado", nome: "Senado Federal", unidade: ["senador", "senadores"] },
+  ] as const;
   return (
-    <div className="congresso">
-      <ComposicaoCasa id="bancada-camara" titulo={`Deputados federais (${uf})`} unidade={["deputado", "deputados"]} membros={membros("camara")} />
-      <ComposicaoCasa id="bancada-senado" titulo={`Senadores (${uf})`} unidade={["senador", "senadores"]} membros={membros("senado")} />
-      <p className="fonte">
-        Fonte: Câmara dos Deputados e Senado Federal, dados abertos. Veja também todos os{" "}
-        <Link href={`/mapa/camara/?uf=${uf}`}>deputados</Link> e{" "}
-        <Link href={`/mapa/senado/?uf=${uf}`}>senadores</Link> do estado no mapa do poder.
-      </p>
-    </div>
+    <>
+      <div className="portas-mapa bancada-portas">
+        {casas.map(({ casa, nome, unidade }) => {
+          const membros = bancada.filter((p) => p.fonte === casa);
+          const partidos = agruparPorPartido(
+            membros.map((p) => ({ chave: p.slugSite, nome: p.nome_publico, partido: p.partido })),
+          );
+          return (
+            <Link key={casa} href={`/mapa/${casa}/?uf=${uf}`} className="porta" data-ent={casa}>
+              <span className="porta-rotulo">{nome}</span>
+              <p className="porta-numero">
+                <strong>{membros.length}</strong> {membros.length === 1 ? unidade[0] : unidade[1]} ({uf})
+              </p>
+              <p className="discreto">
+                {partidos
+                  .slice(0, 3)
+                  .map((g) => `${g.sigla} (${g.membros.length})`)
+                  .join(", ")}
+                {partidos.length > 3 && " e outros"}.
+              </p>
+              <span className="porta-ir">Ver quem são →</span>
+            </Link>
+          );
+        })}
+      </div>
+      <p className="fonte">Fonte: Câmara dos Deputados e Senado Federal, dados abertos.</p>
+    </>
   );
 }
 
@@ -320,14 +336,14 @@ export function CanaisEstado({ orgaos }: { orgaos: OrgaoCanais[] }) {
 }
 
 /**
- * Ponte para o texto geral sobre prefeituras na seção Aprenda. Enquanto a página
- * content/aprenda/prefeituras.md não existir, o bloco não aparece.
+ * Ponte para um texto geral de Como funciona (content/aprenda/<slug>.md). Enquanto a
+ * página não existir, o bloco não aparece.
  */
-export function Prefeituras({ pagina }: { pagina: { slug: string; titulo: string; resumo: string } | undefined }) {
+export function PonteAprenda({ pagina }: { pagina: { slug: string; titulo: string; resumo: string } | undefined }) {
   if (!pagina) return null;
   return (
     <Link href={`/aprenda/${pagina.slug}/`} className="cartao ponte-aprenda">
-      <span className="meta">Aprenda</span>
+      <span className="meta">Como funciona</span>
       <strong>{pagina.titulo}</strong>
       <p>{pagina.resumo}</p>
     </Link>

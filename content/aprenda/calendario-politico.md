@@ -2,7 +2,8 @@
 titulo: Calendário político
 secao: aprenda
 cor: orcamento
-ordem: 4
+esfera: acompanhar
+ordem: 5
 resumo: As datas fixas em que as grandes decisões públicas acontecem, do envio do orçamento às eleições, para você saber quando prestar atenção.
 status: rascunho
 revisado_em: 2026-10-27

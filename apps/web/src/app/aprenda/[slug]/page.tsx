@@ -68,7 +68,7 @@ export default async function PaginaAprenda({ params }: Props) {
     <article className="aprenda">
       <header className="aprenda-topo">
         <p className="rotulo">
-          <Link href="/aprenda/">Aprenda</Link> ·{" "}
+          <Link href="/aprenda/">Como funciona</Link> ·{" "}
           {pagina.numero === null ? "Comece por aqui" : formatarNumero(pagina.numero)}
         </p>
         <h1>{pagina.titulo}</h1>
@@ -120,7 +120,7 @@ export default async function PaginaAprenda({ params }: Props) {
         </div>
       </div>
 
-      <nav className="aprenda-navegacao" aria-label="Outras páginas de Aprenda">
+      <nav className="aprenda-navegacao" aria-label="Outras páginas de Como funciona">
         {anterior ? (
           <Link href={`/aprenda/${anterior.slug}/`} className="cartao">
             <span className="meta">← Anterior</span>

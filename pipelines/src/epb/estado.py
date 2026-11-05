@@ -1,4 +1,4 @@
-"""Dados de um estado para a página /estado/<uf>: assembleia, eleições e governo.
+"""Dados de um estado para a página /mapa/estados/<uf>: assembleia, eleições e governo.
 
 Por enquanto só o Rio de Janeiro: a Alerj vem do site da Assembleia (epb.fontes.alerj)
 e as eleições, dos arquivos de candidaturas do TSE, já usados nos perfis. O portal do

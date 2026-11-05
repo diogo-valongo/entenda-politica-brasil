@@ -6,7 +6,7 @@ import NavMapa from "@/components/NavMapa";
 import { pessoasDaCasa } from "@/lib/mapa";
 
 export const metadata: Metadata = {
-  title: "Câmara dos Deputados · Mapa do poder",
+  title: "Câmara dos Deputados · Quem está no poder",
   description: "Os 513 deputados federais por partido e por estado, com o perfil de cada um.",
 };
 

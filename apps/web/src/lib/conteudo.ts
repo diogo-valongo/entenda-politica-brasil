@@ -20,7 +20,29 @@ export const COMPONENTES = [
 ] as const;
 
 /** Componentes das páginas de estado (content/estados). */
-export const COMPONENTES_ESTADO = ["resumo-estado", "governo-estado", "alerj", "eleicao-estado", "bancada-federal", "prefeituras", "canais-estado"] as const;
+export const COMPONENTES_ESTADO = [
+  "resumo-estado",
+  "como-funciona-estado",
+  "governo-estado",
+  "alerj",
+  "eleicao-estado",
+  "bancada-federal",
+  "prefeituras",
+  "canais-estado",
+] as const;
+
+/**
+ * Grupos do índice de Como funciona, na ordem em que aparecem. Cada esfera aponta para a
+ * parte de Quem está no poder que mostra quem ocupa aqueles cargos, quando ela existe.
+ */
+export const GRUPOS_APRENDA = [
+  { id: "fundamentos", titulo: "O básico: os poderes e as leis", mapa: "/mapa/" },
+  { id: "estadual", titulo: "No seu estado", mapa: "/mapa/estados/" },
+  { id: "municipal", titulo: "Na sua cidade", mapa: null },
+  { id: "acompanhar", titulo: "Para acompanhar e agir", mapa: null },
+] as const;
+
+export type EsferaAprenda = (typeof GRUPOS_APRENDA)[number]["id"];
 
 /** Um pedaço do corpo: HTML vindo do Markdown ou um componente interativo marcado no texto. */
 export type Parte = { html: string } | { componente: string };
@@ -47,6 +69,8 @@ export interface Pagina {
   cor: string;
   /** Página em destaque no índice, num cartão maior. */
   destaque: boolean;
+  /** Grupo do índice: a esfera de governo de que a página trata, ou um tema transversal. */
+  esfera: EsferaAprenda;
   /**
    * Posição na trilha numerada (1, 2, 3...). A página em destaque fica fora da
    * trilha, porque é a porta de entrada, e não tem número.
@@ -140,6 +164,7 @@ export function listarPaginas(): Pagina[] {
         revisadoEm: dados.revisado_em,
         cor: dados.cor ?? "legislativo",
         destaque: dados.destaque === "sim",
+        esfera: (GRUPOS_APRENDA.some((g) => g.id === dados.esfera) ? dados.esfera : "acompanhar") as EsferaAprenda,
         minutos: Math.max(1, Math.round(semH1.split(/\s+/).length / 200)),
         html,
         ...separarSecoes(html),

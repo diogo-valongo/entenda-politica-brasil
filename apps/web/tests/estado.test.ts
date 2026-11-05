@@ -1,8 +1,31 @@
 import { describe, expect, it } from "vitest";
 
 import { agruparPorPartido } from "@/lib/composicao";
-import { COMPONENTES_ESTADO } from "@/lib/conteudo";
+import { readFileSync } from "node:fs";
+
+import { COMPONENTES_ESTADO, GRUPOS_APRENDA, buscarPagina, listarPaginas } from "@/lib/conteudo";
 import { buscarEstado, carregarCanais, carregarDadosEstado, eleitosDe, listarEstados } from "@/lib/estado";
+
+describe("Como funciona × Quem está no poder", () => {
+  it("toda página de Como funciona cai num grupo do índice", () => {
+    const grupos: string[] = GRUPOS_APRENDA.map((g) => g.id);
+    for (const p of listarPaginas()) expect(grupos).toContain(p.esfera);
+  });
+
+  it("o texto geral sobre estados liga a uma seção que existe na página do RJ", () => {
+    const geral = buscarPagina("estados")!;
+    const ancoras = [...geral.html.matchAll(/href="\/mapa\/estados\/rj\/#([^"]+)"/g)].map((m) => m[1]);
+    expect(ancoras.length).toBeGreaterThan(0);
+    const secoes = buscarEstado("rj")!.secoes.map((s) => s.id);
+    for (const a of ancoras) expect(secoes).toContain(a);
+  });
+
+  it("os endereços antigos de /estado/ redirecionam para /mapa/estados/", () => {
+    const regras = readFileSync("public/_redirects", "utf-8");
+    expect(regras).toMatch(/^\/estado\/:uf\/ \/mapa\/estados\/:uf\/ 301$/m);
+    expect(regras).toMatch(/^\/estado\/ \/mapa\/estados\/ 301$/m);
+  });
+});
 
 describe("páginas dos estados", () => {
   it("o RJ tem texto e só usa componentes conhecidos", () => {

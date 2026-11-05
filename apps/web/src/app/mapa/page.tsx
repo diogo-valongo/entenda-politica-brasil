@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
+import { PROXIMOS_ESTADOS, listarEstados } from "@/lib/estado";
 import { carregarExecutivo } from "@/lib/executivo";
 import { type ResumoCasa, resumoCasa } from "@/lib/mapa";
 
 export const metadata: Metadata = {
-  title: "Mapa do poder",
-  description: "Quem ocupa a Câmara dos Deputados, o Senado Federal e o governo federal.",
+  title: "Quem está no poder",
+  description: "Quem ocupa a Câmara dos Deputados, o Senado Federal, o governo federal e o governo e a assembleia de cada estado.",
 };
 
 /** Miniatura da composição da Casa: só ilustra, a barra que filtra fica na página da Casa. */
@@ -27,21 +29,38 @@ function maiores(resumo: ResumoCasa): string {
     .join(", ");
 }
 
+/** Título de cada esfera, com o atalho para o texto que explica como ela funciona. */
+function CabecalhoEsfera({ titulo, aprenda, children }: { titulo: string; aprenda: string; children: ReactNode }) {
+  return (
+    <header className="esfera-cabecalho">
+      <h2>{titulo}</h2>
+      <p className="discreto">
+        {children} <Link href={aprenda}>Entenda como funciona →</Link>
+      </p>
+    </header>
+  );
+}
+
 export default function Mapa() {
   const camara = resumoCasa("camara");
   const senado = resumoCasa("senado");
   const executivo = carregarExecutivo();
+  const estados = listarEstados();
+  const prontos = new Set(estados.map((e) => e.uf));
 
   return (
     <>
-      <p className="rotulo">Mapa do poder</p>
-      <h1>Quem está no poder</h1>
+      <p className="rotulo">Quem está no poder</p>
+      <h1>Quem ocupa cada cargo</h1>
       <p className="lede">
-        O poder federal se divide entre quem faz as leis (o Congresso, com a Câmara e o Senado) e
-        quem governa e executa (o Presidente e os ministérios). Escolha por onde começar. O
-        Judiciário e os estados entram nas próximas etapas.
+        As pessoas que fazem as leis, governam e decidem hoje, separadas por esfera: o país, os
+        estados e as cidades. Para entender o que cada cargo faz, veja{" "}
+        <Link href="/aprenda/">Como funciona</Link>.
       </p>
 
+      <CabecalhoEsfera titulo="Federal" aprenda="/aprenda/tres-poderes/">
+        O Congresso (Câmara e Senado) faz as leis do país; o Presidente e os ministérios governam.
+      </CabecalhoEsfera>
       <div className="portas-mapa">
         <Link href="/mapa/camara/" className="porta" data-ent="camara">
           <span className="porta-rotulo">Legislativo · representa a população</span>
@@ -79,6 +98,32 @@ export default function Mapa() {
           <span className="porta-ir">Ver o governo →</span>
         </Link>
       </div>
+
+      <CabecalhoEsfera titulo="Estadual" aprenda="/aprenda/estados/">
+        Cada estado tem governador, assembleia legislativa e tribunal de justiça próprios.
+      </CabecalhoEsfera>
+      <div className="portas-mapa">
+        {estados.map((e) => (
+          <Link key={e.uf} href={`/mapa/estados/${e.slug}/`} className="porta" data-ent="estado">
+            <span className="porta-rotulo">Estado · {e.uf}</span>
+            <h3>{e.nome}</h3>
+            <p className="discreto">{e.resumo}</p>
+            <span className="porta-ir">Ver o estado →</span>
+          </Link>
+        ))}
+        {PROXIMOS_ESTADOS.filter((e) => !prontos.has(e.uf)).map((e) => (
+          <div key={e.uf} className="porta em-breve">
+            <span className="porta-rotulo">Estado · {e.uf}</span>
+            <h3>{e.nome}</h3>
+            <p className="discreto">Em preparação.</p>
+          </div>
+        ))}
+      </div>
+
+      <CabecalhoEsfera titulo="Municipal" aprenda="/aprenda/prefeituras/">
+        Prefeitos e vereadores dos mais de 5.500 municípios ainda não estão no site. Enquanto isso,
+        o guia explica o que é com a prefeitura e como cobrar.
+      </CabecalhoEsfera>
     </>
   );
 }

@@ -6,7 +6,7 @@ import NavMapa from "@/components/NavMapa";
 import { pessoasDaCasa } from "@/lib/mapa";
 
 export const metadata: Metadata = {
-  title: "Senado Federal · Mapa do poder",
+  title: "Senado Federal · Quem está no poder",
   description: "Os 81 senadores, três por estado, por partido e por estado, com o perfil de cada um.",
 };
 
