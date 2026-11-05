@@ -918,3 +918,12 @@ details.eleitos ul { columns: 3 200px; margin-top: 10px; }
 .lista-explica { padding-left: 1.1rem; display: grid; gap: 8px; }
 .area-governo h3 { margin-top: 28px; }
 .area-governo .discreto { margin: 0 0 8px; }
+
+/* Envio da mensagem (copiar, Gmail, Outlook, aplicativo) */
+.envio { display: grid; gap: 8px; }
+.envio p { margin: 0; }
+.envio-para { font-size: 15px; overflow-wrap: anywhere; }
+.envio-email { font-family: var(--mono, ui-monospace, monospace); font-size: 14px; }
+.envio-rotulo { font-size: 13.5px; color: var(--muted, inherit); margin-top: 4px !important; }
+.envio-aviso { font-size: 14px; color: var(--ink); background: var(--accent-soft); border-radius: 6px; padding: 6px 10px; }
+.mensagem-previa .envio .discreto { margin: 4px 0 0; font-size: 13.5px; }
