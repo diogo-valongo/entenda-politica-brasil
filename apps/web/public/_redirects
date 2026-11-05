@@ -1,0 +1,6 @@
+# Cloudflare Pages: endereços antigos que mudaram de lugar.
+# Os estados saíram da aba "Estados" e foram para "Quem está no poder" (/mapa/estados/).
+/estado /mapa/estados/ 301
+/estado/ /mapa/estados/ 301
+/estado/:uf /mapa/estados/:uf/ 301
+/estado/:uf/ /mapa/estados/:uf/ 301

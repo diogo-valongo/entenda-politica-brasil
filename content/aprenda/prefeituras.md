@@ -2,7 +2,8 @@
 titulo: Prefeitura e Câmara Municipal: o poder mais perto de você
 secao: aprenda
 cor: municipio
-ordem: 3
+esfera: municipal
+ordem: 4
 resumo: O que a prefeitura e os vereadores fazem, o que não é com eles e o passo a passo para agir quando uma medida da prefeitura afeta você.
 status: rascunho
 revisado_em: 2026-11-03

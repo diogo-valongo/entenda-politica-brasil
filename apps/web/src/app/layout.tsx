@@ -37,9 +37,8 @@ export default function Layout({ children }: { children: ReactNode }) {
               Entenda <span>Política</span> Brasil
             </Link>
             <nav className="nav" aria-label="Seções">
-              <Link href="/aprenda/">Aprenda</Link>
-              <Link href="/mapa/">Mapa do poder</Link>
-              <Link href="/estado/">Estados</Link>
+              <Link href="/aprenda/">Como funciona</Link>
+              <Link href="/mapa/">Quem está no poder</Link>
               <Link href="/projetos/">Projetos</Link>
               <Link href="/metodologia/">Metodologia</Link>
             </nav>

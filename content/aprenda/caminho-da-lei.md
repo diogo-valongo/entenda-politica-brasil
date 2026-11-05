@@ -2,6 +2,7 @@
 titulo: O caminho de uma lei
 secao: aprenda
 cor: legislativo
+esfera: fundamentos
 ordem: 2
 resumo: Da apresentação de um projeto até a publicação no Diário Oficial, com a diferença entre PL, PLP, PEC e medida provisória.
 status: rascunho

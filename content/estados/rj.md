@@ -13,18 +13,20 @@ O governo do estado cuida de coisas que estão no seu dia a dia: a **Polícia Mi
 
 <!-- componente:resumo-estado -->
 
-## Como o poder se divide no estado
+## As instituições do Rio
 
-O estado repete, em escala menor, a divisão de poderes do país.
+Os órgãos que aparecem nesta página. O que cada um faz, como se elegem e quem assume quando o governador sai é igual em todos os estados, e está explicado no guia abaixo.
 
 <div class="poderes-estado">
-<div class="cartao ent-borda ent-executivo"><span class="meta">Executivo</span><strong>Governador e secretários</strong><p>O governador escolhe os secretários, propõe o orçamento, sanciona ou veta as leis e comanda as polícias.</p></div>
-<div class="cartao ent-borda ent-legislativo"><span class="meta">Legislativo</span><strong>Alerj: 70 deputados estaduais</strong><p>Faz as leis estaduais, aprova o orçamento e fiscaliza o governador. Pode abrir CPIs e julgar o impeachment junto com desembargadores.</p></div>
-<div class="cartao ent-borda ent-judiciario"><span class="meta">Judiciário</span><strong>Tribunal de Justiça (TJ-RJ)</strong><p>Julga a maior parte dos processos do estado. O presidente do TJ é o terceiro na linha de sucessão do governador, depois do vice e do presidente da Alerj.</p></div>
-<div class="cartao ent-borda ent-controle"><span class="meta">Controle</span><strong>TCE-RJ, MP-RJ e Defensoria</strong><p>O Tribunal de Contas confere os gastos, o Ministério Público investiga e acusa, a Defensoria defende quem não pode pagar advogado.</p></div>
+<div class="cartao ent-borda ent-executivo"><span class="meta">Executivo</span><strong>Governador e secretários</strong><p>Governo do Estado do Rio de Janeiro.</p></div>
+<div class="cartao ent-borda ent-legislativo"><span class="meta">Legislativo</span><strong>Alerj: 70 deputados estaduais</strong><p>Assembleia Legislativa do Estado do Rio de Janeiro.</p></div>
+<div class="cartao ent-borda ent-judiciario"><span class="meta">Judiciário</span><strong>TJ-RJ</strong><p>Tribunal de Justiça do Estado do Rio de Janeiro.</p></div>
+<div class="cartao ent-borda ent-controle"><span class="meta">Controle</span><strong>TCE-RJ, MP-RJ e Defensoria</strong><p>Tribunal de Contas, Ministério Público e Defensoria Pública do estado.</p></div>
 </div>
 
-**Quem assume quando o governador sai?** Pela Constituição do estado, a ordem é: vice-governador, presidente da Alerj e presidente do Tribunal de Justiça. Se o cargo fica vago nos dois últimos anos do mandato, a Alerj escolhe quem completa o mandato (eleição indireta). Em 2026 essa regra, que quase nunca é usada, foi parar no STF.
+<!-- componente:como-funciona-estado -->
+
+No Rio, a linha de sucessão é vice-governador, presidente da Alerj e presidente do Tribunal de Justiça. Em 2026 ela foi usada até o fim, como conta a seção seguinte.
 
 ## Quem governa o Rio em 2026, e por quê
 
@@ -59,7 +61,7 @@ Quem os eleitores do estado escolheram em outubro de 2026, segundo o TSE. Os ele
 
 ## O Rio em Brasília
 
-Os deputados federais e senadores eleitos pelo Rio de Janeiro. Eles votam as leis do país, mas também disputam verbas e emendas para o estado.
+Os deputados federais e senadores eleitos pelo Rio de Janeiro. Eles votam as leis do país, mas também disputam verbas e emendas para o estado. A lista completa, com o perfil de cada um, fica nas páginas da Câmara e do Senado, já filtradas pelo estado.
 
 <!-- componente:bancada-federal -->
 

@@ -2,6 +2,7 @@
 titulo: Os três poderes
 secao: aprenda
 cor: poderes
+esfera: fundamentos
 ordem: 1
 resumo: Quem faz as leis, quem governa e quem julga, nos níveis federal, estadual e municipal, e como um poder controla o outro.
 status: rascunho

@@ -187,6 +187,10 @@ a.cartao:hover { border-color: var(--accent); }
 .abas-mapa a[data-ent="camara"] { --ent: var(--ent-camara); }
 .abas-mapa a[data-ent="senado"] { --ent: var(--ent-senado); }
 .abas-mapa a[data-ent="executivo"] { --ent: var(--ent-executivo); }
+.abas-mapa a[data-ent="estados"] { --ent: var(--warn); }
+.abas-mapa { column-gap: 14px; }
+.abas-mapa-esfera { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.abas-mapa-rotulo { font: 500 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .abas-mapa a[aria-current="page"] { background: var(--ent); border-color: var(--ent); color: var(--surface); font-weight: 600; }
 
 /* Índice do mapa do poder: uma porta para cada parte */
@@ -200,6 +204,13 @@ a.cartao:hover { border-color: var(--accent); }
 .porta[data-ent="camara"] { --ent: var(--ent-camara); --ent-soft: var(--ent-camara-soft); }
 .porta[data-ent="senado"] { --ent: var(--ent-senado); --ent-soft: var(--ent-senado-soft); }
 .porta[data-ent="executivo"] { --ent: var(--ent-executivo); --ent-soft: var(--ent-executivo-soft); }
+.porta[data-ent="estado"] { --ent: var(--warn); --ent-soft: var(--warn-soft); }
+.porta.em-breve { opacity: 0.6; border-style: dashed; border-top-style: solid; }
+.bancada-portas { margin: 16px 0 8px; }
+/* Título de cada esfera (federal, estadual, municipal) nos índices */
+.esfera-cabecalho { margin: 36px 0 0; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.esfera-cabecalho h2 { margin: 0; }
+.esfera-cabecalho p { margin: 0; }
 .porta:hover { border-color: var(--ent); border-top-color: var(--ent); }
 .porta h3 { margin: 0; font-size: 1.4rem; }
 .porta p { margin: 0; }
@@ -444,7 +455,9 @@ abbr.sigla, .sigla {
 .trilha-cartao.cor-controle::before { background: var(--ent-controle); }
 .trilha-num { font-family: var(--display); font-weight: 700; font-size: 2.2rem; line-height: 1; color: var(--line); }
 a.trilha-cartao:hover .trilha-num { color: var(--accent); }
-.trilha-cartao h2 { margin: 0; }
+.trilha-cartao h2, .trilha-cartao h3 { margin: 0; }
+.trilha-cartao.cor-estado::before { background: var(--warn); }
+.trilha-grupo .trilha { margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 
 /* Legenda de cores */
 .legenda { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 20px 0; }

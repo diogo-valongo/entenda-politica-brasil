@@ -19,14 +19,14 @@ export default function Inicio() {
 
       <div className="grade">
         <Link href="/aprenda/" className="cartao">
-          <h2>Aprenda</h2>
-          <p>Os três poderes, o caminho de uma lei, como cobrar seus representantes e o calendário das decisões públicas.</p>
+          <h2>Como funciona</h2>
+          <p>Os três poderes no país, no estado e na cidade, o caminho de uma lei, como cobrar seus representantes e o calendário das decisões públicas.</p>
         </Link>
         <Link href="/mapa/" className="cartao">
-          <h2>Mapa do poder</h2>
+          <h2>Quem está no poder</h2>
           <p>
             {deputados} deputados, {senadores} senadores de {partidos} partidos e o governo
-            federal. Encontre quem representa o seu estado.
+            federal, e o governo e a assembleia de cada estado. Encontre quem representa você.
           </p>
         </Link>
         <Link href="/projetos/" className="cartao">
@@ -41,7 +41,7 @@ export default function Inicio() {
 
       <h2>Em construção</h2>
       <p className="discreto">
-        Próximas etapas: propostas ainda não votadas, gastos da cota parlamentar, histórico de candidaturas e patrimônio (TSE), governo federal e estados.
+        Próximas etapas: propostas ainda não votadas, gastos da cota parlamentar, histórico de candidaturas e patrimônio (TSE), mais estados, começando por Minas Gerais, São Paulo e Pernambuco.
       </p>
     </>
   );

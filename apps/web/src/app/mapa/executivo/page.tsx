@@ -6,7 +6,7 @@ import NavMapa from "@/components/NavMapa";
 import { carregarExecutivo } from "@/lib/executivo";
 
 export const metadata: Metadata = {
-  title: "Poder Executivo · Mapa do poder",
+  title: "Poder Executivo · Quem está no poder",
   description:
     "Presidente, vice e todos os ministros do governo federal, com o que cada área faz e links para os sites oficiais.",
 };
