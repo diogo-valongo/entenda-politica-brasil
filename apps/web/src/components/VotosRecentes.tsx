@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import EnviarMensagem from "@/components/EnviarMensagem";
+
 import {
   INTENCOES,
   intencoesPara,
@@ -52,7 +54,6 @@ function Escrever({
 }) {
   const opcoes = intencoesPara(significadoVoto(item.voto, item.casa).classe);
   const [intencao, setIntencao] = useState<Intencao>(opcoes[0]);
-  const [copiado, setCopiado] = useState(false);
   const { assunto, corpo } = mensagemSobreVoto(
     { destinatario, cargo, proposta: item.proposta, ementa: item.ementa, data: item.data, casa: item.casa, voto: item.voto },
     intencao,
@@ -61,19 +62,10 @@ function Escrever({
   const campo = (k: keyof Remetente) => ({
     value: remetente[k],
     onChange: (e: { target: { value: string } }) => {
-      setCopiado(false);
       setRemetente({ ...remetente, [k]: e.target.value });
     },
   });
 
-  async function copiar() {
-    try {
-      await navigator.clipboard.writeText(`Assunto: ${assunto}\n\n${corpo}`);
-      setCopiado(true);
-    } catch {
-      setCopiado(false);
-    }
-  }
 
   return (
     <div className="mensagem voto-mensagem">
@@ -88,7 +80,6 @@ function Escrever({
                 className="chip"
                 aria-pressed={intencao === o}
                 onClick={() => {
-                  setCopiado(false);
                   setIntencao(o);
                 }}
               >
@@ -116,18 +107,7 @@ function Escrever({
           <b>Assunto:</b> {assunto}
         </p>
         <pre>{corpo}</pre>
-        <div className="mensagem-acoes">
-          <button type="button" className="botao" onClick={copiar}>
-            {copiado ? "Copiado" : "Copiar texto"}
-          </button>
-          <a
-            className="botao secundario"
-            href={`mailto:${email ?? ""}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`}
-          >
-            Abrir no e-mail
-          </a>
-        </div>
-        <p className="discreto">Nada do que você digita sai do seu navegador.</p>
+        <EnviarMensagem email={email} assunto={assunto} corpo={corpo} />
       </div>
     </div>
   );

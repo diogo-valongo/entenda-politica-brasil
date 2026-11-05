@@ -832,3 +832,12 @@ details.eleitos ul { columns: 3 200px; margin-top: 10px; }
 .voto-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
 .voto-escrever { margin-top: 10px; font-size: 14.5px; font-weight: 600; }
 .voto-mensagem { margin-top: 10px; background: var(--bg); }
+
+/* Envio da mensagem (copiar, Gmail, Outlook, aplicativo) */
+.envio { display: grid; gap: 8px; }
+.envio p { margin: 0; }
+.envio-para { font-size: 15px; overflow-wrap: anywhere; }
+.envio-email { font-family: var(--mono, ui-monospace, monospace); font-size: 14px; }
+.envio-rotulo { font-size: 13.5px; color: var(--muted, inherit); margin-top: 4px !important; }
+.envio-aviso { font-size: 14px; color: var(--ink); background: var(--accent-soft); border-radius: 6px; padding: 6px 10px; }
+.mensagem-previa .envio .discreto { margin: 4px 0 0; font-size: 13.5px; }

@@ -2,29 +2,21 @@
 
 import { useState } from "react";
 
+import EnviarMensagem from "@/components/EnviarMensagem";
+
 import { montarMensagem, POSICOES, type DadosMensagem, type Posicao } from "@/lib/mensagem";
 
-/** Formulário que gera a mensagem pronta para copiar ou abrir no e-mail. */
+/** Formulário que gera a mensagem pronta para copiar ou abrir no Gmail, Outlook ou aplicativo de e-mail. */
 export default function ModeloMensagem({ email, destinatario = "" }: { email?: string | null; destinatario?: string }) {
   const [d, setD] = useState<DadosMensagem>({ destinatario, nome: "", cidade: "", proposta: "", posicao: "apoiar", motivo: "" });
-  const [copiado, setCopiado] = useState(false);
   const { assunto, corpo } = montarMensagem(d);
   const campo = (k: keyof DadosMensagem) => ({
     value: d[k],
     onChange: (e: { target: { value: string } }) => {
-      setCopiado(false);
       setD({ ...d, [k]: e.target.value });
     },
   });
 
-  async function copiar() {
-    try {
-      await navigator.clipboard.writeText(`Assunto: ${assunto}\n\n${corpo}`);
-      setCopiado(true);
-    } catch {
-      setCopiado(false);
-    }
-  }
 
   return (
     <div className="mensagem">
@@ -55,7 +47,6 @@ export default function ModeloMensagem({ email, destinatario = "" }: { email?: s
                 className="chip"
                 aria-pressed={d.posicao === p}
                 onClick={() => {
-                  setCopiado(false);
                   setD({ ...d, posicao: p });
                 }}
               >
@@ -75,18 +66,7 @@ export default function ModeloMensagem({ email, destinatario = "" }: { email?: s
           <b>Assunto:</b> {assunto}
         </p>
         <pre>{corpo}</pre>
-        <div className="mensagem-acoes">
-          <button type="button" className="botao" onClick={copiar}>
-            {copiado ? "Copiado" : "Copiar texto"}
-          </button>
-          <a
-            className="botao secundario"
-            href={`mailto:${email ?? ""}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`}
-          >
-            Abrir no e-mail
-          </a>
-        </div>
-        <p className="discreto">Nada do que você digita sai do seu navegador.</p>
+        <EnviarMensagem email={email} assunto={assunto} corpo={corpo} />
       </div>
     </div>
   );
