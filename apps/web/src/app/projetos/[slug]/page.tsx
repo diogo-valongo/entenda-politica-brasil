@@ -18,6 +18,7 @@ import {
   votacoesDecisivas,
 } from "@/lib/projetos";
 import { resumoDe } from "@/lib/resumos";
+import { nomeTema, temasDe } from "@/lib/temas";
 import type { Casa, Proposicao, Votacao, Voto } from "@/lib/tipos";
 
 interface Props {
@@ -136,6 +137,7 @@ export default async function Projeto({ params }: Props) {
   const decisivas = votacoesDecisivas(p.chave);
   const status = statusDe(p);
   const resumo = resumoDe(p);
+  const temas = temasDe(p, resumo);
   const fichas = (["camara", "senado"] as Casa[]).flatMap((casa) => {
     const url = urlOficial(p, casa);
     return url ? [{ casa, url }] : [];
@@ -147,6 +149,16 @@ export default async function Projeto({ params }: Props) {
         <Link href="/projetos/">Projetos</Link> · {CATEGORIA[p.categoria]}
       </p>
       <h1>{rotulo(p)}</h1>
+      {temas.principal !== "outros" && (
+        <p className="temas-projeto">
+          <span className="meta">Assunto:</span>
+          {[temas.principal, ...temas.secundarios].map((t) => (
+            <Link key={t} href={`/projetos/?tema=${t}`} title={`Outros projetos sobre ${nomeTema(t)}`}>
+              <span className="selo selo-tema">{nomeTema(t)}</span>
+            </Link>
+          ))}
+        </p>
+      )}
       <Autoria p={p} />
       <p className="lede">{p.ementa}</p>
       {resumo && <ResumoSimples resumo={resumo} fichaOficial={fichas[0]?.url ?? null} />}

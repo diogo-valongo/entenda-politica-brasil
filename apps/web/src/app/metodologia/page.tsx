@@ -30,6 +30,7 @@ const SECOES: { id: string; titulo: string }[] = [
   { id: "caminho", titulo: "Como os dados chegam aqui" },
   { id: "apoio", titulo: "Quem apoiou e quem se opôs" },
   { id: "resumos", titulo: "Resumos em palavras simples" },
+  { id: "temas", titulo: "Projetos por assunto" },
   { id: "tse", titulo: "Trajetória no TSE e sanções" },
   { id: "privacidade", titulo: "O que fica de fora" },
   { id: "correcao", titulo: "Correções e direito de resposta" },
@@ -260,6 +261,39 @@ export default function Metodologia() {
 
           <Bloco n={5}>
             <p>
+              Cada projeto tem um assunto principal, como saúde, segurança ou impostos, e até dois
+              secundários, para aparecer também neles.
+            </p>
+            <ol>
+              <li>
+                <strong>A base é a classificação oficial</strong>
+                A Câmara marca cada proposição com temas como &quot;Direito Penal e Processual
+                Penal&quot;, e o Senado com classificações como &quot;Política Social / Saúde&quot;.
+                Regras fixas, no{" "}
+                <a href={`${REPOSITORIO}/blob/main/pipelines/src/epb/temas.py`}>repositório público</a>,
+                traduzem esses nomes para os temas do site.
+              </li>
+              <li>
+                <strong>O assunto principal</strong>
+                Como um projeto costuma ter vários temas oficiais sem dizer qual pesa mais, o Claude
+                escolhe o principal junto com o resumo, pelo efeito maior no dia a dia e não pela lei
+                que o texto altera.
+              </li>
+              <li>
+                <strong>Correções</strong>
+                Quando a escolha parece errada, corrigimos à mão num{" "}
+                <a href={`${REPOSITORIO}/blob/main/content/temas/correcoes.json`}>arquivo público</a>,
+                que vale sobre as outras duas fontes.
+              </li>
+            </ol>
+            <p className="nota-site">
+              <strong>Sem classificação:</strong> projetos que ainda não têm tema oficial nem resumo
+              ficam em &quot;Outros&quot; até ganharem um.
+            </p>
+          </Bloco>
+
+          <Bloco n={6}>
+            <p>
               O TSE identifica cada candidato pelo CPF. É esse número que liga o parlamentar à sua
               trajetória eleitoral e às sanções.
             </p>
@@ -289,7 +323,7 @@ export default function Metodologia() {
             </p>
           </Bloco>
 
-          <Bloco n={6}>
+          <Bloco n={7}>
             <p>
               Quem ocupa um cargo público tem a vida pública aberta à fiscalização, mas continua
               tendo direito à privacidade. A Lei Geral de Proteção de Dados não impede a divulgação
@@ -318,7 +352,7 @@ export default function Metodologia() {
             </div>
           </Bloco>
 
-          <Bloco n={7}>
+          <Bloco n={8}>
             <p>
               Achou um dado errado ou desatualizado? Abra um pedido no repositório com o link da
               página e o da fonte oficial correta. Se o erro estiver na própria fonte, avisamos na

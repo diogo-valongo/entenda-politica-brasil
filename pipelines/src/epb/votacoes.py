@@ -23,13 +23,23 @@ def juntar_proposicoes(*listas: list[Proposicao]) -> list[Proposicao]:
         for p in lista:
             atual = juntas.get(p.chave)
             if atual is None:
-                juntas[p.chave] = Proposicao(**{**p.__dict__, "ids_externos": dict(p.ids_externos)})
+                juntas[p.chave] = Proposicao(
+                    **{
+                        **p.__dict__,
+                        "ids_externos": dict(p.ids_externos),
+                        "temas_oficiais": list(p.temas_oficiais),
+                        "temas": list(p.temas),
+                    }
+                )
                 continue
             atual.ids_externos.update(p.ids_externos)
             atual.situacao = atual.situacao or p.situacao
             atual.ementa = atual.ementa or p.ementa
             if not atual.autores:
                 atual.autores, atual.outros_signatarios = p.autores, p.outros_signatarios
+            # Os temas da Câmara vêm primeiro; os do Senado completam.
+            atual.temas_oficiais = atual.temas_oficiais + p.temas_oficiais
+            atual.temas = atual.temas + [t for t in p.temas if t not in atual.temas]
     return sorted(juntas.values(), key=lambda p: (-p.ano, p.sigla, -p.numero))
 
 

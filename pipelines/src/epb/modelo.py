@@ -98,6 +98,10 @@ class Proposicao:
     autores: list[dict] = field(default_factory=list)
     # Quem só assinou para apoiar (PECs pedem 171 assinaturas na Câmara).
     outros_signatarios: int = 0
+    # Classificações oficiais como a fonte escreve ("Saúde", "Política Social / Saúde")
+    # e os temas do site que saem delas (ver epb.temas), do mais relevante para o menos.
+    temas_oficiais: list[str] = field(default_factory=list)
+    temas: list[str] = field(default_factory=list)
 
     def como_dict(self) -> dict:
         return asdict(self)

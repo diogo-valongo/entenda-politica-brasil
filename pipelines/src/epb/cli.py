@@ -519,7 +519,28 @@ def _resumir_projetos(args: argparse.Namespace) -> int:
             # Grava a cada resumo: uma falha no meio não perde o que já foi pago.
             resumos.gravar(arquivo, atuais)
     print(f"  {feitos} gerados, {falhas} com falha, gravados em {arquivo}")
-    return 1 if falhas and not feitos else 0
+
+    # Resumos antigos, de antes do campo tema_principal: uma chamada curta cada.
+    oficiais = {p.chave: p.temas_oficiais for p in props}
+    sem_tema = resumos.sem_tema(atuais)
+    classificados = 0
+    for chave in sem_tema[: args.maximo_temas]:
+        try:
+            r = atuais[chave]
+            r["tema_principal"] = (
+                resumos.classificar(ia, chave, r, oficiais.get(chave, []))
+                if ia
+                else resumos.classificar_com_claude_code(chave, r, oficiais.get(chave, []))
+            )
+        except (ValueError, anthropic.APIError, subprocess.TimeoutExpired) as erro:
+            falhas += 1
+            print(f"  tema de {chave}: {erro}", file=sys.stderr)
+            continue
+        classificados += 1
+        resumos.gravar(arquivo, atuais)
+    if sem_tema:
+        print(f"  temas: {classificados} de {len(sem_tema)} resumos antigos classificados")
+    return 1 if falhas and not (feitos or classificados) else 0
 
 
 def _verificar(args: argparse.Namespace) -> int:
@@ -593,6 +614,12 @@ def main(argv: list[str] | None = None) -> int:
     rp.add_argument("--proposicoes", default="dados/normalizado/proposicoes.jsonl")
     rp.add_argument("--arquivo", default="../content/resumos/projetos.json")
     rp.add_argument("--maximo", type=int, default=15, help="resumos novos por execução")
+    rp.add_argument(
+        "--maximo-temas",
+        type=int,
+        default=40,
+        help="resumos antigos que ganham tema por execução (chamada curta, sem PDF)",
+    )
     rp.set_defaults(funcao=_resumir_projetos)
 
     m = sub.add_parser("migrar", help="aplica db/migrations")

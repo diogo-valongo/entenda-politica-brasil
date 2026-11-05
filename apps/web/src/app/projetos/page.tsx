@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import IconeResumo from "@/components/IconeResumo";
 import ListaProjetos, { type ItemProjeto } from "@/components/ListaProjetos";
@@ -13,10 +14,12 @@ import {
   votacoesDa,
 } from "@/lib/projetos";
 import { resumoDe } from "@/lib/resumos";
+import { temasDe } from "@/lib/temas";
 
 export const metadata: Metadata = {
   title: "Projetos",
-  description: "PECs, projetos de lei e orçamento votados no Congresso, com quem apoiou e quem se opôs.",
+  description:
+    "Projetos votados no Congresso, por assunto (saúde, segurança, impostos e outros), com quem apoiou e quem se opôs.",
 };
 
 export default function Projetos() {
@@ -24,13 +27,17 @@ export default function Projetos() {
   const perfis = indicePerfis();
   const itens: ItemProjeto[] = proposicoes.map((p) => {
     const votacoes = votacoesDa(p.chave);
+    const resumo = resumoDe(p);
+    const temas = temasDe(p, resumo);
     return {
       slug: slugProposicao(p.chave),
       rotulo: rotulo(p),
       ementa: p.ementa,
-      resumo: resumoDe(p)?.em_uma_frase ?? null,
+      resumo: resumo?.em_uma_frase ?? null,
       autoria: autoriaCurta(p, perfis),
       categoria: p.categoria,
+      tema: temas.principal,
+      temasSecundarios: temas.secundarios,
       status: statusDe(p),
       situacao: p.situacao,
       ultimaVotacao: votacoes[0]?.data ?? null,
@@ -46,7 +53,8 @@ export default function Projetos() {
       <p className="lede">
         Propostas que passaram por votação nominal no Plenário da Câmara ou do Senado desde fevereiro
         de 2023. Em cada uma, você vê quem é o autor, o texto oficial e como cada parlamentar votou.
-        As marcadas com <IconeResumo /> têm também um resumo em palavras simples.
+        As marcadas com <IconeResumo /> têm também um resumo em palavras simples. Escolha um assunto
+        para começar; <Link href="/metodologia/#temas">veja como classificamos</Link>.
       </p>
       <ListaProjetos itens={itens} />
       <p className="discreto">

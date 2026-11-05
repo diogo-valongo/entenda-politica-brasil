@@ -18,5 +18,17 @@
    "casaEnte": "CD",
    "ente": "Câmara dos Deputados"
   }
+ ],
+ "classificacoes": [
+  {
+   "codigo": 33809062,
+   "descricao": "Jornada de Trabalho",
+   "descricaoHierarquia": "Política Social / Trabalho e Emprego / Jornada de Trabalho"
+  },
+  {
+   "codigo": 33809122,
+   "descricao": "Remuneração",
+   "descricaoHierarquia": "Política Social / Trabalho e Emprego / Remuneração"
+  }
  ]
 }

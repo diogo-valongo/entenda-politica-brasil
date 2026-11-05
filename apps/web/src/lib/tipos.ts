@@ -73,6 +73,10 @@ export interface Proposicao {
   autores?: AutorProposicao[];
   /** Quem só assinou em apoio, como nas PECs. */
   outros_signatarios?: number;
+  /** Classificações oficiais, como a Câmara e o Senado escrevem (coletas antigas não têm). */
+  temas_oficiais?: string[];
+  /** Temas do site que saem delas (ver lib/temas.ts), do mais relevante para o menos. */
+  temas?: string[];
 }
 
 export interface AutorProposicao {
@@ -141,6 +145,8 @@ export interface ResumoProjeto {
   o_que_muda: string[];
   quem_e_afetado: string;
   termos: { termo: string; explicacao: string }[];
+  /** Assunto principal escolhido pela IA entre os temas do site (resumos antigos podem não ter). */
+  tema_principal?: string;
   /** A ementa que foi resumida: se a oficial mudou, o resumo não aparece. */
   ementa: string;
   base: "texto_integral" | "ementa";

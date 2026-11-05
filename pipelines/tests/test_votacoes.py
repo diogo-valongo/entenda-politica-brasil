@@ -4,6 +4,7 @@ import httpx
 import pytest
 from conftest import cliente_falso, fixture
 
+from epb import votacoes
 from epb.fontes import camara_votacoes, senado_votacoes
 from epb.merito import e_merito
 
@@ -115,6 +116,11 @@ def test_senado_coleta_agrupa_proposicoes():
     assert props[0].autores[0]["nome"] == "Reginaldo Lopes"
     assert props[0].autores[0]["partido"] == "PT"
     assert props[0].autores[0]["casa"] is None
+    # Classificação real do Senado para a PEC 221/2019 (jornada de trabalho).
+    assert (
+        props[0].temas_oficiais[0] == "Política Social / Trabalho e Emprego / Jornada de Trabalho"
+    )
+    assert props[0].temas == ["economia"]
 
 
 def test_camara_monta_votacao_do_plenario():
@@ -242,3 +248,23 @@ def test_senado_autor_senador():
         "Senador",
     )
     assert b["nome"] == "B"
+
+
+def test_juntar_poe_temas_da_camara_antes_dos_do_senado():
+    from epb.modelo import Proposicao
+
+    base = dict(
+        chave="PL-1-2025", sigla="PL", numero=1, ano=2025, ementa="x", categoria="legislativa"
+    )
+    cam = Proposicao(
+        **base, ids_externos={"camara": "1"}, temas_oficiais=["Saúde"], temas=["saude"]
+    )
+    sen = Proposicao(
+        **base,
+        ids_externos={"senado": "2"},
+        temas_oficiais=["Política Social / Saúde", "Política Social / Previdência Social"],
+        temas=["saude", "previdencia"],
+    )
+    (junta,) = votacoes.juntar_proposicoes([cam], [sen])
+    assert junta.temas == ["saude", "previdencia"]
+    assert cam.temas == ["saude"]  # a original não é alterada
