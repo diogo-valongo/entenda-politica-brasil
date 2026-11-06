@@ -1,6 +1,42 @@
 {
   "aviso": "Resumos gerados automaticamente pela API do Claude a partir dos textos oficiais. Gerados por epb resumir-projetos; corrija à mão quando preciso e mantenha o campo impressao.",
   "resumos": {
+    "MPV-1304-2025": {
+      "em_uma_frase": "A medida provisória põe um limite na conta que ajuda a pagar os programas do setor de energia, muda regras de contratação de usinas e facilita a venda do gás natural da União.",
+      "o_que_muda": [
+        "A partir de 2026, o dinheiro arrecadado para a CDE não poderá passar do valor do orçamento previsto para 2026.",
+        "Se faltar dinheiro na CDE, quem recebe seus benefícios paga um novo encargo: metade em 2027 e tudo a partir de 2028.",
+        "Ficam fora desse novo encargo a tarifa social de baixa renda, os programas para levar luz a todos e a conta de combustíveis (CCC).",
+        "Até o início de 2026, haverá leilão de até 3.000 MW de pequenas hidrelétricas. A entrega de energia começa entre 2032 e 2034.",
+        "A PPSA poderá fechar contratos para transportar e processar o gás da União, e o CNPE vai definir as regras e o preço desse acesso."
+      ],
+      "quem_e_afetado": "Quem paga conta de luz, as empresas e os setores que recebem benefícios da CDE, os donos de pequenas hidrelétricas e a PPSA e a Petrobras na venda do gás da União.",
+      "termos": [
+        {
+          "termo": "CDE (Conta de Desenvolvimento Energético)",
+          "explicacao": "Fundo pago por quem tem conta de luz. Banca descontos e programas do setor elétrico, como a tarifa social."
+        },
+        {
+          "termo": "Medida provisória",
+          "explicacao": "Norma do presidente que já vale como lei, mas o Congresso precisa aprovar em pouco tempo para continuar valendo."
+        },
+        {
+          "termo": "PPSA (Pré-Sal Petróleo S.A.)",
+          "explicacao": "Empresa do governo que cuida do petróleo e do gás do pré-sal que pertencem à União."
+        },
+        {
+          "termo": "CNPE",
+          "explicacao": "Conselho Nacional de Política Energética. Grupo do governo que define as regras gerais do setor de energia."
+        }
+      ],
+      "tema_principal": "infraestrutura",
+      "ementa": "Altera a Lei nº 9.478, de 6 de agosto de 1997, a Lei nº 10.438, de 26 de abril de 2002, a Lei nº 12.304, de 2 de agosto de 2010, a Lei nº 12.351, de 22 de dezembro de 2010, e a Lei nº 14.182, de 12 de julho de 2021.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2959261",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "ed2923c6e405e7d0"
+    },
     "MPV-1308-2025": {
       "em_uma_frase": "Cria a Licença Ambiental Especial, uma licença com análise prioritária e prazo máximo para obras e atividades que o governo considerar estratégicas para o país.",
       "o_que_muda": [
@@ -846,6 +882,41 @@
       "impressao": "3313a26dce117d47",
       "tema_principal": "educacao"
     },
+    "PL-1249-2022": {
+      "em_uma_frase": "Muda a CLT para que trabalhadoras com sintomas graves causados pela menstruação possam faltar ao trabalho por três dias seguidos, todo mês.",
+      "o_que_muda": [
+        "A CLT passa a incluir a menstruação com sintomas graves entre os motivos aceitos para faltar ao trabalho.",
+        "A trabalhadora pode faltar até três dias seguidos por mês nesses casos.",
+        "Segundo a ementa oficial, a trabalhadora precisa comprovar os sintomas graves. O texto não explica como fazer isso.",
+        "A regra começa a valer no dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Mulheres com carteira assinada que têm sintomas graves durante a menstruação e as empresas onde elas trabalham.",
+      "termos": [
+        {
+          "termo": "CLT",
+          "explicacao": "Consolidação das Leis do Trabalho. É a lei principal com os direitos de quem tem carteira assinada."
+        },
+        {
+          "termo": "Art. 473 da CLT",
+          "explicacao": "Parte da CLT que lista os casos em que o trabalhador pode faltar sem perder o salário."
+        },
+        {
+          "termo": "Fluxo menstrual",
+          "explicacao": "O sangramento da menstruação, que acontece todo mês."
+        },
+        {
+          "termo": "Dismenorreia",
+          "explicacao": "Nome médico da menstruação com cólicas e dores fortes, chamada de \"menstruação difícil\"."
+        }
+      ],
+      "tema_principal": "economia",
+      "ementa": "Acrescenta inciso XIII ao art. 473 do DECRETO-LEI Nº 5.452, DE 1º DE MAIO DE 1943,  para garantir licença de três dias consecutivos, a cada mês, às mulheres que comprovem sintomas graves associados  ao fluxo menstrual.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2169876",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "0614f861be92c548"
+    },
     "PL-1448-2026": {
       "em_uma_frase": "Cria um programa nacional para assentar famílias em terras rurais perto das cidades. Lá elas vão produzir alimentos e vender em feiras e mercados locais.",
       "o_que_muda": [
@@ -1098,6 +1169,42 @@
       "impressao": "0c4d9286bfa27888",
       "tema_principal": "seguranca"
     },
+    "PL-2056-2025": {
+      "em_uma_frase": "Cria uma política nacional para que casas e prédios tomados do crime em favelas e periferias virem espaços de cultura, esporte, educação e serviços públicos para a comunidade.",
+      "o_que_muda": [
+        "Imóveis que passam para o governo por terem sido comprados ou mantidos com dinheiro do crime devem ser usados de preferência pela comunidade.",
+        "Antes de definir o uso, o governo faz uma avaliação técnica e um estudo do bairro, e consulta os moradores e as organizações locais.",
+        "Fica proibido usar esses imóveis como base fixa da polícia antes de atender as outras necessidades da comunidade, salvo em caso grave e após consulta.",
+        "Os imóveis não podem ser vendidos nem alugados a quem busca lucro, com exceções como cooperativas sociais e parcerias público-privadas.",
+        "Cria um cadastro nacional público desses imóveis e o Programa Justiça Restaurativa Territorial, que fica com o governo federal."
+      ],
+      "quem_e_afetado": "Moradores de favelas e periferias onde há imóveis tomados do crime, organizações sociais que atuam nesses bairros e os órgãos públicos que cuidam desses imóveis.",
+      "termos": [
+        {
+          "termo": "Imóvel de origem ilícita",
+          "explicacao": "Casa, prédio ou terreno comprado, construído ou mantido com dinheiro do crime, como o tráfico de drogas."
+        },
+        {
+          "termo": "Justiça restaurativa territorial",
+          "explicacao": "Ideia de transformar bens do crime em espaços que ajudem a comunidade e reparem os danos sofridos."
+        },
+        {
+          "termo": "Gestão compartilhada",
+          "explicacao": "Quando o governo e uma organização social cuidam juntos de um espaço, com fiscalização do governo."
+        },
+        {
+          "termo": "Perdimento",
+          "explicacao": "Quando a Justiça decide que um bem ligado a um crime passa a pertencer ao governo."
+        }
+      ],
+      "tema_principal": "seguranca",
+      "ementa": "Dispõe sobre a destinação de bens imóveis de origem ilícita, localizados em áreas de favelas e periferias, recuperados pelo Poder Público, para fins sociais, culturais, esportivos e de fortalecimento institucional do Estado, institui o Programa Justiça Restaurativa Territorial, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897199",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "309c33c28cb70a01"
+    },
     "PL-215-2015": {
       "em_uma_frase": "Aumenta a pena dos crimes contra a honra, como calúnia, difamação e injúria, quando eles são cometidos nas redes sociais.",
       "o_que_muda": [
@@ -1199,6 +1306,42 @@
       "gerado_em": "2026-11-03",
       "impressao": "54c267b3235c1268",
       "tema_principal": "governo"
+    },
+    "PL-2213-2025": {
+      "em_uma_frase": "Permite usar até R$ 500 milhões parados em um fundo do governo para garantir empréstimos rurais feitos a agricultores familiares pelo Pronaf.",
+      "o_que_muda": [
+        "Dinheiro do FGO que ainda não está sendo usado, até R$ 500 milhões, poderá garantir empréstimos do Pronaf.",
+        "Bancos que fazem empréstimos rurais pelo Pronaf poderão pedir essa garantia ao fundo.",
+        "Os ministros da Agricultura Familiar e da Fazenda decidirão juntos quem pode ser atendido e os limites da garantia.",
+        "O fundo só paga prejuízos até o valor que a União e os outros participantes separaram para o Pronaf.",
+        "Nas garantias do Pronaf, o fundo não cobrará a taxa que normalmente cobra por esse serviço."
+      ],
+      "quem_e_afetado": "Agricultores familiares e suas cooperativas que pegam empréstimos pelo Pronaf, além dos bancos que oferecem esse crédito rural.",
+      "termos": [
+        {
+          "termo": "Fundo Garantidor de Operações (FGO)",
+          "explicacao": "Fundo com dinheiro público que paga ao banco parte da dívida quando quem pegou o empréstimo não consegue pagar."
+        },
+        {
+          "termo": "Pronaf",
+          "explicacao": "Programa do governo que oferece empréstimos com regras especiais para agricultores familiares."
+        },
+        {
+          "termo": "Crédito rural",
+          "explicacao": "Empréstimo feito para financiar plantação, criação de animais e outras atividades do campo."
+        },
+        {
+          "termo": "Comissão pecuniária",
+          "explicacao": "Taxa em dinheiro cobrada pelo fundo para dar a garantia ao empréstimo."
+        }
+      ],
+      "tema_principal": "ambiente",
+      "ementa": "Altera a Lei nº 13.999, de 18 de maio de 2020, para autorizar a utilização de recursos não comprometidos do Fundo Garantidor de Operações (FGO) para a cobertura de operações contratadas no âmbito do Programa Nacional de Fortalecimento da Agricultura Familiar (Pronaf).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2950000",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "236a21430faba828"
     },
     "PL-2234-2022": {
       "em_uma_frase": "A proposta cria regras para explorar jogos e apostas em todo o Brasil e tira da lei trechos que hoje proíbem ou punem essas atividades.",
@@ -1523,6 +1666,42 @@
       "impressao": "679a05c07d9083eb",
       "tema_principal": "ambiente"
     },
+    "PL-3084-2025": {
+      "em_uma_frase": "Muda as regras do Adicional de Qualificação dos servidores da Justiça Federal. O valor passa a depender do curso, título ou certificado e de um novo Valor de Referência.",
+      "o_que_muda": [
+        "Cria um Valor de Referência igual a 6,5% do valor integral do cargo em comissão CJ-1. Esse valor serve de base para calcular o adicional.",
+        "O adicional vale 5 vezes o VR para doutorado e 3,5 vezes para mestrado. Pós-graduação lato sensu ou segunda graduação valem 1 vez.",
+        "Certificação profissional vale meio VR, até duas. Cada 120 horas de cursos valem 0,2 VR, até três vezes. Esses dois valores duram 4 anos.",
+        "Técnico Judiciário que entrou com exigência de ensino médio ganha o adicional pela primeira faculdade que fizer.",
+        "O adicional conta na aposentadoria e na pensão se o título foi obtido antes de o servidor se aposentar. O pagamento depende de verba no orçamento anual."
+      ],
+      "quem_e_afetado": "Servidores dos tribunais e órgãos do Poder Judiciário da União, aposentados e quem recebe pensão deles.",
+      "termos": [
+        {
+          "termo": "Adicional de Qualificação (AQ)",
+          "explicacao": "Valor extra no salário do servidor que tem cursos, diplomas ou certificados ligados ao trabalho."
+        },
+        {
+          "termo": "CJ-1",
+          "explicacao": "Um tipo de cargo de chefia na Justiça. O salário desse cargo serve de base para o cálculo."
+        },
+        {
+          "termo": "Pós-graduação lato sensu",
+          "explicacao": "Curso de especialização feito depois da faculdade. É mais curto que o mestrado e o doutorado."
+        },
+        {
+          "termo": "VPNI",
+          "explicacao": "Valor extra que um servidor recebia por regra antiga. Pelo projeto, ele vira o novo adicional."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Altera a Lei n° 11.416, de 1 5 de dezembro de 2006, que dispõe sobre as Carreiras dos Servidores do Poder Judiciário da União e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2942481",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "9d9c1432cc917631"
+    },
     "PL-3085-2026": {
       "em_uma_frase": "Cria regras para que o Superior Tribunal de Justiça (STJ) só julgue recursos especiais sobre leis federais quando o assunto for relevante para além das partes do processo.",
       "o_que_muda": [
@@ -1736,7 +1915,44 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707353",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "1674608252661853"
+      "impressao": "1674608252661853",
+      "tema_principal": "ambiente"
+    },
+    "PL-3640-2023": {
+      "em_uma_frase": "Cria regras para o Supremo Tribunal Federal (STF) analisar e julgar as ações que perguntam se leis e atos do poder público respeitam a Constituição.",
+      "o_que_muda": [
+        "Junta em uma só lei as regras das quatro ações usadas para pedir ao STF que diga se uma lei respeita a Constituição.",
+        "Um ministro sozinho só pode suspender uma lei em urgência ou recesso. Essa decisão vai automaticamente ao plenário na sessão seguinte.",
+        "Decisões provisórias tomadas antes da lei precisam ser confirmadas pelo plenário em até 120 dias. Se não forem, perdem o efeito.",
+        "Permite acordos nessas ações, aprovados pelo plenário depois de audiência pública. O acordo não pode tornar válida uma lei contrária à Constituição.",
+        "Quando falta uma lei exigida pela Constituição, o STF pode dar prazo para criá-la ou fixar regras provisórias, considerando o impacto no orçamento."
+      ],
+      "quem_e_afetado": "Ministros do STF e quem pode abrir essas ações, como Presidente da República, governadores, partidos, OAB e sindicatos nacionais. Também o Congresso e os governos que fazem as leis.",
+      "termos": [
+        {
+          "termo": "Inconstitucional",
+          "explicacao": "Lei ou ato que vai contra a Constituição, a lei mais importante do país."
+        },
+        {
+          "termo": "Medida cautelar",
+          "explicacao": "Decisão provisória e rápida que suspende uma lei ou ato até o julgamento final."
+        },
+        {
+          "termo": "Amicus curiae",
+          "explicacao": "Entidade ou especialista que entra no processo para dar informações e ajudar o tribunal a decidir."
+        },
+        {
+          "termo": "Modulação de efeitos",
+          "explicacao": "Quando o tribunal define a partir de quando e para quem sua decisão vale."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Dispõe sobre o processo e o julgamento das ações de controle concentrado de constitucionalidade perante o Supremo Tribunal Federal; e altera a Lei nº 13.105, de 16 de março de 2015 (Código de Processo Civil).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2303044",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "c34633ec47ba1ac6"
     },
     "PL-3640-2025": {
       "em_uma_frase": "Manda reunir e divulgar dados sobre como a crise do clima afeta a vida de meninas e mulheres no Brasil, separando por raça, idade, região e renda.",
@@ -1771,7 +1987,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2963629",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "194bfc3409c5b48d"
+      "impressao": "194bfc3409c5b48d",
+      "tema_principal": "direitos"
     },
     "PL-3780-2023": {
       "em_uma_frase": "O projeto muda o Código Penal para aumentar as penas de prisão de quem comete furto ou roubo.",
@@ -1806,7 +2023,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2307331",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "8210e3c97d421f0c"
+      "impressao": "8210e3c97d421f0c",
+      "tema_principal": "seguranca"
     },
     "PL-3838-2024": {
       "em_uma_frase": "Obriga produtos e serviços da União Europeia vendidos no Brasil a compensar parte dos gases poluentes que geram, usando créditos de carbono ligados a florestas brasileiras.",
@@ -1841,7 +2059,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2482958",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "3389231bb9e889cc"
+      "impressao": "3389231bb9e889cc",
+      "tema_principal": "ambiente"
     },
     "PL-3879-2024": {
       "em_uma_frase": "Muda o nome dos servidores de segurança do Ministério Público da União para Inspetor e Agente de Polícia Institucional e explica na lei o que é essa Polícia Institucional.",
@@ -1876,7 +2095,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484078",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "af913d49f03daae5"
+      "impressao": "af913d49f03daae5",
+      "tema_principal": "governo"
     },
     "PL-3880-2024": {
       "em_uma_frase": "Muda a Lei Maria da Penha para incluir a violência vicária: quando o agressor ataca filhos, parentes ou pessoas próximas da mulher para atingir a mulher.",
@@ -1909,7 +2129,80 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2484097",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "5fd5ff86efa0ae04"
+      "impressao": "5fd5ff86efa0ae04",
+      "tema_principal": "seguranca"
+    },
+    "PL-3899-2012": {
+      "em_uma_frase": "Cria uma política nacional para estimular empresas e consumidores a produzir e comprar de forma sustentável, com um selo oficial e descontos em impostos.",
+      "o_que_muda": [
+        "Cria um selo oficial, por tempo limitado, para produtos que poluem menos, gastam menos energia e facilitam a reciclagem.",
+        "Até o fim de 2016, indústrias com o selo pagam 10% menos de imposto de renda sobre o lucro dos produtos com selo.",
+        "Empresas de reciclagem com o selo não pagam IPI na compra de máquinas de reciclagem e ganham desconto no IPI.",
+        "Falsificar o selo, usá-lo de forma errada ou concedê-lo fora das regras vira crime, com detenção de um a seis meses e multa.",
+        "O governo deve preferir produtos reciclados e sustentáveis em suas compras e incentivar a conscientização sobre consumo sustentável."
+      ],
+      "quem_e_afetado": "Indústrias, empresas de reciclagem e consumidores que compram produtos com o selo. Também órgãos públicos, que devem preferir produtos sustentáveis nas compras.",
+      "termos": [
+        {
+          "termo": "IPI",
+          "explicacao": "Imposto sobre Produtos Industrializados. É um imposto federal cobrado sobre produtos fabricados pela indústria."
+        },
+        {
+          "termo": "Crédito presumido",
+          "explicacao": "Valor que a empresa pode descontar dos impostos que deve, calculado por uma regra definida em lei."
+        },
+        {
+          "termo": "Logística reversa",
+          "explicacao": "Sistema que faz produtos e embalagens usados voltarem ao fabricante para reciclagem ou descarte correto."
+        },
+        {
+          "termo": "Detenção",
+          "explicacao": "Tipo de pena de prisão mais leve, para crimes considerados menos graves."
+        }
+      ],
+      "tema_principal": "ambiente",
+      "ementa": "Institui a Política Nacional de Estímulo à Produção e ao Consumo Sustentáveis.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=994092",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "26490c2fbe46eafa"
+    },
+    "PL-3904-2023": {
+      "em_uma_frase": "Cria uma política nacional para incentivar a produção de alimentos sem agrotóxicos, com métodos naturais que protegem o solo, a água e a natureza.",
+      "o_que_muda": [
+        "O governo federal deve criar linhas de crédito especiais para quem produz alimentos orgânicos ou agroecológicos.",
+        "Produtos orgânicos e agroecológicos passam a ter preferência quando o governo compra alimentos.",
+        "O governo pode dar tratamento diferenciado nos impostos e regras sanitárias e ambientais para essa produção.",
+        "Prevê um plano nacional com metas, prazos e orçamento, além de orientação técnica para agricultores.",
+        "Cria um selo de certificação participativa para produtos agroecológicos, só para agricultores familiares."
+      ],
+      "quem_e_afetado": "Agricultores familiares, povos e comunidades tradicionais, jovens e mulheres do campo, cooperativas e quem compra alimentos orgânicos ou agroecológicos.",
+      "termos": [
+        {
+          "termo": "Agroecologia",
+          "explicacao": "Jeito de produzir alimentos que junta ciência e saberes tradicionais, cuidando da natureza e das pessoas."
+        },
+        {
+          "termo": "Transição agroecológica",
+          "explicacao": "Mudança aos poucos da agricultura comum para formas de plantar e criar mais naturais e sustentáveis."
+        },
+        {
+          "termo": "Certificação participativa",
+          "explicacao": "Forma de garantir que um produto é orgânico com a participação dos próprios produtores e consumidores."
+        },
+        {
+          "termo": "ATER",
+          "explicacao": "Assistência técnica e extensão rural: técnicos que orientam o agricultor sobre como produzir e vender."
+        }
+      ],
+      "tema_principal": "ambiente",
+      "ementa": "Institui a Política Nacional de Agroecologia e Produção Orgânica.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2311850",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "2f5136fa36ffcff2"
     },
     "PL-3935-2008": {
       "em_uma_frase": "A proposta muda a CLT para dar ao pai que trabalha com carteira assinada 15 dias seguidos de licença-paternidade. Ele não perde o salário nem o emprego.",
@@ -1980,7 +2273,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2151754",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "435d7d96e20af0ed"
+      "impressao": "435d7d96e20af0ed",
+      "tema_principal": "saude"
     },
     "PL-4133-2023": {
       "em_uma_frase": "Cria regras para o governo federal planejar sua política para a indústria, a tecnologia e o comércio com outros países, com metas e prestação de contas ao Congresso.",
@@ -2015,7 +2309,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2318092",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "f3637faa951da9b9"
+      "impressao": "f3637faa951da9b9",
+      "tema_principal": "economia"
     },
     "PL-4183-2024": {
       "em_uma_frase": "Permite que crianças e adolescentes viciados em drogas se internem por vontade própria. Também deixa filhos menores ficarem com pais ou mães que estão internados para tratamento.",
@@ -2050,7 +2345,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2707336",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "c7077cace829eaf3"
+      "impressao": "c7077cace829eaf3",
+      "tema_principal": "saude"
     },
     "PL-420-2025": {
       "em_uma_frase": "Cria um programa nacional e um selo para grandes obras de infraestrutura que poluem menos e aguentam melhor enchentes, secas e outros eventos do clima.",
@@ -2120,7 +2416,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1303000",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "b5aeac1487ad53cb"
+      "impressao": "b5aeac1487ad53cb",
+      "tema_principal": "saude"
     },
     "PL-4278-2025": {
       "em_uma_frase": "A proposta muda a composição do Tribunal Regional Federal da 5ª Região e cria novos cargos nele, entre eles cargos de desembargador.",
@@ -2149,7 +2446,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2987629",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "83edf9a0d41ef5ba"
+      "impressao": "83edf9a0d41ef5ba",
+      "tema_principal": "governo"
     },
     "PL-4333-2025": {
       "em_uma_frase": "Muda o Código de Processo Penal para que quem é preso em flagrante por crime grave fique, em regra, preso por até 60 dias enquanto o processo começa.",
@@ -2184,7 +2482,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2989339",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "bfc21f7837b2dd18"
+      "impressao": "bfc21f7837b2dd18",
+      "tema_principal": "seguranca"
     },
     "PL-4357-2023": {
       "em_uma_frase": "Muda a Lei da Reforma Agrária para proibir que o governo desaproprie terras produtivas para a reforma agrária, mesmo quando elas não cumprem sua função social.",
@@ -2252,7 +2551,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2821681",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "dee7559a671a3290"
+      "impressao": "dee7559a671a3290",
+      "tema_principal": "governo"
     },
     "PL-4497-2024": {
       "em_uma_frase": "Cria regras para confirmar no cartório o registro de terras rurais na faixa de fronteira que os estados venderam ou cederam no passado, e aumenta o prazo para pedir essa confirmação.",
@@ -2287,7 +2587,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2825379",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "16a189bca3ce25ed"
+      "impressao": "16a189bca3ce25ed",
+      "tema_principal": "ambiente"
     },
     "PL-4527-2025": {
       "em_uma_frase": "Nas cidades com mais de 500 mil habitantes, o mototáxi por aplicativo só poderá ser autorizado depois de um estudo sobre os efeitos na saúde e no trânsito.",
@@ -2324,6 +2625,42 @@
       "gerado_em": "2026-11-05",
       "impressao": "063f7cea79542d38"
     },
+    "PL-458-2021": {
+      "em_uma_frase": "Cria um programa para pessoas atualizarem o valor de seus bens no Imposto de Renda e para pessoas e empresas declararem bens legais que esconderam ou informaram errado.",
+      "o_que_muda": [
+        "Quem mora no Brasil pode atualizar o valor de casas, carros e outros bens comprados até 2020, pagando 3% de imposto sobre a valorização.",
+        "Pessoas e empresas podem declarar bens legais escondidos ou informados errado até 2020, pagando 15% de imposto mais multa de 15% sobre esse imposto.",
+        "Prazo para entrar no programa: 210 dias. O imposto pode ser pago de uma vez ou em até 36 parcelas mensais de pelo menos R$ 1.000.",
+        "Quem pagar tudo antes da condenação final deixa de ser punido por sonegação ligada a esses bens. Quem já foi condenado não pode entrar.",
+        "Quem vender imóvel atualizado em até 3 anos perde o benefício. Quem usar documentos falsos sai do programa e paga tudo, com multas e juros."
+      ],
+      "quem_e_afetado": "Pessoas que moram no Brasil e têm bens no Imposto de Renda, e pessoas ou empresas com bens legais não declarados ou declarados errado até 2020.",
+      "termos": [
+        {
+          "termo": "Ganho de capital",
+          "explicacao": "Lucro que surge quando um bem passa a valer mais do que custou na compra."
+        },
+        {
+          "termo": "Sonegação fiscal",
+          "explicacao": "Crime de esconder renda ou bens da Receita Federal para não pagar imposto."
+        },
+        {
+          "termo": "Extinção da punibilidade",
+          "explicacao": "Quando a pessoa não pode mais ser punida pelo crime, mesmo que ele tenha acontecido."
+        },
+        {
+          "termo": "Remissão",
+          "explicacao": "Perdão de uma dívida de imposto pelo governo."
+        }
+      ],
+      "tema_principal": "impostos",
+      "ementa": "Institui o Regime Especial de Atualização e Regularização Patrimonial (Rearp) para atualização, por pessoa física, do valor de bens móveis e imóveis adquiridos com recursos de origem lícita e localizados no território nacional, e regularização, por pessoa física ou jurídica, de bens ou direitos de origem lícita que não tenham sido declarados ou tenham sido declarados com omissão ou incorreção em relação a dados essenciais.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1997864",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "8cb33b39a977e7c9"
+    },
     "PL-4675-2025": {
       "em_uma_frase": "Cria no Cade um setor para vigiar grandes plataformas digitais. Essas plataformas poderão ser marcadas como de \"relevância sistêmica\" e receber regras especiais para proteger a concorrência.",
       "o_que_muda": [
@@ -2357,7 +2694,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003060",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "23349481db0a97cb"
+      "impressao": "23349481db0a97cb",
+      "tema_principal": "economia"
     },
     "PL-4709-2025": {
       "em_uma_frase": "Cria regras e crimes para combater o \"golpe do falso advogado\", em que golpistas usam dados de processos judiciais para enganar pessoas e obter dinheiro.",
@@ -2392,7 +2730,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3004912",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "e2de2bf74957bebd"
+      "impressao": "e2de2bf74957bebd",
+      "tema_principal": "seguranca"
     },
     "PL-4750-2025": {
       "em_uma_frase": "Dá aumento de 8% por ano, em 2026, 2027 e 2028, no salário dos servidores do Poder Judiciário federal e nos valores pagos por cargos de chefia.",
@@ -2463,7 +2802,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3009561",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "c21571d113a182a5"
+      "impressao": "c21571d113a182a5",
+      "tema_principal": "governo"
     },
     "PL-488-2019": {
       "em_uma_frase": "O projeto obriga a Justiça a proibir quem foi condenado por crimes sexuais contra crianças de chegar perto de escolas e de frequentar parques e praças com parquinho.",
@@ -2498,7 +2838,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1707910",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "c41b9f11aafa6231"
+      "impressao": "c41b9f11aafa6231",
+      "tema_principal": "seguranca"
     },
     "PL-4921-2026": {
       "em_uma_frase": "O projeto aumenta de 14 para 18 o número de desembargadores do tribunal trabalhista de Goiás. Para isso, usa vagas de juiz que estão sem ocupante.",
@@ -2532,7 +2873,79 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3169104",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "1f15154d8a18243a"
+      "impressao": "1f15154d8a18243a",
+      "tema_principal": "governo"
+    },
+    "PL-4949-2024": {
+      "em_uma_frase": "O projeto manda dar prioridade às cidades mais pobres e carentes na hora de levar água tratada e esgoto, fazendo com que elas recebam investimentos primeiro.",
+      "o_que_muda": [
+        "As obras e os serviços de saneamento básico devem começar pelas cidades em situação de vulnerabilidade social.",
+        "Essas cidades passam a receber primeiro os investimentos para levar saneamento a todos.",
+        "O Ministério do Desenvolvimento Social define quais cidades têm prioridade, olhando pobreza, saúde pública e acesso a serviços essenciais.",
+        "A regra muda o Marco Legal do Saneamento, de 2020, e vale a partir da publicação da lei."
+      ],
+      "quem_e_afetado": "Moradores de cidades pobres e com pouco acesso a água encanada e esgoto. Também são afetados as prefeituras e os responsáveis pelos serviços de saneamento.",
+      "termos": [
+        {
+          "termo": "Saneamento básico",
+          "explicacao": "Serviços de água tratada, coleta e tratamento de esgoto, coleta de lixo e drenagem da chuva."
+        },
+        {
+          "termo": "Vulnerabilidade social",
+          "explicacao": "Situação de quem vive com pobreza e pouco acesso a saúde e a serviços básicos."
+        },
+        {
+          "termo": "Universalização",
+          "explicacao": "Fazer o serviço chegar a todas as pessoas, sem deixar ninguém de fora."
+        },
+        {
+          "termo": "Indicadores",
+          "explicacao": "Números usados para medir uma situação, como o nível de pobreza ou de saúde de uma cidade."
+        }
+      ],
+      "tema_principal": "infraestrutura",
+      "ementa": "Altera a Lei nº 14.026, de 15 de julho de 2020, para estabelecer critérios de prioridade para municípios em situação de vulnerabilidade social na execução dos serviços de saneamento básico.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844593",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "125873cf8505a985"
+    },
+    "PL-5041-2025": {
+      "em_uma_frase": "O projeto garante que o passageiro de avião leve de graça uma mala de mão e uma bolsa ou mochila. Vale em voos nacionais e internacionais com parte da viagem no Brasil.",
+      "o_que_muda": [
+        "O passageiro pode levar sem pagar a mais uma mala de mão e um item pessoal, como bolsa, mochila ou pasta.",
+        "As companhias aéreas ficam proibidas de vender passagens que tirem ou limitem o direito à mala de mão grátis.",
+        "Se a mala passar do peso ou do tamanho permitido pela ANAC, a empresa pode mandá-la para o porão e cobrar pelo excesso.",
+        "A ANAC deve divulgar as regras sobre a bagagem em seu site e fiscalizar se as companhias aéreas cumprem a lei.",
+        "A empresa que descumprir pode ser punida e deve compensar o passageiro por cobranças erradas."
+      ],
+      "quem_e_afetado": "Passageiros de voos nacionais e internacionais com parte da viagem no Brasil, e as companhias aéreas brasileiras e estrangeiras que fazem esses voos.",
+      "termos": [
+        {
+          "termo": "ANAC",
+          "explicacao": "Agência Nacional de Aviação Civil, órgão do governo que cria regras e fiscaliza os voos no Brasil."
+        },
+        {
+          "termo": "Item pessoal",
+          "explicacao": "Bolsa, mochila ou pasta que cabe embaixo do assento da frente no avião."
+        },
+        {
+          "termo": "Bagagem de mão",
+          "explicacao": "Mala que vai com o passageiro, guardada no compartimento acima dos assentos."
+        },
+        {
+          "termo": "Despacho",
+          "explicacao": "Entregar a mala à companhia aérea para ela viajar no porão do avião."
+        }
+      ],
+      "tema_principal": "direitos",
+      "ementa": "Dispõe sobre o direito do passageiro aéreo ao transporte gratuito de bagagem de mão e item pessoal em voos domésticos e internacionais operados em território nacional, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3017762",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "fea4d4fe380676bd"
     },
     "PL-533-2024": {
       "em_uma_frase": "Cria a Política Nacional Mais Cultura nas Escolas. O objetivo é levar arte e cultura às escolas públicas, com parceria entre governos e sociedade civil.",
@@ -2567,7 +2980,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2391116",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "8044ff08b35dc09d"
+      "impressao": "8044ff08b35dc09d",
+      "tema_principal": "educacao"
     },
     "PL-5490-2025": {
       "em_uma_frase": "A proposta cria novos cargos e funções para os servidores do Conselho Nacional de Justiça, mudando a lei que organiza o pessoal desse órgão.",
@@ -2601,7 +3015,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3034087",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "05fac3d326214bfb"
+      "impressao": "05fac3d326214bfb",
+      "tema_principal": "governo"
     },
     "PL-5582-2025": {
       "em_uma_frase": "Endurece as leis contra o crime organizado: cria o crime de facção criminosa, aumenta penas, facilita tomar bens de criminosos e amplia o controle nos presídios.",
@@ -2636,7 +3051,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3036273",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "1cf484822290e29b"
+      "impressao": "1cf484822290e29b",
+      "tema_principal": "seguranca"
     },
     "PL-580-2023": {
       "em_uma_frase": "Exige uma nova ação na Justiça para desfazer uma decisão definitiva que livrou alguém de pagar um tributo, quando o STF depois disser que esse tributo é válido.",
@@ -2671,7 +3087,38 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2235963",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "a0db7f66e582256d"
+      "impressao": "a0db7f66e582256d",
+      "tema_principal": "impostos"
+    },
+    "PL-5807-2025": {
+      "em_uma_frase": "Torna crime hediondo misturar a alimentos qualquer ingrediente que possa pôr a vida em risco ou ameaçar de forma grave a saúde das pessoas.",
+      "o_que_muda": [
+        "Muda a Lei dos Crimes Hediondos para incluir a adulteração de alimentos na lista desses crimes.",
+        "Passa a valer para quem acrescenta a um alimento qualquer ingrediente que possa causar risco de morte ou dano grave à saúde.",
+        "A regra começa a valer no dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Quem produz ou vende alimentos e mistura neles substâncias perigosas. Também os consumidores, que a proposta quer proteger desse tipo de fraude.",
+      "termos": [
+        {
+          "termo": "Crime hediondo",
+          "explicacao": "Crime que a lei considera muito grave e que, por isso, recebe regras mais duras."
+        },
+        {
+          "termo": "Adulteração de alimentos",
+          "explicacao": "Mudar um alimento de forma escondida, misturando nele algo que não deveria estar ali."
+        },
+        {
+          "termo": "Inciso",
+          "explicacao": "Item de uma lista dentro de um artigo da lei."
+        }
+      ],
+      "tema_principal": "seguranca",
+      "ementa": "Inclui inciso VIII na Lei dos Crimes Hediondos, Lei nº 8.072, de 25 de julho 1990, classificando como crime hediondo a adulteração de alimentos como especifica.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=518137",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "9bf1ff6435344ecd"
     },
     "PL-5809-2025": {
       "em_uma_frase": "Muda a Lei dos Crimes Ambientais para punir com mais rigor o tráfico de animais silvestres e tornar crime a venda de peixes ornamentais sem licença.",
@@ -2742,7 +3189,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3049494",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "63090e3a72271484"
+      "impressao": "63090e3a72271484",
+      "tema_principal": "ambiente"
     },
     "PL-6132-2025": {
       "em_uma_frase": "Cria a Universidade Federal Indígena (Unind). Ela será uma universidade pública ligada ao Ministério da Educação, com sede em Brasília, voltada aos saberes, culturas e línguas indígenas.",
@@ -2777,7 +3225,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058412",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "6210e1ed0b6d7d0a"
+      "impressao": "6210e1ed0b6d7d0a",
+      "tema_principal": "educacao"
     },
     "PL-6133-2025": {
       "em_uma_frase": "O governo federal propõe criar a Universidade Federal do Esporte, uma universidade pública com sede em Brasília, para formar profissionais e fazer pesquisas sobre esporte.",
@@ -2812,7 +3261,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3058416",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "01f0ed0a3c68aa25"
+      "impressao": "01f0ed0a3c68aa25",
+      "tema_principal": "educacao"
     },
     "PL-6139-2023": {
       "em_uma_frase": "Cria regras para o apoio do governo a empréstimos e seguros de empresas que vendem para fora do país, e muda leis sobre fundos de garantia e o BNDES.",
@@ -2847,7 +3297,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2971670",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "9737bb41e273225b"
+      "impressao": "9737bb41e273225b",
+      "tema_principal": "economia"
     },
     "PL-6240-2013": {
       "em_uma_frase": "Cria no Código Penal o crime de desaparecimento forçado: prender alguém e esconder onde a pessoa está. Agentes do Estado ou grupos armados cometem esse crime, que vira hediondo.",
@@ -2882,7 +3333,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1123680",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "9fb0367309bd26c4"
+      "impressao": "9fb0367309bd26c4",
+      "tema_principal": "seguranca"
     },
     "PL-6359-2025": {
       "em_uma_frase": "O projeto cria oito novas varas da Justiça Federal: duas no Amazonas e seis em Mato Grosso do Sul.",
@@ -2915,7 +3367,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3066192",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "085a2f7cc5582a6b"
+      "impressao": "085a2f7cc5582a6b",
+      "tema_principal": "governo"
     },
     "PL-6415-2025": {
       "em_uma_frase": "Cria uma política nacional para garantir ajuda de advogado ou defensor, sem custo, a vítimas de violência mais frágeis, como mulheres, crianças, idosos e pessoas com deficiência.",
@@ -2950,7 +3403,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3067753",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "78cdd6f780ff654b"
+      "impressao": "78cdd6f780ff654b",
+      "tema_principal": "direitos"
     },
     "PL-6461-2019": {
       "em_uma_frase": "Cria o Estatuto do Aprendiz, uma lei única com as regras de contratação, formação e direitos dos jovens aprendizes, no lugar das regras atuais da CLT e da Lei da Aprendizagem.",
@@ -2985,7 +3439,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1847157",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "0d558dfc65056aac"
+      "impressao": "0d558dfc65056aac",
+      "tema_principal": "economia"
     },
     "PL-6601-2025": {
       "em_uma_frase": "Cria regras para a profissão de quem trabalha em cozinhas que fazem comida em grande quantidade, tratando de salário, jornada, adicionais por risco, equipe mínima e aposentadoria.",
@@ -3020,7 +3475,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3070886",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "8968f4459a4101fa"
+      "impressao": "8968f4459a4101fa",
+      "tema_principal": "economia"
     },
     "PL-68-2025": {
       "em_uma_frase": "Amplia a proteção contra a violência política para mulheres líderes, também fora das eleições. Também inclui orientação sexual e identidade de gênero nos crimes eleitorais contra mulheres.",
@@ -3055,7 +3511,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2849857",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "95bf5ebeca8fdc27"
+      "impressao": "95bf5ebeca8fdc27",
+      "tema_principal": "direitos"
     },
     "PL-68-2026": {
       "em_uma_frase": "Declara de interesse público os remédios Mounjaro e Zepbound, usados contra diabetes tipo 2 e obesidade, para permitir a quebra de patente prevista na Lei de Propriedade Industrial.",
@@ -3090,7 +3547,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3076002",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "b0dbc7f875cecf3a"
+      "impressao": "b0dbc7f875cecf3a",
+      "tema_principal": "saude"
     },
     "PL-727-2026": {
       "em_uma_frase": "Permite que mulheres a partir de 16 anos comprem e andem com spray de pimenta para se defender, com regras de venda e punições para quem usar errado.",
@@ -3125,7 +3583,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3087302",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "5ff62cc6a20f549c"
+      "impressao": "5ff62cc6a20f549c",
+      "tema_principal": "seguranca"
     },
     "PL-759-2026": {
       "em_uma_frase": "O projeto manda as escolas ensinarem, em todas as matérias e níveis, como prevenir a violência contra crianças, adolescentes e mulheres, com foco no combate ao machismo.",
@@ -3160,7 +3619,44 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3088116",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "d6384b8912062ac6"
+      "impressao": "d6384b8912062ac6",
+      "tema_principal": "educacao"
+    },
+    "PL-769-2024": {
+      "em_uma_frase": "Cria 160 funções comissionadas de nível FC-6 para servidores do Supremo Tribunal Federal (STF), pagas com o orçamento que o próprio tribunal já recebe.",
+      "o_que_muda": [
+        "O STF ganha 160 novas funções comissionadas de nível FC-6, que dão um valor extra no salário de servidores.",
+        "Segundo a justificativa, as 160 funções vão para os 10 gabinetes de ministros, 16 em cada um.",
+        "O dinheiro sai do orçamento do STF. As funções só começam a valer se a lei do orçamento anual autorizar.",
+        "A criação deve respeitar os limites de gasto com pessoal da Constituição e da Lei de Responsabilidade Fiscal.",
+        "A justificativa estima um custo de cerca de R$ 6,5 milhões em 2024 e R$ 7,8 milhões por ano em 2025 e 2026."
+      ],
+      "quem_e_afetado": "Servidores do Supremo Tribunal Federal, principalmente os que trabalham nos gabinetes dos ministros e passam a poder receber um valor extra no salário.",
+      "termos": [
+        {
+          "termo": "Função comissionada",
+          "explicacao": "Tarefa de chefia ou assessoria dada a um servidor, que recebe um valor extra no salário por isso."
+        },
+        {
+          "termo": "FC-6",
+          "explicacao": "Nível de função comissionada. Em 2024, o texto diz que esse extra era de R$ 3.452,10 por mês."
+        },
+        {
+          "termo": "Lei de Responsabilidade Fiscal",
+          "explicacao": "Lei de 2000 que limita quanto o governo e os órgãos públicos podem gastar, inclusive com pessoal."
+        },
+        {
+          "termo": "Lei orçamentária anual",
+          "explicacao": "Lei aprovada todo ano que define quanto dinheiro cada órgão público pode gastar e em quê."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Dispõe sobre a criação de funções comissionadas no Quadro de Pessoal do Supremo Tribunal Federal.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2395488",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "42b4704ef39c9220"
     },
     "PL-849-2025": {
       "em_uma_frase": "O projeto tira da Área de Proteção Ambiental da Baleia Franca, em Santa Catarina, toda a parte em terra. A área protegida fica só do lado do mar.",
@@ -3195,7 +3691,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864727",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "a7fe47f28adef98e"
+      "impressao": "a7fe47f28adef98e",
+      "tema_principal": "ambiente"
     },
     "PL-8889-2017": {
       "em_uma_frase": "Cria regras para serviços de vídeo pela internet, como os de streaming. Eles terão de oferecer e destacar filmes e séries brasileiros e pagar uma contribuição ao cinema nacional.",
@@ -3233,6 +3730,42 @@
       "gerado_em": "2026-11-05",
       "impressao": "0774696515eaf4c0"
     },
+    "PL-892-2025": {
+      "em_uma_frase": "Cria, a partir de 2027, um programa que dá créditos de impostos às indústrias químicas. Também amplia a redução do PIS/Cofins sobre matérias-primas do setor em 2025 e 2026.",
+      "o_que_muda": [
+        "Indústrias químicas podem receber créditos de até 5% do valor pago em matérias-primas, como nafta e gás natural, de 2027 a 2029.",
+        "Empresas que investirem para ampliar fábricas ou poluir menos podem receber créditos de até 3% da receita, se o Ministério aprovar o projeto.",
+        "Os créditos têm limite de R$ 4 bilhões por ano para compras e R$ 1 bilhão por ano para investimentos.",
+        "As empresas devem pôr ao menos 10% do benefício em pesquisa, ou 8% em pesquisa e 2% em programas socioeducativos.",
+        "O REIQ passa a cobrar PIS/Cofins menor em 2025 e 2026 e inclui gás natural e outros produtos químicos."
+      ],
+      "quem_e_afetado": "Indústrias químicas e petroquímicas, biorrefinarias e fábricas de fertilizantes, além de quem vende ou importa matérias-primas para elas. O governo federal deixa de arrecadar esses valores.",
+      "termos": [
+        {
+          "termo": "Nafta petroquímica",
+          "explicacao": "Líquido tirado do petróleo e usado como matéria-prima principal para fazer plásticos e outros produtos químicos."
+        },
+        {
+          "termo": "REIQ",
+          "explicacao": "Regime Especial da Indústria Química: regra que já existe e cobra menos imposto sobre matérias-primas do setor químico."
+        },
+        {
+          "termo": "PIS/Cofins",
+          "explicacao": "Contribuições federais cobradas sobre o faturamento das empresas e sobre produtos importados."
+        },
+        {
+          "termo": "Crédito financeiro",
+          "explicacao": "Valor que a empresa pode descontar de impostos federais ou receber de volta em dinheiro do governo."
+        }
+      ],
+      "tema_principal": "economia",
+      "ementa": "Institui o Programa Especial de Sustentabilidade da Indústria Química - PRESIQ e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2865057",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "7998ac086c3329e5"
+    },
     "PL-896-2023": {
       "em_uma_frase": "A proposta torna crime a discriminação e a ofensa contra mulheres por ódio a elas, colocando a misoginia na mesma lei que pune o racismo.",
       "o_que_muda": [
@@ -3266,7 +3799,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3107208",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "4120d14a899e68eb"
+      "impressao": "4120d14a899e68eb",
+      "tema_principal": "direitos"
     },
     "PL-957-2024": {
       "em_uma_frase": "Atualiza o Código de Mineração e duas leis do setor. Muda regras para pesquisar e explorar minérios, cuidar do meio ambiente, fiscalizar, punir e leiloar áreas.",
@@ -3301,7 +3835,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2399552",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "5bdfdd2d9f2fc434"
+      "impressao": "5bdfdd2d9f2fc434",
+      "tema_principal": "ambiente"
     },
     "PLP-104-2025": {
       "em_uma_frase": "O projeto coloca a sardinha em lata na lista de alimentos da cesta básica. Assim, ela deixa de pagar os dois novos impostos sobre consumo, a CBS e o IBS.",
@@ -3335,7 +3870,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2894244",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "b1a4eefa31ca1e09"
+      "impressao": "b1a4eefa31ca1e09",
+      "tema_principal": "impostos"
     },
     "PLP-108-2021": {
       "em_uma_frase": "A proposta muda a lei das pequenas empresas. Quem fatura até R$ 130 mil por ano poderá ser MEI, e o MEI poderá ter até dois empregados.",
@@ -3854,6 +4390,42 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
       "impressao": "e38b414a02bd243d"
+    },
+    "PLP-204-2025": {
+      "em_uma_frase": "Permite que o governo federal deixe gastos com projetos estratégicos de defesa fora da meta fiscal e do limite de gastos, até R$ 5 bilhões por ano, durante seis anos.",
+      "o_que_muda": [
+        "O valor que fica fora da conta tem um teto: o menor entre R$ 5 bilhões e a verba do Novo PAC para o Ministério da Defesa.",
+        "Em 2025, até R$ 3 bilhões gastos com esses projetos ficam fora da meta. Esse valor é descontado do teto de 2026.",
+        "O dinheiro que fica fora da conta só pode ser usado em investimentos, e não em despesas do dia a dia.",
+        "Os projetos precisam ajudar a indústria de defesa do país. Eles podem usar dinheiro de fundos ligados ao Ministério da Defesa.",
+        "Contas desses projetos que forem pagas em anos seguintes também não entram no cálculo da meta fiscal."
+      ],
+      "quem_e_afetado": "Principalmente o governo federal, o Ministério da Defesa e as empresas da indústria de defesa. O texto não fala de efeitos diretos para o cidadão comum.",
+      "termos": [
+        {
+          "termo": "Meta de resultado primário",
+          "explicacao": "Objetivo anual de quanto o governo quer que sobre ou falte entre o que arrecada e gasta, sem contar juros."
+        },
+        {
+          "termo": "Limite de despesas",
+          "explicacao": "Teto de gastos do governo federal criado pela Lei Complementar 200, de 2023, o chamado arcabouço fiscal."
+        },
+        {
+          "termo": "Despesas de capital",
+          "explicacao": "Gastos com investimentos, como obras e compra de equipamentos, que ficam como patrimônio do governo."
+        },
+        {
+          "termo": "Restos a pagar",
+          "explicacao": "Gastos que o governo prometeu num ano, mas só paga nos anos seguintes."
+        }
+      ],
+      "tema_principal": "impostos",
+      "ementa": "Dispõe sobre projetos estratégicos em defesa nacional.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3029917",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-06",
+      "impressao": "59c7c5f22e40ed44"
     },
     "PLP-21-2026": {
       "em_uma_frase": "Cria uma opção para clubes esportivos sem fins lucrativos pagarem quatro tributos federais juntos, todo mês, com uma taxa única de 5% sobre o que recebem.",
