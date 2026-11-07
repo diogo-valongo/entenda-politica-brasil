@@ -1,6 +1,114 @@
 {
   "aviso": "Resumos gerados automaticamente pela API do Claude a partir dos textos oficiais. Gerados por epb resumir-projetos; corrija à mão quando preciso e mantenha o campo impressao.",
   "resumos": {
+    "MPV-1300-2025": {
+      "em_uma_frase": "Muda as regras da energia elétrica: barateia a conta de luz de famílias de baixa renda, permite escolher de quem comprar energia e muda a divisão dos custos do setor.",
+      "o_que_muda": [
+        "Famílias da Tarifa Social não pagam os primeiros 80 kWh de luz por mês. O que passar disso é cobrado sem desconto.",
+        "A partir de 2026, famílias do CadÚnico com renda de meio a um salário mínimo por pessoa deixam de pagar a CDE até 120 kWh por mês.",
+        "Quem tem ligação de baixa tensão poderá escolher de quem comprar energia. Comércio e indústria a partir de agosto de 2026, os demais em dezembro de 2027.",
+        "Os custos das usinas nucleares Angra 1 e 2 e da energia que o próprio consumidor produz passam a ser divididos entre todos os consumidores.",
+        "Entre 2030 e 2038, a cobrança da CDE muda aos poucos até ficar igual por quantidade consumida, sem depender do tipo de ligação."
+      ],
+      "quem_e_afetado": "Famílias de baixa renda inscritas no CadÚnico, quem paga conta de luz, empresas que compram energia no mercado livre, distribuidoras e geradoras de energia.",
+      "termos": [
+        {
+          "termo": "CDE (Conta de Desenvolvimento Energético)",
+          "explicacao": "Fundo pago na conta de luz que banca descontos e programas do setor elétrico."
+        },
+        {
+          "termo": "CadÚnico",
+          "explicacao": "Cadastro do governo federal que reúne famílias de baixa renda para programas sociais."
+        },
+        {
+          "termo": "Mercado livre de energia",
+          "explicacao": "Sistema em que o consumidor escolhe de qual empresa compra energia, em vez de comprar só da distribuidora."
+        },
+        {
+          "termo": "Baixa tensão",
+          "explicacao": "Tipo de ligação de casas e pequenos comércios, abaixo de 2,3 quilovolts."
+        }
+      ],
+      "tema_principal": "infraestrutura",
+      "ementa": "Altera a Lei nº 9.074, de 7 de julho de 1995, a Lei nº 9.427, de 26 de dezembro de 1996, a Lei nº 10.438, de 26 de abril de 2002, a Lei nº 10.848, de 15 de março de 2004, a Lei nº 12.111, de 9 de dezembro de 2009, a Lei nº 12.212, de 20 de janeiro de 2010, a Lei nº 13.203, de 8 de dezembro de 2015, e a Lei nº 14.300, de 6 de janeiro de 2022.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2931807",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "dcc903c4c3d88884"
+    },
+    "MPV-1301-2025": {
+      "em_uma_frase": "Cria o programa Agora Tem Especialistas: hospitais particulares atendem pacientes do SUS e, em troca, abatem impostos federais. O objetivo é diminuir a espera por especialistas.",
+      "o_que_muda": [
+        "Hospitais particulares que atendem pelo SUS recebem créditos para pagar impostos federais, até R$ 2 bilhões por ano. O programa vai até 2030.",
+        "Paciente com câncer que faz radioterapia fora da sua cidade ou estado terá transporte e diárias para hospedagem e comida, se houver verba.",
+        "Cria um sistema público que mostra o tempo médio de espera no SUS. Estados e municípios serão obrigados a enviar os dados.",
+        "Cria o Mais Médicos Especialistas, que leva médicos especialistas formados no Brasil ou com diploma aceito aqui a regiões escolhidas pelo governo.",
+        "Planos de saúde poderão pagar o que devem ao SUS prestando serviços, em vez de pagar em dinheiro."
+      ],
+      "quem_e_afetado": "Pacientes do SUS que esperam consultas, exames e cirurgias com especialistas, principalmente pacientes com câncer. Também hospitais particulares, planos de saúde, médicos especialistas e secretarias de saúde.",
+      "termos": [
+        {
+          "termo": "Atenção especializada",
+          "explicacao": "Atendimento com médicos especialistas, como exames, consultas e cirurgias, depois do posto de saúde."
+        },
+        {
+          "termo": "Compensação de tributos",
+          "explicacao": "Usar um crédito que se tem com o governo para pagar impostos devidos."
+        },
+        {
+          "termo": "Ressarcimento ao SUS",
+          "explicacao": "Valor que o plano de saúde deve pagar quando um cliente seu é atendido pelo SUS."
+        },
+        {
+          "termo": "Radioterapia",
+          "explicacao": "Tratamento contra o câncer feito com aparelhos que usam radiação."
+        }
+      ],
+      "tema_principal": "saude",
+      "ementa": "Institui o Programa Agora Tem Especialistas, dispõe sobre o Grupo Hospitalar Conceição S.A., altera a Lei nº 8.080, de 19 de setembro de 1990, a Lei nº 8.958, de 20 de dezembro de 1994, a Lei nº 9.656, de 3 de junho de 1998, a Lei nº 12.732, de 22 de novembro de 2012, a Lei nº 12.871, de 22 de outubro de 2013, e a Lei nº 13.958, de 18 de dezembro de 2019.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2931755",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "f588ba64ea030e97"
+    },
+    "MPV-1303-2025": {
+      "em_uma_frase": "A medida provisória muda o Imposto de Renda sobre investimentos e criptomoedas, cobra mais imposto de bets, bancos e empresas e muda regras do auxílio-doença e do seguro-defeso.",
+      "o_que_muda": [
+        "A partir de 2026, a maioria dos investimentos paga uma taxa única de 17,5% de Imposto de Renda. Hoje a taxa vai de 15% a 22,5%. A poupança continua sem imposto.",
+        "LCI, LCA, CRI, CRA e debêntures de infraestrutura lançadas a partir de 2026 passam a pagar 5% de imposto. Os papéis comprados antes continuam isentos.",
+        "O lucro com criptomoedas paga 17,5%, com conta feita a cada três meses. Para ações, quem vende até R$ 60 mil por trimestre não paga imposto.",
+        "As bets entregam ao governo uma parte maior do que arrecadam. Também sobe o imposto sobre juros sobre capital próprio, que vai para 20%.",
+        "O auxílio-doença dado só com análise de documentos dura no máximo 30 dias. O seguro-defeso do pescador só sai depois que a prefeitura aprova o cadastro dele."
+      ],
+      "quem_e_afetado": "Pessoas que investem dinheiro ou têm criptomoedas, empresas de apostas, bancos e fintechs, trabalhadores que pedem auxílio-doença ao INSS e pescadores artesanais que recebem o seguro-defeso.",
+      "termos": [
+        {
+          "termo": "Medida provisória",
+          "explicacao": "Norma do Presidente que vale como lei na hora, mas precisa ser aprovada pelo Congresso depois."
+        },
+        {
+          "termo": "Alíquota",
+          "explicacao": "Porcentagem do imposto cobrada sobre um valor, como os 17,5% sobre o lucro de um investimento."
+        },
+        {
+          "termo": "Juros sobre capital próprio",
+          "explicacao": "Forma que empresas usam para dividir parte do lucro com seus sócios e acionistas."
+        },
+        {
+          "termo": "Seguro-defeso",
+          "explicacao": "Benefício pago ao pescador artesanal no período em que a pesca é proibida para os peixes se reproduzirem."
+        }
+      ],
+      "tema_principal": "impostos",
+      "ementa": "Dispõe sobre a tributação de aplicações financeiras e ativos virtuais no País e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934711",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "22a3a9f12f36838f"
+    },
     "MPV-1304-2025": {
       "em_uma_frase": "A medida provisória põe um limite na conta que ajuda a pagar os programas do setor de energia, muda regras de contratação de usinas e facilita a venda do gás natural da União.",
       "o_que_muda": [
@@ -251,6 +359,42 @@
       "gerado_em": "2026-10-27",
       "impressao": "eb5194a3c042d9c6",
       "tema_principal": "ambiente"
+    },
+    "PDL-242-2025": {
+      "em_uma_frase": "Aprova a entrada do Brasil no Fundo Multilateral de Investimentos IV (FUMIN IV), acordo internacional assinado em Punta Cana, na República Dominicana, em março de 2024.",
+      "o_que_muda": [
+        "O Congresso aprova a entrada do Brasil nos dois acordos que criam e organizam o fundo internacional FUMIN IV.",
+        "A palavra \"gênero\" em trechos do acordo deve ser entendida pelo Brasil como sexo biológico, masculino e feminino.",
+        "Se o Brasil quiser sair do acordo ou mudá-lo, o Congresso precisa aprovar antes.",
+        "Acordos extras que tragam custos ou compromissos pesados para o país também precisam passar pelo Congresso.",
+        "A decisão vale a partir do dia em que for publicada."
+      ],
+      "quem_e_afetado": "O texto não deixa claro quem é afetado.",
+      "termos": [
+        {
+          "termo": "Projeto de Decreto Legislativo (PDL)",
+          "explicacao": "Tipo de proposta que o Congresso usa, entre outras coisas, para aprovar acordos que o Brasil assina com outros países."
+        },
+        {
+          "termo": "Fundo multilateral",
+          "explicacao": "Reserva de dinheiro formada e controlada por vários países juntos."
+        },
+        {
+          "termo": "Convênio",
+          "explicacao": "Acordo formal assinado entre países ou instituições."
+        },
+        {
+          "termo": "Denúncia",
+          "explicacao": "Num acordo internacional, é o ato de um país avisar que vai sair dele."
+        }
+      ],
+      "tema_principal": "economia",
+      "ementa": "Aprova o texto de adesão da República Federativa do Brasil ao Convênio Constitutivo do Fundo Multilateral de Investimentos IV – FUMIN IV e ao Convênio de Administração do Fundo Multilateral de Investimento IV – FUMIN IV, assinada em Punta Cana, República Dominicana, em 10 de março de 2024.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2919995",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "bf2cfdd5bbbe5f55"
     },
     "PDL-3-2025": {
       "em_uma_frase": "Cancela por completo uma regra do Conanda, de dezembro de 2024, sobre o atendimento a crianças e adolescentes vítimas de violência sexual.",
@@ -567,6 +711,42 @@
       "impressao": "a010f00fcd6e3c7d",
       "tema_principal": "economia"
     },
+    "PEC-3-2021": {
+      "em_uma_frase": "Muda a Constituição e as regras que protegem deputados e senadores contra prisão, afastamento do cargo e buscas da Justiça. As mesmas regras passam a valer para deputados estaduais.",
+      "o_que_muda": [
+        "Parlamentar só pode ser preso em flagrante por crime que a Constituição diz não ter fiança. Câmara ou Senado vota se mantém a prisão.",
+        "A Justiça fica proibida de afastar deputado ou senador do cargo. Ele só pode perder o mandato pelas regras que já existem na Constituição.",
+        "Buscas no Congresso ou em casas de parlamentares só com ordem do STF. Medidas que afetem o mandato só valem se o plenário aprovar.",
+        "Por opiniões, palavras e votos, o parlamentar só pode ser punido por quebra de decoro, em processo de ética da própria Casa.",
+        "As regras que impedem alguém de se candidatar só valem após o duplo grau de jurisdição. Cria recurso contra condenações decididas direto por tribunais."
+      ],
+      "quem_e_afetado": "Deputados federais, senadores e deputados estaduais. Também afeta juízes, o STF e o Ministério Público, que terão novas regras para investigar e prender esses políticos.",
+      "termos": [
+        {
+          "termo": "Crime inafiançável",
+          "explicacao": "Crime em que a pessoa presa não pode pagar fiança para responder ao processo em liberdade."
+        },
+        {
+          "termo": "Decoro parlamentar",
+          "explicacao": "Regras de comportamento que deputados e senadores devem seguir. Quem quebra pode ser punido pela própria Casa."
+        },
+        {
+          "termo": "Medida cautelar",
+          "explicacao": "Ordem da Justiça dada antes do julgamento final, como uma busca na casa da pessoa ou uma proibição."
+        },
+        {
+          "termo": "Duplo grau de jurisdição",
+          "explicacao": "Direito de ter o caso julgado de novo por um segundo tribunal, depois da primeira decisão."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Altera os arts. 14, 27, 53, 102 e 105 da Constituição Federal, para dispor sobre as prerrogativas parlamentares e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1966562",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "57f1c224fb15a224"
+    },
     "PEC-302-2017": {
       "em_uma_frase": "A proposta muda a Constituição para dizer que os Tribunais de Contas são permanentes e essenciais para fiscalizar o governo. Ela também proíbe fechar os que já existem.",
       "o_que_muda": [
@@ -846,6 +1026,42 @@
       "impressao": "3edfd15a1ae147d5",
       "tema_principal": "direitos"
     },
+    "PL-1087-2025": {
+      "em_uma_frase": "Zera o Imposto de Renda para quem ganha até R$ 5 mil por mês, reduz o imposto até R$ 7 mil e cria um imposto mínimo para altas rendas.",
+      "o_que_muda": [
+        "A partir de 2026, quem tem renda tributável de até R$ 5 mil por mês deixa de pagar Imposto de Renda, inclusive no 13º salário.",
+        "Quem ganha entre R$ 5 mil e R$ 7 mil por mês paga menos imposto. O desconto fica menor conforme a renda sobe.",
+        "Na declaração anual, quem tem renda tributável de até R$ 60 mil no ano não paga imposto. Até R$ 84 mil, o desconto é menor.",
+        "Lucros e dividendos acima de R$ 50 mil por mês, pagos por uma mesma empresa a uma pessoa, terão 10% de imposto descontado na hora.",
+        "Quem recebe mais de R$ 600 mil por ano pagará um imposto mínimo de até 10%. Lucros enviados ao exterior também pagarão 10%."
+      ],
+      "quem_e_afetado": "Pessoas com renda tributável de até R$ 7 mil por mês, que pagam menos imposto, e quem recebe mais de R$ 600 mil por ano ou grandes lucros de empresas.",
+      "termos": [
+        {
+          "termo": "Dividendos",
+          "explicacao": "Parte do lucro de uma empresa que é dividida entre os seus donos ou sócios."
+        },
+        {
+          "termo": "Retenção na fonte",
+          "explicacao": "Quando o imposto é descontado na hora do pagamento, antes de o dinheiro chegar à pessoa."
+        },
+        {
+          "termo": "IRPFM",
+          "explicacao": "Imposto de Renda mínimo. É uma cobrança nova para quem recebe mais de R$ 600 mil por ano."
+        },
+        {
+          "termo": "Declaração de ajuste anual",
+          "explicacao": "Prestação de contas à Receita Federal feita uma vez por ano, para acertar o imposto a pagar ou receber de volta."
+        }
+      ],
+      "tema_principal": "impostos",
+      "ementa": "Altera a legislação do imposto sobre a renda para instituir a redução do imposto devido nas bases de cálculo mensal e anual e a tributação mínima para as pessoas físicas que auferem altas rendas, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868788",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "6d3a1edf74901b6f"
+    },
     "PL-1248-2024": {
       "em_uma_frase": "O projeto muda a Lei da Alimentação Escolar. A ideia é que o governo federal leve em conta o \"custo amazônico\" ao calcular a verba da merenda dos alunos da região amazônica.",
       "o_que_muda": [
@@ -917,6 +1133,42 @@
       "gerado_em": "2026-11-06",
       "impressao": "0614f861be92c548"
     },
+    "PL-1312-2025": {
+      "em_uma_frase": "Autoriza a Caixa Econômica Federal a criar a Fundação CAIXA, uma entidade sem fins lucrativos para apoiar projetos que reduzam as desigualdades e ajudem cidades e meio ambiente.",
+      "o_que_muda": [
+        "A Caixa poderá criar a Fundação CAIXA, com sede no Distrito Federal. A fundação só poderá ser fechada por meio de uma lei.",
+        "A fundação vai apoiar ações e projetos de educação, assistência social, cultura, esporte, ciência, tecnologia e cidades sustentáveis, para reduzir desigualdades.",
+        "A Caixa doará bens para criar a fundação. Todo ano, poderá repassar uma parte do lucro do ano anterior, dentro dos limites da lei.",
+        "A fundação também poderá receber doações, heranças e dinheiro de acordos e contratos. A Caixa poderá cobrir prejuízos e dividir estruturas com ela.",
+        "Os funcionários da fundação seguirão a CLT. Os dirigentes serão empregados ou dirigentes da Caixa, escolhidos pelo conselho de administração do banco."
+      ],
+      "quem_e_afetado": "A Caixa Econômica Federal e seus empregados. Também quem pode receber apoio dos projetos da fundação nas áreas de educação, assistência social, cultura, esporte e cidades.",
+      "termos": [
+        {
+          "termo": "Fundação sem fins lucrativos",
+          "explicacao": "Organização que não busca lucro. O dinheiro que recebe precisa ir para os objetivos sociais dela."
+        },
+        {
+          "termo": "Pessoa jurídica de direito privado",
+          "explicacao": "Organização que segue regras parecidas com as de entidades particulares, e não as regras de um órgão do governo."
+        },
+        {
+          "termo": "Subsidiárias",
+          "explicacao": "Empresas controladas pela Caixa, que fazem parte do mesmo grupo."
+        },
+        {
+          "termo": "Cessão de servidores",
+          "explicacao": "Quando um funcionário público passa a trabalhar em outro lugar sem perder o cargo que já tem."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Autoriza a criação da Fundação CAIXA.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2875106",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "295270d6554eece0"
+    },
     "PL-1448-2026": {
       "em_uma_frase": "Cria um programa nacional para assentar famílias em terras rurais perto das cidades. Lá elas vão produzir alimentos e vender em feiras e mercados locais.",
       "o_que_muda": [
@@ -952,6 +1204,42 @@
       "gerado_em": "2026-10-27",
       "impressao": "2205f52bd5a93ee5",
       "tema_principal": "ambiente"
+    },
+    "PL-1579-2025": {
+      "em_uma_frase": "Obriga as empresas de aplicativo de entrega a dar aos entregadores um crédito de pelo menos 20 reais para comprar comida, conforme as horas trabalhadas.",
+      "o_que_muda": [
+        "O aplicativo deve dar pelo menos 20 reais ao entregador a cada 4 horas seguidas ou 6 horas alternadas de trabalho.",
+        "O crédito fica na própria plataforma do aplicativo e só pode ser usado para comprar alimentos.",
+        "O crédito não pode ser trocado por dinheiro nem descontado do valor pago pelas entregas.",
+        "Só recebe o crédito quem está cadastrado no aplicativo há pelo menos um mês.",
+        "O Ministério do Trabalho terá 90 dias para criar as regras de controle, fiscalização e denúncia. A lei vale 180 dias após publicada."
+      ],
+      "quem_e_afetado": "Entregadores que trabalham por aplicativo há pelo menos um mês e as empresas de aplicativo que fazem entrega de comida ou mercadorias.",
+      "termos": [
+        {
+          "termo": "Art. 6º da Constituição",
+          "explicacao": "Parte da Constituição que lista direitos sociais, como alimentação, saúde, educação, trabalho e moradia."
+        },
+        {
+          "termo": "Segurança alimentar e nutricional",
+          "explicacao": "Direito de todos terem acesso sempre a comida boa e em quantidade suficiente."
+        },
+        {
+          "termo": "Conversão em pecúnia",
+          "explicacao": "Trocar um benefício por dinheiro. O projeto proíbe isso."
+        },
+        {
+          "termo": "Regulamentar",
+          "explicacao": "Criar regras mais detalhadas para explicar como a lei vai funcionar na prática."
+        }
+      ],
+      "tema_principal": "economia",
+      "ementa": "Regulamenta o art. 6º da Constituição Federal para assegurar o direito à alimentação ao entregador que presta serviço por intermédio de empresa de aplicativo de entrega.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2889191",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "5852a87202b8976a"
     },
     "PL-1625-2026": {
       "em_uma_frase": "Torna crime aumentar sem motivo justo o preço de bens de utilidade pública, como os combustíveis, com o objetivo de lucrar de forma abusiva.",
@@ -1132,6 +1420,42 @@
       "gerado_em": "2026-11-02",
       "impressao": "dbaa1ffac558df30",
       "tema_principal": "infraestrutura"
+    },
+    "PL-1924-2025": {
+      "em_uma_frase": "Cria por 10 anos um plano nacional para cuidar do desenvolvimento de crianças de 0 a 5 anos e garantir vaga para todas em creche e pré-escola.",
+      "o_que_muda": [
+        "O governo federal coordena o plano junto com estados e municípios, unindo educação, saúde e assistência social.",
+        "Governo federal e estados ajudam os municípios a procurar crianças que estão sem vaga em creche ou pré-escola.",
+        "O governo federal dá apoio técnico e dinheiro aos municípios, com prioridade para lares chefiados por mães e lugares mais pobres ou isolados.",
+        "Estados e municípios podem aderir ao plano e, se aderirem, precisam dar sua parte em pessoal, estrutura e dinheiro.",
+        "Cria uma rede nacional para formar professores, acompanhar o desenvolvimento das crianças e um selo para premiar as secretarias de educação que se destacarem."
+      ],
+      "quem_e_afetado": "Crianças de 0 a 5 anos e suas famílias, professores e gestores de creches e pré-escolas, e os governos das cidades, dos estados e do país.",
+      "termos": [
+        {
+          "termo": "Primeira infância",
+          "explicacao": "Os primeiros anos de vida da criança, do nascimento até os seis anos."
+        },
+        {
+          "termo": "Busca ativa",
+          "explicacao": "Quando o poder público vai atrás das crianças fora da creche ou escola para matriculá-las."
+        },
+        {
+          "termo": "Adesão",
+          "explicacao": "Quando um estado ou município decide entrar no programa e assume compromissos com ele."
+        },
+        {
+          "termo": "Regulamento",
+          "explicacao": "Regras mais detalhadas que o governo cria depois para explicar como a lei vai funcionar."
+        }
+      ],
+      "tema_principal": "educacao",
+      "ementa": "Institui a Estratégia de Desenvolvimento Infantil (EDI 0-5).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2893649",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "96cf679da293d209"
     },
     "PL-1944-2026": {
       "em_uma_frase": "Coloca de volta na Lei de Execução Penal as regras da Lei Raul Jungmann sobre quanto da pena o preso precisa cumprir antes de mudar de regime.",
@@ -1343,6 +1667,42 @@
       "gerado_em": "2026-11-06",
       "impressao": "236a21430faba828"
     },
+    "PL-2225-2024": {
+      "em_uma_frase": "Cria o direito de crianças e adolescentes à Natureza, com prioridade absoluta, e diz como governos, escolas, cidades e empresas devem garantir esse direito.",
+      "o_que_muda": [
+        "Inclui o direito à Natureza no Estatuto da Criança e do Adolescente e dá prioridade a crianças nas leis sobre cidades e clima.",
+        "As cidades devem planejar praças, parques e rotas seguras perto de casas e escolas, com participação de crianças.",
+        "Escolas devem ter mais tempo ao ar livre, pátios com plantas, hortas, sombra e aulas sobre clima e meio ambiente.",
+        "Crianças passam a ter prioridade no socorro em desastres e na proteção contra poluição do ar e mercúrio.",
+        "O governo deve criar uma política nacional em até 120 dias e publicar todo ano um relatório sobre o tema."
+      ],
+      "quem_e_afetado": "Crianças, adolescentes e suas famílias, especialmente os mais pobres, com deficiência e de povos tradicionais; escolas; prefeituras; governos estaduais e federal; e empresas com obras de grande impacto.",
+      "termos": [
+        {
+          "termo": "Absoluta prioridade",
+          "explicacao": "Regra que manda colocar os direitos de crianças e adolescentes em primeiro lugar nas decisões e nos gastos."
+        },
+        {
+          "termo": "Plano Diretor",
+          "explicacao": "Lei de cada cidade que define como ela vai crescer e usar seus espaços."
+        },
+        {
+          "termo": "Ação popular",
+          "explicacao": "Processo na Justiça para anular ato que prejudica o meio ambiente. O projeto permite que crianças entrem com ela."
+        },
+        {
+          "termo": "Áreas verdes e azuis",
+          "explicacao": "Parques, praças, matas, rios e lagos dentro ou perto das cidades."
+        }
+      ],
+      "tema_principal": "direitos",
+      "ementa": "Dispõe sobre princípios e diretrizes para a formulação e a implementação de políticas públicas para a efetivação do direito de crianças e adolescentes à Natureza com absoluta prioridade e altera a Lei nº 6.938, de 31 de agosto 1981; a Lei nº 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente); a Lei nº 10.257, de 10 de julho de 2001 (Estatuto da Cidade), e a Lei nº 12.187, de 29 de dezembro de 2009.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433587",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "1796fd0bd797b8b9"
+    },
     "PL-2234-2022": {
       "em_uma_frase": "A proposta cria regras para explorar jogos e apostas em todo o Brasil e tira da lei trechos que hoje proíbem ou punem essas atividades.",
       "o_que_muda": [
@@ -1377,6 +1737,42 @@
       "gerado_em": "2026-11-03",
       "impressao": "d63c1becb67c7e2a",
       "tema_principal": "economia"
+    },
+    "PL-2694-2015": {
+      "em_uma_frase": "Muda a Lei de Execução Penal para permitir que empresas privadas façam serviços dentro dos presídios. A direção e as tarefas de autoridade continuam com o governo.",
+      "o_que_muda": [
+        "Empresas podem cuidar de limpeza, portaria, lavanderia, informática e conserto de prédios e equipamentos nos presídios.",
+        "Empresas podem dar assistência aos presos em saúde, educação, ajuda jurídica, social e religiosa, além de cuidar do trabalho deles.",
+        "Empresas podem fazer a movimentação dos presos dentro do presídio e o controle por tornozeleira eletrônica.",
+        "Continuam só com o governo: direção do presídio, classificação dos presos, punições, controle de rebeliões e transporte de presos para fora.",
+        "As empresas podem contratar monitores, auxiliares e supervisores, que podem trabalhar 12 horas e descansar 36 horas."
+      ],
+      "quem_e_afetado": "Pessoas presas, empresas que prestam serviços a presídios e seus trabalhadores, além dos governos que administram os presídios.",
+      "termos": [
+        {
+          "termo": "Lei de Execução Penal",
+          "explicacao": "Lei que diz como as penas de prisão são cumpridas e quais direitos e deveres os presos têm."
+        },
+        {
+          "termo": "Execução indireta",
+          "explicacao": "Quando o governo contrata uma empresa para fazer um serviço, em vez de fazer com seus próprios servidores."
+        },
+        {
+          "termo": "Poder de polícia",
+          "explicacao": "Poder do governo de impor regras, fiscalizar e punir. Pelo projeto, não pode passar para empresas."
+        },
+        {
+          "termo": "Indelegável",
+          "explicacao": "Tarefa que não pode ser passada para outra pessoa ou empresa. Só o próprio governo pode fazer."
+        }
+      ],
+      "tema_principal": "seguranca",
+      "ementa": "Altera a Lei n° 7.210, de 11 de julho de 1984, para dispor sobre a execução indireta de atividades desenvolvidas nos estabelecimentos penais, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1373889",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "66a0e55ba838fc22"
     },
     "PL-278-2026": {
       "em_uma_frase": "Cria o REDATA, que tira impostos da compra de equipamentos para datacenters em troca de contrapartidas. Também manda as multas do Estatuto Digital da Criança para um fundo.",
@@ -1845,6 +2241,41 @@
       "gerado_em": "2026-11-04",
       "impressao": "7ccf951ca78b41e3",
       "tema_principal": "seguranca"
+    },
+    "PL-358-2025": {
+      "em_uma_frase": "Muda a capital do Brasil para Belém (PA), de forma simbólica, de 11 a 21 de novembro de 2025, durante a COP 30, a conferência da ONU sobre o clima.",
+      "o_que_muda": [
+        "Belém vira capital simbólica do Brasil de 11 a 21 de novembro de 2025, enquanto acontece a COP 30.",
+        "Nesse período, o governo, o Congresso e a Justiça podem trabalhar a partir de Belém.",
+        "Os documentos e decisões assinados pelo Presidente e pelos ministros nesses dias saem com o nome de Belém como local.",
+        "O governo federal deve criar regras sobre como organizar a mudança, incluindo questões práticas e de estrutura."
+      ],
+      "quem_e_afetado": "Principalmente o Presidente, os ministros, o Congresso e a Justiça, que poderiam trabalhar em Belém durante a COP 30.",
+      "termos": [
+        {
+          "termo": "COP 30",
+          "explicacao": "30ª reunião dos países da ONU para discutir as mudanças do clima, marcada para Belém em 2025."
+        },
+        {
+          "termo": "Transferência simbólica",
+          "explicacao": "Mudança feita como gesto oficial. Brasília continua sendo a capital depois do período."
+        },
+        {
+          "termo": "Poderes Executivo, Legislativo e Judiciário",
+          "explicacao": "Governo (Presidente e ministros), Congresso (deputados e senadores) e Justiça (juízes e tribunais)."
+        },
+        {
+          "termo": "Regulamentar",
+          "explicacao": "Criar regras com os detalhes de como uma lei vai funcionar na prática."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Dispõe sobre a transferência temporária da sede do Governo Federal para a cidade de Belém, no Estado do Pará, durante a realização da 30ª Conferência das Partes da Convenção-Quadro das Nações Unidas sobre Mudança do Clima (COP 30), entre os dias 11 e 21 de novembro de 2025.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2853226",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "4dc4b55614361879"
     },
     "PL-3630-2025": {
       "em_uma_frase": "Muda a Lei Geral de Proteção de Dados para permitir divulgar imagens e áudios de pessoas flagradas cometendo crimes dentro de lojas e outros comércios.",
@@ -2518,6 +2949,42 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-05",
       "impressao": "9e3023f20dd5c051"
+    },
+    "PL-4392-2025": {
+      "em_uma_frase": "Muda o Estatuto do Pantanal para aumentar a proteção do bioma e levar parte das regras às áreas altas onde nascem os rios que enchem o Pantanal.",
+      "o_que_muda": [
+        "As regras de proteção do Pantanal passam a valer também na Bacia do Alto Paraguai, quando forem necessárias para proteger as águas do bioma.",
+        "Cria novas APPs, como uma faixa de 100 metros ao redor de baías, lagos, lagoas e salinas, além de 80% dos capões e cordilheiras.",
+        "Proíbe desmatar em imóvel que descumpre a lei ambiental ou que tem infração definitiva (últimos 3 anos) ou embargo por desmatamento ilegal.",
+        "Permite que os governos federal e estaduais criem um programa de compensação de reserva legal. A área usada para compensar deve ter o dobro da área em falta.",
+        "Incentiva o turismo feito por comunidades, a bioeconomia, novas obras em áreas já desmatadas e mais transparência nas autorizações para desmatar."
+      ],
+      "quem_e_afetado": "Donos e posseiros de terras no Pantanal e no Alto Paraguai, povos indígenas e comunidades tradicionais da região e os órgãos ambientais federais e estaduais.",
+      "termos": [
+        {
+          "termo": "APP (Área de Preservação Permanente)",
+          "explicacao": "Área que deve ficar protegida por lei, como as margens de rios e lagos. Em geral, não pode ser desmatada."
+        },
+        {
+          "termo": "Reserva legal",
+          "explicacao": "Parte de cada imóvel rural onde a vegetação nativa precisa ser mantida, como manda o Código Florestal."
+        },
+        {
+          "termo": "Bacia do Alto Paraguai",
+          "explicacao": "Região dos rios que descem do planalto e formam o Pantanal, incluindo as áreas mais altas ao redor."
+        },
+        {
+          "termo": "Não-retrocesso ambiental",
+          "explicacao": "Ideia de que a proteção da natureza não pode diminuir. As novas regras só podem mantê-la ou aumentá-la."
+        }
+      ],
+      "tema_principal": "ambiente",
+      "ementa": "Altera o Estatuto do Pantanal, que dispõe sobre o uso, a conservação, a proteção e a recuperação do bioma Pantanal, para reforçar as medidas de proteção à integração entre planalto e planície.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2991249",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "a601d008d8a337d6"
     },
     "PL-4397-2024": {
       "em_uma_frase": "Proíbe que as regras de um condomínio impeçam ou limitem o aluguel de salas e lojas comerciais para partidos políticos.",
@@ -3906,7 +4373,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2060759",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-02",
-      "impressao": "35aa7eb8752a8b0a"
+      "impressao": "35aa7eb8752a8b0a",
+      "tema_principal": "economia"
     },
     "PLP-108-2024": {
       "em_uma_frase": "Cria o Comitê Gestor do IBS, que vai cobrar e repartir o novo imposto entre estados e municípios, e define regras nacionais para o imposto sobre heranças e doações.",
@@ -3941,7 +4409,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2433204",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "643f527ce9ccf1ac"
+      "impressao": "643f527ce9ccf1ac",
+      "tema_principal": "impostos"
     },
     "PLP-109-2025": {
       "em_uma_frase": "Permite que a ANP, órgão que fiscaliza o setor de combustíveis, veja os dados das notas fiscais eletrônicas das empresas do setor que estão com os órgãos de impostos.",
@@ -3976,7 +4445,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2898282",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "f00cf90aff7ca727"
+      "impressao": "f00cf90aff7ca727",
+      "tema_principal": "infraestrutura"
     },
     "PLP-11-2026": {
       "em_uma_frase": "Este projeto muda um trecho da Lei Complementar nº 224, de dezembro de 2025. A ementa não diz qual é a mudança nem do que trata essa lei.",
@@ -4008,7 +4478,8 @@
       "url_texto": null,
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "ce3ba98956a77a35"
+      "impressao": "ce3ba98956a77a35",
+      "tema_principal": "impostos"
     },
     "PLP-114-2026": {
       "em_uma_frase": "Em 2026, permite que o governo federal baixe impostos sobre combustíveis por causa da guerra no Oriente Médio e cubra essa perda com dinheiro extra do petróleo.",
@@ -4043,7 +4514,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3117630",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "54804af73e608ec7"
+      "impressao": "54804af73e608ec7",
+      "tema_principal": "impostos"
     },
     "PLP-124-2022": {
       "em_uma_frase": "Muda o Código Tributário Nacional para limitar multas de impostos, permitir acordos e arbitragem com o Fisco e criar regras comuns para recorrer de cobranças.",
@@ -4078,7 +4550,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2847152",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "255dc88f3904e88d"
+      "impressao": "255dc88f3904e88d",
+      "tema_principal": "impostos"
     },
     "PLP-125-2022": {
       "em_uma_frase": "Cria o Código de Defesa do Contribuinte: lista direitos e deveres de quem paga tributos, pune quem deixa de pagar sempre e sem motivo e premia bons pagadores.",
@@ -4113,7 +4586,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2996469",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "e3ca4be622fd3cae"
+      "impressao": "e3ca4be622fd3cae",
+      "tema_principal": "impostos"
     },
     "PLP-128-2022": {
       "em_uma_frase": "O projeto obriga o fundo nacional das prisões a gastar pelo menos 10% do seu dinheiro em cursos e treinamento para quem trabalha nas prisões e para os policiais penais.",
@@ -4148,7 +4622,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2207488",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "e9a70700fee99051"
+      "impressao": "e9a70700fee99051",
+      "tema_principal": "seguranca"
     },
     "PLP-128-2025": {
       "em_uma_frase": "Manda o governo federal cortar pelo menos 10% dos descontos em impostos, ajudas em dinheiro e empréstimos mais baratos que dá a empresas e setores, em 2025 e 2026.",
@@ -4183,7 +4658,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2926623",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "6e0119e96799a7f1"
+      "impressao": "6e0119e96799a7f1",
+      "tema_principal": "impostos"
     },
     "PLP-14-2026": {
       "em_uma_frase": "Reduz dois tributos federais (PIS/Pasep e Cofins) cobrados da indústria química e petroquímica em 2026, como transição até um novo programa do setor começar em 2027.",
@@ -4218,7 +4694,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3078874",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "7153fc5355522c35"
+      "impressao": "7153fc5355522c35",
+      "tema_principal": "impostos"
     },
     "PLP-143-2020": {
       "em_uma_frase": "A proposta tira os trabalhadores da educação pública de várias proibições criadas na pandemia de Covid-19 sobre aumentos de salário, benefícios, contratações e concursos.",
@@ -4253,7 +4730,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1898591",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-03",
-      "impressao": "0440ae5e9a190f95"
+      "impressao": "0440ae5e9a190f95",
+      "tema_principal": "educacao"
     },
     "PLP-163-2025": {
       "em_uma_frase": "Muda o arcabouço fiscal para que gastos extras com educação e saúde e gastos pagos com empréstimos internacionais fiquem fora do limite de despesas do governo federal.",
@@ -4288,7 +4766,42 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2967958",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "4e1d1b4dbacd0321"
+      "impressao": "4e1d1b4dbacd0321",
+      "tema_principal": "impostos"
+    },
+    "PLP-168-2025": {
+      "em_uma_frase": "Cria regras especiais para o governo gastar dinheiro e abrir mão de impostos para diminuir os prejuízos causados pelas taxas extras dos Estados Unidos sobre produtos brasileiros.",
+      "o_que_muda": [
+        "Cria regras fora do comum para o governo fazer gastos ligados aos efeitos das taxas extras dos Estados Unidos.",
+        "Cria regras especiais para o governo deixar de cobrar alguns impostos com o mesmo objetivo.",
+        "As medidas servem para diminuir os prejuízos sociais e econômicos das taxas cobradas sobre produtos que o Brasil vende aos Estados Unidos."
+      ],
+      "quem_e_afetado": "O texto não deixa claro quem é afetado.",
+      "termos": [
+        {
+          "termo": "Renúncia fiscal",
+          "explicacao": "Quando o governo decide deixar de cobrar um imposto, total ou em parte."
+        },
+        {
+          "termo": "Tarifa",
+          "explicacao": "Taxa cobrada por um país sobre produtos que chegam de outro país."
+        },
+        {
+          "termo": "Exportação",
+          "explicacao": "Venda de produtos ou serviços de um país para outro país."
+        },
+        {
+          "termo": "PLP (Projeto de Lei Complementar)",
+          "explicacao": "Tipo de projeto de lei sobre temas que a Constituição exige tratar por lei especial."
+        }
+      ],
+      "tema_principal": "impostos",
+      "ementa": "Dispõe sobre procedimentos excepcionais para despesas e renúncias fiscais associadas à mitigação dos impactos sociais e econômicos causados pela imposição de tarifas adicionais sobre exportações brasileiras aos Estados Unidos da América.",
+      "base": "ementa",
+      "url_texto": null,
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "8449e7c34fd1b4cb"
     },
     "PLP-18-2021": {
       "em_uma_frase": "O projeto permite que os serviços de resgate dos Corpos de Bombeiros Militares recebam emendas individuais de deputados e senadores destinadas à saúde pública.",
@@ -4322,7 +4835,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1963997",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "5e97454b25e81125"
+      "impressao": "5e97454b25e81125",
+      "tema_principal": "saude"
     },
     "PLP-185-2024": {
       "em_uma_frase": "A proposta define as regras da aposentadoria especial dos agentes comunitários de saúde e dos agentes de combate às endemias, que a Constituição já garante.",
@@ -4354,7 +4868,8 @@
       "url_texto": null,
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "27db135b7d664e5a"
+      "impressao": "27db135b7d664e5a",
+      "tema_principal": "previdencia"
     },
     "PLP-186-2026": {
       "em_uma_frase": "O projeto aumenta o limite de faturamento anual do MEI de R$ 81 mil para R$ 110 mil em 2027 e R$ 140 mil a partir de 2028. Também permite até dois empregados.",
@@ -4389,7 +4904,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3153934",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "e38b414a02bd243d"
+      "impressao": "e38b414a02bd243d",
+      "tema_principal": "economia"
     },
     "PLP-204-2025": {
       "em_uma_frase": "Permite que o governo federal deixe gastos com projetos estratégicos de defesa fora da meta fiscal e do limite de gastos, até R$ 5 bilhões por ano, durante seis anos.",
@@ -4460,7 +4976,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3080895",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "8fbaa432108f3da0"
+      "impressao": "8fbaa432108f3da0",
+      "tema_principal": "impostos"
     },
     "PLP-230-2025": {
       "em_uma_frase": "Proíbe o governo de cortar ou travar o dinheiro do Fust, fundo que paga a expansão da internet e da telefonia. Também mantém por cinco anos um desconto para operadoras.",
@@ -4495,7 +5012,44 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3037247",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "1f0b7e08dc4ed8ab"
+      "impressao": "1f0b7e08dc4ed8ab",
+      "tema_principal": "infraestrutura"
+    },
+    "PLP-235-2019": {
+      "em_uma_frase": "Cria o Sistema Nacional de Educação, que organiza como governo federal, estados e municípios trabalham juntos para planejar, pagar e avaliar a educação pública.",
+      "o_que_muda": [
+        "Cria comissões em que governo federal, estados e municípios combinam, por decisão unânime, regras, ajuda em dinheiro e divisão de tarefas na educação.",
+        "Cria o Custo Aluno Qualidade, um valor por aluno usado como referência para garantir um padrão mínimo de qualidade nas escolas públicas.",
+        "A partir de 2027, o governo federal poderá mandar dinheiro extra a estados e municípios que não conseguem atingir esse padrão mínimo.",
+        "As provas nacionais da educação básica passam a ser feitas no máximo a cada dois anos, com pelo menos 80% dos alunos de cada série avaliada.",
+        "Cria um fórum para acompanhar o salário e a carreira dos profissionais da educação, incluindo o cumprimento do piso salarial nacional dos professores."
+      ],
+      "quem_e_afetado": "Alunos e professores de escolas públicas, governos federal, estaduais e municipais e também comunidades indígenas, quilombolas e do campo, além de estudantes do ensino superior.",
+      "termos": [
+        {
+          "termo": "Custo Aluno Qualidade (CAQ)",
+          "explicacao": "Valor por aluno, a cada ano, necessário para garantir um padrão mínimo de qualidade na escola."
+        },
+        {
+          "termo": "Cite",
+          "explicacao": "Comissão com representantes do governo federal, estados e municípios que negocia e decide regras da educação."
+        },
+        {
+          "termo": "Fundeb",
+          "explicacao": "Fundo que junta dinheiro de impostos para pagar a educação básica e os profissionais da educação."
+        },
+        {
+          "termo": "Lei complementar",
+          "explicacao": "Tipo de lei que detalha a Constituição e precisa de mais votos para ser aprovada."
+        }
+      ],
+      "tema_principal": "educacao",
+      "ementa": "Institui o Sistema Nacional de Educação, nos termos do art. 23, parágrafo único, do art. 211 e do art. 214 da Constituição Federal.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2149911",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-07",
+      "impressao": "2a71c0b6d619a598"
     },
     "PLP-262-2019": {
       "em_uma_frase": "A proposta deixa as cooperativas receberem financiamento de três fundos do governo que apoiam negócios no Nordeste, na Amazônia e no Centro-Oeste.",
@@ -4530,7 +5084,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2452202",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-29",
-      "impressao": "2bd6d4df5a8fe548"
+      "impressao": "2bd6d4df5a8fe548",
+      "tema_principal": "economia"
     },
     "PLP-281-2019": {
       "em_uma_frase": "Cria novas regras para quando um banco, uma seguradora, uma bolsa ou outra instituição financeira entra em crise grave. Há dois caminhos: manter a empresa funcionando ou fechá-la.",
@@ -4565,7 +5120,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1851535",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "2405752850ec6aa1"
+      "impressao": "2405752850ec6aa1",
+      "tema_principal": "economia"
     },
     "PLP-337-2017": {
       "em_uma_frase": "Reorganiza a Advocacia-Geral da União (AGU). Coloca oficialmente os procuradores federais e os do Banco Central dentro dela e cria o cargo de Vice Advogado-Geral da União.",
@@ -4600,7 +5156,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1520485",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "4a51a555afc753a2"
+      "impressao": "4a51a555afc753a2",
+      "tema_principal": "governo"
     },
     "PLP-41-2026": {
       "em_uma_frase": "Cria um sistema nacional de combate à violência contra meninas e mulheres e autoriza o governo federal a repassar até R$ 5 bilhões a estados e municípios contra o feminicídio.",
@@ -4635,7 +5192,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3091429",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "dd90d9dde9ff319e"
+      "impressao": "dd90d9dde9ff319e",
+      "tema_principal": "seguranca"
     },
     "PLP-453-2017": {
       "em_uma_frase": "O projeto dá ao Exército preferência para fazer obras públicas grandes, sem licitação, quando estão paradas, atrasadas ou são de transporte, energia ou de valor muito alto.",
@@ -4670,7 +5228,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1628747",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-04",
-      "impressao": "685b5c44726f39dd"
+      "impressao": "685b5c44726f39dd",
+      "tema_principal": "infraestrutura"
     },
     "PLP-55-2026": {
       "em_uma_frase": "Permite que cidades e o Distrito Federal deixem de cobrar o ISS de empresas ligadas à organização ou realização da Copa do Mundo Feminina de 2027.",
@@ -4705,7 +5264,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3096551",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "94b1985176713957"
+      "impressao": "94b1985176713957",
+      "tema_principal": "impostos"
     },
     "PLP-6-2024": {
       "em_uma_frase": "Cria um caminho mais simples para passar parte de uma cidade para a cidade vizinha e resolver disputas de limites, sem criar nenhuma cidade nova.",
@@ -4740,7 +5300,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2390076",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-31",
-      "impressao": "fa1f112273c606d1"
+      "impressao": "fa1f112273c606d1",
+      "tema_principal": "governo"
     },
     "PLP-73-2025": {
       "em_uma_frase": "O projeto muda a Lei de Responsabilidade Fiscal para que os gastos das agências reguladoras federais não possam ser cortados nem bloqueados pelo governo.",
@@ -4772,7 +5333,8 @@
       "url_texto": null,
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-28",
-      "impressao": "117d9d476e887df2"
+      "impressao": "117d9d476e887df2",
+      "tema_principal": "impostos"
     },
     "PLP-74-2026": {
       "em_uma_frase": "Cria exceções, só para 2026, a regras que limitam novos descontos em impostos e novos gastos obrigatórios do governo federal.",
@@ -4807,7 +5369,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3102864",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "f4d8b61c5d6deb0b"
+      "impressao": "f4d8b61c5d6deb0b",
+      "tema_principal": "impostos"
     },
     "PLP-77-2026": {
       "em_uma_frase": "O projeto libera, só em 2026, três tipos de propostas de lei de algumas regras que limitam cortes de impostos e novos gastos do governo.",
@@ -4842,7 +5405,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104102",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "45f437c35c018d5f"
+      "impressao": "45f437c35c018d5f",
+      "tema_principal": "impostos"
     },
     "PLP-80-2026": {
       "em_uma_frase": "O projeto mantém até 8 de janeiro de 2032 a regra que dispensa uma taxa sobre o frete de barcos e navios com cargas que saem ou chegam a portos do Norte e Nordeste.",
@@ -4877,7 +5441,8 @@
       "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3104722",
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-10-27",
-      "impressao": "7b08b73ef68e979b"
+      "impressao": "7b08b73ef68e979b",
+      "tema_principal": "impostos"
     }
   }
 }
