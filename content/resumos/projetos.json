@@ -1,6 +1,42 @@
 {
   "aviso": "Resumos gerados automaticamente pela API do Claude a partir dos textos oficiais. Gerados por epb resumir-projetos; corrija à mão quando preciso e mantenha o campo impressao.",
   "resumos": {
+    "MPV-1296-2025": {
+      "em_uma_frase": "Cria, por 12 meses, um programa no INSS que paga um valor extra a servidores e peritos médicos para revisar benefícios e analisar pedidos e perícias atrasados.",
+      "o_que_muda": [
+        "O INSS e a Perícia Médica fazem um esforço extra para rever benefícios da Previdência e da assistência social, como os auxílios e o BPC.",
+        "Também entram no programa os pedidos parados há mais de 45 dias e os casos com prazo dado pela Justiça já vencido.",
+        "Entram ainda as perícias em locais sem perito fixo ou com espera acima de 30 dias para marcar atendimento.",
+        "Cada processo ou serviço concluído pode render um pagamento extra: R$ 68 para servidores do INSS e R$ 75 para peritos médicos.",
+        "O programa dura 12 meses e pode ser prorrogado uma vez, até 31 de dezembro de 2026. Não pode atrapalhar o atendimento nas agências."
+      ],
+      "quem_e_afetado": "Quem recebe benefício do INSS e pode ter o benefício revisto, quem espera resposta a um pedido ou uma perícia, e os servidores e peritos médicos do INSS.",
+      "termos": [
+        {
+          "termo": "Perícia médica",
+          "explicacao": "Exame feito por um médico do governo para ver se a pessoa tem direito a um benefício por doença."
+        },
+        {
+          "termo": "BPC",
+          "explicacao": "Benefício de Prestação Continuada: um salário mínimo pago a idosos e pessoas com deficiência de baixa renda."
+        },
+        {
+          "termo": "Avaliação biopsicossocial",
+          "explicacao": "Análise da saúde e da situação social e familiar da pessoa com deficiência que pede o BPC."
+        },
+        {
+          "termo": "Medida provisória",
+          "explicacao": "Regra criada pelo presidente que vale na hora, mas precisa ser aprovada pelo Congresso para continuar valendo."
+        }
+      ],
+      "tema_principal": "previdencia",
+      "ementa": "Institui o Programa de Gerenciamento de Benefícios no âmbito do Instituto Nacional do Seguro Social e do Departamento de Perícia Médica Federal da Secretaria de Regime Geral de Previdência Social do Ministério da Previdência Social.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887613",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "1fc87f010e4c3b83"
+    },
     "MPV-1300-2025": {
       "em_uma_frase": "Muda as regras da energia elétrica: barateia a conta de luz de famílias de baixa renda, permite escolher de quem comprar energia e muda a divisão dos custos do setor.",
       "o_que_muda": [
@@ -887,6 +923,42 @@
       "impressao": "276a785ef0a743d5",
       "tema_principal": "impostos"
     },
+    "PEC-66-2023": {
+      "em_uma_frase": "Muda a Constituição para limitar quanto as prefeituras pagam por ano em dívidas judiciais e para deixar que parcelem dívidas com a previdência em até 300 meses.",
+      "o_que_muda": [
+        "Prefeituras passam a ter um teto anual para pagar precatórios, de 1% a 5% da receita, conforme o tamanho da dívida atrasada.",
+        "Prefeituras podem parcelar em até 300 meses as dívidas com a previdência dos seus servidores e com o INSS.",
+        "Para parcelar, a prefeitura precisa aderir a um programa do Ministério da Previdência e ajustar as regras de previdência dos seus servidores.",
+        "Estados e municípios terão 18 meses para adotar regras de aposentadoria iguais às dos servidores federais. Se não fizerem, elas passam a valer automaticamente.",
+        "Prefeituras ganham mais liberdade para usar parte do que arrecadam até 2032, inclusive o dinheiro pago por mineradoras."
+      ],
+      "quem_e_afetado": "Prefeituras, pessoas que têm valores a receber de prefeituras por decisão da Justiça e servidores públicos de estados e municípios, que podem ter novas regras de aposentadoria.",
+      "termos": [
+        {
+          "termo": "Precatório",
+          "explicacao": "Dívida que o governo é obrigado a pagar a alguém depois de perder um processo na Justiça."
+        },
+        {
+          "termo": "Receita corrente líquida",
+          "explicacao": "Dinheiro que a prefeitura arrecada no ano, como impostos, menos alguns descontos obrigatórios."
+        },
+        {
+          "termo": "Regime próprio de previdência",
+          "explicacao": "Sistema de aposentadoria dos servidores públicos, separado do INSS, mantido pelo próprio governo."
+        },
+        {
+          "termo": "Desvinculação de receitas",
+          "explicacao": "Liberação de parte do dinheiro público que antes só podia ser gasto em áreas fixas."
+        }
+      ],
+      "tema_principal": "impostos",
+      "ementa": "Institui limite para o pagamento de precatórios pelos Municípios, abre novo prazo de parcelamento especial de débitos dos Municípios com seus regimes próprios de previdência social e com o Regime Geral de Previdência Social e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2468192",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "a90cfd1f8eb9120c"
+    },
     "PEC-72-2023": {
       "em_uma_frase": "A proposta muda a Constituição para proibir a cobrança de IPVA de carros, caminhonetes e veículos mistos com 20 anos ou mais de fabricação.",
       "o_que_muda": [
@@ -953,6 +1025,42 @@
       "gerado_em": "2026-11-04",
       "impressao": "0da856187a7b07e3",
       "tema_principal": "seguranca"
+    },
+    "PL-10273-2018": {
+      "em_uma_frase": "Muda as regras da taxa ambiental cobrada pelo Ibama. A taxa passa a valer só para atividades que o governo federal licencia e deixa de ser cobrada por filial.",
+      "o_que_muda": [
+        "O Ibama só pode cobrar a taxa de atividades poluidoras cuja licença ambiental é dada pelo governo federal.",
+        "A taxa é cobrada uma vez por pessoa ou empresa, não por filial. Quem tem várias atividades paga só a de maior valor.",
+        "O tamanho da empresa passa a ser medido só pelo que ela ganha com as atividades poluidoras. Médio porte vai até R$ 300 milhões por ano.",
+        "Taxas ambientais pagas a estados, municípios e Distrito Federal podem abater até 60% da taxa federal do mesmo ano.",
+        "Guardar, ensilar e vender produção agrícola sai da lista da indústria de alimentos. Transporte e venda de químicos agrícolas ao produtor rural entram na lista."
+      ],
+      "quem_e_afetado": "Empresas e pessoas que fazem atividades que podem poluir ou usam recursos naturais, principalmente empresas com filiais e negócios ligados à agropecuária.",
+      "termos": [
+        {
+          "termo": "TCFA",
+          "explicacao": "Taxa de Controle e Fiscalização Ambiental. O Ibama cobra essa taxa de quem faz atividades que podem poluir."
+        },
+        {
+          "termo": "Licenciamento ambiental",
+          "explicacao": "Licença que o governo dá antes de uma atividade que pode prejudicar o meio ambiente começar a funcionar."
+        },
+        {
+          "termo": "Sujeito passivo",
+          "explicacao": "A pessoa ou empresa que tem a obrigação de pagar um imposto ou uma taxa."
+        },
+        {
+          "termo": "Silagem",
+          "explicacao": "Forma de guardar plantas cortadas, como milho, para alimentar o gado depois."
+        }
+      ],
+      "tema_principal": "impostos",
+      "ementa": "Altera a Lei nº 6.938, de 31 de agosto de 1981, que \"Dispõe sobre a Política Nacional do Meio Ambiente, seus fins e mecanismos de formulação e aplicação, e dá outras providências\", para adequar a incidência da Taxa de Controle e Fiscalização Ambiental - TCFA.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1661921",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "9a07ecc0f53e5095"
     },
     "PL-10556-2018": {
       "em_uma_frase": "Proíbe usar a palavra \"leite\" e nomes como queijo, manteiga e iogurte em rótulos, embalagens e propagandas de alimentos que não sejam feitos de leite animal.",
@@ -1205,6 +1313,42 @@
       "impressao": "2205f52bd5a93ee5",
       "tema_principal": "ambiente"
     },
+    "PL-1546-2024": {
+      "em_uma_frase": "Exige uma prova mais segura de que o aposentado ou pensionista autorizou o desconto da mensalidade de associação no seu benefício do INSS.",
+      "o_que_muda": [
+        "A autorização para descontar a mensalidade de associação no benefício do INSS só vale se for feita de uma das formas previstas.",
+        "As formas aceitas são: escritura pública, documento com firma reconhecida, assinatura eletrônica qualificada ou biometria.",
+        "O INSS terá de conferir cada autorização, uma por uma e de tempos em tempos, inclusive pela internet.",
+        "O INSS fica proibido de conferir só uma parte das autorizações, escolhida como amostra.",
+        "As regras começam a valer um ano depois que a lei for publicada."
+      ],
+      "quem_e_afetado": "Aposentados e pensionistas do INSS que pagam mensalidade a associações pelo benefício, as próprias associações e o INSS, que terá de conferir todas as autorizações.",
+      "termos": [
+        {
+          "termo": "Escritura pública",
+          "explicacao": "Documento oficial feito no cartório, na frente de um tabelião."
+        },
+        {
+          "termo": "Firma reconhecida",
+          "explicacao": "Quando o cartório confirma que a assinatura no papel é mesmo da pessoa."
+        },
+        {
+          "termo": "Assinatura eletrônica qualificada",
+          "explicacao": "Assinatura digital feita com certificado digital, o tipo mais seguro de assinatura pela internet."
+        },
+        {
+          "termo": "Biometria",
+          "explicacao": "Confirmação de quem é a pessoa pelo corpo, como impressão digital ou reconhecimento do rosto."
+        }
+      ],
+      "tema_principal": "previdencia",
+      "ementa": "Altera a Lei nº 8.213, de 24 de julho de 1991, para dispor sobre exigência de escritura pública, instrumento particular com firma reconhecida ou assinatura eletrônica qualificada, para autorização de desconto de mensalidades de associações e demais entidades de aposentados legalmente reconhecidas em benefícios administrados pelo Instituto Nacional do Seguro Social (INSS).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2416595",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "3ca6eb3456ec891d"
+    },
     "PL-1579-2025": {
       "em_uma_frase": "Obriga as empresas de aplicativo de entrega a dar aos entregadores um crédito de pelo menos 20 reais para comprar comida, conforme as horas trabalhadas.",
       "o_que_muda": [
@@ -1276,6 +1420,42 @@
       "gerado_em": "2026-10-27",
       "impressao": "40a0b418605dfcb4",
       "tema_principal": "economia"
+    },
+    "PL-1707-2024": {
+      "em_uma_frase": "O projeto deixa cooperativas de energia solar usarem um fundo do governo como garantia para conseguir empréstimos e montar pequenas usinas de energia limpa.",
+      "o_que_muda": [
+        "Cooperativas solares passam a poder usar o Fundo de Garantia de Operações (FGO) como garantia em empréstimos.",
+        "Cooperativa solar é a que gera energia renovável em pequena escala, até 3 megawatts, para uso próprio ou para alugar.",
+        "O FGO terá que separar uma quantia mínima de dinheiro para garantir empréstimos dessas cooperativas.",
+        "Só recebem a garantia projetos que usem uma parte mínima de produtos e serviços feitos no Brasil, definida pelo governo.",
+        "O governo federal terá que divulgar bem essa garantia e ligá-la aos seus programas de indústria e energia limpa."
+      ],
+      "quem_e_afetado": "Cooperativas que produzem energia solar ou de outras fontes renováveis em pequena escala, seus associados e empresas brasileiras que vendem equipamentos e serviços para essas usinas.",
+      "termos": [
+        {
+          "termo": "Fundo de Garantia de Operações (FGO)",
+          "explicacao": "Fundo ligado ao Banco do Brasil que cobre o banco se quem pegou o empréstimo não pagar."
+        },
+        {
+          "termo": "Micro e minigeração distribuída",
+          "explicacao": "Produção de energia em pequenas usinas, perto de quem vai usar, como painéis solares em telhados."
+        },
+        {
+          "termo": "Conteúdo nacional",
+          "explicacao": "Parte do valor do projeto gasta com produtos e serviços feitos no Brasil."
+        },
+        {
+          "termo": "Transição energética",
+          "explicacao": "Troca de fontes de energia poluentes por fontes limpas, como a luz do sol e o vento."
+        }
+      ],
+      "tema_principal": "infraestrutura",
+      "ementa": "Altera a Lei nº 12.087, de 11 de novembro de 2009, para incluir cooperativas solares entre as entidades elegíveis para a garantia de risco às operações de crédito do Fundo de Garantia de Operações - FGO, nas condições que especifica.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2420850",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "b638006478b5499f"
     },
     "PL-1743-2024": {
       "em_uma_frase": "Muda o Estatuto da Advocacia para mudar o nome de um cargo na direção nacional da OAB, criar dois cargos de diretor e permitir diretorias temporárias nas OABs estaduais.",
@@ -1384,6 +1564,41 @@
       "gerado_em": "2026-10-29",
       "impressao": "230b0de4e0b42b29",
       "tema_principal": "saude"
+    },
+    "PL-1856-2025": {
+      "em_uma_frase": "O projeto dá o nome de \"Viaduto Papa Francisco\" a um viaduto da BR-488, em Aparecida (SP), que leva ao Santuário Nacional.",
+      "o_que_muda": [
+        "O viaduto do quilômetro 2,3 da BR-488, em Aparecida (SP), passa a se chamar oficialmente \"Viaduto Papa Francisco\".",
+        "O viaduto liga a Rodovia Presidente Dutra (BR-116) ao Santuário Nacional de Nossa Senhora Aparecida.",
+        "O nome é uma homenagem ao Papa Francisco, que morreu em abril de 2025.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Moradores de Aparecida e os romeiros que passam pelo viaduto para chegar ao Santuário. Só muda o nome. O texto não muda a estrutura nem o uso do viaduto.",
+      "termos": [
+        {
+          "termo": "Viaduto",
+          "explicacao": "Ponte que faz uma estrada passar por cima de outra via ou de um terreno."
+        },
+        {
+          "termo": "BR-488",
+          "explicacao": "Rodovia federal, cuidada pelo governo federal, que dá acesso ao Santuário de Aparecida."
+        },
+        {
+          "termo": "Homenagem póstuma",
+          "explicacao": "Homenagem feita a uma pessoa que já morreu."
+        },
+        {
+          "termo": "Denominar",
+          "explicacao": "Dar um nome oficial a um lugar, como uma rua, ponte ou estrada."
+        }
+      ],
+      "tema_principal": "infraestrutura",
+      "ementa": "Denomina “Viaduto Papa Francisco” o viaduto rodoviário localizado no Km 2,3 da rodovia BR-488, no Município de Aparecida, Estado de São Paulo.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891628",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "be4ca765ba909c87"
     },
     "PL-1922-2022": {
       "em_uma_frase": "Muda a Lei de Saneamento Básico para tratar o acesso à água potável e ao esgoto como direitos humanos e cria regras para proteger famílias de baixa renda.",
@@ -1738,6 +1953,42 @@
       "impressao": "d63c1becb67c7e2a",
       "tema_principal": "economia"
     },
+    "PL-226-2024": {
+      "em_uma_frase": "Muda o Código de Processo Penal para listar quando um preso em flagrante deve continuar preso antes do julgamento e para coletar DNA de suspeitos de certos crimes.",
+      "o_que_muda": [
+        "O juiz deve considerar manter preso quem repete crimes, usou violência, já foi solto antes em audiência de custódia ou tentou fugir.",
+        "O juiz deve explicar sua decisão e analisar obrigatoriamente essas situações e o grau de perigo do preso.",
+        "Presos em flagrante por crime violento, crime sexual ou ligados a facção armada terão DNA coletado, se o juiz autorizar.",
+        "O DNA deve ser coletado de preferência na audiência de custódia ou em até 10 dias, por agente público treinado.",
+        "Para avaliar o perigo do preso, contam o jeito do crime, ligação com facção, drogas e armas apreendidas e outros processos."
+      ],
+      "quem_e_afetado": "Pessoas presas em flagrante, especialmente suspeitas de crimes violentos, sexuais ou ligadas a facções, além de juízes, promotores e delegados.",
+      "termos": [
+        {
+          "termo": "Prisão preventiva",
+          "explicacao": "Prisão feita antes do julgamento, para proteger a investigação ou a sociedade."
+        },
+        {
+          "termo": "Audiência de custódia",
+          "explicacao": "Encontro rápido do preso com um juiz, logo após a prisão, para decidir se continua preso."
+        },
+        {
+          "termo": "Perfil genético",
+          "explicacao": "Registro do DNA da pessoa, guardado num banco de dados para ajudar a identificar autores de crimes."
+        },
+        {
+          "termo": "Gravidade abstrata do delito",
+          "explicacao": "Achar o crime grave só pelo tipo, sem fatos concretos do caso. O texto proíbe prender só por isso."
+        }
+      ],
+      "tema_principal": "seguranca",
+      "ementa": "Altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para dispor sobre as circunstâncias que recomendam a conversão da prisão em flagrante em preventiva, sobre a coleta de material biológico para obtenção e armazenamento do perfil genético do custodiado e sobre os critérios para aferição da periculosidade do agente para concessão de prisão preventiva, inclusive quando da audiência de custódia.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472055",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "ab8da4c26f543f11"
+    },
     "PL-2694-2015": {
       "em_uma_frase": "Muda a Lei de Execução Penal para permitir que empresas privadas façam serviços dentro dos presídios. A direção e as tarefas de autoridade continuam com o governo.",
       "o_que_muda": [
@@ -1917,6 +2168,42 @@
       "gerado_em": "2026-11-04",
       "impressao": "a8b8ab8d1e3bae2d",
       "tema_principal": "governo"
+    },
+    "PL-2859-2023": {
+      "em_uma_frase": "Muda a definição de estupro no Código Penal Militar, define penas de prisão e manda o estupro de civis para a Justiça comum.",
+      "o_que_muda": [
+        "Estupro passa a ser obrigar qualquer pessoa, homem ou mulher, a ter relação sexual ou outro ato sexual, com violência ou ameaça grave.",
+        "A pena básica para estupro no Código Penal Militar passa a ser de 6 a 10 anos de prisão.",
+        "Se a vítima tiver lesão grave ou tiver entre 14 e 18 anos, a pena sobe para 8 a 12 anos.",
+        "Se a vítima morrer, a pena passa a ser de 12 a 30 anos de prisão.",
+        "Quando a vítima for civil, a Justiça Militar deve mandar a investigação para a Justiça comum, que fará o julgamento."
+      ],
+      "quem_e_afetado": "Vítimas de estupro cometido por militares, principalmente civis, e militares acusados desse crime.",
+      "termos": [
+        {
+          "termo": "Código Penal Militar",
+          "explicacao": "Lei que lista os crimes militares e as penas para eles."
+        },
+        {
+          "termo": "Justiça comum",
+          "explicacao": "Os tribunais que julgam a maioria das pessoas. Não são os tribunais militares."
+        },
+        {
+          "termo": "Inquérito policial militar",
+          "explicacao": "Investigação feita pelas próprias forças militares para apurar um crime."
+        },
+        {
+          "termo": "Reclusão",
+          "explicacao": "Tipo de pena de prisão usado para crimes mais graves."
+        }
+      ],
+      "tema_principal": "seguranca",
+      "ementa": "Altera o Decreto-lei nº 1.001, de 21 de Outubro de 1969 e o Decreto-lei nº 1.002 de 21 de Outubro de 1969.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2280937",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "1f04713fd8edbd9c"
     },
     "PL-2898-2025": {
       "em_uma_frase": "Muda a Lei de Crimes Ambientais para que pequenos produtores rurais que produzem para o próprio sustento escapem de algumas punições e ganhem 24 meses para reparar danos.",
@@ -2133,6 +2420,72 @@
       "gerado_em": "2026-10-27",
       "impressao": "866b2f697f8aa2a7",
       "tema_principal": "governo"
+    },
+    "PL-3163-2023": {
+      "em_uma_frase": "Muda a Lei Geral do Esporte para que as eleições internas de clubes e outras organizações esportivas garantam o voto à distância, com sistema protegido contra fraude.",
+      "o_que_muda": [
+        "Hoje a lei apenas permite o voto à distância nas eleições das organizações esportivas. Com a mudança, esse tipo de voto passa a ser garantido.",
+        "O sistema que recolhe os votos nessas eleições deve continuar protegido contra fraude.",
+        "A mudança vale a partir do dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Sócios e eleitores de clubes e outras organizações esportivas, principalmente quem não consegue ir à sede votar, e as próprias organizações, que organizam essas eleições.",
+      "termos": [
+        {
+          "termo": "Lei Geral do Esporte",
+          "explicacao": "Lei de 2023 (Lei nº 14.597) que reúne as regras do esporte no Brasil."
+        },
+        {
+          "termo": "Organização esportiva",
+          "explicacao": "Clube, federação, confederação ou outra entidade que organiza ou pratica esporte."
+        },
+        {
+          "termo": "Votação não presencial",
+          "explicacao": "Voto feito sem ir ao local da eleição, por exemplo pela internet."
+        }
+      ],
+      "tema_principal": "educacao",
+      "ementa": "Altera o inciso IV do Artigo 60 da Lei nº 14.597, de 14 de junho de 2023, para determinar, nos processos eleitorais das organizações esportivas, sistema de recolhimento de votos imunes a fraude, assegurada a votação não presencial.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2291253",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "a5e554e76960e2ac"
+    },
+    "PL-3181-2025": {
+      "em_uma_frase": "Cria 330 funções comissionadas de nível FC-6 no Superior Tribunal de Justiça (STJ). Essas funções pagam um valor a mais a servidores que assumem tarefas especiais.",
+      "o_que_muda": [
+        "O STJ passa a ter 330 novas funções comissionadas de nível FC-6.",
+        "Pela justificativa, as novas funções vão para os 33 gabinetes de ministros, 10 em cada um.",
+        "Segundo a justificativa, cada FC-6 soma R$ 3.663,71 ao salário do servidor. O custo previsto é de cerca de R$ 17,5 milhões por ano.",
+        "O dinheiro sai do orçamento do próprio STJ. As funções só podem ser criadas se a lei do orçamento autorizar, a partir de 2025.",
+        "O tribunal precisa respeitar os limites de gastos com pessoal que estão na Constituição e nas leis de controle das contas públicas."
+      ],
+      "quem_e_afetado": "Servidores do STJ, principalmente os que trabalham nos gabinetes dos ministros. Pela justificativa, quem tem processos no tribunal também pode ser afetado, se a análise dos casos ficar mais rápida.",
+      "termos": [
+        {
+          "termo": "Função comissionada",
+          "explicacao": "Tarefa de chefia ou assessoria dada a um servidor, que recebe um valor a mais no salário."
+        },
+        {
+          "termo": "FC-6",
+          "explicacao": "Um dos níveis de função comissionada. Quanto maior o número, maior o valor pago a mais."
+        },
+        {
+          "termo": "Superior Tribunal de Justiça (STJ)",
+          "explicacao": "Tribunal em Brasília que dá a palavra final sobre a aplicação das leis federais no país."
+        },
+        {
+          "termo": "Lei orçamentária anual",
+          "explicacao": "Lei aprovada todo ano que define quanto dinheiro o governo e os órgãos públicos podem gastar."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Dispõe sobre a criação de funções comissionadas no Quadro de Pessoal do Superior Tribunal de Justiça.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2946817",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "8930b4dbd8e3d9ff"
     },
     "PL-3278-2021": {
       "em_uma_frase": "Cria regras nacionais para o transporte público coletivo nas cidades. As regras tratam da passagem, do dinheiro que paga o serviço, dos contratos com empresas e dos direitos dos passageiros.",
@@ -2706,6 +3059,42 @@
       "gerado_em": "2026-11-02",
       "impressao": "435d7d96e20af0ed",
       "tema_principal": "saude"
+    },
+    "PL-41-2025": {
+      "em_uma_frase": "Permite que o governo crie a Carteira Nacional de Docente, um documento de identificação para professores de escolas públicas e particulares, válido em todo o Brasil.",
+      "o_que_muda": [
+        "Professores de escolas públicas e particulares poderão ter uma carteira própria de identificação, aceita em todo o país.",
+        "A carteira quer reconhecer e valorizar os professores e facilitar o acesso aos direitos ligados à profissão.",
+        "O documento terá nome, foto, CPF, local de trabalho, datas de emissão e validade e um QR Code.",
+        "Uma norma do governo vai definir depois como emitir a carteira, quanto tempo ela vale e qual será o modelo.",
+        "Estados, Distrito Federal e municípios deverão mandar à União os dados para manter atualizado o cadastro dos profissionais da educação."
+      ],
+      "quem_e_afetado": "Professores de escolas e instituições de ensino públicas e particulares. Também os governos estaduais e municipais, que deverão mandar dados dos profissionais da educação ao governo federal.",
+      "termos": [
+        {
+          "termo": "Docente",
+          "explicacao": "Outra palavra para professor."
+        },
+        {
+          "termo": "Fé pública",
+          "explicacao": "Quer dizer que o documento é considerado verdadeiro e confiável por órgãos e pessoas."
+        },
+        {
+          "termo": "Prerrogativas",
+          "explicacao": "Direitos ou vantagens que alguém tem por causa da sua função ou profissão."
+        },
+        {
+          "termo": "Regulamento",
+          "explicacao": "Regras detalhadas feitas pelo governo depois da lei para explicar como ela vai funcionar."
+        }
+      ],
+      "tema_principal": "educacao",
+      "ementa": "Autoriza a criação da Carteira Nacional de Docente no Brasil (CNDB).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2897991",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "5df44076f0051ca2"
     },
     "PL-4133-2023": {
       "em_uma_frase": "Cria regras para o governo federal planejar sua política para a indústria, a tecnologia e o comércio com outros países, com metas e prestação de contas ao Congresso.",
@@ -3658,6 +4047,42 @@
       "gerado_em": "2026-10-29",
       "impressao": "63090e3a72271484",
       "tema_principal": "ambiente"
+    },
+    "PL-6056-2025": {
+      "em_uma_frase": "Manda fazer provas de concursos públicos e vestibulares de domingo a sexta, das 8h às 18h. Também obriga escolas a abonar faltas de alunos por motivo religioso.",
+      "o_que_muda": [
+        "Provas de concursos públicos e vestibulares em todo o país passam a ser de domingo a sexta, entre 8h e 18h.",
+        "Se não der para evitar o sábado, quem comprovar motivo religioso pode fazer a prova depois das 18h.",
+        "Quem fizer a prova mais tarde fica sem contato com ninguém, do horário normal da prova até o seu horário.",
+        "Escolas públicas e particulares devem abonar faltas de alunos que, por religião, não vão à aula na sexta à noite ou no sábado.",
+        "O aluno precisa levar declaração da sua igreja com firma reconhecida. A escola pode pedir tarefas para repor as faltas."
+      ],
+      "quem_e_afetado": "Candidatos de concursos e vestibulares, alunos de escolas públicas e particulares que guardam o sábado por religião, escolas e organizadores de provas.",
+      "termos": [
+        {
+          "termo": "Abonar falta",
+          "explicacao": "Não contar a falta contra o aluno, como se ele tivesse ido à aula."
+        },
+        {
+          "termo": "Firma reconhecida",
+          "explicacao": "Assinatura confirmada em cartório como verdadeira."
+        },
+        {
+          "termo": "Vestibular",
+          "explicacao": "Prova para entrar em uma faculdade ou universidade."
+        },
+        {
+          "termo": "Incomunicável",
+          "explicacao": "Sem poder falar ou trocar mensagens com outras pessoas durante um período."
+        }
+      ],
+      "tema_principal": "direitos",
+      "ementa": "Estabelece períodos para realização de concursos destinados a provimento de cargos públicos e exames vestibulares e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=186571",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "63c2f73341fd1ae3"
     },
     "PL-6132-2025": {
       "em_uma_frase": "Cria a Universidade Federal Indígena (Unind). Ela será uma universidade pública ligada ao Ministério da Educação, com sede em Brasília, voltada aos saberes, culturas e línguas indígenas.",
@@ -4907,6 +5332,42 @@
       "impressao": "e38b414a02bd243d",
       "tema_principal": "economia"
     },
+    "PLP-192-2023": {
+      "em_uma_frase": "Muda a Lei da Ficha Limpa. Define quando começam a contar os 8 anos em que um político fica proibido de se candidatar e torna essa contagem mais curta em vários casos.",
+      "o_que_muda": [
+        "Os 8 anos de proibição passam a contar da cassação, da renúncia, da eleição em que houve abuso ou da primeira condenação por um grupo de juízes.",
+        "O tempo entre a condenação por um grupo de juízes e a decisão final passa a contar dentro dos 8 anos.",
+        "Por improbidade, só fica proibido quem agiu de propósito, causou prejuízo aos cofres públicos e também enriqueceu de forma ilegal.",
+        "Vários processos sobre os mesmos fatos geram só uma proibição, contada da primeira condenação. A regra vale também para processos antigos e já julgados.",
+        "Servidor público afastado para ser candidato deve voltar logo ao trabalho se a candidatura não for registrada, for negada ou for cassada."
+      ],
+      "quem_e_afetado": "Políticos condenados, cassados ou que renunciaram ao mandato, pessoas que querem ser candidatas, servidores públicos candidatos e eleitores, que verão mudar quem pode concorrer.",
+      "termos": [
+        {
+          "termo": "Inelegibilidade",
+          "explicacao": "Proibição de uma pessoa se candidatar a cargos nas eleições durante um tempo."
+        },
+        {
+          "termo": "Improbidade administrativa",
+          "explicacao": "Ato desonesto de quem cuida de dinheiro ou de serviço público."
+        },
+        {
+          "termo": "Órgão colegiado",
+          "explicacao": "Grupo de juízes que decide junto, como um tribunal, e não um juiz sozinho."
+        },
+        {
+          "termo": "Trânsito em julgado",
+          "explicacao": "Quando a decisão da Justiça vira final e não cabe mais recurso."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Altera a Lei Complementar nº 64, de 18 de maio de 1990.\n\r\n\r\nNOVA EMENTA: Altera a Lei Complementar nº 64, de 18 de maio de 1990, e a Lei nº 9.504, de 30 de setembro de 1997 (Lei das Eleições).",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2327008",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "a477d6884fa6e93b"
+    },
     "PLP-204-2025": {
       "em_uma_frase": "Permite que o governo federal deixe gastos com projetos estratégicos de defesa fora da meta fiscal e do limite de gastos, até R$ 5 bilhões por ano, durante seis anos.",
       "o_que_muda": [
@@ -5267,6 +5728,40 @@
       "impressao": "94b1985176713957",
       "tema_principal": "impostos"
     },
+    "PLP-58-2025": {
+      "em_uma_frase": "Dá até o fim de 2025 para estados, Distrito Federal e municípios usarem em outras ações de saúde o dinheiro federal que sobrou nos seus fundos de saúde.",
+      "o_que_muda": [
+        "Estados, Distrito Federal e municípios podem remanejar sobras de dinheiro federal da saúde até o fim de 2025.",
+        "O dinheiro da saúde repassado até 31 de dezembro de 2023 não precisa mais ser usado só no fim definido antes pelo SUS.",
+        "O dinheiro enviado pelo governo federal para combater a Covid-19 pode ser usado pelos estados e municípios até 31 de dezembro de 2025."
+      ],
+      "quem_e_afetado": "Governos de estados, do Distrito Federal e de municípios, que administram o dinheiro da saúde enviado pelo governo federal.",
+      "termos": [
+        {
+          "termo": "Lei complementar",
+          "explicacao": "Tipo de lei que trata de assuntos especiais da Constituição e precisa de mais votos para ser aprovada."
+        },
+        {
+          "termo": "Saldo financeiro",
+          "explicacao": "Dinheiro que já foi repassado e ainda sobrou na conta, sem ter sido gasto."
+        },
+        {
+          "termo": "Transposição e transferência",
+          "explicacao": "Mudar o destino do dinheiro que sobrou, usando-o em outra ação ou área diferente da prevista."
+        },
+        {
+          "termo": "Fundo Nacional de Saúde (FNS)",
+          "explicacao": "Conta do governo federal que envia dinheiro do SUS para estados e municípios."
+        }
+      ],
+      "tema_principal": "saude",
+      "ementa": "Altera a Lei Complementar nº 172, de 15 de abril de 2020, para conceder prazo para que os Estados, o Distrito Federal e os Municípios executem atos de transposição e de transferência e atos de transposição e de reprogramação, respectivamente.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2864390",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "f20d82e22693d6a5"
+    },
     "PLP-6-2024": {
       "em_uma_frase": "Cria um caminho mais simples para passar parte de uma cidade para a cidade vizinha e resolver disputas de limites, sem criar nenhuma cidade nova.",
       "o_que_muda": [
@@ -5443,6 +5938,40 @@
       "gerado_em": "2026-10-27",
       "impressao": "7b08b73ef68e979b",
       "tema_principal": "impostos"
+    },
+    "PLP-92-2024": {
+      "em_uma_frase": "A proposta deixa claro que o imposto municipal sobre serviços de guincho dentro da cidade, guindaste e içamento deve ser pago à cidade onde a obra acontece.",
+      "o_que_muda": [
+        "O ISS sobre serviços de guincho dentro da cidade, guindaste e içamento passa a ser devido no local onde a obra é feita.",
+        "A regra entra na Lei do ISS, de 2003, que diz para qual cidade cada serviço paga o imposto.",
+        "A mudança começa a valer no dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Empresas que prestam serviços de guincho, guindaste e içamento em obras, e as prefeituras que cobram o ISS sobre esses serviços.",
+      "termos": [
+        {
+          "termo": "ISS",
+          "explicacao": "Imposto Sobre Serviços. É cobrado pelas prefeituras sobre serviços prestados por empresas e profissionais."
+        },
+        {
+          "termo": "Içamento",
+          "explicacao": "Serviço de levantar e mover cargas pesadas, geralmente com máquinas como guindastes."
+        },
+        {
+          "termo": "Guincho intramunicipal",
+          "explicacao": "Serviço de guincho feito dentro de uma mesma cidade."
+        },
+        {
+          "termo": "Lei Complementar",
+          "explicacao": "Tipo de lei que precisa de mais votos para ser aprovada e trata de temas definidos pela Constituição."
+        }
+      ],
+      "tema_principal": "impostos",
+      "ementa": "Altera a Lei Complementar nº 116, de 31 de julho de 2003, para explicitar que o Imposto Sobre Serviços de Qualquer Natureza (ISS) incidente sobre os serviços de guincho intramunicipal, de guindaste e de içamento é devido no local da execução da obra.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2846557",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-08",
+      "impressao": "1ed6ad7d2bdae34c"
     }
   }
 }
