@@ -1,6 +1,35 @@
 {
   "aviso": "Resumos gerados automaticamente pela API do Claude a partir dos textos oficiais. Gerados por epb resumir-projetos; corrija à mão quando preciso e mantenha o campo impressao.",
   "resumos": {
+    "MPV-1291-2025": {
+      "em_uma_frase": "A medida provisória muda as regras do Fundo Social para melhorar as ferramentas que ele usa para enfrentar problemas sociais e econômicos do país.",
+      "o_que_muda": [
+        "Muda a lei do pré-sal, que criou o Fundo Social.",
+        "Melhora as ferramentas do Fundo Social para enfrentar problemas sociais e econômicos do país. O resumo oficial não diz quais são."
+      ],
+      "quem_e_afetado": "O texto não deixa claro quem é afetado.",
+      "termos": [
+        {
+          "termo": "Medida provisória",
+          "explicacao": "Regra feita pelo presidente que vale na hora, mas o Congresso precisa aprovar depois."
+        },
+        {
+          "termo": "Fundo Social",
+          "explicacao": "Reserva de dinheiro público criada pela lei do pré-sal para apoiar o desenvolvimento social do país."
+        },
+        {
+          "termo": "Pré-sal",
+          "explicacao": "Petróleo encontrado muito fundo no mar, abaixo de uma camada de sal."
+        }
+      ],
+      "tema_principal": "impostos",
+      "ementa": "Altera a Lei nº 12.351, de 22 de dezembro de 2010, para aperfeiçoar os mecanismos disponíveis ao Fundo Social para enfrentar os desafios socioeconômicos do País.",
+      "base": "ementa",
+      "url_texto": null,
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "1e73ebdd074f87c5"
+    },
     "MPV-1296-2025": {
       "em_uma_frase": "Cria, por 12 meses, um programa no INSS que paga um valor extra a servidores e peritos médicos para revisar benefícios e analisar pedidos e perícias atrasados.",
       "o_que_muda": [
@@ -36,6 +65,42 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-08",
       "impressao": "1fc87f010e4c3b83"
+    },
+    "MPV-1299-2025": {
+      "em_uma_frase": "A medida libera R$ 520 milhões extras para o Ministério da Integração gastar com a Defesa Civil em ações de resposta e recuperação após desastres em várias partes do país.",
+      "o_que_muda": [
+        "O Ministério da Integração e do Desenvolvimento Regional recebe R$ 520 milhões a mais no orçamento para ações de proteção e Defesa Civil.",
+        "R$ 220 milhões vão para despesas de funcionamento e R$ 300 milhões vão para investimentos.",
+        "O dinheiro serve para responder a desastres como chuvas fortes, enchentes, deslizamentos, granizo, vendavais, seca e incêndios florestais.",
+        "O dinheiro vem de uma sobra de recursos do governo federal no ano de 2024.",
+        "A medida vale desde a publicação, em 9 de maio de 2025. O governo calcula que 3,5 milhões de pessoas serão beneficiadas."
+      ],
+      "quem_e_afetado": "Moradores de cidades atingidas por desastres, como enchentes, deslizamentos, seca e incêndios. Também as Defesas Civis das cidades e dos estados que pediram recursos ao governo federal.",
+      "termos": [
+        {
+          "termo": "Medida provisória",
+          "explicacao": "Regra criada pelo presidente que vale na hora, mas precisa ser aprovada depois pelo Congresso."
+        },
+        {
+          "termo": "Crédito extraordinário",
+          "explicacao": "Dinheiro extra liberado no orçamento para gastos urgentes e que não dava para prever, como desastres."
+        },
+        {
+          "termo": "Defesa Civil",
+          "explicacao": "Órgão público que previne desastres e socorre a população quando eles acontecem."
+        },
+        {
+          "termo": "Superávit financeiro",
+          "explicacao": "Dinheiro que sobrou nas contas do governo no fim de um ano e pode ser usado depois."
+        }
+      ],
+      "tema_principal": "ambiente",
+      "ementa": "Abre crédito extraordinário, em favor do Ministério da Integração e do Desenvolvimento Regional, no valor de R$ 520.000.000,00, para o fim que especifica.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2940745",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "be3f5d362d1ab08e"
     },
     "MPV-1300-2025": {
       "em_uma_frase": "Muda as regras da energia elétrica: barateia a conta de luz de famílias de baixa renda, permite escolher de quem comprar energia e muda a divisão dos custos do setor.",
@@ -571,6 +636,35 @@
       "gerado_em": "2026-10-27",
       "impressao": "a1446341bc4f769f",
       "tema_principal": "governo"
+    },
+    "PEC-137-2019": {
+      "em_uma_frase": "A proposta muda a Constituição para dizer que a educação é o que move o progresso do Brasil.",
+      "o_que_muda": [
+        "Muda o artigo 205 da Constituição, a parte que trata do direito à educação.",
+        "Coloca na Constituição que a educação é o motor do progresso do país."
+      ],
+      "quem_e_afetado": "O texto não deixa claro quem é afetado.",
+      "termos": [
+        {
+          "termo": "PEC",
+          "explicacao": "Proposta de Emenda à Constituição. É um projeto que quer mudar a Constituição, a lei mais importante do país."
+        },
+        {
+          "termo": "Vetor",
+          "explicacao": "Aquilo que dá direção e faz algo avançar. Aqui, quer dizer motor ou impulso."
+        },
+        {
+          "termo": "Art. 205",
+          "explicacao": "Parte da Constituição que diz que a educação é direito de todos e dever do Estado e da família."
+        }
+      ],
+      "tema_principal": "educacao",
+      "ementa": "Altera o art. 205 da Constituição Federal, para definir a educação como vetor do progresso do País.",
+      "base": "ementa",
+      "url_texto": null,
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "3b6f8236012e48b1"
     },
     "PEC-14-2021": {
       "em_uma_frase": "Muda a Constituição para dar mais direitos aos agentes comunitários de saúde e aos agentes de combate às endemias, como vaga efetiva, piso salarial e aposentadoria especial.",
@@ -1170,6 +1264,42 @@
       "gerado_em": "2026-11-07",
       "impressao": "6d3a1edf74901b6f"
     },
+    "PL-1112-2023": {
+      "em_uma_frase": "Quem for condenado por matar policial, militar, agente prisional ou parente deles, por causa da função, só poderá passar para um regime de prisão mais leve após cumprir 80% da pena.",
+      "o_que_muda": [
+        "Muda a Lei de Execução Penal, que trata de como a pena é cumprida na prisão.",
+        "Cria a exigência de cumprir pelo menos 80% da pena antes da progressão de regime nesses casos.",
+        "Vale para homicídio contra militares das Forças Armadas, policiais, agentes prisionais e membros da Força Nacional de Segurança Pública.",
+        "O crime precisa ter acontecido durante o trabalho da vítima ou por causa dele.",
+        "Também vale se a vítima for cônjuge, companheiro ou parente próximo desses agentes, morto por causa dessa ligação."
+      ],
+      "quem_e_afetado": "Presos condenados por matar agentes de segurança ou seus parentes, por causa do trabalho deles. Esses presos ficariam mais tempo em regime fechado.",
+      "termos": [
+        {
+          "termo": "Progressão de regime",
+          "explicacao": "Passagem do preso para uma forma de prisão mais leve, como do fechado para o semiaberto."
+        },
+        {
+          "termo": "Lei de Execução Penal",
+          "explicacao": "Lei que diz como as penas devem ser cumpridas nas prisões do Brasil."
+        },
+        {
+          "termo": "Força Nacional de Segurança Pública",
+          "explicacao": "Grupo de policiais e bombeiros de vários estados, enviado pelo governo federal para ajudar em emergências."
+        },
+        {
+          "termo": "Parente consanguíneo até terceiro grau",
+          "explicacao": "Parentes de sangue próximos, como pais, filhos, irmãos, avós, netos, tios e sobrinhos."
+        }
+      ],
+      "tema_principal": "seguranca",
+      "ementa": "Acrescenta inciso ao art. 112 da Lei nº 7.210, de 11 de julho de 1984 - Lei de Execução Penal, para estabelecer em 80% (oitenta por cento) o cumprimento mínimo da pena para progressão de regime, caso o apenado seja\ncondenado por homicídio na forma do art. 121, § 2º, inciso VII do Código Penal.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2243230",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "f98745c9d792b520"
+    },
     "PL-1248-2024": {
       "em_uma_frase": "O projeto muda a Lei da Alimentação Escolar. A ideia é que o governo federal leve em conta o \"custo amazônico\" ao calcular a verba da merenda dos alunos da região amazônica.",
       "o_que_muda": [
@@ -1600,6 +1730,78 @@
       "gerado_em": "2026-11-08",
       "impressao": "be4ca765ba909c87"
     },
+    "PL-1872-2025": {
+      "em_uma_frase": "Cria um fundo com dinheiro próprio para o Ministério Público da União pagar obras, veículos, equipamentos, cursos para funcionários e projetos de atendimento à população.",
+      "o_que_muda": [
+        "O fundo recebe 15% das custas pagas em processos da Justiça da União e 15% de algumas multas aplicadas por juízes.",
+        "Também recebe doações, emendas parlamentares, taxas de inscrição em concursos do órgão e dinheiro da venda de bens do Ministério Público da União.",
+        "O dinheiro paga projetos de atendimento, em especial às vítimas, obras em prédios, veículos, equipamentos, programas de computador e cursos para funcionários.",
+        "O governo e a Justiça não podem bloquear o dinheiro do fundo, e o que sobrar num ano passa para o ano seguinte.",
+        "O fundo não pode pagar salários, salvo em projetos de atendimento e cursos. O Procurador-Geral da República comanda o conselho principal e define as regras."
+      ],
+      "quem_e_afetado": "Membros e servidores do Ministério Público da União, quem paga custas ou multas na Justiça da União e pessoas atendidas pelo órgão, em especial vítimas.",
+      "termos": [
+        {
+          "termo": "Ministério Público da União",
+          "explicacao": "Órgão federal de procuradores que defende a lei, a democracia e os direitos da sociedade na Justiça."
+        },
+        {
+          "termo": "Custas",
+          "explicacao": "Taxas pagas à Justiça para abrir e andar com um processo."
+        },
+        {
+          "termo": "Contingenciamento",
+          "explicacao": "Bloqueio temporário de dinheiro do orçamento feito pelo governo para controlar gastos."
+        },
+        {
+          "termo": "Emendas parlamentares",
+          "explicacao": "Parte do orçamento público que deputados e senadores indicam para onde vai."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Cria e estrutura o Fundo de Fortalecimento da Cidadania e Aperfeiçoamento do Ministério Público da União e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891843",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "d1b3e07645646853"
+    },
+    "PL-1881-2025": {
+      "em_uma_frase": "Cria um fundo com dinheiro próprio para melhorar e ampliar a Defensoria Pública da União, que dá ajuda jurídica gratuita a quem não pode pagar advogado.",
+      "o_que_muda": [
+        "Cria o fundo FDPU, que será controlado por conselhos e por uma diretoria dentro da própria Defensoria Pública da União.",
+        "O fundo recebe 15% das custas pagas na Justiça Federal e 15% de certas multas aplicadas por juízes.",
+        "Também recebe doações, emendas parlamentares, taxas de inscrição em concursos da Defensoria e dinheiro da venda de bens.",
+        "O dinheiro paga prédios, veículos, equipamentos, programas para pessoas vulneráveis e a chegada da Defensoria a mais cidades.",
+        "O governo não pode bloquear esse dinheiro, e o que sobrar num ano fica para o ano seguinte."
+      ],
+      "quem_e_afetado": "Pessoas que precisam de ajuda jurídica gratuita da Defensoria Pública da União e quem paga custas ou multas em processos na Justiça Federal.",
+      "termos": [
+        {
+          "termo": "Defensoria Pública da União",
+          "explicacao": "Órgão público que dá orientação e defesa na Justiça, de graça, a quem não pode pagar advogado."
+        },
+        {
+          "termo": "Custas judiciais",
+          "explicacao": "Valores cobrados de quem usa a Justiça para pagar as despesas de um processo."
+        },
+        {
+          "termo": "Contingenciamento",
+          "explicacao": "Quando o governo segura ou bloqueia uma parte do dinheiro previsto no orçamento."
+        },
+        {
+          "termo": "Emendas parlamentares",
+          "explicacao": "Parte do orçamento público que deputados e senadores indicam para onde deve ir."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Encaminho para apreciação do Congresso Nacional o Projeto de Lei , que visa a instituir o Fundo de Fortalecimento do Acesso à Justiça. Promoção dos Direitos Fundamentais e Estruturação da Defensoria Pública da União (FDPU), acompanhado da sua respectiva justificação.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3021293",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "e631635ffc719318"
+    },
     "PL-1922-2022": {
       "em_uma_frase": "Muda a Lei de Saneamento Básico para tratar o acesso à água potável e ao esgoto como direitos humanos e cria regras para proteger famílias de baixa renda.",
       "o_que_muda": [
@@ -1810,6 +2012,42 @@
       "impressao": "dcc26c3002882308",
       "tema_principal": "saude"
     },
+    "PL-2159-2021": {
+      "em_uma_frase": "Cria regras nacionais para a licença ambiental de obras e atividades que podem prejudicar o meio ambiente, exigindo estudo prévio dos danos e participação do público.",
+      "o_que_muda": [
+        "Obras que podem causar grande dano ao ambiente precisam de um estudo de impacto, pago pelo dono da obra, antes de receber a licença.",
+        "Essas obras passam por três licenças: uma para planejar, uma para construir e outra para funcionar. As demais seguem um processo mais simples.",
+        "O estudo só é aprovado depois de audiência pública. O Ministério Público ou 50 cidadãos podem pedir audiência. Sem ela, a licença não vale.",
+        "Bancos e governo só podem dar empréstimos ou benefícios a essas obras se houver licença ou estudo aprovado.",
+        "Os pedidos e as licenças ficam na internet. A análise do pedido deve levar no máximo 6 meses. Cria uma taxa federal de licença."
+      ],
+      "quem_e_afetado": "Empresas, pessoas e órgãos públicos que querem fazer obras ou atividades que poluem, órgãos ambientais e moradores de lugares afetados por essas obras.",
+      "termos": [
+        {
+          "termo": "Licenciamento ambiental",
+          "explicacao": "Processo em que um órgão público autoriza uma obra ou atividade e diz que cuidados ela deve tomar."
+        },
+        {
+          "termo": "Estudo Prévio de Impacto Ambiental (EPIA)",
+          "explicacao": "Estudo feito antes da obra para prever os danos ao ambiente e às pessoas e como reduzi-los."
+        },
+        {
+          "termo": "RIMA",
+          "explicacao": "Resumo do estudo de impacto em linguagem simples, com mapas e gráficos, para a população entender."
+        },
+        {
+          "termo": "SISNAMA",
+          "explicacao": "Conjunto dos órgãos ambientais da União, dos estados e dos municípios."
+        }
+      ],
+      "tema_principal": "ambiente",
+      "ementa": "Dispõe sobre o licenciamento ambiental, regulamenta o inciso IV do § 1º do art. 225 da Constituição Federal, e dá outras providências.\r\n\r\nNOVA EMENTA: Dispõe sobre o licenciamento ambiental; regulamenta o inciso IV do § 1º do art. 225 da Constituição Federal; altera as Leis nºs 9.605, de 12 de fevereiro de 1998, e 9.985, de 18 de julho de 2000; revoga dispositivo da Lei nº 7.661, de 16 de maio de 1988; e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=225810",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "94aa9520e44ac4db"
+    },
     "PL-2162-2023": {
       "em_uma_frase": "Perdoa crimes e punições de quem participou ou apoiou manifestações políticas ou eleitorais entre 30 de outubro de 2022 e o dia em que a lei começar a valer.",
       "o_que_muda": [
@@ -1988,6 +2226,42 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-08",
       "impressao": "ab8da4c26f543f11"
+    },
+    "PL-2583-2020": {
+      "em_uma_frase": "Cria a Estratégia Nacional de Saúde para apoiar empresas brasileiras que fabricam e pesquisam produtos de saúde, para o Brasil depender menos de outros países.",
+      "o_que_muda": [
+        "Cria as Empresas Estratégicas de Saúde: empresas com sede e fábrica no Brasil, maioria de donos brasileiros e registro na Anvisa.",
+        "Essas empresas podem pagar menos impostos e ter acesso a financiamentos, com benefícios válidos por até 20 anos.",
+        "Nas compras do governo, elas vencem mesmo com preço até 10% maior que o menor preço de outras empresas.",
+        "O governo pode fazer licitações em que só essas empresas participam.",
+        "O apoio vale para quem faz máscaras, luvas, aventais, respiradores, camas hospitalares, monitores e peças para esses produtos."
+      ],
+      "quem_e_afetado": "Empresas brasileiras que fabricam ou pesquisam produtos de saúde, empresas que fornecem peças para elas e o governo, que compra esses produtos para hospitais.",
+      "termos": [
+        {
+          "termo": "Licitação",
+          "explicacao": "Disputa que o governo faz entre empresas para escolher de quem vai comprar um produto ou serviço."
+        },
+        {
+          "termo": "Regime especial tributário",
+          "explicacao": "Regra diferente de cobrança de impostos, normalmente com redução, só para certas empresas."
+        },
+        {
+          "termo": "Insumos",
+          "explicacao": "Materiais usados para fabricar outros produtos, como matérias-primas e componentes."
+        },
+        {
+          "termo": "Anvisa",
+          "explicacao": "Agência Nacional de Vigilância Sanitária, órgão do governo que fiscaliza e autoriza produtos de saúde."
+        }
+      ],
+      "tema_principal": "saude",
+      "ementa": "Institui a Estratégia Nacional de Saúde objetivando estabelecer uma estratégia nacional para incentivo às indústrias nacionais que produzam itens essenciais ao sistema de saúde nacional, bem como  a pesquisa e desenvolvimento de produtos, insumos, medicamentos e materiais, com vistas a dar autonomia ao nosso país quanto a produção destes itens.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1892820",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "da57c67dea6ae4de"
     },
     "PL-2694-2015": {
       "em_uma_frase": "Muda a Lei de Execução Penal para permitir que empresas privadas façam serviços dentro dos presídios. A direção e as tarefas de autoridade continuam com o governo.",
@@ -3803,6 +4077,42 @@
       "gerado_em": "2026-11-06",
       "impressao": "fea4d4fe380676bd"
     },
+    "PL-5122-2023": {
+      "em_uma_frase": "Autoriza perdoar, dar desconto ou renegociar dívidas antigas de crédito rural de agricultores, pecuaristas, pescadores e criadores de peixe e camarão, com prioridade para quem sofreu com a seca.",
+      "o_que_muda": [
+        "Permite perdoar, quitar com desconto ou renegociar dívidas rurais feitas até 31 de dezembro de 2020, contratadas há pelo menos 4 anos.",
+        "Na renegociação, o devedor pode ficar de 6 a 24 meses sem pagar e terá de 12 a 72 meses para quitar.",
+        "Os juros seguem a TLP mais até 0,5% ao ano, com custo extra do banco de até 1% ao ano.",
+        "Permite desconto de até 50% nos juros e encargos, conforme a renda e os bens do devedor.",
+        "Quem perdeu uma renegociação anterior por causa de seca ou estiagem reconhecida pelo governo federal poderá renegociar de novo."
+      ],
+      "quem_e_afetado": "Agricultores, pecuaristas, pescadores e criadores de peixe e camarão com dívidas rurais antigas, principalmente no semiárido nordestino atingido pela seca, e os bancos que emprestaram o dinheiro.",
+      "termos": [
+        {
+          "termo": "Crédito rural",
+          "explicacao": "Empréstimo de banco para quem produz no campo, como plantar, criar animais ou pescar."
+        },
+        {
+          "termo": "Anistia",
+          "explicacao": "Perdão de uma dívida. O devedor fica livre de pagar toda a dívida ou parte dela."
+        },
+        {
+          "termo": "Rebate",
+          "explicacao": "Desconto dado sobre o valor da dívida ou sobre os juros cobrados."
+        },
+        {
+          "termo": "TLP",
+          "explicacao": "Taxa de Longo Prazo. É uma taxa oficial usada para calcular os juros de alguns empréstimos."
+        }
+      ],
+      "tema_principal": "ambiente",
+      "ementa": "Dispõe sobre a liquidação, anistia, renegociação e rebate de dívidas originárias de crédito rural para agricultores, pecuaristas, piscicultores, pescadores e carcinicultores, em geral, e dá outras providências, bem como altera a Lei no 14.554, de 20 de abril de 2023, que altera as Leis nos 13.999, de 18 de maio de 2020, 14.166, de 10 de junho de 2021, 11.540, de 12 de novembro de 2007, e 14.042, de 19 de agosto de 2020, para tratar do refinanciamento de dívidas e altera a Lei no 7.827, de 27 de setembro de 1989, a fim de sanar omissão legislativa.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2349007",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "a5ace1847aab07e3"
+    },
     "PL-533-2024": {
       "em_uma_frase": "Cria a Política Nacional Mais Cultura nas Escolas. O objetivo é levar arte e cultura às escolas públicas, com parceria entre governos e sociedade civil.",
       "o_que_muda": [
@@ -4047,6 +4357,40 @@
       "gerado_em": "2026-10-29",
       "impressao": "63090e3a72271484",
       "tema_principal": "ambiente"
+    },
+    "PL-6020-2023": {
+      "em_uma_frase": "Muda a Lei Maria da Penha para dizer que o agressor comete crime se chegar perto da vítima contra a ordem do juiz, mesmo que ela concorde.",
+      "o_que_muda": [
+        "O agressor que entra, por vontade própria, nos lugares proibidos pelo juiz comete o crime de descumprir medida protetiva.",
+        "A concordância da vítima não livra o agressor: o crime existe mesmo que ela diga claramente que aceita a aproximação.",
+        "A regra começa a valer no dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Vítimas de violência doméstica e familiar que têm medida protetiva e os agressores que estão proibidos pelo juiz de chegar perto delas.",
+      "termos": [
+        {
+          "termo": "Medida protetiva",
+          "explicacao": "Ordem do juiz para proteger a vítima, como proibir o agressor de chegar perto dela."
+        },
+        {
+          "termo": "Lei Maria da Penha",
+          "explicacao": "Lei que combate a violência doméstica e familiar contra a mulher."
+        },
+        {
+          "termo": "Consentimento expresso",
+          "explicacao": "Quando a pessoa diz claramente que concorda com algo."
+        },
+        {
+          "termo": "Aproximação voluntária",
+          "explicacao": "Quando o agressor chega perto por decisão própria, não por acaso."
+        }
+      ],
+      "tema_principal": "seguranca",
+      "ementa": "Estabelece que a aproximação voluntária do agressor, mesmo que ocorra com o consentimento expresso da vítima, configura crime de descumprimento de medida protetiva.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2376013",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "19d757585b6ee2f6"
     },
     "PL-6056-2025": {
       "em_uma_frase": "Manda fazer provas de concursos públicos e vestibulares de domingo a sexta, das 8h às 18h. Também obriga escolas a abonar faltas de alunos por motivo religioso.",
@@ -4442,6 +4786,40 @@
       "impressao": "b0dbc7f875cecf3a",
       "tema_principal": "saude"
     },
+    "PL-702-2023": {
+      "em_uma_frase": "Faz os processos sobre trabalho escravo andarem na frente dos outros na Justiça, em todas as etapas do julgamento.",
+      "o_que_muda": [
+        "Os processos que investigam o crime de trabalho escravo passam a ter prioridade na Justiça.",
+        "A prioridade vale em todas as instâncias, do primeiro julgamento até os tribunais mais altos.",
+        "A regra entra no Código de Processo Penal e vale a partir do dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Trabalhadores que foram vítimas de trabalho escravo, pessoas acusadas desse crime e juízes e tribunais que cuidam desses processos.",
+      "termos": [
+        {
+          "termo": "Redução a condição análoga à de escravo",
+          "explicacao": "Crime de tratar alguém como escravo, com trabalho forçado, jornadas exaustivas, condições degradantes ou dívidas que prendem o trabalhador."
+        },
+        {
+          "termo": "Prioridade de tramitação",
+          "explicacao": "O processo passa na frente dos outros e deve ser andado e julgado mais rápido."
+        },
+        {
+          "termo": "Instância",
+          "explicacao": "Cada etapa da Justiça: o juiz que julga primeiro e os tribunais que analisam os recursos."
+        },
+        {
+          "termo": "Código de Processo Penal",
+          "explicacao": "Lei que diz como funcionam as investigações e os julgamentos de crimes."
+        }
+      ],
+      "tema_principal": "seguranca",
+      "ementa": "Acrescenta o art. 394-B ao Decreto-Lei nº 3.689, de 3 de outubro de 1941 - Código de Processo Penal, para dar prioridade de tramitação nos crimes de redução a condição análoga à de escravo.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2237941",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "2b726d44ef95683d"
+    },
     "PL-727-2026": {
       "em_uma_frase": "Permite que mulheres a partir de 16 anos comprem e andem com spray de pimenta para se defender, com regras de venda e punições para quem usar errado.",
       "o_que_muda": [
@@ -4549,6 +4927,77 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-06",
       "impressao": "42b4704ef39c9220"
+    },
+    "PL-785-2024": {
+      "em_uma_frase": "Cria uma prova nacional obrigatória para estudantes de Medicina. Só quem passar nela poderá se registrar no conselho regional e trabalhar como médico.",
+      "o_que_muda": [
+        "Para se registrar no Conselho Regional de Medicina e trabalhar como médico, será preciso passar no Exame Nacional de Proficiência em Medicina.",
+        "A prova terá quatro etapas, no 3º, 4º, 5º e 6º anos do curso. Cada etapa vale 25% da nota.",
+        "O aluno precisa tirar pelo menos 60% em cada prova. Quem não passar pode fazer uma prova de recuperação, oferecida uma vez por ano.",
+        "Quem for reprovado nas quatro etapas e também em seis provas de recuperação perde o direito de trabalhar como médico no país.",
+        "Quem entrou no curso antes de a lei valer não precisa fazer o exame. A lei começa a valer 180 dias após ser publicada."
+      ],
+      "quem_e_afetado": "Estudantes de Medicina que entrarem na faculdade depois que a lei começar a valer. Também o Conselho Federal de Medicina, que vai organizar e definir as regras da prova.",
+      "termos": [
+        {
+          "termo": "Proficiência",
+          "explicacao": "Ter o conhecimento e a habilidade necessários para fazer bem um trabalho."
+        },
+        {
+          "termo": "Conselho Regional de Medicina (CRM)",
+          "explicacao": "Órgão de cada estado que registra e fiscaliza os médicos. Sem esse registro, ninguém pode trabalhar como médico."
+        },
+        {
+          "termo": "Provas seriadas",
+          "explicacao": "Provas feitas aos poucos, uma por ano, durante o curso, em vez de uma prova só no final."
+        },
+        {
+          "termo": "Provimento",
+          "explicacao": "Documento com regras, publicado pelo Conselho Federal de Medicina, que vai detalhar como a prova vai funcionar."
+        }
+      ],
+      "tema_principal": "saude",
+      "ementa": "Altera a Lei nº 3.268, de 30 de setembro de 1957, para instituir o Exame Nacional de Proficiência em Medicina, a ser regulamentado em provimento do Conselho Federal de Medicina, como requisito para o registro de médicos nos Conselhos Regionais de Medicina e para o exercício da profissão médica.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2395677",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "5e5983da1bbd5126"
+    },
+    "PL-8262-2017": {
+      "em_uma_frase": "O projeto permite que o dono de um imóvel invadido peça ajuda à polícia para retirar os invasores, sem precisar de ordem de um juiz.",
+      "o_que_muda": [
+        "O dono de imóvel invadido pode pedir à polícia que retire os invasores.",
+        "Para isso, não é preciso ter ordem de um juiz.",
+        "O dono precisa mostrar a escritura pública que prova que o imóvel é dele.",
+        "A regra entra no Código Civil e vale a partir do dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Donos de imóveis invadidos, pessoas que ocupam imóveis de outros e as polícias, que seriam chamadas para fazer a retirada.",
+      "termos": [
+        {
+          "termo": "Esbulho",
+          "explicacao": "Quando alguém toma um imóvel e o dono perde a posse dele, como numa invasão."
+        },
+        {
+          "termo": "Escritura pública",
+          "explicacao": "Documento feito em cartório que prova quem é o dono de um imóvel."
+        },
+        {
+          "termo": "Ordem judicial",
+          "explicacao": "Decisão de um juiz que manda fazer alguma coisa."
+        },
+        {
+          "termo": "Código Civil",
+          "explicacao": "Lei que traz as regras sobre bens, contratos, família e outras relações entre as pessoas."
+        }
+      ],
+      "tema_principal": "direitos",
+      "ementa": "Dispõe sobre a retirada de invasores de propriedade privada.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1585692",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "88a5cb4638d5f5e6"
     },
     "PL-849-2025": {
       "em_uma_frase": "O projeto tira da Área de Proteção Ambiental da Baleia Franca, em Santa Catarina, toda a parte em terra. A área protegida fica só do lado do mar.",
@@ -5194,6 +5643,42 @@
       "impressao": "4e1d1b4dbacd0321",
       "tema_principal": "impostos"
     },
+    "PLP-167-2024": {
+      "em_uma_frase": "Permite que micro e pequenas empresas do Simples Nacional que exportam produtos recebam de volta, em 2025 e 2026, parte dos impostos que ficam embutidos nesses produtos.",
+      "o_que_muda": [
+        "Muda o Estatuto da Microempresa e da Empresa de Pequeno Porte para abrir uma exceção à regra do Simples Nacional.",
+        "Hoje, empresas do Simples não podem usar créditos de impostos. Com a mudança, poderão usar esses créditos quando exportarem produtos.",
+        "O crédito serve para devolver, no todo ou em parte, impostos que se acumulam ao longo da produção de bens vendidos para fora do país.",
+        "A exceção vale só para 2025 e 2026 e segue as regras de devolução que já existem na Lei nº 13.043, de 2014.",
+        "A lei passa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Microempresas e empresas de pequeno porte do Simples Nacional que vendem produtos para outros países.",
+      "termos": [
+        {
+          "termo": "Simples Nacional",
+          "explicacao": "Forma mais simples de pagar impostos para pequenos negócios, juntando vários tributos em uma guia só."
+        },
+        {
+          "termo": "Crédito tributário",
+          "explicacao": "Valor de imposto que a empresa pode descontar do que deve ou receber de volta."
+        },
+        {
+          "termo": "Resíduo tributário",
+          "explicacao": "Impostos pagos nas etapas de produção que ficam embutidos no preço final do produto."
+        },
+        {
+          "termo": "Lei complementar",
+          "explicacao": "Tipo de lei que trata de assuntos especiais e precisa de mais votos para ser aprovada."
+        }
+      ],
+      "tema_principal": "impostos",
+      "ementa": "Altera a Lei Complementar nº 123, de 14 de dezembro de 2006, para permitir apuração de crédito a microempresas e empresas de pequeno porte optantes pelo Simples Nacional, na hipótese de devolução total ou parcial de resíduo tributário remanescente na cadeia de produção de bens exportados.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2488442",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "6cfdae1aa72c49dd"
+    },
     "PLP-168-2025": {
       "em_uma_frase": "Cria regras especiais para o governo gastar dinheiro e abrir mão de impostos para diminuir os prejuízos causados pelas taxas extras dos Estados Unidos sobre produtos brasileiros.",
       "o_que_muda": [
@@ -5475,6 +5960,42 @@
       "gerado_em": "2026-10-28",
       "impressao": "1f0b7e08dc4ed8ab",
       "tema_principal": "infraestrutura"
+    },
+    "PLP-234-2024": {
+      "em_uma_frase": "Cria uma nova Lei de Incentivo ao Esporte. Pessoas e empresas poderão descontar do Imposto de Renda o dinheiro que doarem ou derem como patrocínio a projetos esportivos aprovados pelo governo.",
+      "o_que_muda": [
+        "Pessoas podem descontar até 7% do Imposto de Renda devido, e empresas, até 2%. Nos projetos de inclusão social, o limite das empresas sobe para 4%.",
+        "Não vale desconto se a ajuda beneficiar o próprio doador, parentes dele ou empresas ligadas a ele.",
+        "O dinheiro não pode pagar salário de atleta profissional. Uma comissão do Ministério do Esporte aprova os projetos.",
+        "O dinheiro fica em conta no Banco do Brasil ou na Caixa. Os gastos devem aparecer todo mês na internet.",
+        "Quem fraudar ou desviar o dinheiro paga o imposto que deixou de pagar e uma multa de duas vezes a vantagem obtida."
+      ],
+      "quem_e_afetado": "Pessoas e empresas que pagam Imposto de Renda, clubes e entidades esportivas sem fins lucrativos, escolas e faculdades com projetos esportivos e quem participa desses projetos.",
+      "termos": [
+        {
+          "termo": "Lei complementar",
+          "explicacao": "Tipo de lei que precisa de mais votos para ser aprovada. A Constituição a exige para alguns assuntos."
+        },
+        {
+          "termo": "Dedução do imposto",
+          "explicacao": "Desconto: o valor doado sai do imposto que a pessoa ou empresa teria que pagar."
+        },
+        {
+          "termo": "Paradesportivo",
+          "explicacao": "Esporte praticado por pessoas com deficiência."
+        },
+        {
+          "termo": "Lucro real",
+          "explicacao": "Forma de calcular o imposto da empresa com base no lucro que ela teve de verdade."
+        }
+      ],
+      "tema_principal": "educacao",
+      "ementa": "Dispõe sobre incentivos e benefícios para fomentar as atividades de caráter desportivo e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2844628",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-09",
+      "impressao": "f2a88ab001280944"
     },
     "PLP-235-2019": {
       "em_uma_frase": "Cria o Sistema Nacional de Educação, que organiza como governo federal, estados e municípios trabalham juntos para planejar, pagar e avaliar a educação pública.",
