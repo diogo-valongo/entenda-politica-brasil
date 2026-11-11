@@ -426,6 +426,41 @@
       "impressao": "d8e3a2f2ca61b0f3",
       "tema_principal": "economia"
     },
+    "PDL-167-2022": {
+      "em_uma_frase": "O Congresso aprova um acordo internacional sobre cidades vizinhas na fronteira, assinado em 2019 em Bento Gonçalves (RS).",
+      "o_que_muda": [
+        "O Brasil aprova o Acordo sobre Localidades Fronteiriças Vinculadas, assinado em 5 de dezembro de 2019.",
+        "Mudanças futuras no acordo precisarão de nova aprovação do Congresso.",
+        "Acertos extras que criem custos ou compromissos pesados para o país também precisarão passar pelo Congresso.",
+        "A aprovação vale a partir da data em que o decreto for publicado."
+      ],
+      "quem_e_afetado": "O texto não deixa claro quem é afetado. Pelas palavras-chave da Câmara, o acordo envolve cidades de fronteira entre Brasil, Argentina, Paraguai e Uruguai.",
+      "termos": [
+        {
+          "termo": "Projeto de Decreto Legislativo (PDL)",
+          "explicacao": "Tipo de proposta usada pelo Congresso para aprovar, entre outras coisas, acordos que o Brasil assinou com outros países."
+        },
+        {
+          "termo": "Localidades fronteiriças vinculadas",
+          "explicacao": "Cidades próximas, de países diferentes, ligadas pela fronteira."
+        },
+        {
+          "termo": "Cidades-gêmeas",
+          "explicacao": "Cidades vizinhas separadas por uma fronteira entre países, como se fossem uma só comunidade."
+        },
+        {
+          "termo": "Ato internacional",
+          "explicacao": "Acordo ou tratado assinado entre o Brasil e outros países."
+        }
+      ],
+      "tema_principal": "direitos",
+      "ementa": "Aprova o texto do Acordo Sobre Localidades Fronteiriças Vinculadas, celebrado em Bento Gonçalves, em 5 de dezembro de 2019.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2176816",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "cf4e2eb388ea4619"
+    },
     "PDL-171-2026": {
       "em_uma_frase": "O projeto cancela os efeitos do decreto de março de 2026 que aumentou a Estação Ecológica de Taiamã, em Cáceres e Poconé, no Mato Grosso.",
       "o_que_muda": [
@@ -460,6 +495,42 @@
       "gerado_em": "2026-10-27",
       "impressao": "eb5194a3c042d9c6",
       "tema_principal": "ambiente"
+    },
+    "PDL-214-2025": {
+      "em_uma_frase": "Cancela o decreto do governo de maio de 2025 que aumentou o IOF, imposto cobrado em empréstimos, câmbio, seguros e investimentos.",
+      "o_que_muda": [
+        "O decreto de 22 de maio de 2025, que aumentou o IOF, deixa de valer.",
+        "Segundo o autor, o IOF sobre empréstimos de empresas voltaria a até 1,88% ao ano, em vez de até 3,95%.",
+        "Segundo o autor, para micro e pequenas empresas do Simples, a taxa voltaria a 0,88%, em vez de até 1,95% ao ano.",
+        "Segundo o autor, deixariam de valer o IOF de 3,5% no câmbio e de 5% em aportes mensais acima de R$ 50 mil no VGBL.",
+        "A suspensão começa a valer no dia em que o texto for publicado."
+      ],
+      "quem_e_afetado": "Empresas que pegam empréstimos, inclusive micro e pequenas, pessoas que compram moeda estrangeira e quem aplica mais de R$ 50 mil por mês em previdência VGBL.",
+      "termos": [
+        {
+          "termo": "IOF",
+          "explicacao": "Imposto federal cobrado em empréstimos, compra de moeda estrangeira, seguros e alguns investimentos."
+        },
+        {
+          "termo": "Projeto de Decreto Legislativo (PDL)",
+          "explicacao": "Proposta do Congresso que pode cancelar decretos do presidente que passem dos limites da lei."
+        },
+        {
+          "termo": "Alíquota",
+          "explicacao": "Percentual usado para calcular quanto imposto se paga."
+        },
+        {
+          "termo": "VGBL",
+          "explicacao": "Tipo de plano de previdência privada, usado para juntar dinheiro para o futuro."
+        }
+      ],
+      "tema_principal": "impostos",
+      "ementa": "Susta, nos termos do art. 49, V, da Constituição Federal, os efeitos do Decreto nº 12.466, de 22 de maio de 2025.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2916620",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "30912106b3e7aef0"
     },
     "PDL-242-2025": {
       "em_uma_frase": "Aprova a entrada do Brasil no Fundo Multilateral de Investimentos IV (FUMIN IV), acordo internacional assinado em Punta Cana, na República Dominicana, em março de 2024.",
@@ -533,6 +604,40 @@
       "gerado_em": "2026-11-05",
       "impressao": "8ddf4e6093ad7912"
     },
+    "PDL-314-2025": {
+      "em_uma_frase": "A proposta cancela o decreto do presidente Lula, de 11 de junho de 2025, que aumentou o IOF, imposto cobrado sobre empréstimos, câmbio, seguros e investimentos.",
+      "o_que_muda": [
+        "O Congresso suspende o Decreto nº 12.499, de 2025, que aumentou o IOF.",
+        "As regras do IOF trazidas por esse decreto deixam de valer.",
+        "O cancelamento começa a valer no dia em que for publicado."
+      ],
+      "quem_e_afetado": "Pessoas e empresas que pagam IOF, por exemplo ao pegar empréstimo, trocar dinheiro estrangeiro, contratar seguro ou fazer investimentos. Segundo a Câmara, isso inclui MEIs e previdência privada.",
+      "termos": [
+        {
+          "termo": "IOF",
+          "explicacao": "Imposto federal cobrado sobre empréstimos, troca de moeda estrangeira, seguros e alguns investimentos."
+        },
+        {
+          "termo": "Sustar",
+          "explicacao": "Suspender ou cancelar os efeitos de uma regra, que deixa de valer."
+        },
+        {
+          "termo": "Decreto Legislativo",
+          "explicacao": "Decisão do Congresso que não precisa da assinatura do presidente da República."
+        },
+        {
+          "termo": "Art. 49, V, da Constituição",
+          "explicacao": "Regra que permite ao Congresso cancelar atos do presidente que passem dos limites do poder dele."
+        }
+      ],
+      "tema_principal": "impostos",
+      "ementa": "Susta, nos termos do art. 49, V, da Constituição Federal, os efeitos do Decreto nº 12.499, de 11 de junho de 2025.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2934648",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "ae41680185ed8433"
+    },
     "PDL-330-2022": {
       "em_uma_frase": "A proposta cancela uma regra do Ministério da Agricultura que mudou as exigências sanitárias para trazer ao Brasil sementes de cacau da Costa do Marfim.",
       "o_que_muda": [
@@ -567,6 +672,41 @@
       "gerado_em": "2026-11-02",
       "impressao": "a77af452816ca536",
       "tema_principal": "ambiente"
+    },
+    "PDL-609-2021": {
+      "em_uma_frase": "O Congresso aprova um acordo entre Brasil e Índia, assinado em 2020, para cooperar e facilitar investimentos entre os dois países.",
+      "o_que_muda": [
+        "O Congresso aprova o acordo de investimentos que Brasil e Índia assinaram em Nova Delhi, em 25 de janeiro de 2020.",
+        "Qualquer mudança futura no acordo precisa passar de novo pelo Congresso.",
+        "Acertos extras que criem custos ou compromissos pesados para o país também precisam da aprovação do Congresso.",
+        "A aprovação vale a partir da publicação do decreto."
+      ],
+      "quem_e_afetado": "O texto não deixa claro quem é afetado.",
+      "termos": [
+        {
+          "termo": "Projeto de Decreto Legislativo (PDL)",
+          "explicacao": "Tipo de proposta que o Congresso usa, entre outras coisas, para aprovar acordos assinados com outros países."
+        },
+        {
+          "termo": "Ato internacional",
+          "explicacao": "Acordo ou tratado oficial assinado entre o Brasil e outro país."
+        },
+        {
+          "termo": "Facilitação de investimentos",
+          "explicacao": "Medidas para tornar mais fácil que empresas de um país coloquem dinheiro em negócios no outro."
+        },
+        {
+          "termo": "Patrimônio nacional",
+          "explicacao": "Bens, recursos e riquezas que pertencem ao país."
+        }
+      ],
+      "tema_principal": "economia",
+      "ementa": "Aprova o texto do Acordo de Cooperação e Facilitação de Investimentos entre a República Federativa do Brasil e a República da Índia, assinado em Nova Delhi, em 25 de janeiro de 2020.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2068644",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "6526d53e3832a87f"
     },
     "PDL-717-2024": {
       "em_uma_frase": "A proposta cancela os efeitos de três atos do presidente da República sobre terras indígenas: um trecho das regras de demarcação e o reconhecimento de duas terras em Santa Catarina.",
@@ -1551,6 +1691,77 @@
       "impressao": "40a0b418605dfcb4",
       "tema_principal": "economia"
     },
+    "PL-1663-2023": {
+      "em_uma_frase": "Apaga da CLT, a principal lei do trabalho, dezenas de regras antigas. Segundo o autor, a Constituição de 1988 e outras leis já tiraram o efeito delas.",
+      "o_que_muda": [
+        "Acaba com as regras que limitam quantos trabalhadores estrangeiros uma empresa pode ter em relação aos brasileiros.",
+        "Tira da CLT o artigo que permite ao patrão reduzir salários em situações de força maior.",
+        "Acaba com os poderes do Ministério do Trabalho de intervir em sindicatos, tirar seus diretores ou nomear alguém para administrá-los.",
+        "Tira regras que obrigam os sindicatos a seguir normas do governo nas eleições internas, nas contas e no registro dos livros de contabilidade.",
+        "Acaba com a proibição de servidores públicos civis entrarem em sindicatos e apaga regras sobre os juízes classistas, que deixaram de existir em 1999."
+      ],
+      "quem_e_afetado": "Sindicatos e seus dirigentes, trabalhadores com carteira assinada, trabalhadores estrangeiros, servidores públicos civis, empresas e a Justiça do Trabalho.",
+      "termos": [
+        {
+          "termo": "CLT",
+          "explicacao": "Consolidação das Leis do Trabalho. É a lei que reúne as principais regras do trabalho com carteira assinada."
+        },
+        {
+          "termo": "Revogar",
+          "explicacao": "Cancelar uma lei ou parte dela, que deixa de valer."
+        },
+        {
+          "termo": "Juiz classista",
+          "explicacao": "Representante de patrões ou de empregados que julgava na Justiça do Trabalho. O cargo acabou em 1999."
+        },
+        {
+          "termo": "Força maior",
+          "explicacao": "Fato que ninguém consegue prever ou evitar e que atrapalha muito a empresa, como um desastre."
+        }
+      ],
+      "tema_principal": "economia",
+      "ementa": "Revoga dispositivos da Consolidação das Leis do Trabalho (CLT), aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2256013",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "1f0845d6fbed2617"
+    },
+    "PL-1694-2025": {
+      "em_uma_frase": "Aumenta para 105 o número de desembargadores do Tribunal Regional do Trabalho de São Paulo (2ª Região). Para isso, usa cargos vagos de juiz, sem aumentar os gastos.",
+      "o_que_muda": [
+        "O Tribunal Regional do Trabalho da 2ª Região, com sede em São Paulo, passa a ter 105 desembargadores.",
+        "27 cargos vagos de juiz do trabalho substituto viram 11 cargos de desembargador do trabalho.",
+        "O dinheiro que sobra com essa troca paga 44 novos cargos em comissão e 9 funções comissionadas no tribunal.",
+        "Os gastos saem do dinheiro que o tribunal já recebe no orçamento federal."
+      ],
+      "quem_e_afetado": "Juízes e servidores do Tribunal Regional do Trabalho da 2ª Região, em São Paulo, e quem tem processo trabalhista em fase de recurso nesse tribunal.",
+      "termos": [
+        {
+          "termo": "Desembargador do Trabalho",
+          "explicacao": "Juiz de segunda instância, que julga recursos contra decisões dos juízes do trabalho."
+        },
+        {
+          "termo": "Juiz do Trabalho Substituto",
+          "explicacao": "Juiz em início de carreira, que atua nas varas do trabalho, onde os processos começam."
+        },
+        {
+          "termo": "Cargo em comissão",
+          "explicacao": "Cargo de chefia ou assessoria que o tribunal preenche por indicação, sem concurso obrigatório."
+        },
+        {
+          "termo": "Função comissionada",
+          "explicacao": "Valor a mais pago a um servidor concursado por assumir uma tarefa de mais responsabilidade."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Dispõe sobre a transformação de cargos vagos no quadro permanente do Tribunal Regional do Trabalho da 2ª Região, sem aumento de despesas.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2886932",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "dd44ef7f9c640499"
+    },
     "PL-1707-2024": {
       "em_uma_frase": "O projeto deixa cooperativas de energia solar usarem um fundo do governo como garantia para conseguir empréstimos e montar pequenas usinas de energia limpa.",
       "o_que_muda": [
@@ -1586,6 +1797,42 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-08",
       "impressao": "b638006478b5499f"
+    },
+    "PL-1707-2025": {
+      "em_uma_frase": "Cria regras especiais e mais rápidas para o governo fazer, mudar e fiscalizar parcerias com ONGs e entidades sem fins lucrativos durante calamidades públicas.",
+      "o_que_muda": [
+        "O governo pode fazer parcerias de emergência com entidades sem abrir seleção pública. Entidades que já são parceiras do governo têm preferência.",
+        "Parcerias que já existem podem mudar de objetivo para ajudar no enfrentamento da calamidade. Também podem ser prorrogadas, suspensas ou encerradas.",
+        "A prestação de contas fica mais simples. A entidade tem até 120 dias para entregar e pode explicar as metas que não cumpriu.",
+        "Entidades de locais atingidos têm o prazo para devolver dinheiro público suspenso durante a calamidade. Podem pagar em até 96 parcelas, sem juros de mora.",
+        "As regras só valem depois que o governo estadual, distrital ou federal reconhece oficialmente a calamidade pública."
+      ],
+      "quem_e_afetado": "ONGs e entidades sem fins lucrativos que têm parceria com o governo, órgãos públicos e moradores de áreas atingidas por calamidades atendidos por essas entidades.",
+      "termos": [
+        {
+          "termo": "Estado de calamidade pública",
+          "explicacao": "Situação de desastre grave, como enchente ou pandemia, reconhecida oficialmente pelo governo."
+        },
+        {
+          "termo": "Organização da sociedade civil",
+          "explicacao": "Entidade privada sem fins lucrativos, como ONG, associação ou instituição comunitária."
+        },
+        {
+          "termo": "Chamamento público",
+          "explicacao": "Seleção aberta em que o governo escolhe qual entidade vai fazer a parceria."
+        },
+        {
+          "termo": "Prestação de contas",
+          "explicacao": "Relatório em que a entidade mostra como usou o dinheiro público e o que conseguiu fazer."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Dispõe sobre medidas excepcionais destinadas ao enfrentamento de impactos decorrentes de estado de calamidade pública, aplicáveis às parcerias entre a administração pública e as organizações da sociedade civil.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2887411",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "f539644affcd7f59"
     },
     "PL-1743-2024": {
       "em_uma_frase": "Muda o Estatuto da Advocacia para mudar o nome de um cargo na direção nacional da OAB, criar dois cargos de diretor e permitir diretorias temporárias nas OABs estaduais.",
@@ -2479,6 +2726,41 @@
       "gerado_em": "2026-11-08",
       "impressao": "1f04713fd8edbd9c"
     },
+    "PL-2876-2025": {
+      "em_uma_frase": "Aumenta a pena para quem dispara arma de fogo em lugar habitado ou na rua, quando a arma é de uso restrito ou proibido.",
+      "o_que_muda": [
+        "Disparar arma de uso restrito ou proibido passa a dar de 3 a 6 anos de reclusão, além de multa.",
+        "Disparar outras armas em lugar habitado ou na rua continua dando de 2 a 4 anos de reclusão, além de multa.",
+        "O texto diz que o crime de disparo de arma de fogo é inafiançável.",
+        "A regra vale para disparos que não tenham o objetivo de cometer outro crime."
+      ],
+      "quem_e_afetado": "Pessoas que disparam arma de fogo de uso restrito ou proibido em lugar habitado, perto dele, na rua ou em direção à rua.",
+      "termos": [
+        {
+          "termo": "Reclusão",
+          "explicacao": "Tipo de pena de prisão usado para crimes mais graves, que pode começar em regime fechado."
+        },
+        {
+          "termo": "Arma de uso restrito ou proibido",
+          "explicacao": "Arma mais potente, que só certas pessoas autorizadas podem ter, ou que ninguém pode ter."
+        },
+        {
+          "termo": "Inafiançável",
+          "explicacao": "Crime em que o preso não pode pagar fiança para ser solto."
+        },
+        {
+          "termo": "Estatuto do Desarmamento",
+          "explicacao": "Lei de 2003 que trata do registro, da posse, do porte e da venda de armas e munição."
+        }
+      ],
+      "tema_principal": "seguranca",
+      "ementa": "Dá nova redação ao art. 15 da Lei nº 10.826, de 22 de dezembro de 2003, que \"Dispõe sobre registro, posse e comercialização de armas de fogo e munição, sobre o Sistema Nacional de Armas-Sinarm, define crimes e dá outras providências.\"",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=241394",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "344586d9006fe5d0"
+    },
     "PL-2898-2025": {
       "em_uma_frase": "Muda a Lei de Crimes Ambientais para que pequenos produtores rurais que produzem para o próprio sustento escapem de algumas punições e ganhem 24 meses para reparar danos.",
       "o_que_muda": [
@@ -2695,6 +2977,41 @@
       "impressao": "866b2f697f8aa2a7",
       "tema_principal": "governo"
     },
+    "PL-3118-2024": {
+      "em_uma_frase": "Permite usar dinheiro do Fundo Social, que vem do petróleo e do gás, para ajudar estudantes de faculdades e escolas técnicas, principalmente os que entraram por cotas.",
+      "o_que_muda": [
+        "A assistência a estudantes de faculdades e escolas técnicas passa a estar entre as prioridades para receber dinheiro do Fundo Social.",
+        "O dinheiro do Fundo Social reservado para ajudar esses estudantes deve ir para programas de cotas que garantem a entrada por reserva de vagas.",
+        "A Política Nacional de Assistência Estudantil (PNAES) poderá usar esse dinheiro para atender alunos que entraram por cotas em instituições federais.",
+        "A lei passa a valer a partir do dia em que for publicada."
+      ],
+      "quem_e_afetado": "Estudantes de faculdades e escolas técnicas públicas que recebem assistência estudantil, especialmente os que entraram por cotas em instituições federais.",
+      "termos": [
+        {
+          "termo": "Fundo Social",
+          "explicacao": "Reserva de dinheiro do governo federal formada com parte do que o país ganha com petróleo e gás."
+        },
+        {
+          "termo": "Assistência estudantil",
+          "explicacao": "Ajudas para o aluno continuar estudando, como apoio para comida, moradia e transporte."
+        },
+        {
+          "termo": "Ação afirmativa",
+          "explicacao": "Política que reserva vagas ou dá apoio a grupos com menos oportunidades, como as cotas."
+        },
+        {
+          "termo": "PNAES",
+          "explicacao": "Política Nacional de Assistência Estudantil, programa federal de apoio a estudantes de faculdades e escolas técnicas."
+        }
+      ],
+      "tema_principal": "educacao",
+      "ementa": "Altera a Lei nº 12.858, de 9 de setembro de 2013, para incluir as políticas de assistência aos estudantes da educação superior e da educação profissional, científica e tecnológica entre as prioridades para recebimento de recursos do Fundo Social, e a Lei nº 14.914, de 3 de julho de 2024, para dispor sobre a aplicação de receitas para o atendimento a estudantes beneficiados por políticas de ação afirmativa de reserva de vagas da educação superior e da educação profissional, científica e tecnológica pública federal.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2531525",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "bccec5442de7d191"
+    },
     "PL-3163-2023": {
       "em_uma_frase": "Muda a Lei Geral do Esporte para que as eleições internas de clubes e outras organizações esportivas garantam o voto à distância, com sistema protegido contra fraude.",
       "o_que_muda": [
@@ -2760,6 +3077,42 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-08",
       "impressao": "8930b4dbd8e3d9ff"
+    },
+    "PL-3224-2024": {
+      "em_uma_frase": "Cria uma campanha nacional, todo mês de abril, sobre o uso consciente de jogos, redes sociais e aparelhos digitais. Também obriga empresas a mostrar avisos sobre os riscos do uso exagerado.",
+      "o_que_muda": [
+        "Todo ano, em abril, escolas, serviços de saúde, meios de comunicação e órgãos de proteção à infância fazem ações sobre o uso moderado da tecnologia.",
+        "Sites e aplicativos de jogos e redes sociais terão de mostrar avisos sobre os riscos do uso exagerado para crianças e adolescentes.",
+        "Propagandas e embalagens de celulares, videogames, computadores e tablets terão avisos bem visíveis. Os textos dos avisos serão definidos pelo Ministério da Saúde.",
+        "Quem descumprir pode receber advertência, suspensão do serviço ou da propaganda, apreensão de aparelhos, multa de até 10% do faturamento ou proibição de funcionar.",
+        "O dinheiro das multas vai para projetos de proteção de crianças e adolescentes na internet."
+      ],
+      "quem_e_afetado": "Crianças, adolescentes, pais e escolas. Também empresas de jogos, redes sociais e aplicativos, além de fabricantes e anunciantes de celulares, videogames, computadores e tablets.",
+      "termos": [
+        {
+          "termo": "Advertência",
+          "explicacao": "Aviso obrigatório que alerta sobre um risco. Também é o nome da punição mais leve prevista."
+        },
+        {
+          "termo": "Faturamento",
+          "explicacao": "Todo o dinheiro que uma empresa recebe com suas vendas em um ano."
+        },
+        {
+          "termo": "Fundo de Defesa de Direitos Difusos",
+          "explicacao": "Conta do governo que recebe multas e paga projetos que protegem direitos de toda a sociedade."
+        },
+        {
+          "termo": "Reincidência",
+          "explicacao": "Quando quem já foi punido comete a mesma falta de novo."
+        }
+      ],
+      "tema_principal": "saude",
+      "ementa": "Institui a Campanha Nacional de Utilização Consciente da Tecnologia Digital, que se destina a incentivar o uso ponderado e responsável de jogos eletrônicos, redes sociais, programas computacionais, softwares, e similares conectados à internet ou a outra rede de comunicações, e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2466237",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "5b046efe6e624ba3"
     },
     "PL-3278-2021": {
       "em_uma_frase": "Cria regras nacionais para o transporte público coletivo nas cidades. As regras tratam da passagem, do dinheiro que paga o serviço, dos contratos com empresas e dos direitos dos passageiros.",
@@ -3333,6 +3686,72 @@
       "gerado_em": "2026-11-02",
       "impressao": "435d7d96e20af0ed",
       "tema_principal": "saude"
+    },
+    "PL-3965-2021": {
+      "em_uma_frase": "Muda o Código de Trânsito para que o dinheiro das multas de trânsito também possa pagar a carteira de motorista de pessoas de baixa renda.",
+      "o_que_muda": [
+        "O dinheiro das multas de trânsito passa a poder ser usado também na formação de motoristas.",
+        "Esse uso na formação de motoristas fica limitado a pagar os custos para tirar a Carteira Nacional de Habilitação (CNH).",
+        "Só recebe essa ajuda quem estiver inscrito no CadÚnico, o cadastro do governo federal para programas sociais.",
+        "A regra vale a partir do dia em que a lei for publicada."
+      ],
+      "quem_e_afetado": "Pessoas de baixa renda inscritas no CadÚnico que querem tirar a carteira de motorista, e os órgãos de trânsito que cuidam do dinheiro das multas.",
+      "termos": [
+        {
+          "termo": "Código de Trânsito Brasileiro",
+          "explicacao": "Lei que reúne as regras de trânsito do país, incluindo multas e a carteira de motorista."
+        },
+        {
+          "termo": "Carteira Nacional de Habilitação (CNH)",
+          "explicacao": "Documento que dá permissão para dirigir carro, moto e outros veículos."
+        },
+        {
+          "termo": "Hipossuficiente",
+          "explicacao": "Pessoa sem dinheiro suficiente para pagar certos custos. Aqui, quem está inscrito no CadÚnico."
+        },
+        {
+          "termo": "CadÚnico",
+          "explicacao": "Cadastro do governo federal que reúne famílias de baixa renda para receber programas sociais."
+        }
+      ],
+      "tema_principal": "infraestrutura",
+      "ementa": "Altera a Lei nº 9.503, de 23 de setembro de 1997, para prever destinação de recursos arrecadados com multas para custeio do processo de habilitação de condutores de baixa renda.\r\n\r\nNOVA EMENTA: Altera a Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), a fim de permitir a destinação de recursos arrecadados com multas de trânsito para o custeio da habilitação de condutores de baixa renda.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2102634",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "d753d5005aba6d18"
+    },
+    "PL-4035-2023": {
+      "em_uma_frase": "Cria o mês de agosto como mês de combate às desigualdades. Nesse mês, o Congresso deve analisar e acompanhar as políticas sociais do governo federal.",
+      "o_que_muda": [
+        "Agosto passa a ser, por lei, o mês de combate às desigualdades no Brasil.",
+        "Em agosto, o Congresso Nacional deve analisar as políticas públicas do governo federal.",
+        "O objetivo é fiscalizar se as políticas sociais estão sendo criadas, mantidas e ampliadas em todo o país.",
+        "A lei começa a valer no dia em que for publicada."
+      ],
+      "quem_e_afetado": "Deputados e senadores, que passam a ter a tarefa de analisar as políticas sociais todo mês de agosto, e o governo federal, que terá essas ações fiscalizadas.",
+      "termos": [
+        {
+          "termo": "Políticas públicas",
+          "explicacao": "Programas e ações do governo para resolver problemas da população, como fome, saúde ou moradia."
+        },
+        {
+          "termo": "Fiscalizar",
+          "explicacao": "Acompanhar e conferir se o governo está fazendo o que deveria, do jeito certo."
+        },
+        {
+          "termo": "Desigualdades",
+          "explicacao": "Diferenças grandes entre grupos de pessoas, como renda, acesso a serviços e oportunidades."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Institui Agosto como mês de combate às desigualdades.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2315472",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "ec69cdca356d0a9e"
     },
     "PL-41-2025": {
       "em_uma_frase": "Permite que o governo crie a Carteira Nacional de Docente, um documento de identificação para professores de escolas públicas e particulares, válido em todo o Brasil.",
@@ -4606,6 +5025,42 @@
       "impressao": "085a2f7cc5582a6b",
       "tema_principal": "governo"
     },
+    "PL-638-2019": {
+      "em_uma_frase": "O projeto manda o governo medir e contar o trabalho de casa que ninguém recebe para fazer, como cozinhar, limpar e cuidar de pessoas, nas contas da economia do país.",
+      "o_que_muda": [
+        "As contas oficiais da economia do país passam a ter uma parte só para o trabalho de casa sem pagamento.",
+        "Entram na conta tarefas como cozinhar, limpar, lavar roupa, cuidar de crianças, idosos e doentes, fazer compras e pequenos consertos.",
+        "O IBGE coordena tudo e faz uma pesquisa sobre como as pessoas usam seu tempo, repetida no máximo a cada cinco anos.",
+        "Uma comissão com grupos que defendem os direitos das mulheres vai definir como coletar os dados.",
+        "Ministérios e Banco Central devem usar esses dados ao criar políticas públicas. O Conselho dos Direitos da Mulher publica relatórios a cada seis meses."
+      ],
+      "quem_e_afetado": "Quem faz trabalho de casa e cuida da família sem receber, principalmente mulheres. Também o IBGE, ministérios e o Banco Central, que terão novas tarefas.",
+      "termos": [
+        {
+          "termo": "Economia do cuidado",
+          "explicacao": "Trabalho sem pagamento feito em casa, como limpar, cozinhar e cuidar de filhos, idosos ou doentes."
+        },
+        {
+          "termo": "Sistema de Contas Nacionais",
+          "explicacao": "Conjunto de números oficiais que mostram quanto o país produz e como está sua economia."
+        },
+        {
+          "termo": "Pesquisa do Uso do Tempo",
+          "explicacao": "Pesquisa que mede quanto tempo as pessoas gastam com trabalho, estudo, lazer e tarefas de casa."
+        },
+        {
+          "termo": "Políticas públicas",
+          "explicacao": "Programas e ações do governo para resolver problemas da população."
+        }
+      ],
+      "tema_principal": "economia",
+      "ementa": "Dispõe sobre a inclusão da economia do cuidado no sistema de contas nacionais, usado para aferição do desenvolvimento econômico e social do país para a definição e implementação de políticas públicas.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1709696",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "bc70945faf65c8f3"
+    },
     "PL-6415-2025": {
       "em_uma_frase": "Cria uma política nacional para garantir ajuda de advogado ou defensor, sem custo, a vítimas de violência mais frágeis, como mulheres, crianças, idosos e pessoas com deficiência.",
       "o_que_muda": [
@@ -4963,6 +5418,41 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-09",
       "impressao": "5e5983da1bbd5126"
+    },
+    "PL-7906-2014": {
+      "em_uma_frase": "Cria 21 vagas de juiz do trabalho substituto no Tribunal Regional do Trabalho de Minas Gerais, que tem sede em Belo Horizonte.",
+      "o_que_muda": [
+        "Cria 21 cargos de juiz do trabalho substituto no Tribunal Regional do Trabalho da 3ª Região, em Minas Gerais.",
+        "O dinheiro para pagar esses cargos sai da parte do Orçamento da União já reservada para esse tribunal.",
+        "A criação dos cargos precisa respeitar as regras da Constituição e da lei sobre limites de gastos com pessoal.",
+        "Segundo a justificativa, os novos juízes vão atuar nas 21 Varas do Trabalho criadas em 2012, que hoje não têm juiz substituto."
+      ],
+      "quem_e_afetado": "Trabalhadores e empresas com processos na Justiça do Trabalho em Minas Gerais, além dos juízes e servidores do tribunal mineiro.",
+      "termos": [
+        {
+          "termo": "Juiz do Trabalho Substituto",
+          "explicacao": "Juiz que ajuda o juiz titular ou o substitui quando ele falta, em férias ou afastado."
+        },
+        {
+          "termo": "Tribunal Regional do Trabalho da 3ª Região",
+          "explicacao": "Órgão da Justiça do Trabalho que julga causas entre patrões e empregados em Minas Gerais."
+        },
+        {
+          "termo": "Vara do Trabalho",
+          "explicacao": "Local onde um juiz analisa e julga, pela primeira vez, os processos trabalhistas."
+        },
+        {
+          "termo": "Dotação orçamentária",
+          "explicacao": "Valor de dinheiro reservado no orçamento público para um órgão ou um gasto específico."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Cria cargos de Juiz do Trabalho Substituto no Tribunal Regional do Trabalho da 3ª Região, Minas Gerais e dá outras providências.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1275249",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "756f4f73714c15aa"
     },
     "PL-8262-2017": {
       "em_uma_frase": "O projeto permite que o dono de um imóvel invadido peça ajuda à polícia para retirar os invasores, sem precisar de ordem de um juiz.",
@@ -5712,6 +6202,42 @@
       "modelo": "claude-opus-5-5",
       "gerado_em": "2026-11-07",
       "impressao": "8449e7c34fd1b4cb"
+    },
+    "PLP-177-2023": {
+      "em_uma_frase": "Muda as regras para definir quantos deputados federais cada estado tem. Cria um censo obrigatório a cada quatro anos, com punições para quem não participar.",
+      "o_que_muda": [
+        "A Câmara terá no mínimo 513 deputados, e nenhum estado perde cadeiras. Estados que ganharem vagas recebem deputados a mais.",
+        "O IBGE fará um censo no segundo ano de cada mandato dos deputados. A pessoa deve se cadastrar pela internet e informar CPF e título de eleitor.",
+        "Os dados do censo serão conferidos com outros cadastros, como INSS, bancos, IPTU e contas de luz, água e telefone. É proibido usar estimativas.",
+        "Quem ficar fora do censo pode ter o CPF e o título suspensos e perder aposentadoria, auxílios do governo, concursos e empréstimos de bancos públicos.",
+        "O censo de 2022 deixa de valer para esse cálculo. O TCU fiscaliza a contagem e julga os pedidos de revisão feitos por partidos, estados e municípios."
+      ],
+      "quem_e_afetado": "Todos os moradores do país, que terão de participar do censo. Também são afetados os estados, os municípios, os partidos políticos, o IBGE, o TSE e o TCU.",
+      "termos": [
+        {
+          "termo": "Lei Complementar",
+          "explicacao": "Tipo de lei que trata de assuntos que a Constituição manda regular. Precisa de mais votos para ser aprovada."
+        },
+        {
+          "termo": "Recenseamento (censo)",
+          "explicacao": "Pesquisa que conta todas as pessoas que moram no país e coleta informações sobre elas."
+        },
+        {
+          "termo": "Legislatura",
+          "explicacao": "Período de quatro anos do mandato dos deputados federais."
+        },
+        {
+          "termo": "Impugnar",
+          "explicacao": "Contestar oficialmente um resultado e pedir que ele seja revisto."
+        }
+      ],
+      "tema_principal": "governo",
+      "ementa": "Altera a redação da Lei Complementar nº 78, de 30 de dezembro de 1993.",
+      "base": "texto_integral",
+      "url_texto": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2318934",
+      "modelo": "claude-opus-5-5",
+      "gerado_em": "2026-11-11",
+      "impressao": "8cc62e9ea27a7eb6"
     },
     "PLP-18-2021": {
       "em_uma_frase": "O projeto permite que os serviços de resgate dos Corpos de Bombeiros Militares recebam emendas individuais de deputados e senadores destinadas à saúde pública.",
