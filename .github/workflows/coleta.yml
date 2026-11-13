@@ -1,35 +1,15 @@
 # Coleta de deputados, senadores, votações nominais, cota parlamentar, emendas,
-# estrutura do Executivo, pauta do Plenário e candidaturas, bens e sanções (TSE e CGU). Guarda o bruto e o normalizado como
-# artefatos do job e carrega no banco quando o segredo DATABASE_URL existir.
+# estrutura do Executivo, pauta do Plenário e candidaturas, bens e sanções (TSE e CGU).
+# Carrega no banco quando o segredo DATABASE_URL existir. Só roda à mão: o workflow
+# Site já faz a própria coleta, e sem banco esta aqui só gerava ~100 MB de artefatos
+# e ~18 minutos de Actions por dia.
 name: Coleta
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 9 * * *"  # 6h em Brasília; a partir de dezembro de 2026, só às segundas (job agenda)
 
 jobs:
-  # Até 30/11/2026 roda todo dia; a partir de 1º/12/2026 só às segundas, para gastar
-  # menos minutos e armazenamento do GitHub Actions. Execuções manuais rodam sempre.
-  agenda:
-    runs-on: ubuntu-latest
-    outputs:
-      rodar: ${{ steps.dia.outputs.rodar }}
-    steps:
-      - id: dia
-        env:
-          EVENTO: ${{ github.event_name }}
-        run: |
-          if [ "$EVENTO" != schedule ] || [ "$(date -u +%Y%m%d)" -lt 20261201 ] || [ "$(date -u +%u)" = 1 ]; then
-            echo "rodar=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "rodar=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Agenda::execução diária pulada; desde dezembro de 2026 a rotina é semanal (segundas)"
-          fi
-
   coletar:
-    needs: agenda
-    if: needs.agenda.outputs.rodar == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

@@ -15,7 +15,7 @@ Boa parte das grandes decisões tem data marcada pela Constituição e pelas lei
 
 ## Votações marcadas no Plenário
 
-O que a Câmara e o Senado marcaram para votar nas próximas duas semanas, atualizado todo dia a partir da agenda oficial de cada Casa. Itens "em urgência" podem ser votados direto no plenário, sem passar pelas comissões. Um "pedido de urgência" é a votação que decide se o projeto ganha esse atalho.
+O que a Câmara e o Senado marcaram para votar nas próximas duas semanas, atualizado toda segunda-feira a partir da agenda oficial de cada Casa. Itens "em urgência" podem ser votados direto no plenário, sem passar pelas comissões. Um "pedido de urgência" é a votação que decide se o projeto ganha esse atalho.
 
 <!-- componente:pauta-plenario -->
 
