@@ -10,9 +10,11 @@ on:
     inputs:
       maximo:
         description: "Quantos resumos novos gerar nesta execução"
-        default: "15"
+        default: "10"
   schedule:
-    - cron: "0 8 * * *"  # 5h em Brasília, antes do Site
+    # Semanal (segundas, 5h em Brasília, antes do Site), com no máximo 10 resumos, para
+    # gastar pouco do limite semanal da assinatura Claude.
+    - cron: "0 8 * * 1"
 
 permissions:
   contents: write
@@ -22,7 +24,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Pausado em novembro de 2026 (pedido do Diogo): a execução agendada só volta a partir
+  # de 1º/12/2026. Execuções manuais rodam sempre.
+  agenda:
+    runs-on: ubuntu-latest
+    outputs:
+      rodar: ${{ steps.dia.outputs.rodar }}
+    steps:
+      - id: dia
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          if [ "$EVENTO" != schedule ] || [ "$(date -u +%Y%m%d)" -ge 20261201 ]; then
+            echo "rodar=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "rodar=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Agenda::execução agendada pulada (pausa até dezembro de 2026)"
+          fi
+
   resumir:
+    needs: agenda
+    if: needs.agenda.outputs.rodar == 'true'
     runs-on: ubuntu-latest
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -48,7 +70,7 @@ jobs:
         run: |
           pip install -e .
           epb coletar-votacoes --bruto dados/bruto --saida dados/normalizado
-          epb resumir-projetos --maximo "${{ inputs.maximo || 15 }}" | tee saida.log
+          epb resumir-projetos --maximo "${{ inputs.maximo || 10 }}" | tee saida.log
           echo "::notice title=Resumos::$(tail -n 1 saida.log)"
       - name: Gravar no main
         if: env.TEM_CREDENCIAL == 'true'

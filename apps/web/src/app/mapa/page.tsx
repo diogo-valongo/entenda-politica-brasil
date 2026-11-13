@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import VejaPoliticometro from "@/components/VejaPoliticometro";
 import { PROXIMOS_ESTADOS, listarEstados } from "@/lib/estado";
 import { carregarExecutivo } from "@/lib/executivo";
 import { type ResumoCasa, resumoCasa } from "@/lib/mapa";
@@ -119,11 +120,20 @@ export default function Mapa() {
           </div>
         ))}
       </div>
+      <VejaPoliticometro>
+        Por enquanto só o Rio de Janeiro está completo aqui. O Politicômetro já mostra governadores,
+        deputados estaduais e senadores dos 27 estados, com dados oficiais e a fonte de cada
+        número.
+      </VejaPoliticometro>
 
       <CabecalhoEsfera titulo="Municipal" aprenda="/aprenda/prefeituras/">
         Prefeitos e vereadores dos mais de 5.500 municípios ainda não estão no site. Enquanto isso,
         o guia explica o que é com a prefeitura e como cobrar.
       </CabecalhoEsfera>
+      <VejaPoliticometro rotulo="Procurar a sua cidade">
+        Para saber quem é o prefeito e quem são os vereadores da sua cidade, o Politicômetro
+        permite buscar por município.
+      </VejaPoliticometro>
     </>
   );
 }

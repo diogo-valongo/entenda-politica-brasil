@@ -1,12 +1,12 @@
-# Coleta diária de deputados, senadores, votações nominais, cota parlamentar, emendas,
-# estrutura do Executivo, pauta do Plenário e candidaturas, bens e sanções (TSE e CGU). Guarda o bruto e o normalizado como
-# artefatos do job e carrega no banco quando o segredo DATABASE_URL existir.
-name: Coleta diária
+# Coleta de deputados, senadores, votações nominais, cota parlamentar, emendas,
+# estrutura do Executivo, pauta do Plenário e candidaturas, bens e sanções (TSE e CGU).
+# Carrega no banco quando o segredo DATABASE_URL existir. Só roda à mão: o workflow
+# Site já faz a própria coleta, e sem banco esta aqui só gerava ~100 MB de artefatos
+# e ~18 minutos de Actions por dia.
+name: Coleta
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 9 * * *"  # 6h em Brasília
 
 jobs:
   coletar:
@@ -60,9 +60,12 @@ jobs:
         run: epb coletar-executivo --bruto dados/bruto --saida dados/normalizado
       - if: matrix.fonte == 'pauta'
         run: epb coletar-pauta --dias 14 --bruto dados/bruto --saida dados/normalizado
+      # Os dados só ficam guardados quando a coleta falha, para investigar, e por 3 dias:
+      # o armazenamento de artefatos do plano gratuito é pequeno (500 MB).
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: failure()
+        continue-on-error: true
         with:
           name: coleta-${{ matrix.fonte }}
           path: pipelines/dados/
-          retention-days: 30
+          retention-days: 3

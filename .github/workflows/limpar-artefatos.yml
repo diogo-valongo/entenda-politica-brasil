@@ -1,0 +1,34 @@
+# Apaga todos os artefatos guardados no repositório para liberar a cota de
+# armazenamento do GitHub Actions (500 MB no plano gratuito). Roda sozinho quando este
+# arquivo muda no main e pode ser disparado à mão em Actions › Limpar artefatos.
+# O GitHub recalcula o uso da cota a cada 6 a 12 horas.
+name: Limpar artefatos
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/limpar-artefatos.yml"]
+
+permissions:
+  actions: write
+
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Apagar artefatos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          total=0
+          while :; do
+            ids=$(gh api "repos/$REPO/actions/artifacts?per_page=100" --jq '.artifacts[].id')
+            [ -z "$ids" ] && break
+            for id in $ids; do
+              gh api -X DELETE "repos/$REPO/actions/artifacts/$id"
+              total=$((total + 1))
+            done
+          done
+          echo "::notice title=Artefatos::$total artefatos apagados"

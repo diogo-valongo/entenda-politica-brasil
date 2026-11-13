@@ -123,7 +123,7 @@ export default function Metodologia() {
         </li>
         <li>
           <strong>Nada digitado à mão</strong>
-          <span>Os dados chegam por programas que leem as fontes todo dia.</span>
+          <span>Os dados chegam por programas que leem as fontes toda semana.</span>
         </li>
         <li>
           <strong>Link e data em tudo</strong>
@@ -174,8 +174,8 @@ export default function Metodologia() {
           <Bloco n={2}>
             <ol>
               <li>
-                <strong>Coleta diária</strong>
-                Um programa consulta as fontes oficiais todos os dias.
+                <strong>Coleta semanal</strong>
+                Um programa consulta as fontes oficiais toda segunda-feira.
               </li>
               <li>
                 <strong>Cópia guardada</strong>

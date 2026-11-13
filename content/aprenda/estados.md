@@ -63,3 +63,5 @@ Se os cargos de governador e de vice ficam vagos ao mesmo tempo, é preciso esco
 ## Onde ver quem ocupa cada cargo
 
 Os nomes de quem governa, de quem está na assembleia e de quem o estado mandou para o Congresso ficam em [Quem está no poder › Estados](/mapa/estados/). Para os canais de cada órgão, veja a página do seu estado. Para o que é com a cidade, veja [Prefeitura e Câmara Municipal](/aprenda/prefeituras/).
+
+**Veja também no Politicômetro:** por enquanto, só o Rio de Janeiro está completo neste site. Para os outros estados, o [Politicômetro](https://www.politicometro.org/br) mostra governadores, deputados estaduais e senadores de todo o país, e a página [Governos](https://www.politicometro.org/governos) reúne quem governa cada estado.

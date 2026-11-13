@@ -57,10 +57,13 @@ describe("página de transparência", () => {
     expect(MOTIVOS.map((m) => m.id)).toEqual(numeradas);
   });
 
-  it("destaca as notas do site e do cidadão", async () => {
+  it("destaca as notas do site, do cidadão e a indicação do Politicômetro", async () => {
     const { destacarNotas } = await import("@/lib/conteudo");
     expect(destacarNotas("<p><strong>O que você pode fazer:</strong> recorra.</p>")).toBe(
       '<p class="nota-cidadao"><strong>O que você pode fazer:</strong> recorra.</p>',
+    );
+    expect(destacarNotas("<p><strong>Veja também no Politicômetro:</strong> busque.</p>")).toBe(
+      '<p class="nota-externa"><strong>Veja também no Politicômetro:</strong> busque.</p>',
     );
   });
 });
