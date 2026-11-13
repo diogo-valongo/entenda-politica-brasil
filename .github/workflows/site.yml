@@ -2,7 +2,8 @@
 # (entenda-politica-brasil.pages.dev). A publicação só acontece fora de PRs e
 # quando os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID existem; a pasta
 # gerada só fica como artefato "site" (por 1 dia) em PRs ou quando a hospedagem
-# não está configurada. A partir de dezembro de 2026 a geração agendada é semanal.
+# não está configurada. A geração agendada fica parada em novembro de 2026 e é semanal
+# a partir de dezembro.
 name: Site
 
 on:
@@ -12,7 +13,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "30 9 * * *"  # 6h30 em Brasília; a partir de dezembro de 2026, só às segundas (job agenda)
+    - cron: "30 9 * * *"  # 6h30 em Brasília; parado em novembro de 2026 e só às segundas a partir de dezembro (job agenda)
 
 # Duas gerações seguidas (push no main + horário) não publicam ao mesmo tempo.
 concurrency:
@@ -20,8 +21,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Até 30/11/2026 roda todo dia; a partir de 1º/12/2026 só às segundas, para gastar
-  # menos minutos e armazenamento do GitHub Actions. Execuções manuais rodam sempre.
+  # Geração agendada parada em novembro de 2026; a partir de 1º/12/2026, só às segundas,
+  # para gastar menos minutos do GitHub Actions. Push no main, PRs e execuções manuais
+  # rodam sempre.
   agenda:
     runs-on: ubuntu-latest
     outputs:
@@ -31,11 +33,11 @@ jobs:
         env:
           EVENTO: ${{ github.event_name }}
         run: |
-          if [ "$EVENTO" != schedule ] || [ "$(date -u +%Y%m%d)" -lt 20261201 ] || [ "$(date -u +%u)" = 1 ]; then
+          if [ "$EVENTO" != schedule ] || { [ "$(date -u +%Y%m%d)" -ge 20261201 ] && [ "$(date -u +%u)" = 1 ]; }; then
             echo "rodar=true" >> "$GITHUB_OUTPUT"
           else
             echo "rodar=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Agenda::execução diária pulada; desde dezembro de 2026 a rotina é semanal (segundas)"
+            echo "::notice title=Agenda::execução agendada pulada (parada em novembro de 2026; semanal às segundas a partir de dezembro)"
           fi
 
   gerar:
