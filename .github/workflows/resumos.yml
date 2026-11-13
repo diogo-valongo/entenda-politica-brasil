@@ -10,9 +10,11 @@ on:
     inputs:
       maximo:
         description: "Quantos resumos novos gerar nesta execução"
-        default: "15"
+        default: "10"
   schedule:
-    - cron: "0 8 * * *"  # 5h em Brasília, antes do Site
+    # Semanal (segundas, 5h em Brasília, antes do Site), com no máximo 10 resumos, para
+    # gastar pouco do limite semanal da assinatura Claude.
+    - cron: "0 8 * * 1"
 
 permissions:
   contents: write
@@ -48,7 +50,7 @@ jobs:
         run: |
           pip install -e .
           epb coletar-votacoes --bruto dados/bruto --saida dados/normalizado
-          epb resumir-projetos --maximo "${{ inputs.maximo || 15 }}" | tee saida.log
+          epb resumir-projetos --maximo "${{ inputs.maximo || 10 }}" | tee saida.log
           echo "::notice title=Resumos::$(tail -n 1 saida.log)"
       - name: Gravar no main
         if: env.TEM_CREDENCIAL == 'true'
