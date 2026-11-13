@@ -15,6 +15,8 @@ O buraco na rua, a creche do bairro, a linha de ônibus que mudou de trajeto, a 
 
 Esta página não traz dados de cada cidade. Ela explica o que vale para todas e mostra como agir na sua.
 
+**Veja também no Politicômetro:** para saber quem é o prefeito e quem são os vereadores da sua cidade, o [Politicômetro](https://www.politicometro.org/br) permite buscar por município. É um site independente e gratuito que usa só dados oficiais.
+
 ## O que a prefeitura faz
 
 O município cuida dos "assuntos de interesse local" (art. 30 da Constituição). Na prática, a prefeitura é responsável por:

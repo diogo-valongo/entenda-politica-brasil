@@ -19,6 +19,8 @@ A Constituição de 1988 divide o poder do Estado em três partes independentes 
 | **Legislativo** | Congresso Nacional (Câmara + Senado) | Assembleia Legislativa (no DF, Câmara Legislativa) | Câmara de Vereadores |
 | **Judiciário** | STF, tribunais superiores e Justiça Federal | Tribunal de Justiça e juízes estaduais | Não tem Judiciário próprio |
 
+**Veja também no Politicômetro:** o guia "Entenda os cargos" do [Politicômetro](https://www.politicometro.org/br) resume o que faz cada cargo eletivo, de vereador a presidente, e o site mostra quem ocupa cada um deles hoje, nas três esferas.
+
 ## Legislativo
 
 No plano federal, o Legislativo tem duas Casas, que juntas formam o **Congresso Nacional**.

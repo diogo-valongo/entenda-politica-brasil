@@ -115,13 +115,14 @@ export function separarPartes(html: string): Parte[] {
 }
 
 /**
- * Parágrafos que começam com "Como o site lida:" ou "O que você pode fazer:" viram notas
- * destacadas, cada uma com a sua cor.
+ * Parágrafos que começam com "Como o site lida:", "O que você pode fazer:" ou "Veja também no
+ * Politicômetro:" viram notas destacadas, cada uma com a sua cor.
  */
 export function destacarNotas(html: string): string {
   return html
     .replace(/<p><strong>(Como o site lida:)<\/strong>/g, '<p class="nota-site"><strong>$1</strong>')
-    .replace(/<p><strong>(O que você pode fazer:)<\/strong>/g, '<p class="nota-cidadao"><strong>$1</strong>');
+    .replace(/<p><strong>(O que você pode fazer:)<\/strong>/g, '<p class="nota-cidadao"><strong>$1</strong>')
+    .replace(/<p><strong>(Veja também no Politicômetro:)<\/strong>/g, '<p class="nota-externa"><strong>$1</strong>');
 }
 
 /** Divide o HTML nos títulos de nível 2, que viram seções com âncora. */

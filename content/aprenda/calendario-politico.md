@@ -34,3 +34,7 @@ Filtre pelo tipo de data e baixe tudo para a agenda do seu celular ou computador
 ## O que este calendário ainda não mostra
 
 As reuniões das comissões, onde boa parte dos projetos é decidida, ainda não aparecem aqui. Elas também estão nos dados abertos das duas Casas e devem entrar numa próxima etapa.
+
+Resultados de eleições também não estão aqui.
+
+**Veja também no Politicômetro:** a página [Eleições](https://www.politicometro.org/eleicoes) traz os resultados oficiais do TSE desde 1994, por estado e por cidade, e [Propostas de governo](https://www.politicometro.org/propostas) compara os planos que os candidatos a cargos executivos registraram.

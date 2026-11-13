@@ -528,6 +528,10 @@ a.trilha-cartao:hover .trilha-num { color: var(--accent); }
 .nota-cidadao { background: var(--ent-controle-soft); border-radius: 8px; padding: 12px 16px; }
 .nota-cidadao strong:first-child { color: var(--ent-controle); }
 .nota-site + .nota-cidadao { margin-top: -6px; }
+/* Indicação de outro site: neutra, para não competir com as notas do próprio site. */
+.nota-externa { background: var(--ent-neutro-soft); border-left: 3px solid var(--ent-neutro); border-radius: 0 8px 8px 0; padding: 12px 16px; }
+.nota-externa strong:first-child { color: var(--ink); }
+.esfera-cabecalho + .nota-externa, .grade-estados + .nota-externa { margin-top: 16px; }
 /* A linha do tempo logo depois de uma nota do cidadão continua a nota, na mesma cor. */
 .aprenda .rolagem .nota-cidadao + ol > li::before { background: var(--ent-controle); }
 

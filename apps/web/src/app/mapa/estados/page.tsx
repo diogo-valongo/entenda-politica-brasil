@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import NavMapa from "@/components/NavMapa";
+import VejaPoliticometro from "@/components/VejaPoliticometro";
 import { PROXIMOS_ESTADOS, listarEstados } from "@/lib/estado";
 
 export const metadata: Metadata = {
@@ -43,6 +44,10 @@ export default function Estados() {
           </li>
         ))}
       </ul>
+      <VejaPoliticometro rotulo="Procurar o seu estado">
+        O seu estado ainda não está aqui? O Politicômetro já mostra quem ocupa os cargos nos 27
+        estados, com dados oficiais e a fonte de cada número.
+      </VejaPoliticometro>
     </>
   );
 }
