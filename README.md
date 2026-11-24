@@ -2,7 +2,7 @@
 
 ### 🌐 [entenda-politica-brasil.pages.dev](https://entenda-politica-brasil.pages.dev)
 
-> **Projeto encerrado em novembro de 2026.** O site continua no ar como foi publicado pela última vez, em 24/11/2026, mas os dados não são mais atualizados. Para acompanhar a política brasileira com dados em dia, use o **[Politicômetro](https://www.politicometro.org/br)** (veja [Passando o bastão](#passando-o-bastão-para-o-politicômetro)).
+> **Projeto encerrado em novembro de 2026.** O site continua no ar como foi publicado pela última vez, em novembro de 2026, mas os dados não são mais atualizados. Para acompanhar a política brasileira com dados em dia, use o **[Politicômetro](https://www.politicometro.org/br)** (veja [Passando o bastão](#passando-o-bastão-para-o-politicômetro)).
 
 Site que explica como funciona a máquina política brasileira, mostra quem ocupa cada cargo federal e estadual e acompanha os projetos em tramitação, sempre com link para a fonte oficial.
 
