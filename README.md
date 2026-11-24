@@ -1,8 +1,28 @@
 # Entenda Política Brasil
 
+### 🌐 [entenda-politica-brasil.pages.dev](https://entenda-politica-brasil.pages.dev)
+
+> **Projeto encerrado em novembro de 2026.** O site continua no ar como foi publicado pela última vez, em 24/11/2026, mas os dados não são mais atualizados. Para acompanhar a política brasileira com dados em dia, use o **[Politicômetro](https://www.politicometro.org/br)** (veja [Passando o bastão](#passando-o-bastão-para-o-politicômetro)).
+
 Site que explica como funciona a máquina política brasileira, mostra quem ocupa cada cargo federal e estadual e acompanha os projetos em tramitação, sempre com link para a fonte oficial.
 
 O plano completo do produto está em [docs/plano.md](docs/plano.md).
+
+## Passando o bastão para o Politicômetro
+
+Em novembro de 2026 encontramos o **[Politicômetro](https://www.politicometro.org/br)**, de Igor Carvalho Rodrigues e Raissa Leme: um site gratuito, sem fins comerciais e neutro (sem ranking, nota ou recomendação de voto) que mostra quem ocupa cada cargo no país inteiro, de vereador a presidente, com a fonte oficial de cada número. Ele já cobre o que este projeto ainda não tinha alcançado: os 27 estados, todos os municípios, os resultados das eleições desde 1994, as propostas de governo e a comparação entre políticos.
+
+Em vez de construir em paralelo a mesma base de dados, este projeto para aqui e indica o Politicômetro como o lugar para continuar. O próprio site já aponta para ele nas notas "Veja também no Politicômetro", em Quem está no poder e em Como funciona.
+
+O que fica deste repositório, e pode ser útil para o Politicômetro ou para quem quiser continuar a ideia:
+
+- **Textos didáticos** em `content/aprenda/`: os três poderes, o caminho de uma lei (PL, PLP, PEC, MPV, PLN), como funciona um estado, uma prefeitura e uma câmara municipal, os 7 motivos da transparência prejudicada e o seu papel como cidadão.
+- **"Quem resolve" e canais oficiais** por órgão (cidade, estado ou União) e o gerador de mensagem ao parlamentar.
+- **Pauta e calendário político:** o coletor da pauta do Plenário da Câmara e do Senado e o calendário gerado por regras.
+- **Resumos de projetos em linguagem simples**, em `content/resumos/projetos.json`.
+- **Coletores** em `pipelines/`: emendas individuais ligadas ao parlamentar, Executivo federal por ministério (SIORG e páginas "Quem é quem"), cota parlamentar, votações nominais e dados do TSE.
+
+Obrigado a quem acompanhou. Para continuar de olho em quem está no poder: **[politicometro.org/br](https://www.politicometro.org/br)**.
 
 ## Estrutura
 
@@ -14,7 +34,7 @@ O plano completo do produto está em [docs/plano.md](docs/plano.md).
 | `content/aprenda/` | Textos didáticos do site, em Markdown |
 | `content/estados/` | Texto curado, canais de contato e dados conferidos à mão de cada estado (`rj.md`, `rj.canais.json`, `rj.curado.json`) |
 | `content/resumos/` | Resumos em linguagem simples das proposições, gerados com a API do Claude |
-| `.github/workflows/` | CI, coleta diária, geração e publicação do site e verificação semanal das APIs |
+| `.github/workflows/` | CI, geração e publicação do site e ferramentas manuais (coleta, resumos, verificação das APIs); nenhum roda por agendamento |
 
 ## Rodando os coletores
 
@@ -33,7 +53,7 @@ epb verificar-fontes                           # confere limitações das APIs a
 epb resumir-projetos --maximo 10               # resumos em linguagem simples (ANTHROPIC_API_KEY ou CLAUDE_CODE_OAUTH_TOKEN)
 ```
 
-Os resumos ficam em `content/resumos/projetos.json`, versionados no git. Cada um só é refeito quando a ementa oficial muda; um resumo errado pode ser corrigido à mão no arquivo. O workflow "Resumos dos projetos" gera os que faltam todo dia (15 por padrão) e grava no `main`. Ele usa o Claude Code com o token de uma assinatura Claude quando o segredo `CLAUDE_CODE_OAUTH_TOKEN` existe (gerado com `claude setup-token`; gasta o limite de uso do plano); senão, a API com `ANTHROPIC_API_KEY`, cobrada por uso.
+Os resumos ficam em `content/resumos/projetos.json`, versionados no git. Cada um só é refeito quando a ementa oficial muda; um resumo errado pode ser corrigido à mão no arquivo. O workflow "Resumos dos projetos" gera os que faltam (10 por padrão) e grava no `main`; ele só roda à mão, em Actions. Ele usa o Claude Code com o token de uma assinatura Claude quando o segredo `CLAUDE_CODE_OAUTH_TOKEN` existe (gerado com `claude setup-token`; gasta o limite de uso do plano); senão, a API com `ANTHROPIC_API_KEY`, cobrada por uso.
 
 Para gravar no banco, defina `DATABASE_URL` e rode `epb migrar` antes da primeira coleta.
 
@@ -67,11 +87,11 @@ Abrir `out/index.html` com dois cliques não funciona direito, porque os links d
 
 ## Hospedagem
 
-O site é estático e fica no **Cloudflare Pages** (plano gratuito), em `https://entenda-politica-brasil.pages.dev`. O workflow "Site" coleta os dados, gera a pasta `out/` e publica todo dia às 6h30 de Brasília e a cada push no `main`. PRs só geram o site, sem publicar.
+O site é estático e fica no **Cloudflare Pages** (plano gratuito), em `https://entenda-politica-brasil.pages.dev`. O workflow "Site" coleta os dados, gera a pasta `out/` e publica a cada push no `main` ou quando é disparado à mão em Actions. Não há mais publicação agendada: com o projeto encerrado, o site fica com a última coleta. PRs só geram o site, sem publicar.
 
 Para funcionar, o repositório precisa dos segredos `CLOUDFLARE_API_TOKEN` (token com permissão *Cloudflare Pages: Edit*) e `CLOUDFLARE_ACCOUNT_ID`. Sem eles, o workflow avisa e deixa o site só como artefato.
 
-Limites do plano gratuito: tráfego ilimitado, até 20 mil arquivos por publicação (o workflow confere), 25 MiB por arquivo e 500 publicações por mês (usamos umas 2 por dia). Um domínio próprio (por exemplo `.com.br`, comprado no Registro.br) pode ser ligado depois no painel do Cloudflare.
+Limites do plano gratuito: tráfego ilimitado, até 20 mil arquivos por publicação (o workflow confere), 25 MiB por arquivo e 500 publicações por mês. Um domínio próprio (por exemplo `.com.br`, comprado no Registro.br) pode ser ligado depois no painel do Cloudflare.
 
 ## Testes
 
