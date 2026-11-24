@@ -6,31 +6,9 @@ on:
   pull_request:
     paths: ["pipelines/**"]
   workflow_dispatch:
-  schedule:
-    - cron: "0 11 * * 1"  # segundas, 8h em Brasília
 
 jobs:
-  # Pausado em novembro de 2026 (pedido do Diogo): a execução agendada só volta a partir
-  # de 1º/12/2026. Execuções manuais rodam sempre.
-  agenda:
-    runs-on: ubuntu-latest
-    outputs:
-      rodar: ${{ steps.dia.outputs.rodar }}
-    steps:
-      - id: dia
-        env:
-          EVENTO: ${{ github.event_name }}
-        run: |
-          if [ "$EVENTO" != schedule ] || [ "$(date -u +%Y%m%d)" -ge 20261201 ]; then
-            echo "rodar=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "rodar=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Agenda::execução agendada pulada (pausa até dezembro de 2026)"
-          fi
-
   verificar:
-    needs: agenda
-    if: needs.agenda.outputs.rodar == 'true'
     runs-on: ubuntu-latest
     continue-on-error: true
     defaults:

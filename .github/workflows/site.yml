@@ -2,8 +2,8 @@
 # (entenda-politica-brasil.pages.dev). A publicação só acontece fora de PRs e
 # quando os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID existem; a pasta
 # gerada só fica como artefato "site" (por 1 dia) em PRs ou quando a hospedagem
-# não está configurada. A geração agendada fica parada em novembro de 2026 e é semanal
-# a partir de dezembro.
+# não está configurada. Sem agendamento (projeto encerrado em novembro de 2026): roda
+# só em push no main, em PRs e à mão.
 name: Site
 
 on:
@@ -12,37 +12,14 @@ on:
     paths: ["apps/web/**", "pipelines/**", "content/**"]
   push:
     branches: [main]
-  schedule:
-    - cron: "30 9 * * *"  # 6h30 em Brasília; parado em novembro de 2026 e só às segundas a partir de dezembro (job agenda)
 
-# Duas gerações seguidas (push no main + horário) não publicam ao mesmo tempo.
+# Duas gerações seguidas (push no main + manual) não publicam ao mesmo tempo.
 concurrency:
   group: site-${{ github.event_name == 'pull_request' && github.ref || 'publicar' }}
   cancel-in-progress: false
 
 jobs:
-  # Geração agendada parada em novembro de 2026; a partir de 1º/12/2026, só às segundas,
-  # para gastar menos minutos do GitHub Actions. Push no main, PRs e execuções manuais
-  # rodam sempre.
-  agenda:
-    runs-on: ubuntu-latest
-    outputs:
-      rodar: ${{ steps.dia.outputs.rodar }}
-    steps:
-      - id: dia
-        env:
-          EVENTO: ${{ github.event_name }}
-        run: |
-          if [ "$EVENTO" != schedule ] || { [ "$(date -u +%Y%m%d)" -ge 20261201 ] && [ "$(date -u +%u)" = 1 ]; }; then
-            echo "rodar=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "rodar=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Agenda::execução agendada pulada (parada em novembro de 2026; semanal às segundas a partir de dezembro)"
-          fi
-
   gerar:
-    needs: agenda
-    if: needs.agenda.outputs.rodar == 'true'
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
