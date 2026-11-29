@@ -87,7 +87,7 @@ Abrir `out/index.html` com dois cliques não funciona direito, porque os links d
 
 ## Hospedagem
 
-O site é estático e fica no **Cloudflare Pages** (plano gratuito), em `https://entenda-politica-brasil.pages.dev`. O workflow "Site" coleta os dados, gera a pasta `out/` e publica a cada push no `main` ou quando é disparado à mão em Actions. Também roda sozinho toda segunda-feira (~6h30 em Brasília), só para atualizar os dados. PRs só geram o site, sem publicar.
+O site é estático e fica no **Cloudflare Pages** (plano gratuito), em `https://entenda-politica-brasil.pages.dev`. O workflow "Site" coleta os dados, gera a pasta `out/` e publica a cada push no `main` ou quando é disparado à mão em Actions. Também roda sozinho toda segunda-feira (~6h30 em Brasília), só para atualizar os dados. Quando uma API oficial falha, só aquela fonte usa a última coleta boa, que cada publicação guarda compactada em `/reserva/` no próprio site (só o que o site já mostra, sem CPF nem data de nascimento; ver `pipelines/src/epb/reserva.py`). O mesmo workflow reativa o próprio agendamento pela API, para o GitHub não desligá-lo depois de 60 dias sem commits. PRs só geram o site, sem publicar.
 
 Para funcionar, o repositório precisa dos segredos `CLOUDFLARE_API_TOKEN` (token com permissão *Cloudflare Pages: Edit*) e `CLOUDFLARE_ACCOUNT_ID`. Sem eles, o workflow avisa e deixa o site só como artefato.
 

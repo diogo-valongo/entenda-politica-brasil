@@ -189,8 +189,9 @@ export default function Metodologia() {
               </li>
               <li>
                 <strong>Publicação</strong>
-                Só então o site é gerado de novo. Se algum teste falhar ou uma fonte sair do ar, o
-                site continua com a última versão completa.
+                Só então o site é gerado de novo. Se algum teste falhar ou uma fonte sair do ar,
+                só aquela parte continua com a última coleta boa, e a data acima mostra de quando
+                ela é.
               </li>
             </ol>
           </Bloco>
