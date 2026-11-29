@@ -2,7 +2,7 @@
 
 ### 🌐 [entenda-politica-brasil.pages.dev](https://entenda-politica-brasil.pages.dev)
 
-> **Projeto encerrado em novembro de 2026.** O site continua no ar como foi publicado pela última vez, em novembro de 2026, mas os dados não são mais atualizados. Para acompanhar a política brasileira com dados em dia, use o **[Politicômetro](https://www.politicometro.org/br)** (veja [Passando o bastão](#passando-o-bastão-para-o-politicômetro)).
+> **Projeto encerrado em novembro de 2026.** O site continua no ar e os dados são atualizados automaticamente uma vez por semana, mas o site não recebe mais novidades. Para acompanhar a política brasileira com dados em dia, use o **[Politicômetro](https://www.politicometro.org/br)** (veja [Passando o bastão](#passando-o-bastão-para-o-politicômetro)).
 
 Site que explica como funciona a máquina política brasileira, mostra quem ocupa cada cargo federal e estadual e acompanha os projetos em tramitação, sempre com link para a fonte oficial.
 
@@ -34,7 +34,7 @@ Obrigado a quem acompanhou. Para continuar de olho em quem está no poder: **[po
 | `content/aprenda/` | Textos didáticos do site, em Markdown |
 | `content/estados/` | Texto curado, canais de contato e dados conferidos à mão de cada estado (`rj.md`, `rj.canais.json`, `rj.curado.json`) |
 | `content/resumos/` | Resumos em linguagem simples das proposições, gerados com a API do Claude |
-| `.github/workflows/` | CI, geração e publicação do site e ferramentas manuais (coleta, resumos, verificação das APIs); nenhum roda por agendamento |
+| `.github/workflows/` | CI, geração e publicação do site e ferramentas manuais (coleta, resumos, verificação das APIs); só o Site roda por agendamento (semanal) |
 
 ## Rodando os coletores
 
@@ -87,7 +87,7 @@ Abrir `out/index.html` com dois cliques não funciona direito, porque os links d
 
 ## Hospedagem
 
-O site é estático e fica no **Cloudflare Pages** (plano gratuito), em `https://entenda-politica-brasil.pages.dev`. O workflow "Site" coleta os dados, gera a pasta `out/` e publica a cada push no `main` ou quando é disparado à mão em Actions. Não há mais publicação agendada: com o projeto encerrado, o site fica com a última coleta. PRs só geram o site, sem publicar.
+O site é estático e fica no **Cloudflare Pages** (plano gratuito), em `https://entenda-politica-brasil.pages.dev`. O workflow "Site" coleta os dados, gera a pasta `out/` e publica a cada push no `main` ou quando é disparado à mão em Actions. Também roda sozinho toda segunda-feira (~6h30 em Brasília), só para atualizar os dados. PRs só geram o site, sem publicar.
 
 Para funcionar, o repositório precisa dos segredos `CLOUDFLARE_API_TOKEN` (token com permissão *Cloudflare Pages: Edit*) e `CLOUDFLARE_ACCOUNT_ID`. Sem eles, o workflow avisa e deixa o site só como artefato.
 

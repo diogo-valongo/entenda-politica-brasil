@@ -2,11 +2,14 @@
 # (entenda-politica-brasil.pages.dev). A publicação só acontece fora de PRs e
 # quando os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID existem; a pasta
 # gerada só fica como artefato "site" (por 1 dia) em PRs ou quando a hospedagem
-# não está configurada. Sem agendamento (projeto encerrado em novembro de 2026): roda
-# só em push no main, em PRs e à mão.
+# não está configurada. O desenvolvimento foi encerrado em novembro de 2026, mas os
+# dados são atualizados uma vez por semana (segunda, ~6h30 em Brasília) para manter
+# o site vivo; o repositório é público, então o Actions não gasta minutos da conta.
 name: Site
 
 on:
+  schedule:
+    - cron: "30 9 * * 1"
   workflow_dispatch:
   pull_request:
     paths: ["apps/web/**", "pipelines/**", "content/**"]
