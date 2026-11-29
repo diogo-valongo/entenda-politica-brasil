@@ -11,6 +11,8 @@ epb coletar-tse
 epb coletar-pauta --dias 14
 epb coletar-estado rj
 epb verificar-fontes
+epb reserva montar --dados dados/normalizado --destino ../apps/web/out/reserva
+epb reserva usar executivo --url https://entenda-politica-brasil.pages.dev/reserva
 """
 
 from __future__ import annotations
@@ -613,6 +615,29 @@ def _verificar(args: argparse.Namespace) -> int:
     return 1 if "| erro |" in texto else 0
 
 
+def _reserva_montar(args: argparse.Namespace) -> int:
+    from epb import reserva
+
+    indice = reserva.montar(Path(args.dados), Path(args.destino))
+    print(f"reserva: {', '.join(indice['fontes']) or 'nenhuma fonte completa'}")
+    faltam = sorted(set(reserva.ARQUIVOS) - set(indice["fontes"]))
+    if faltam:
+        print(f"  sem reserva (fonte incompleta ou grande demais): {', '.join(faltam)}")
+    return 0
+
+
+def _reserva_usar(args: argparse.Namespace) -> int:
+    from epb import reserva
+
+    try:
+        coletado = reserva.usar(args.fonte, args.url, Path(args.saida))
+    except Exception as e:  # rede, 404, JSON quebrado: a reserva não serve
+        print(f"reserva de {args.fonte} indisponível: {e}", file=sys.stderr)
+        return 1
+    print(f"{args.fonte}: usando a reserva do site publicado (coletada em {coletado})")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="epb")
     sub = parser.add_subparsers(dest="comando", required=True)
@@ -685,6 +710,18 @@ def main(argv: list[str] | None = None) -> int:
 
     v = sub.add_parser("verificar-fontes", help="confere limitações das APIs ao vivo")
     v.set_defaults(funcao=_verificar)
+
+    rs = sub.add_parser("reserva", help="cópia da última coleta boa, guardada no site publicado")
+    rs_sub = rs.add_subparsers(dest="acao", required=True)
+    rm = rs_sub.add_parser("montar", help="grava a cópia limpa das fontes completas")
+    rm.add_argument("--dados", default="dados/normalizado")
+    rm.add_argument("--destino", required=True)
+    rm.set_defaults(funcao=_reserva_montar)
+    ru = rs_sub.add_parser("usar", help="baixa a reserva de uma fonte que falhou")
+    ru.add_argument("fonte")
+    ru.add_argument("--url", required=True, help="endereço da pasta /reserva do site publicado")
+    ru.add_argument("--saida", default="dados/normalizado")
+    ru.set_defaults(funcao=_reserva_usar)
 
     args = parser.parse_args(argv)
     if args.comando == "migrar" and not args.db:

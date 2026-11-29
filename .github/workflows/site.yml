@@ -2,11 +2,14 @@
 # (entenda-politica-brasil.pages.dev). A publicação só acontece fora de PRs e
 # quando os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID existem; a pasta
 # gerada só fica como artefato "site" (por 1 dia) em PRs ou quando a hospedagem
-# não está configurada. Sem agendamento (projeto encerrado em novembro de 2026): roda
-# só em push no main, em PRs e à mão.
+# não está configurada. O desenvolvimento foi encerrado em novembro de 2026, mas os
+# dados são atualizados uma vez por semana (segunda, ~6h30 em Brasília) para manter
+# o site vivo; o repositório é público, então o Actions não gasta minutos da conta.
 name: Site
 
 on:
+  schedule:
+    - cron: "30 9 * * 1"
   workflow_dispatch:
   pull_request:
     paths: ["apps/web/**", "pipelines/**", "content/**"]
@@ -25,6 +28,10 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       PROJETO_PAGES: entenda-politica-brasil
+      RESERVA: https://entenda-politica-brasil.pages.dev/reserva
+    permissions:
+      contents: read
+      actions: write # só para manter o agendamento ativo (último passo)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,34 +53,41 @@ jobs:
           restore-keys: tse-
       - name: Coletar Congresso, votações, despesas e Executivo
         id: coleta
-        # Se uma API oficial cair (a da Câmara costuma dar 504), o site sai com a
-        # última coleta completa, guardada em cache, em vez de não sair.
+        # Se uma API oficial cair (a da Câmara costuma dar 504), a fonte usa a reserva
+        # do site publicado; se nem isso der, o site sai com a última coleta completa
+        # guardada no cache do Actions, em vez de não sair.
         continue-on-error: true
         working-directory: pipelines
         # Os logs completos nem sempre ficam acessíveis; o fim da saída de um
         # comando que falhar vira uma anotação no resumo do job.
         run: |
           pip install -e .
+          # rodar FONTE comando...: se o comando falhar, só essa fonte usa a reserva da
+          # última coleta boa, guardada no site publicado (epb/reserva.py), com a data dela.
+          # Sem reserva, a coleta inteira falha e entra a cópia do cache do Actions.
           rodar() {
-            "$@" > saida.log 2>&1 || {
-              cat saida.log
-              echo "::error title=$*::$(tail -n 15 saida.log | tr '\n' ' ' | cut -c1-1500)"
-              exit 1
-            }
+            fonte="$1"; shift
+            "$@" > saida.log 2>&1 && { cat saida.log; return 0; }
             cat saida.log
+            if epb reserva usar "$fonte" --url "$RESERVA" --saida dados/normalizado; then
+              echo "::warning title=Reserva $fonte::a coleta de hoje falhou; $fonte sai com a última coleta boa. Erro: $(tail -n 5 saida.log | tr '\n' ' ' | cut -c1-800)"
+              return 0
+            fi
+            echo "::error title=$*::$(tail -n 15 saida.log | tr '\n' ' ' | cut -c1-1500)"
+            exit 1
           }
-          rodar epb coletar camara --bruto dados/bruto --saida dados/normalizado
-          rodar epb coletar senado --bruto dados/bruto --saida dados/normalizado
-          rodar epb coletar-votacoes --bruto dados/bruto --saida dados/normalizado
-          rodar epb coletar-despesas --bruto dados/bruto --saida dados/normalizado
-          rodar epb coletar-emendas --bruto dados/bruto --saida dados/normalizado
-          rodar epb coletar-executivo --bruto dados/bruto --saida dados/normalizado
-          # O TSE também é um extra: se demorar ou falhar, o site sai sem a trajetória.
-          timeout 20m epb coletar-tse --saida dados/normalizado \
-            || echo "::warning title=TSE::coleta do TSE falhou ou passou de 20 min; perfis saem sem trajetória, bens e sanções"
-          # A página do RJ (Alerj e eleições no estado) também é um extra.
-          epb coletar-estado rj --cache cache/tse --saida dados/normalizado \
-            || echo "::warning title=Estado RJ::coleta do RJ falhou; a página do estado sai sem a Alerj e as eleições"
+          # Extras: se falharem e não houver reserva, o site sai sem aquela parte.
+          rodar camara epb coletar camara --bruto dados/bruto --saida dados/normalizado
+          rodar senado epb coletar senado --bruto dados/bruto --saida dados/normalizado
+          rodar votacoes epb coletar-votacoes --bruto dados/bruto --saida dados/normalizado
+          rodar despesas epb coletar-despesas --bruto dados/bruto --saida dados/normalizado
+          rodar emendas epb coletar-emendas --bruto dados/bruto --saida dados/normalizado
+          rodar executivo epb coletar-executivo --bruto dados/bruto --saida dados/normalizado
+          # O TSE e a página do RJ são extras: sem coleta nem reserva, o site sai sem eles.
+          ( rodar tse timeout 20m epb coletar-tse --saida dados/normalizado ) \
+            || echo "::warning title=TSE::coleta do TSE falhou e não há reserva; perfis saem sem trajetória, bens e sanções"
+          ( rodar estado-rj epb coletar-estado rj --cache cache/tse --saida dados/normalizado ) \
+            || echo "::warning title=Estado RJ::coleta do RJ falhou e não há reserva; a página do estado sai sem a Alerj e as eleições"
           [ -f dados/normalizado/estado-rj.json ] && python -c "import json; e=json.load(open('dados/normalizado/estado-rj.json')); a=e.get('assembleia') or {}; d=a.get('deputados',[]); print('::notice title=Estado RJ::', len(d), 'deputados na Alerj,', sum(1 for x in d if x.get('email')), 'com e-mail;', [(x['ano'], len(x['candidaturas'])) for x in e['eleicoes']], 'eleitos; erros:', e.get('erros'))" || true
           # A pauta é um extra do calendário: se as duas Casas falharem, o site sai sem ela.
           epb coletar-pauta --dias 14 --bruto dados/bruto --saida dados/normalizado \
@@ -125,6 +139,11 @@ jobs:
             echo "O build caiu nos dados de exemplo." >&2
             exit 1
           fi
+      - name: Guardar a reserva no site
+        # Cópia compactada do que o site já mostra (sem CPF nem nascimento), em /reserva/,
+        # para a próxima geração usar quando uma fonte falhar.
+        working-directory: pipelines
+        run: epb reserva montar --dados dados/normalizado --destino ../apps/web/out/reserva
       - name: Conferir os limites do Cloudflare Pages
         # Plano gratuito: até 20 mil arquivos por publicação e 25 MiB por arquivo.
         run: |
@@ -155,3 +174,11 @@ jobs:
           name: site
           path: apps/web/out/
           retention-days: 1
+      # Em repositório público, o GitHub desliga o agendamento depois de 60 dias sem
+      # commits. Reativar o workflow pela API zera essa contagem, sem commit e sem custo.
+      - name: Manter o agendamento ativo
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/site.yml/enable"
